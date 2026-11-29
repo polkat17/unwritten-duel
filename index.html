@@ -362,9 +362,10 @@ details .body b{color:var(--chalk);font-weight:500}
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Scar duels: when a lethal cataclysm lands on a spot where the rival already scarred the floor, the old scar shatters into the new one with a crack of light and the hall keeps only the victor's mark.
+     7. Grimoire margins: a spell that has been broken by rivals three times shows a small pixel crack on its grimoire chip, and rewriting it (inscribe) mends the crack with a gold seam, so the book records which spells need a new idea.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-11-29",t:"Scar duels: when your fatal spell lands where your rival already scarred the floor, their mark shatters in a crack of light and only yours remains (and the same goes for them).",ru:"Дуэль шрамов: когда ваше смертельное заклинание падает туда, где соперник уже оставил шрам, его метка разлетается во вспышке света и остаётся только ваша (и наоборот)."},
   {d:"2026-11-28",t:"Healing scars: when you gather focus, every scar your own magic burned into the floor answers, pulsing and sending a stream of light up to your staff, and your rival's scars do the same for them.",ru:"Целебные шрамы: когда вы сосредотачиваетесь, каждый шрам, выжженный на полу вашей магией, отзывается — пульсирует и посылает поток света к вашему посоху, а шрамы соперника так же служат ему."},
   {d:"2026-11-28",t:"Answer the threat: break a rival's most dangerous spell while its glyph hangs over them and the glyph now shatters into falling pixels, with an Answered! title and the rival's theme collapsing on a broken chord.",ru:"Ответ на угрозу: сорвите самое опасное заклинание соперника, пока его знак висит над ним, и знак теперь рассыпается падающими пикселями, появляется титр «Отвечено!», а тема соперника обрывается на сломанном аккорде."},
   {d:"2026-11-27",t:"Read your rival: when a rival starts gathering their most dangerous spell, its pixel glyph now hangs over their head with a low warning note, so you have time to write an answer.",ru:"Читайте соперника: когда соперник начинает собирать своё самое опасное заклинание, над его головой появляется пиксельный знак этого заклинания и звучит низкая тревожная нота, чтобы вы успели написать ответ."},
@@ -1053,7 +1054,7 @@ Object.assign(TX.en,{
   surgeT:"Wild surge",surgeK:k=>({overcharge:"Overcharge",echo:"Echo",refund:"Rebound",backlash:"Backlash"})[k],fatalT:"Fatal",lethalT:"Cataclysm",
   bDmg:n=>n+" damage",bWard:n=>"ward "+n,bHeal:n=>"heal "+n,bDrain:n=>"drain "+n,bBreak:"breaks casting",bCreates:s=>"creates "+s,bUses:s=>"uses "+s,
   blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",staggered:"Staggered",wardDown:"Ward down",
-  gathered:"You gather your focus.",scarsAnswer:"Your scars answer",
+  gathered:"You gather your focus.",scarsAnswer:"Your scars answer",scarErased:"Mark erased!",
   phNoClaude:"Written spells need Claude, which isn't available here.",
   phOnFloor:(n,h)=>n+" is on the floor. Use it: \""+h+"…\"",
   hints:{water:"Lightning leaps along the flooded floor",fire:"A gale whips the burning ground into a firestorm",roots:"I set the roots ablaze",storm:"I call the storm down as a single spear of lightning",ice:"The ice sheet shatters into a hail of blades",shadow:"I step through the shadows and strike from behind",wind:"I ride the wind and hurl it back as a blade",light:"I focus the light into a burning lance"},
@@ -1128,7 +1129,7 @@ Object.assign(TX.ru,{
   surgeT:"Дикий всплеск",surgeK:k=>({overcharge:"Перегрузка",echo:"Эхо",refund:"Отдача",backlash:"Откат"})[k],fatalT:"Смертельно",lethalT:"Катаклизм",
   bDmg:n=>n+" урона",bWard:n=>"щит "+n,bHeal:n=>"лечение "+n,bDrain:n=>"кража маны "+n,bBreak:"срывает колдовство",bCreates:s=>"создаёт: "+s,bUses:s=>"использует: "+s,
   blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",staggered:"Сбито",wardDown:"Щит пал",
-  gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",
+  gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",scarErased:"Метка стёрта!",
   phNoClaude:"Для написанных заклинаний нужен Claude, а здесь он недоступен.",
   phOnFloor:(n,h)=>"На поле — «"+n+"». Используйте: «"+h+"…»",
   hints:{water:"Молния бежит по затопленному полу",fire:"Порыв ветра раздувает горящую землю в огненную бурю",roots:"Я поджигаю корни",storm:"Я обрушиваю грозу единым копьём молнии",ice:"Ледяная корка разлетается градом клинков",shadow:"Я прохожу сквозь тени и бью со спины",wind:"Я оседлываю ветер и бросаю его обратно клинком",light:"Я собираю свет в пылающее копьё"},
@@ -1764,10 +1765,23 @@ function scarFor(e,b,t0){
   const lead=e.react&&e.react.lead,el=e.el;
   let k=lead&&SCAR_OF[lead]||(el==="ember"?"scorch":el==="thorn"?"roots":el==="tide"?((e.tags||[]).includes("ice")?"frost":"flood"):"rune");
   const c=lead&&TAGS[lead]?TAGS[lead].c:palOf(e);
-  if(A.scars.length>=4) A.scars.shift();
-  A.scars.push({k,c,t0,who:e.who,x:clamp(Math.round(b.x+(Math.random()*10-5)),14,W-14),seed:Math.floor(Math.random()*997)});
+  const x=clamp(Math.round(b.x+(Math.random()*10-5)),14,W-14);
+  if(e.lethal) for(const o of A.scars) if(o.who&&o.who!==e.who&&!o.die&&Math.abs(o.x-x)<=18) o.die=t0;
+  if(A.scars.filter(o=>!o.die).length>=4){const i=A.scars.findIndex(o=>!o.die);if(i>=0) A.scars.splice(i,1);}
+  A.scars.push({k,c,t0,who:e.who,x,seed:Math.floor(Math.random()*997)});
 }
+/* Scar duels: a lethal cataclysm that lands where the other mage already scarred the floor shatters the old scar into
+   falling pixels with a crack of light (drawn into A.shards), so the hall keeps only the victor's mark. */
+function scarShatter(o,now){
+  const y=FLOOR+9;A.shards=A.shards||[];
+  for(let i=0;i<22;i++){const dx=(Math.random()-.5)*26;A.shards.push({x:o.x+dx,y:y+Math.random()*5,vx:dx*.004+(Math.random()-.5)*.03,vy:-.07-Math.random()*.08,c:o.c[i%3],s:1+(i%3===0?1:0),t0:now+Math.random()*80});}
+  A.fx.push({type:"crack",t0:now,dur:520,x:o.x,c:o.c});
+  floatAt(o.x,FLOOR-10,tx("scarErased"),"info");tone(1320,220,.45,"square",.04,.08);
+}
+function drawCrack(f,k){g.globalAlpha=(1-k)*.9;px(f.x-1,0,3,FLOOR+12,f.c[0]);px(f.x,0,1,FLOOR+12,"#ffffff");glow(f.x,FLOOR+6,14+k*20,f.c[1],.3);g.globalAlpha=1;}
 function drawScars(now){
+  for(const o of A.scars) if(o.die&&now>=o.die&&!o.gone){o.gone=1;scarShatter(o,now);}
+  if(A.scars.some(o=>o.gone)) A.scars=A.scars.filter(o=>!o.gone);
   for(const s of A.scars){
     const k=clamp((now-s.t0)/700,0,1);if(k<=0) continue;
     const r=(i)=>((s.seed*31+i*97)%53)/53,x=s.x,y=FLOOR+9,tw=.5+.5*Math.sin(now/300+s.seed);
@@ -2308,6 +2322,7 @@ function drawFx(f,now){
   if(f.type==="motion"){g.globalAlpha=f.ghost||1;drawMotion(f,p,now);g.globalAlpha=1;}
   else if(f.type==="charge") drawCharge(f,p,now);
   else if(f.type==="cata") drawCata(f,p,now);
+  else if(f.type==="crack") drawCrack(f,p);
   else if(f.type==="react") drawReaction(f,p,now);
   else if(f.type==="tear") drawTear(f,p,now);
   else if(f.type==="bolt"||f.type==="wave"){
