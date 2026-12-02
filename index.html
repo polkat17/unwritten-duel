@@ -184,6 +184,10 @@ details .body{display:flex;flex-direction:column;gap:10px;padding:6px 0 4px;colo
 details .body b{color:var(--chalk);font-weight:500}
 .chron li{border-left:1px solid var(--line);padding-left:12px}
 .chron h4{color:var(--dust);font-weight:400;margin-bottom:2px}
+.chron li.illum{border-left:2px solid var(--ink,#ffd27a)}
+h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{display:inline-block;vertical-align:-3px;margin-right:6px;image-rendering:pixelated;filter:drop-shadow(0 0 2px var(--ink,#ffd27a))}
+.illum.grand::first-letter{font-size:1.25em}
+.chron li.illum.rival{border-left-style:dashed}.illum.rival{font-style:italic}.illum.rival svg.glyph{filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px var(--deep,#6a4c9c))}
 .relics{font-size:14.5px;color:var(--dust)}
 .codex{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
 .cx{border:1px solid var(--line);border-radius:2px;padding:6px 7px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -370,9 +374,11 @@ details .body b{color:var(--chalk);font-weight:500}
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Torn chronicle: when a duel ends, the Chronicle's line for each grand combination is written in its spell's own palette with a tiny pixel glyph of its motion, so the log reads like an illuminated manuscript of the duel.
+     7. Chronicle bookmarks: tapping an illuminated line in the Chronicle replays that moment's glyph large over its caster in the arena for a second (visual only), so the player can relive the duel's biggest magic.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-02",t:"Rival illuminations: when a rival lands a grand combination or a fatal blow, the Chronicle now writes it in slanted letters under a cracked, ink-blotted glyph with a dashed margin, so you can see at a glance who held each great moment of the duel.",ru:"Иллюминации соперников: когда соперник проводит великую комбинацию или смертельный удар, летопись теперь записывает это наклонными буквами под треснувшим, залитым чернилами знаком с пунктирным полем, чтобы сразу было видно, кому принадлежал каждый великий миг дуэли."},
+  {d:"2026-12-01",t:"Illuminated chronicle: every grand combination and fatal blow is now written into the duel's Chronicle in its spell's own colours, headed by a tiny pixel glyph of its motion, so the log reads like an illuminated manuscript.",ru:"Иллюминированная летопись: каждая великая комбинация и смертельный удар теперь вписываются в летопись дуэли цветами своего заклинания под крошечным пиксельным знаком его движения, и летопись читается как иллюминированная рукопись."},
   {d:"2026-11-30",t:"Grimoire margins: a spell your rivals have broken three times now shows a pixel crack on its page, and writing it anew mends the crack with a seam of gold.",ru:"Поля гримуара: заклинание, которое соперники сорвали трижды, теперь показывает пиксельную трещину на своей странице, а если написать его заново, трещина затягивается золотым швом."},
   {d:"2026-11-29",t:"Scar duels: when your fatal spell lands where your rival already scarred the floor, their mark shatters in a crack of light and only yours remains (and the same goes for them).",ru:"Дуэль шрамов: когда ваше смертельное заклинание падает туда, где соперник уже оставил шрам, его метка разлетается во вспышке света и остаётся только ваша (и наоборот)."},
   {d:"2026-11-28",t:"Healing scars: when you gather focus, every scar your own magic burned into the floor answers, pulsing and sending a stream of light up to your staff, and your rival's scars do the same for them.",ru:"Целебные шрамы: когда вы сосредотачиваетесь, каждый шрам, выжженный на полу вашей магией, отзывается — пульсирует и посылает поток света к вашему посоху, а шрамы соперника так же служат ему."},
@@ -852,7 +858,7 @@ function startRound(){
 }
 function focus(who){S[who].mana=clamp(S[who].mana+(who==="you"&&has("quill")?25:12),0,S[who].maxMana);}
 function endRound(){S.round++;startRound();}
-function pushLog(title,text){S.log.unshift({t:S.t,title,text});if(S.log.length>60) S.log.pop();}
+function pushLog(title,text,ill){const e={t:S.t,title,text};if(ill) e.ill=ill;S.log.unshift(e);if(S.log.length>60) S.log.pop();}
 function addField(tag,name,by){
   if(!TAGS[tag]) return;
   S.field=S.field.filter(f=>f.tag!==tag);
@@ -928,7 +934,9 @@ function land(who){
   const head=k?tx("combo",grand)+(rx?", "+L(rx.name):"")+": "+used.map(f=>L(f.name)).join(" + ")+". ":"";
   const sn=mine&&c.written?c.name:L(c.name);
   const flavour=(mine&&c.impact?c.impact:tx("flavour",mine,L(R.name),sn,c.el,tier(c.power),c.damage>0))+(S[o].hp<=0?" "+tx("fatalLog"):"");
-  pushLog(tx("castBy",mine,L(R.name),sn)+(c.weak?tx("weakened"):""),head+flavour+(bits.length?" "+cap(bits.join(", "))+".":""));
+  /* torn chronicle: grand combinations and fatal blows are illuminated in the spell's own palette and motion */
+  const ill=(grand||S[o].hp<=0)?{m:c.motion||"orb",p:Array.isArray(c.palette)?c.palette.slice(0,3):null,el:c.el,g:grand?1:0,r:mine?0:1}:null;
+  pushLog(tx("castBy",mine,L(R.name),sn)+(c.weak?tx("weakened"):""),head+flavour+(bits.length?" "+cap(bits.join(", "))+".":""),ill);
   S.ev.push(ev);if(S.ev.length>12) S.ev.shift();
   if(!mine) S.foe.nextAt=S.t+(p2(R)?R.phase2.react:R.react)*(.5+Math.random()*.8);
 }
@@ -1351,11 +1359,21 @@ function glyphPal(b){
   const ok=c=>/^#[0-9a-f]{3,8}$/i.test(c||""),fb=EL[b.el]?EL[b.el].c:["#6a4c9c","#c9a2ff","#fff1ff"];
   return [0,1,2].map(i=>b.palette&&ok(b.palette[i])?b.palette[i]:fb[i]||"#c9a2ff");
 }
-function glyphOf(b){
-  if(!b||(b.sig||0)<3) return "";
+function glyphOf(b,force,rival){
+  if(!b||(!force&&(b.sig||0)<3)) return "";
   const rows=GLYPHS[b.motion]||GLYPHS.orb,pal=glyphPal(b);
   let r="";rows.forEach((row,y)=>{for(let x=0;x<8;x++){const k=row.charCodeAt(x)-49;if(k>=0&&k<3) r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[k]}"/>`;}});
+  /* a rival's illumination is cracked through and blotted with ink */
+  if(rival){[[5,0],[4,1],[4,2],[3,3],[4,4],[3,5],[2,6],[2,7]].forEach(([x,y])=>{r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0b0710"/>`;});
+    r+=`<rect x="6" y="5" width="2" height="2" fill="#0b0710"/><rect x="5" y="6" width="1" height="2" fill="#0b0710"/><rect x="7" y="7" width="1" height="1" fill="${pal[0]}"/>`;}
   return `<svg class="glyph" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+/* Illuminated chronicle line: a grand combination or fatal blow is headed by its glyph and written in its palette. */
+function illVars(x){const pal=glyphPal({palette:x.ill.p,el:x.ill.el});return `color:${pal[2]};--ink:${pal[1]};--deep:${pal[0]}`;}
+function chronLine(x,tag){
+  if(!x.ill) return `<${tag} class="px">${clock(x.t)} · ${esc(x.title)}</${tag}>`;
+  const b={motion:x.ill.m,palette:x.ill.p,el:x.ill.el};
+  return `<${tag} class="px illum${x.ill.g?" grand":""}${x.ill.r?" rival":""}" style="${illVars(x)}">${glyphOf(b,true,x.ill.r)}${clock(x.t)} · ${esc(x.title)}</${tag}>`;
 }
 function crackMark(e){
   const b=(M.book||[]).find(x=>x.name===e.name);if(!b) return;
@@ -2760,8 +2778,8 @@ function renderLive(force){
     $("field").innerHTML=S.field.length?S.field.map(f=>`<span class="cond" style="color:${TAGS[f.tag].c[1]}" title="${L(TAGS[f.tag].name)}">${esc(L(f.name))}<i>${Math.max(1,Math.ceil((f.until-S.t)/1000))}s</i></span>`).join(""):`<span class="label">${tx("clear")}</span>`;
     box.placeholder=placeholder();}
   const l=S.log[0];
-  if(l&&l!==T.logKey){T.logKey=l;$("ruling").innerHTML=`<h3 class="px">${clock(l.t)} · ${esc(l.title)}</h3><p>${esc(l.text)}</p>`;
-    $("log").innerHTML=S.log.slice(1).map(x=>`<li><h4 class="px">${clock(x.t)} · ${esc(x.title)}</h4><p>${esc(x.text)}</p></li>`).join("");$("chronicle").hidden=S.log.length<2;}
+  if(l&&l!==T.logKey){T.logKey=l;$("ruling").innerHTML=`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`;
+    $("log").innerHTML=S.log.slice(1).map(x=>`<li${x.ill?` class="illum${x.ill.r?" rival":""}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4")}<p>${esc(x.text)}</p></li>`).join("");$("chronicle").hidden=S.log.length<2;}
   /* The desk keeps one shape all duel long, so the page never jumps: buttons change their words and switch on and off. */
   const cb=$("castBtn"),chan=S.you.cast,left=chan?Math.max(1,Math.ceil((chan.end-S.t)/ROUND)):0;
   cb.dataset.act=chan&&!T.resolving?"cont":"cast";
@@ -2846,7 +2864,7 @@ function renderStatic(){
   $("relicLine").innerHTML=S.relics.length?esc(tx("relics"))+S.relics.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<b>${esc(L(r.name))}</b> (${esc(L(r.text))})`:"";}).filter(Boolean).join(" · "):"";
   T.logKey=null;T.fieldKey="";T.bookKey="";
   if(duel) renderLive(true);
-  else{const l=S.log[0];$("ruling").innerHTML=l?`<h3 class="px">${clock(l.t)} · ${esc(l.title)}</h3><p>${esc(l.text)}</p>`:"";}
+  else{const l=S.log[0];$("ruling").innerHTML=l?`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`:"";}
 }
 
 /* ---------- boot ---------- */
