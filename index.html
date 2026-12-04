@@ -188,6 +188,10 @@ details .body b{color:var(--chalk);font-weight:500}
 h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{display:inline-block;vertical-align:-3px;margin-right:6px;image-rendering:pixelated;filter:drop-shadow(0 0 2px var(--ink,#ffd27a))}
 .illum.grand::first-letter{font-size:1.25em}
 .illum[data-act=relive]{cursor:pointer}.illum[data-act=relive]:active{filter:brightness(1.4)}
+/* ink of the victor: once a duel is over, the loser's illuminations dry to grey ink and the winner's keep their gold */
+.inkfade{animation:inkfade 2.6s .9s ease-out forwards}@keyframes inkfade{to{filter:grayscale(1) brightness(.72);opacity:.7}}
+.inkwin svg.glyph{animation:inkwin 1.8s .9s ease-in-out 2}@keyframes inkwin{50%{filter:drop-shadow(0 0 5px #ffd27a) brightness(1.5)}}
+#chronEnd{color:var(--dust);font-style:italic}#chronEnd:not(:empty)::before{content:" · "}
 .chron li.illum.rival{border-left-style:dashed}.illum.rival{font-style:italic}.illum.rival svg.glyph{filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px var(--deep,#6a4c9c))}
 .relics{font-size:14.5px;color:var(--dust)}
 .codex{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
@@ -269,7 +273,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
     </div>
 
     <p class="relics" id="relicLine"></p>
-    <details id="chronicle"><summary class="px" data-t="chronicle">Chronicle of this duel</summary><ol class="body chron" id="log"></ol></details>
+    <details id="chronicle"><summary class="px"><span data-t="chronicle">Chronicle of this duel</span><span id="chronEnd"></span></summary><ol class="body chron" id="log"></ol></details>
   </section>
 </main>
 
@@ -350,6 +354,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      rewriting it (inscribe) clears brk and sets mend, a gold seam. Visual only.
    - Chronicle bookmarks (reliveGlyph, act "relive"): tapping an illuminated Chronicle line in a duel replays its glyph over its caster
      (A.glyph with who and dur; mirrored over a rival, framed by page corners). Visual only.
+   - Ink of the victor (inkLoser, inkOf, renderLog, #chronEnd): after a duel the loser's illuminated Chronicle lines dry to grey
+     ink, the winner's glyphs flare gold, and the Chronicle's title says who wrote the ending. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -377,9 +383,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Ink of the victor: when a duel ends, the Chronicle's illuminated lines of the losing mage fade to grey ink while the winner's keep their colours, so the record of the duel shows who wrote its ending.
+     7. Margin duel: when both mages have illuminated lines in the same round, the Chronicle draws the two glyphs facing each other across the line, crossed like blades, so a traded blow reads as one moment.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-04",t:"Ink of the victor: when a duel ends, the loser's illuminated lines in the Chronicle slowly dry to grey ink while the winner's glyphs flare gold, and the Chronicle names who wrote the ending.",ru:"Чернила победителя: когда дуэль заканчивается, иллюминированные строки проигравшего в летописи медленно высыхают до серых чернил, знаки победителя вспыхивают золотом, а летопись называет того, кто написал финал."},
   {d:"2026-12-03",t:"Chronicle bookmarks: tap any illuminated line in the duel's Chronicle and its glyph rises again over the mage who cast it, framed like a page from a book, so you can relive the duel's greatest magic.",ru:"Закладки летописи: нажмите на любую иллюминированную строку в летописи дуэли, и её знак снова поднимется над магом, который её сотворил, в рамке, как страница из книги, — так можно заново пережить самую великую магию дуэли."},
   {d:"2026-12-02",t:"Rival illuminations: when a rival lands a grand combination or a fatal blow, the Chronicle now writes it in slanted letters under a cracked, ink-blotted glyph with a dashed margin, so you can see at a glance who held each great moment of the duel.",ru:"Иллюминации соперников: когда соперник проводит великую комбинацию или смертельный удар, летопись теперь записывает это наклонными буквами под треснувшим, залитым чернилами знаком с пунктирным полем, чтобы сразу было видно, кому принадлежал каждый великий миг дуэли."},
   {d:"2026-12-01",t:"Illuminated chronicle: every grand combination and fatal blow is now written into the duel's Chronicle in its spell's own colours, headed by a tiny pixel glyph of its motion, so the log reads like an illuminated manuscript.",ru:"Иллюминированная летопись: каждая великая комбинация и смертельный удар теперь вписываются в летопись дуэли цветами своего заклинания под крошечным пиксельным знаком его движения, и летопись читается как иллюминированная рукопись."},
@@ -1074,7 +1081,7 @@ Object.assign(TX.en,{
   silencedNote:"You are silenced: no new spells this round. Gather focus while it passes.",
   surgeT:"Wild surge",surgeK:k=>({overcharge:"Overcharge",echo:"Echo",refund:"Rebound",backlash:"Backlash"})[k],fatalT:"Fatal",lethalT:"Cataclysm",
   bDmg:n=>n+" damage",bWard:n=>"ward "+n,bHeal:n=>"heal "+n,bDrain:n=>"drain "+n,bBreak:"breaks casting",bCreates:s=>"creates "+s,bUses:s=>"uses "+s,
-  blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",relive:"Tap to relive this moment",staggered:"Staggered",wardDown:"Ward down",
+  blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",relive:"Tap to relive this moment",endByYou:"you wrote its ending",endByFoe:n=>n+" wrote its ending",staggered:"Staggered",wardDown:"Ward down",
   gathered:"You gather your focus.",scarsAnswer:"Your scars answer",scarErased:"Mark erased!",
   phNoClaude:"Written spells need Claude, which isn't available here.",
   phOnFloor:(n,h)=>n+" is on the floor. Use it: \""+h+"…\"",
@@ -1149,7 +1156,7 @@ Object.assign(TX.ru,{
   silencedNote:"Вы онемели: в этом раунде новых заклинаний нет. Соберите фокус, пока это пройдёт.",
   surgeT:"Дикий всплеск",surgeK:k=>({overcharge:"Перегрузка",echo:"Эхо",refund:"Отдача",backlash:"Откат"})[k],fatalT:"Смертельно",lethalT:"Катаклизм",
   bDmg:n=>n+" урона",bWard:n=>"щит "+n,bHeal:n=>"лечение "+n,bDrain:n=>"кража маны "+n,bBreak:"срывает колдовство",bCreates:s=>"создаёт: "+s,bUses:s=>"использует: "+s,
-  blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",relive:"Нажмите, чтобы пережить этот миг снова",staggered:"Сбито",wardDown:"Щит пал",
+  blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",relive:"Нажмите, чтобы пережить этот миг снова",endByYou:"финал написали вы",endByFoe:n=>"финал написан рукой: "+n,staggered:"Сбито",wardDown:"Щит пал",
   gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",scarErased:"Метка стёрта!",
   phNoClaude:"Для написанных заклинаний нужен Claude, а здесь он недоступен.",
   phOnFloor:(n,h)=>"На поле — «"+n+"». Используйте: «"+h+"…»",
@@ -1374,10 +1381,13 @@ function glyphOf(b,force,rival){
 }
 /* Illuminated chronicle line: a grand combination or fatal blow is headed by its glyph and written in its palette. */
 function illVars(x){const pal=glyphPal({palette:x.ill.p,el:x.ill.el});return `color:${pal[2]};--ink:${pal[1]};--deep:${pal[0]}`;}
+/* Ink of the victor: after a duel, "" while it runs, otherwise which side lost ("you" or "foe"). */
+function inkLoser(){return S.phase==="dead"?"you":S.phase==="reward"||S.phase==="won"?"foe":"";}
+function inkOf(x){const lo=inkLoser();return !lo||!x.ill?"":(x.ill.r?"foe":"you")===lo?" inkfade":" inkwin";}
 function chronLine(x,tag,i){
   if(!x.ill) return `<${tag} class="px">${clock(x.t)} · ${esc(x.title)}</${tag}>`;
   const b={motion:x.ill.m,palette:x.ill.p,el:x.ill.el},bm=S.phase==="duel"?` data-act="relive" data-v="${i||0}" title="${esc(tx("relive"))}"`:"";
-  return `<${tag} class="px illum${x.ill.g?" grand":""}${x.ill.r?" rival":""}"${bm} style="${illVars(x)}">${glyphOf(b,true,x.ill.r)}${clock(x.t)} · ${esc(x.title)}</${tag}>`;
+  return `<${tag} class="px illum${x.ill.g?" grand":""}${x.ill.r?" rival":""}${tag==="h3"?inkOf(x):""}"${bm} style="${illVars(x)}">${glyphOf(b,true,x.ill.r)}${clock(x.t)} · ${esc(x.title)}</${tag}>`;
 }
 function crackMark(e){
   const b=(M.book||[]).find(x=>x.name===e.name);if(!b) return;
@@ -2794,7 +2804,7 @@ function renderLive(force){
     box.placeholder=placeholder();}
   const l=S.log[0];
   if(l&&l!==T.logKey){T.logKey=l;$("ruling").innerHTML=`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`;
-    $("log").innerHTML=S.log.slice(1).map((x,i)=>`<li${x.ill?` class="illum${x.ill.r?" rival":""}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");$("chronicle").hidden=S.log.length<2;}
+    renderLog();}
   /* The desk keeps one shape all duel long, so the page never jumps: buttons change their words and switch on and off. */
   const cb=$("castBtn"),chan=S.you.cast,left=chan?Math.max(1,Math.ceil((chan.end-S.t)/ROUND)):0;
   cb.dataset.act=chan&&!T.resolving?"cont":"cast";
@@ -2879,7 +2889,12 @@ function renderStatic(){
   $("relicLine").innerHTML=S.relics.length?esc(tx("relics"))+S.relics.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<b>${esc(L(r.name))}</b> (${esc(L(r.text))})`:"";}).filter(Boolean).join(" · "):"";
   T.logKey=null;T.fieldKey="";T.bookKey="";
   if(duel) renderLive(true);
-  else{const l=S.log[0];$("ruling").innerHTML=l?`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`:"";}
+  else{const l=S.log[0];$("ruling").innerHTML=l?`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`:"";if(S.phase!=="rest") renderLog();}
+}
+function renderLog(){
+  $("log").innerHTML=S.log.slice(1).map((x,i)=>`<li${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
+  $("chronicle").hidden=S.log.length<2;
+  const lo=inkLoser();$("chronEnd").textContent=!lo?"":lo==="foe"?tx("endByYou"):tx("endByFoe",L(rival().name));
 }
 
 /* ---------- boot ---------- */
