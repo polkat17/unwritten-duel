@@ -191,6 +191,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
 /* ink of the victor: once a duel is over, the loser's illuminations dry to grey ink and the winner's keep their gold */
 .inkfade{animation:inkfade 2.6s .9s ease-out forwards}@keyframes inkfade{to{filter:grayscale(1) brightness(.72);opacity:.7}}
 .inkwin svg.glyph{animation:inkwin 1.8s .9s ease-in-out 2}@keyframes inkwin{50%{filter:drop-shadow(0 0 5px #ffd27a) brightness(1.5)}}
+/* margin duel: a traded blow's two glyphs face each other across crossed blades */
+.chron li.clash{list-style:none;border-left:0;padding:2px 0 2px 12px;display:flex;align-items:center;gap:6px;color:var(--dust);font-size:.85em}
+.clash svg{image-rendering:pixelated}.clash .side svg.glyph{margin:0;filter:drop-shadow(0 0 2px var(--ink,#ffd27a))}.clash .foe svg.glyph{transform:scaleX(-1)}
+.clash svg.blades{animation:clash 1.6s ease-in-out 2}@keyframes clash{50%{filter:drop-shadow(0 0 4px #fff6d8) brightness(1.4)}}.clash .lbl{font-style:italic;margin-left:4px}
 #chronEnd{color:var(--dust);font-style:italic}#chronEnd:not(:empty)::before{content:" · "}
 .chron li.illum.rival{border-left-style:dashed}.illum.rival{font-style:italic}.illum.rival svg.glyph{filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px var(--deep,#6a4c9c))}
 .relics{font-size:14.5px;color:var(--dust)}
@@ -350,6 +354,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      (mirrored, by its shape) hangs over the rival with a low two-note warning.
    - Battle hymn (glyphShatter, drawShards, A.shards, MUS.brokenHymn): breaking that spell (event "broken" carries name) shatters the glyph
      into falling pixels with an "Answered!" title and the rival's motif collapsing onto a broken chord.
+   - Margin duel (tradedOf, marginDuel, bladesOf, log field rd = round): two illuminated lines of opposite mages in the same round get
+     a "clash" row between them in the Chronicle, glyphs facing across crossed blades. Visual only.
    - Grimoire margins (crackMark, b.brk, b.mend): a book spell broken by rivals three times shows a pixel crack on its chip;
      rewriting it (inscribe) clears brk and sets mend, a gold seam. Visual only.
    - Chronicle bookmarks (reliveGlyph, act "relive"): tapping an illuminated Chronicle line in a duel replays its glyph over its caster
@@ -383,9 +389,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Margin duel: when both mages have illuminated lines in the same round, the Chronicle draws the two glyphs facing each other across the line, crossed like blades, so a traded blow reads as one moment.
+     7. Echo of the clash: when a traded blow (margin duel) happens, the arena briefly shows the two glyphs meeting in mid-air between the mages with a ringing two-note clash, so the moment is felt in the duel as well as read in the Chronicle.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-05",t:"Margin duel: when you and your rival both land a grand combination or fatal blow in the same round, the Chronicle now draws your two glyphs facing each other across crossed pixel blades, so a traded blow reads as one moment.",ru:"Дуэль на полях: когда вы и соперник в одном раунде проводите великую комбинацию или смертельный удар, летопись теперь рисует ваши два знака друг напротив друга через скрещённые пиксельные клинки, и обмен ударами читается как один миг."},
   {d:"2026-12-04",t:"Ink of the victor: when a duel ends, the loser's illuminated lines in the Chronicle slowly dry to grey ink while the winner's glyphs flare gold, and the Chronicle names who wrote the ending.",ru:"Чернила победителя: когда дуэль заканчивается, иллюминированные строки проигравшего в летописи медленно высыхают до серых чернил, знаки победителя вспыхивают золотом, а летопись называет того, кто написал финал."},
   {d:"2026-12-03",t:"Chronicle bookmarks: tap any illuminated line in the duel's Chronicle and its glyph rises again over the mage who cast it, framed like a page from a book, so you can relive the duel's greatest magic.",ru:"Закладки летописи: нажмите на любую иллюминированную строку в летописи дуэли, и её знак снова поднимется над магом, который её сотворил, в рамке, как страница из книги, — так можно заново пережить самую великую магию дуэли."},
   {d:"2026-12-02",t:"Rival illuminations: when a rival lands a grand combination or a fatal blow, the Chronicle now writes it in slanted letters under a cracked, ink-blotted glyph with a dashed margin, so you can see at a glance who held each great moment of the duel.",ru:"Иллюминации соперников: когда соперник проводит великую комбинацию или смертельный удар, летопись теперь записывает это наклонными буквами под треснувшим, залитым чернилами знаком с пунктирным полем, чтобы сразу было видно, кому принадлежал каждый великий миг дуэли."},
@@ -869,7 +876,7 @@ function startRound(){
 }
 function focus(who){S[who].mana=clamp(S[who].mana+(who==="you"&&has("quill")?25:12),0,S[who].maxMana);}
 function endRound(){S.round++;startRound();}
-function pushLog(title,text,ill){const e={t:S.t,title,text};if(ill) e.ill=ill;S.log.unshift(e);if(S.log.length>60) S.log.pop();}
+function pushLog(title,text,ill){const e={t:S.t,title,text};if(ill){e.ill=ill;e.rd=S.round;}S.log.unshift(e);if(S.log.length>60) S.log.pop();}
 function addField(tag,name,by){
   if(!TAGS[tag]) return;
   S.field=S.field.filter(f=>f.tag!==tag);
@@ -1081,7 +1088,7 @@ Object.assign(TX.en,{
   silencedNote:"You are silenced: no new spells this round. Gather focus while it passes.",
   surgeT:"Wild surge",surgeK:k=>({overcharge:"Overcharge",echo:"Echo",refund:"Rebound",backlash:"Backlash"})[k],fatalT:"Fatal",lethalT:"Cataclysm",
   bDmg:n=>n+" damage",bWard:n=>"ward "+n,bHeal:n=>"heal "+n,bDrain:n=>"drain "+n,bBreak:"breaks casting",bCreates:s=>"creates "+s,bUses:s=>"uses "+s,
-  blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",relive:"Tap to relive this moment",endByYou:"you wrote its ending",endByFoe:n=>n+" wrote its ending",staggered:"Staggered",wardDown:"Ward down",
+  blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",relive:"Tap to relive this moment",traded:"Traded blows",endByYou:"you wrote its ending",endByFoe:n=>n+" wrote its ending",staggered:"Staggered",wardDown:"Ward down",
   gathered:"You gather your focus.",scarsAnswer:"Your scars answer",scarErased:"Mark erased!",
   phNoClaude:"Written spells need Claude, which isn't available here.",
   phOnFloor:(n,h)=>n+" is on the floor. Use it: \""+h+"…\"",
@@ -1156,7 +1163,7 @@ Object.assign(TX.ru,{
   silencedNote:"Вы онемели: в этом раунде новых заклинаний нет. Соберите фокус, пока это пройдёт.",
   surgeT:"Дикий всплеск",surgeK:k=>({overcharge:"Перегрузка",echo:"Эхо",refund:"Отдача",backlash:"Откат"})[k],fatalT:"Смертельно",lethalT:"Катаклизм",
   bDmg:n=>n+" урона",bWard:n=>"щит "+n,bHeal:n=>"лечение "+n,bDrain:n=>"кража маны "+n,bBreak:"срывает колдовство",bCreates:s=>"создаёт: "+s,bUses:s=>"использует: "+s,
-  blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",relive:"Нажмите, чтобы пережить этот миг снова",endByYou:"финал написали вы",endByFoe:n=>"финал написан рукой: "+n,staggered:"Сбито",wardDown:"Щит пал",
+  blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",relive:"Нажмите, чтобы пережить этот миг снова",traded:"Обмен ударами",endByYou:"финал написали вы",endByFoe:n=>"финал написан рукой: "+n,staggered:"Сбито",wardDown:"Щит пал",
   gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",scarErased:"Метка стёрта!",
   phNoClaude:"Для написанных заклинаний нужен Claude, а здесь он недоступен.",
   phOnFloor:(n,h)=>"На поле — «"+n+"». Используйте: «"+h+"…»",
@@ -2891,8 +2898,22 @@ function renderStatic(){
   if(duel) renderLive(true);
   else{const l=S.log[0];$("ruling").innerHTML=l?`${chronLine(l,"h3")}<p>${esc(l.text)}</p>`:"";if(S.phase!=="rest") renderLog();}
 }
+/* Margin duel: two illuminated lines from opposite mages in the same round are drawn as one traded blow, their glyphs
+   facing each other across crossed pixel blades in each mage's colours. Visual only. */
+function tradedOf(a,b){return !!(a&&b&&a.ill&&b.ill&&a.rd!=null&&a.rd===b.rd&&!a.ill.r!==!b.ill.r);}
+function bladesOf(a,b){
+  const pa=glyphPal({palette:a.ill.p,el:a.ill.el}),pb=glyphPal({palette:b.ill.p,el:b.ill.el});let r="";
+  for(let k=0;k<8;k++){r+=`<rect x="${k}" y="${k}" width="1" height="1" fill="${k>5?pa[0]:pa[2]}"/><rect x="${7-k}" y="${k}" width="1" height="1" fill="${k>5?pb[0]:pb[2]}"/>`;}
+  r+=`<rect x="3" y="3" width="2" height="2" fill="#fff6d8"/><rect x="0" y="6" width="2" height="1" fill="${pa[1]}"/><rect x="6" y="6" width="2" height="1" fill="${pb[1]}"/>`;
+  return `<svg class="blades" viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+function marginDuel(a,b){
+  const y=a.ill.r?b:a,f=a.ill.r?a:b,g=x=>glyphOf({motion:x.ill.m,palette:x.ill.p,el:x.ill.el},true,x.ill.r);
+  return `<li class="clash px"><span class="side" style="${illVars(y)}">${g(y)}</span>${bladesOf(y,f)}<span class="side foe" style="${illVars(f)}">${g(f)}</span><span class="lbl">${esc(tx("traded"))}</span></li>`;
+}
 function renderLog(){
-  $("log").innerHTML=S.log.slice(1).map((x,i)=>`<li${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
+  const lg=S.log.slice(1);
+  $("log").innerHTML=lg.map((x,i)=>(tradedOf(x,lg[i-1])&&!tradedOf(lg[i-1],lg[i-2])?marginDuel(lg[i-1],x):"")+`<li${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
   $("chronicle").hidden=S.log.length<2;
   const lo=inkLoser();$("chronEnd").textContent=!lo?"":lo==="foe"?tx("endByYou"):tx("endByFoe",L(rival().name));
 }
