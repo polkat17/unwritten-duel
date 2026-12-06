@@ -362,6 +362,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      (A.glyph with who and dur; mirrored over a rival, framed by page corners). Visual only.
    - Ink of the victor (inkLoser, inkOf, renderLog, #chronEnd): after a duel the loser's illuminated Chronicle lines dry to grey
      ink, the winner's glyphs flare gold, and the Chronicle's title says who wrote the ending. Visual only.
+   - Echo of the clash (clashCheck, drawClash, A.clash, A.clashOf): a traded blow also plays in the arena; both glyphs fly to the
+     middle of the hall and meet with a ringing clash and a ring of sparks. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -389,9 +391,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Echo of the clash: when a traded blow (margin duel) happens, the arena briefly shows the two glyphs meeting in mid-air between the mages with a ringing two-note clash, so the moment is felt in the duel as well as read in the Chronicle.
+     7. Clash memory: in the finale film, a traded blow gets its own cut-in panel split diagonally between the two mages' colours, so the replay marks the duel's most even moment.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-06",t:"Echo of the clash: when you and your rival trade grand combinations or fatal blows in the same round, both spells' glyphs now fly to the middle of the arena and meet with a ringing clash and a burst of sparks in both your colours.",ru:"Эхо столкновения: когда вы и соперник в одном раунде обмениваетесь великими комбинациями или смертельными ударами, знаки обоих заклинаний теперь летят в центр арены и сталкиваются со звонким ударом и вспышкой искр в цветах обоих магов."},
   {d:"2026-12-05",t:"Margin duel: when you and your rival both land a grand combination or fatal blow in the same round, the Chronicle now draws your two glyphs facing each other across crossed pixel blades, so a traded blow reads as one moment.",ru:"Дуэль на полях: когда вы и соперник в одном раунде проводите великую комбинацию или смертельный удар, летопись теперь рисует ваши два знака друг напротив друга через скрещённые пиксельные клинки, и обмен ударами читается как один миг."},
   {d:"2026-12-04",t:"Ink of the victor: when a duel ends, the loser's illuminated lines in the Chronicle slowly dry to grey ink while the winner's glyphs flare gold, and the Chronicle names who wrote the ending.",ru:"Чернила победителя: когда дуэль заканчивается, иллюминированные строки проигравшего в летописи медленно высыхают до серых чернил, знаки победителя вспыхивают золотом, а летопись называет того, кто написал финал."},
   {d:"2026-12-03",t:"Chronicle bookmarks: tap any illuminated line in the duel's Chronicle and its glyph rises again over the mage who cast it, framed like a page from a book, so you can relive the duel's greatest magic.",ru:"Закладки летописи: нажмите на любую иллюминированную строку в летописи дуэли, и её знак снова поднимется над магом, который её сотворил, в рамке, как страница из книги, — так можно заново пережить самую великую магию дуэли."},
@@ -1967,8 +1970,42 @@ function drawShards(now){
     px(Math.round(p.x+p.vx*t),Math.round(p.y+p.vy*t+.00011*t*t),Math.max(1,Math.round(p.s*(1-k*.5))),Math.max(1,Math.round(p.s*(1-k*.5))),p.c);}
   g.globalAlpha=1;if(!live) A.shards=[];
 }
+/* Echo of the clash: when the newest two Chronicle lines are a traded blow (tradedOf), both glyphs rise over their casters,
+   fly to the middle of the hall and meet with a ringing two-note clash, a white flash and a ring of sparks in both colours.
+   A.clashOf remembers the line already shown so it plays once. Visual only. */
+function clashCheck(now){
+  const a=S.log[0],b=S.log[1];if(A.clashOf===undefined){A.clashOf=a||null;return;}
+  if(!a||a===A.clashOf||A.fin) return;
+  A.clashOf=a;if(!tradedOf(a,b)) return;
+  const y=a.ill.r?b:a,f=a.ill.r?a:b,G=x=>({rows:GLYPHS[x.ill.m]||GLYPHS.orb,pal:glyphPal({palette:x.ill.p,el:x.ill.el})});
+  A.clash={you:G(y),foe:G(f),t0:now+(calm?0:CHARGE*.5)};
+  if(!calm){const d=(CHARGE*.5+700)*(A.slow||1)/1000;tone(1046,1040,1.1,"square",.03,d);tone(1568,1550,1.3,"triangle",.03,d+.03);tone(130,98,.5,"sawtooth",.03,d);}
+}
+function drawClash(now){
+  const C=A.clash;if(!C) return;
+  const t=now-C.t0;if(t<0) return;if(t>2100){A.clash=null;return;}
+  const sc=2,mx=Math.round((mid("you")+mid("foe"))/2),my=Math.round(POS.you.y-14),meet=t>=700;
+  for(const w of ["you","foe"]){
+    const G0=C[w],fo=w==="foe",sx=mid(w),sy=POS[w].y-22-Math.round(A.lift[w]||0);
+    let cx,cy,a=1;
+    if(!meet){const k=t/700,e=k*k*(3-2*k);cx=sx+(mx+(fo?7:-7)-sx)*e;cy=sy+(my-sy)*e-Math.sin(k*Math.PI)*10;a=Math.min(1,k*4);}
+    else{const k=(t-700)/1400;cx=mx+(fo?7:-7)+(fo?1:-1)*Math.round(k*10);cy=my+Math.round(k*k*14);a=Math.max(0,1-k*1.3);}
+    if(a<=0) continue;
+    const x0=Math.round(cx-4*sc),y0=Math.round(cy-4*sc);
+    glow(cx,cy,12,G0.pal[1],.12*a);g.globalAlpha=a;
+    G0.rows.forEach((row,yy)=>{for(let x=0;x<8;x++){const q=row.charCodeAt(fo?7-x:x)-49;if(q>=0&&q<3) px(x0+x*sc,y0+yy*sc,sc,sc,G0.pal[q]);}});
+    g.globalAlpha=1;
+  }
+  if(meet){
+    const k=(t-700)/1400;
+    if(k<.12){g.globalAlpha=1-k/.12;px(mx-3,my-12,7,24,"#fff6d8");px(mx-12,my-3,24,7,"#fff6d8");}
+    for(let i=0;i<14;i++){const an=i/14*Math.PI*2,r=4+k*26,c=i%2?C.you.pal[0]:C.foe.pal[0];
+      g.globalAlpha=Math.max(0,1-k*1.1);px(mx+Math.cos(an)*r,my+Math.sin(an)*r*.6,1,1,c);}
+    g.globalAlpha=1;glow(mx,my,18,"#fff6d8",.18*Math.max(0,1-k*2));
+  }
+}
 function drawLegend(now){
-  drawGlyph(now);drawRivalGlyph(now);drawShards(now);
+  drawGlyph(now);drawRivalGlyph(now);drawShards(now);clashCheck(now);drawClash(now);
   const n=A.legend.length;if(!n) return;
   const cx=mid("you"),y0=POS.you.y-9-Math.round(A.lift.you);
   for(let i=0;i<n;i++){
@@ -2555,7 +2592,7 @@ const DREAD={
 };
 function arrive(){
   const R=rival(),dread=A.dread&&DREAD[R.id],line=L(dread||(SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
-  A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.dread=false;A.focusYou=false;
+  A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.dread=false;A.focusYou=false;A.clash=null;A.clashOf=S.log[0];
   for(const o of document.querySelectorAll(".arrive,.say")) o.remove();
   const d=document.createElement("div");d.className="arrive";
   d.innerHTML=`<small class="px">${esc(floorName(S.floor)+(S.daily?" · "+tx("dailyTag"):""))}</small><b>${esc(L(R.name))}</b><i>${esc(L(R.epithet))}</i>${dread?'<small class="px" style="color:#ffd27a">★ ★ ★ ★ ★</small>':""}`;
@@ -2718,7 +2755,7 @@ function duelOver(){
 }
 /* The shrine halfway up: the hall dims to the sanctum's moonlight, the rival's place holds an altar (drawShrine). */
 function restView(){
-  killOff();A.slow=1;T.paused=false;T.rep=[];T.lastSnap=null;T.video=null;T.vidNote="";A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.restT0=A.vt;
+  killOff();A.slow=1;T.paused=false;T.rep=[];T.lastSnap=null;T.video=null;T.vidNote="";A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.restT0=A.vt;A.clash=null;A.clashOf=S.log[0];
   for(const o of document.querySelectorAll(".arrive,.say")) o.remove();
   const d=document.createElement("div");d.className="arrive";
   d.innerHTML=`<small class="px">${esc(floorName(S.floor))}</small><b>${esc(tx("shrineName"))}</b><i>${esc(tx("shrineSub"))}</i>`;
