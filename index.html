@@ -364,6 +364,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      ink, the winner's glyphs flare gold, and the Chronicle's title says who wrote the ending. Visual only.
    - Echo of the clash (clashCheck, drawClash, A.clash, A.clashOf): a traded blow also plays in the arena; both glyphs fly to the
      middle of the hall and meet with a ringing clash and a ring of sparks. Visual only.
+   - Clash memory (tradedStep, drawClashCut, F.skipCut): in the finale a traded blow plays under one diagonal split cut-in of both
+     mages; the second cast follows without its own cut-in. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -391,9 +393,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Clash memory: in the finale film, a traded blow gets its own cut-in panel split diagonally between the two mages' colours, so the replay marks the duel's most even moment.
+     7. Living seam: when a duel ends on a traded blow, the finale's closing title is drawn split down the same diagonal seam in both mages' colours, the loser's half cracking away as the title lands.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-07",t:"Clash memory: when the finale film replays a round where you and your rival traded grand combinations or fatal blows, both mages now share one cut-in split diagonally between your two spells' colours, so the replay marks the duel's most even moment.",ru:"Память столкновения: когда финальный фильм показывает раунд, в котором вы и соперник обменялись великими комбинациями или смертельными ударами, оба мага теперь появляются на одной вставке, разделённой по диагонали цветами ваших двух заклинаний, и повтор отмечает самый равный миг дуэли."},
   {d:"2026-12-06",t:"Echo of the clash: when you and your rival trade grand combinations or fatal blows in the same round, both spells' glyphs now fly to the middle of the arena and meet with a ringing clash and a burst of sparks in both your colours.",ru:"Эхо столкновения: когда вы и соперник в одном раунде обмениваетесь великими комбинациями или смертельными ударами, знаки обоих заклинаний теперь летят в центр арены и сталкиваются со звонким ударом и вспышкой искр в цветах обоих магов."},
   {d:"2026-12-05",t:"Margin duel: when you and your rival both land a grand combination or fatal blow in the same round, the Chronicle now draws your two glyphs facing each other across crossed pixel blades, so a traded blow reads as one moment.",ru:"Дуэль на полях: когда вы и соперник в одном раунде проводите великую комбинацию или смертельный удар, летопись теперь рисует ваши два знака друг напротив друга через скрещённые пиксельные клинки, и обмен ударами читается как один миг."},
   {d:"2026-12-04",t:"Ink of the victor: when a duel ends, the loser's illuminated lines in the Chronicle slowly dry to grey ink while the winner's glyphs flare gold, and the Chronicle names who wrote the ending.",ru:"Чернила победителя: когда дуэль заканчивается, иллюминированные строки проигравшего в летописи медленно высыхают до серых чернил, знаки победителя вспыхивают золотом, а летопись называет того, кто написал финал."},
@@ -2642,13 +2645,54 @@ function finNext(){
   A.slow=last?2.1:1.3;
   if(!c){T.finT=setTimeout(finNext,600);return;}
   F.caption=(c.who==="you"?tx("you"):L(F.rival.name))+": "+(c.who==="you"?c.name:L(c.name));
-  F.cut={e:c,t0:A.vt,dur:1050/A.slow};SFX.cut(c.who==="you");
+  /* clash memory: the second half of a traded blow follows straight on; the first half gets one split panel for both */
+  const nx=F.steps[F.i+1],c2=nx&&nx.ev.find(e=>e.t==="cast"),pair=F.skipCut!==F.i&&tradedStep(st,c,nx,c2);
+  const cutMs=F.skipCut===F.i?0:pair?1500:1050;
+  if(pair){F.cut={e:c,e2:c2,clash:1,t0:A.vt,dur:1500/A.slow};F.skipCut=F.i+1;SFX.cut(true);SFX.cut(false);tone(1046,1040,1.1,"square",.03,.35);tone(1568,1550,1.3,"triangle",.03,.38);}
+  else if(cutMs){F.cut={e:c,t0:A.vt,dur:1050/A.slow};SFX.cut(c.who==="you");}
   T.finT=setTimeout(()=>{
     if(!A.fin) return;F.cut=null;
     const hold=play(st.ev);
     setTimeout(()=>{if(A.fin===F) applySnap(st.post);},estFor(c)*A.slow+120);
     T.finT=setTimeout(finNext,hold+(last?500:200));
-  },1050);
+  },cutMs);
+}
+/* Clash memory: in the finale film a traded blow (two casts by opposite mages in one round, each a grand combination or fatal)
+   gets one cut-in panel split diagonally between the two spells' colours, both mages facing across a white seam. Visual only. */
+function tradedStep(a,ca,b,cb){
+  if(!a||!b||!ca||!cb||ca.who===cb.who||!a.post||!b.post||a.post.round!==b.post.round) return false;
+  const big=(s,e)=>e.combo>=2||s.post[e.who==="you"?"foe":"you"].hp<=0;
+  return big(a,ca)&&big(b,cb);
+}
+function drawClashCut(cut){
+  const p=(A.vt-cut.t0)/cut.dur;if(p<0||p>1) return;
+  const R=A.fin.rival,enter=Math.min(1,p/.2),leave=p>.82?(p-.82)/.18:0,by=RH/2-118,bh=236,sk=34,top=by-sk,bot=by+bh+sk;
+  const y=cut.e.who==="you"?cut.e:cut.e2,f=y===cut.e?cut.e2:cut.e,cy=palOf(y),cf=palOf(f);
+  const sw=Math.round((p<.5?0:(p-.5))*40),ax=RW*.6+sw,bx=RW*.4+sw;
+  rg.save();rg.globalAlpha=1-leave;
+  rg.beginPath();rg.moveTo(0,by+sk);rg.lineTo(RW,by-sk);rg.lineTo(RW,by+bh-sk);rg.lineTo(0,by+bh+sk);rg.closePath();rg.clip();
+  const k=8,SWk=SW*k,SHk=SH*k,sy=by+bh-SHk*.8;
+  for(const mine of [true,false]){
+    const c=mine?cy:cf,pts=mine?[[0,top],[ax,top],[bx,bot],[0,bot]]:[[ax,top],[RW,top],[RW,bot],[bx,bot]];
+    rg.save();rg.beginPath();pts.forEach(([x,yy],i)=>i?rg.lineTo(x,yy):rg.moveTo(x,yy));rg.closePath();rg.clip();
+    rg.globalAlpha=1-leave;rg.fillStyle=c[2];rg.fillRect(0,top,RW,bot-top);
+    for(let i=0;i<24;i++){const yy=top+((i*53)%(bot-top)),len=60+(i*97)%220,x=((A.vt*(1.6+(i%5)*.4)+i*211)%(RW+300))-300;
+      rg.fillStyle=i%3?c[1]:c[0];rg.globalAlpha=(1-leave)*(.3+(i%4)*.12);rg.fillRect(mine?x:RW-x-len,yy,len,i%4?2:4);}
+    rg.globalAlpha=1-leave;
+    const base=mine?YOU_PAL:p2(R)?R.phase2.pal:R.pal,pal=Object.assign({e:c[0],w:"#8a6a44",b:"#2a2320",g:c[0],c:base.H},base);
+    const sx=mine?-SWk+enter*(SWk*.85+6)+p*18:RW-enter*(SWk*.85+6)-p*18;
+    drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
+    rg.restore();
+  }
+  rg.globalCompositeOperation="lighter";rg.globalAlpha=(1-leave)*.5;rg.strokeStyle="#fff6d8";
+  rg.lineWidth=5+3*Math.sin(A.vt/40);rg.beginPath();rg.moveTo(ax,top);rg.lineTo(bx,bot);rg.stroke();
+  if(p<.14){rg.globalAlpha=(1-p/.14)*.8;rg.fillStyle="#fff6d8";rg.fillRect(0,top,RW,bot-top);}
+  rg.globalCompositeOperation="source-over";rg.globalAlpha=1-leave;
+  const ny=y.name.toUpperCase(),nf=L(f.name).toUpperCase();
+  recText(ny,RW*.25-(1-enter)*120,by+bh*.17,fitText(ny,RW*.4,30),cy[0],"left");
+  recText(nf,RW*.75+(1-enter)*120,by+bh*.9,fitText(nf,RW*.4,30),cf[0],"right");
+  const lb=tx("traded").toUpperCase();recText(lb,RW/2,by+bh*.54,fitText(lb,RW*.5,24),"#fff6d8","center");
+  rg.restore();
 }
 function endFinale(skipped){
   const F=A.fin;if(!F) return;
@@ -2689,7 +2733,7 @@ function composeRec(){
   F.texts=F.texts.filter(t=>A.vt-t.t0<1700);
   if(F.tcard){const a=(A.vt-F.tcard.t0)/2100;if(a<1){const sc=a<.1?2.2-a*12:1;rg.save();rg.translate(RW/2,RH*.3);rg.scale(sc,sc);rg.globalAlpha=a>.8?(1-a)/.2:1;
     const sz=fitText(F.tcard.text.toUpperCase(),RW*.9/sc,40);recText(F.tcard.text.toUpperCase(),0,0,sz,F.tcard.color,"center");if(F.tcard.sub) recText(F.tcard.sub.toUpperCase(),0,40,15,"#ebe6d8","center");rg.restore();}else F.tcard=null;}
-  if(F.cut) drawCutIn(F.cut);
+  if(F.cut) (F.cut.clash?drawClashCut:drawCutIn)(F.cut);
   if(F.title){const a=Math.min(1,(A.vt-F.title.t0)/450);rg.fillStyle="rgba(0,0,0,"+(.45*a)+")";rg.fillRect(0,0,RW,RH);
     rg.save();rg.translate(RW/2,RH/2-14);const sc=1+(1-a)*1.5;rg.scale(sc,sc);rg.globalAlpha=a;
     recText(F.title.text.toUpperCase(),0,0,fitText(F.title.text.toUpperCase(),RW*.8,64),F.won?"#ffd27a":"#de6a4f","center");recText(F.title.sub.toUpperCase(),0,56,18,"#ebe6d8","center");rg.restore();}
