@@ -195,7 +195,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
 .chron li.clash{list-style:none;border-left:0;padding:2px 0 2px 12px;display:flex;align-items:center;gap:6px;color:var(--dust);font-size:.85em}
 .clash svg{image-rendering:pixelated}.clash .side svg.glyph{margin:0;filter:drop-shadow(0 0 2px var(--ink,#ffd27a))}.clash .foe svg.glyph{transform:scaleX(-1)}
 .clash svg.blades{animation:clash 1.6s ease-in-out 2}@keyframes clash{50%{filter:drop-shadow(0 0 4px #fff6d8) brightness(1.4)}}.clash .lbl{font-style:italic;margin-left:4px}
-#chronEnd{color:var(--dust);font-style:italic}#chronEnd:not(:empty)::before{content:" · "}
+#chronEnd{color:var(--dust);font-style:italic}
+/* Torn margins: the rival's finishing line is ripped by a pixel tear; the next climb's first written spell stitches it in gold. */
+.ruling.torn h3{position:relative}.ruling.torn h3::after{content:"";position:absolute;left:-14px;right:-4px;top:50%;height:7px;margin-top:-3px;background:var(--slate);clip-path:polygon(0 40%,7% 40%,7% 0,15% 0,15% 60%,24% 60%,24% 20%,33% 20%,33% 70%,41% 70%,41% 10%,50% 10%,50% 50%,58% 50%,58% 0,67% 0,67% 60%,75% 60%,75% 30%,84% 30%,84% 70%,92% 70%,92% 20%,100% 20%,100% 100%,92% 100%,92% 90%,84% 90%,84% 100%,75% 100%,75% 80%,67% 80%,67% 100%,58% 100%,58% 70%,50% 70%,50% 100%,41% 100%,41% 85%,33% 85%,33% 100%,24% 100%,24% 80%,15% 80%,15% 100%,7% 100%,7% 70%,0 70%);filter:drop-shadow(0 1px 0 var(--foe));transform-origin:0 50%;animation:tearIn .7s .4s steps(8) both}@keyframes tearIn{from{transform:scaleX(0)}}
+#pEnd .ruling{min-height:0}.tornNote{display:block;margin-top:4px;font-style:normal;font-size:.8em;color:var(--dust)}.stitch{border-bottom:2px dashed var(--brass);padding-bottom:2px;color:var(--brass)}.chron li.stitched{border-left:2px dashed var(--brass)}#chronEnd:not(:empty)::before{content:" · "}
 .chron li.illum.rival{border-left-style:dashed}.illum.rival{font-style:italic}.illum.rival svg.glyph{filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px var(--deep,#6a4c9c))}
 .relics{font-size:14.5px;color:var(--dust)}
 .codex{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
@@ -368,6 +371,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      mages; the second cast follows without its own cut-in. Visual only.
    - Living seam (seamOf, drawSeamTitle, title field seam): a duel that ends on a traded blow closes the finale on a title split
      down the clash seam in both spells' colours; the loser's half cracks away. Visual only.
+   - Split sky (drawSplitSky, A.split): while each mage holds a condition of its own on the field, the sky splits between their
+     colours along a jagged seam, with a soft two-chord sting when it opens. Visual only.
+   - Torn margins (M.tear, tornNote, .ruling.torn, event field mend, log field st): losing a duel tears the rival's finishing line on the
+     defeat panel; the next written spell that lands (even in a later climb) stitches it with a gold title card, a chime and a stitched Chronicle line.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -390,14 +397,17 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      change per run.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Ink wounds: in the Unwritten's second phase, every condition the player creates is drawn as handwriting across the ruled sky, and the boss can "cross out" one each round unless the player's spell is inspired (4+).
-     2. Weather duels: when both mages have a condition of their own on the field, the hall's sky visibly splits between their colours, and a grand combination that uses one condition from each side lands as a "Stolen Sky" with its own title card.
+     2. Stolen Sky: while the sky is split (drawSplitSky), a grand combination that uses one condition from each side lands as a "Stolen Sky" with its own title card, and the seam tears toward the loser of that exchange.
      3. Altar visions: at the Moonlit Altar the cold flame shows, in drifting pixel smoke, a silhouette of the conditions the coming rival's book likes to create, so the player can write a counter-spell before the duel begins.
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Torn margins: when the player loses a duel, the Chronicle's last page shows a pixel tear across the rival's finishing line, and the next duel's first written spell that lands "mends" it with a gold stitch and a short chime.
+     7. Sky memory: when a duel ends while the sky is split, the finale film's last frame keeps the split sky behind the title, the winner's half brightening as the loser's half dims to ink.
+     8. Stitched legends: a spell that has mended a torn page three times earns a gold-thread border on its grimoire chip and its stitch chime plays under its kill-cam title, so comebacks become part of a spell's story.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-09",t:"Torn margins: losing a duel now rips a pixel tear across your rival's finishing line, and your next written spell that lands stitches the page back with a thread of gold and a bright chime.",ru:"Рваные поля: проигранная дуэль теперь оставляет пиксельный разрыв поперёк финального удара соперника, а ваше следующее написанное заклинание, достигшее цели, зашивает страницу золотой нитью под звонкий перезвон."},
+  {d:"2026-12-09",t:"Split sky: when you and your rival each hold a battlefield condition of your own, the sky above the hall now divides between your two colours along a shimmering, jagged seam, so you can see the weather war you are fighting.",ru:"Расколотое небо: когда у вас и у соперника на поле есть по своему условию, небо над залом делится на два цвета вдоль мерцающего рваного шва, чтобы было видно, какую войну погод вы ведёте."},
   {d:"2026-12-08",t:"Living seam: when a duel ends on a traded blow, the finale film's closing title is now split down the clash seam in both your spells' colours, and the loser's half cracks away and falls in pixels.",ru:"Живой шов: когда дуэль заканчивается обменом ударами, финальный титр фильма теперь разделён по шву столкновения цветами обоих заклинаний, а половина проигравшего трескается и осыпается пикселями."},
   {d:"2026-12-07",t:"Clash memory: when the finale film replays a round where you and your rival traded grand combinations or fatal blows, both mages now share one cut-in split diagonally between your two spells' colours, so the replay marks the duel's most even moment.",ru:"Память столкновения: когда финальный фильм показывает раунд, в котором вы и соперник обменялись великими комбинациями или смертельными ударами, оба мага теперь появляются на одной вставке, разделённой по диагонали цветами ваших двух заклинаний, и повтор отмечает самый равный миг дуэли."},
   {d:"2026-12-06",t:"Echo of the clash: when you and your rival trade grand combinations or fatal blows in the same round, both spells' glyphs now fly to the middle of the arena and meet with a ringing clash and a burst of sparks in both your colours.",ru:"Эхо столкновения: когда вы и соперник в одном раунде обмениваетесь великими комбинациями или смертельными ударами, знаки обоих заклинаний теперь летят в центр арены и сталкиваются со звонким ударом и вспышкой искр в цветах обоих магов."},
@@ -524,6 +534,7 @@ const TX={
   spreads:names=>names.join(" and ")+(names.length>1?" spread":" spreads")+" across the floor",
   combo:g=>g?"Grand combination":"Combination",castBy:(mine,r,s)=>mine?"Your "+s:r+"'s "+s,weakened:" (weakened)",
   flavour:(mine,r,s,el,tr,dmg)=>(mine?"Your ":r+"'s ")+s+" "+(dmg?(VERB[el]||VERB.void)[tr]+" "+(mine?r:"you"):"takes shape")+".",
+  stitchT:"The page is mended",stitchK:n=>`The tear left by ${n} is stitched in gold`,stitchLog:n=>`Your first written spell stitches the page torn by ${n} with a thread of gold. The ink holds.`,tornNote:"The page is torn. Your next written spell that lands will stitch it.",
   doubleFall:"A double fall",doubleFallText:"Both of you go down. You are the one who gets back up.",
   phaseT:"The page tears",phaseLog:"The Unwritten tears the page. Its spell is erased, the floor is wiped, and spilled ink meets a blank page. Whoever joins them first casts an Eclipse.",
   tiers:["Cantrip","Spell","Grand working","Cataclysm"],ranks:["Apprentice","Apprentice","Adept","Adept","Magus","Magus","Archmage","Archmage","Heir of the Unwritten"]
@@ -542,6 +553,7 @@ const TX={
   spreads:names=>names.map(n=>"«"+n+"»").join(" и ")+(names.length>1?" растекаются":" растекается")+" по полю",
   combo:g=>g?"Великая комбинация":"Комбинация",castBy:(mine,r,s)=>mine?"Вы: «"+s+"»":r+": «"+s+"»",weakened:" (ослаблено)",
   flavour:(mine,r,s,el,tr,dmg)=>"«"+s+"» "+(dmg?["задевает","бьёт","сокрушает","испепеляет"][tr]+" "+(mine?"противника":"вас"):"обретает форму")+".",
+  stitchT:"Страница зашита",stitchK:n=>`Разрыв, оставленный соперником (${n}), зашит золотом`,stitchLog:n=>`Ваше первое написанное заклинание зашивает золотой нитью страницу, разорванную в прошлом бою (${n}). Чернила держатся.`,tornNote:"Страница порвана. Первое написанное заклинание, которое достигнет цели, зашьёт её.",
   doubleFall:"Двойное падение",doubleFallText:"Вы оба падаете. Встаёте — вы.",
   phaseT:"Страница рвётся",phaseLog:"Ненаписанный рвёт страницу. Его заклинание стёрто, поле очищено, пролитые чернила встречаются с чистым листом. Кто первым соединит их — сотворит Затмение.",
   tiers:["Заговор","Заклинание","Великое чародейство","Катаклизм"],ranks:["Ученик","Ученик","Адепт","Адепт","Маг","Маг","Архимаг","Архимаг","Наследник Ненаписанного"]
@@ -698,7 +710,7 @@ const UPGRADES=[
   {id:"focus",name:"Deep Focus",text:"Once per duel, a spell of yours that would be broken only staggers",costs:[120]},
   {id:"study",name:"Quick Study",text:"Begin each climb with a random relic",costs:[150]}
 ];
-function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[]};}
+function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:""};}
 function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
@@ -885,7 +897,7 @@ function startRound(){
 }
 function focus(who){S[who].mana=clamp(S[who].mana+(who==="you"&&has("quill")?25:12),0,S[who].maxMana);}
 function endRound(){S.round++;startRound();}
-function pushLog(title,text,ill){const e={t:S.t,title,text};if(ill){e.ill=ill;e.rd=S.round;}S.log.unshift(e);if(S.log.length>60) S.log.pop();}
+function pushLog(title,text,ill,st){const e={t:S.t,title,text};if(ill){e.ill=ill;e.rd=S.round;}if(st) e.st=1;S.log.unshift(e);if(S.log.length>60) S.log.pop();}
 function addField(tag,name,by){
   if(!TAGS[tag]) return;
   S.field=S.field.filter(f=>f.tag!==tag);
@@ -913,6 +925,8 @@ function land(who){
   ev.push({t:"cast",who,insp:mine&&c.written?c.insp:0,lethal:!!c.lethal,form:c.form,shape:c.shape,motion:c.motion,palette:c.palette,count:c.count,el:c.el,power:c.power,name:c.name,combo:k,tags:used.map(f=>f.tag),react:reactionOf(used.map(f=>f.tag)),stolen:used.some(f=>f.by&&f.by!==who),omen:used.some(f=>!f.by&&S.daily&&f.tag===omenOf(S.daily))&&!S.omenBy?omenOf(S.daily):""});
   /* Omen duels: the first mage to use today's omen claims it; the rune in the sky keeps their colour for the rest of the duel. */
   if(ev[0].omen) S.omenBy=who;
+  /* Torn margins: the first written spell that lands after a lost duel stitches the torn page (M.tear = who tore it). */
+  if(mine&&c.written&&M.tear){ev[0].mend=M.tear;pushLog(tx("stitchT"),tx("stitchLog",L(M.tear)),null,1);M.tear="";}
   const bits=[];
   const surge=mine&&c.written?rollSurge(c):null,sm=surge==="overcharge"?1.6:1;
   if(surge){ev.push({t:"surge",who,kind:surge});bits.push(tx("surgeLog",surge));}
@@ -1017,7 +1031,7 @@ function checkEnd(){
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);S.phase="reward";}
   }else if(S.you.hp<=0){
-    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;markDaily(S.floor-1);S.phase="dead";
+    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";
   }
 }
 function update(dt){
@@ -1401,7 +1415,7 @@ function illVars(x){const pal=glyphPal({palette:x.ill.p,el:x.ill.el});return `co
 function inkLoser(){return S.phase==="dead"?"you":S.phase==="reward"||S.phase==="won"?"foe":"";}
 function inkOf(x){const lo=inkLoser();return !lo||!x.ill?"":(x.ill.r?"foe":"you")===lo?" inkfade":" inkwin";}
 function chronLine(x,tag,i){
-  if(!x.ill) return `<${tag} class="px">${clock(x.t)} · ${esc(x.title)}</${tag}>`;
+  if(!x.ill) return `<${tag} class="px${x.st?" stitch":""}">${clock(x.t)} · ${esc(x.title)}</${tag}>`;
   const b={motion:x.ill.m,palette:x.ill.p,el:x.ill.el},bm=S.phase==="duel"?` data-act="relive" data-v="${i||0}" title="${esc(tx("relive"))}"`:"";
   return `<${tag} class="px illum${x.ill.g?" grand":""}${x.ill.r?" rival":""}${tag==="h3"?inkOf(x):""}"${bm} style="${illVars(x)}">${glyphOf(b,true,x.ill.r)}${clock(x.t)} · ${esc(x.title)}</${tag}>`;
 }
@@ -1497,6 +1511,7 @@ const SFX={
   block(){tone(1200,900,.12,"triangle",.2);tone(1800,1500,.1,"sine",.12,.03);},
   ward(){[660,880,1320].forEach((f,i)=>tone(f,f*1.01,.5,"sine",.16,i*.07));},
   mend(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.35,"sine",.14,i*.08));},
+  stitch(){[880,1175,1568].forEach((f,i)=>{tone(f,f*.98,.18,"triangle",.1,i*.13);tone(f*2,f*2,.08,"sine",.05,i*.13+.02);});},
   brk(){tone(1100,70,.16,"square",.25);hiss(.18,.3,4000,400);},
   broken(){hiss(.5,.45,5000,200);tone(400,50,.5,"sawtooth",.3);},
   wardDown(){tone(1500,300,.3,"triangle",.25);hiss(.3,.25,6000,800);},
@@ -2031,7 +2046,7 @@ function play(ev){
   if(ev[0]&&ev[0].t==="tick"){for(const e of ev.slice(1)) impact(e,e.dot?STATUS[e.dot].c:EL.void.c);return 900*(A.slow||1)+(fatal?FREEZE:0);}
   let arrive=0,pal=EL.void.c,hold=0;
   for(const e of ev){
-    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}}
+    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}if(e.mend){const ee=e;setTimeout(()=>{titleCard(tx("stitchT"),null,tx("stitchK",L(ee.mend)),"#ffd27a");if(!A.fin) SFX.stitch();},(arrive+(e.omen?1100:250))*(A.slow||1));hold+=600;}}
     else{const at=arrive,pp=pal;setTimeout(()=>impact(e,pp),at*(A.slow||1));}
   }
   return (calm?Math.min(hold,1400):hold)*(A.slow||1)+(fatal?FREEZE:0);
@@ -2285,6 +2300,22 @@ function drawShrine(now){
   for(const x of [cx-11,cx+9]){px(x,FLOOR-9,2,3,"#e9e4d6");px(x,FLOOR-9,1,3,"#ffffff");px(x+(Math.floor(now/140+x)%2?1:0),FLOOR-11,1,2,"#ffd27a");glow(x+1,FLOOR-10,4,"#ffb36b",.07);}
   g.restore();
   if(!calm&&k>=1&&Math.random()<.2) A.parts.push({x:cx-2+Math.random()*4,y:FLOOR-34-Math.random()*3,vx:(Math.random()-.5)*.012,vy:-.012-Math.random()*.014,life:1800,max:1800,c:Math.random()<.6?"#a8e6ff":"#ffffff"});
+}
+/* Split sky (drawSplitSky, A.split): while both mages each hold a condition of their own on the field, the sky above the hall
+   divides between the newest condition's colours on each side along a living, jagged seam. Visual only. */
+function drawSplitSky(now){
+  if(S.phase!=="duel"||!S.field) return;
+  const own=w=>{let b=null;for(const f of S.field) if(f.by===w&&f.until>S.t&&(!b||f.born>b.born)) b=f;return b;};
+  const fy=own("you"),ff=own("foe"),on=!!(fy&&ff);
+  const k0=A.split||0,k=A.split=clamp(k0+(on?.03:-.03),0,1);
+  if(on&&k0===0&&!calm){tone(330,262,.7,"triangle",.018,0);tone(392,494,.7,"triangle",.016,.12);}
+  if(k<=0||!fy&&!ff) return;
+  const cy=TAGS[(fy||ff).tag].c,cf=TAGS[(ff||fy).tag].c,top=FLOOR-34;
+  const seam=y=>Math.round(W/2+Math.sin(y*.45+now/240)*2+Math.sin(y*1.7+now/90)*.8);
+  for(let y=0;y<top;y+=2){const sx=seam(y),fade=1-y/top;g.globalAlpha=.18*k*(.35+.65*fade);px(0,y,sx,2,cy[1]);px(sx,y,W-sx,2,cf[1]);}
+  for(let y=0;y<top;y++){const sx=seam(y);g.globalAlpha=k*(.5+.5*Math.sin(now/120+y*.6))*(1-y/top*.7);px(sx-1,y,1,1,cy[0]);px(sx,y,1,1,cf[0]);}
+  g.globalAlpha=1;
+  if(!calm&&k>.6&&Math.random()<.12){const y=Math.random()*top;A.parts.push({x:seam(y),y,vx:(Math.random()-.5)*.02,vy:.01,life:500,max:500,c:Math.random()<.5?cy[0]:cf[0]});}
 }
 function drawField(now){
   for(const f of S.field){
@@ -2554,7 +2585,7 @@ function frame(now){
   A.dark+=(deep-A.dark)*.04;
   if(A.dark>.01){g.fillStyle="rgba(3,3,10,"+A.dark.toFixed(3)+")";g.fillRect(0,0,W,H);}
   for(const d of A.decals){px(d.x,FLOOR+3+d.o,3,1,"rgba(0,0,0,.55)");px(d.x+1,FLOOR+2+d.o,1,1,d.c);}
-  if(S.phase!=="home"){drawScars(now);drawField(now);}
+  if(S.phase!=="home"){drawSplitSky(now);drawScars(now);drawField(now);}
   if(S.phase==="duel") drawLegend(now);
   if(S.phase==="home"){
     drawMage("you",now);
@@ -2966,7 +2997,7 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(tx("wonText")):esc(tx("lostText",S.floor,L(R.name)))}</p>${finaleRow()}
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(tx("wonText")):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}
       <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ${S.phase==="won"?"ghost":""} wide" data-act="home">${esc(tx("toSanctum"))}</button></div>`;
   }
 }
@@ -3026,8 +3057,8 @@ function marginDuel(a,b){
   return `<li class="clash px"><span class="side" style="${illVars(y)}">${g(y)}</span>${bladesOf(y,f)}<span class="side foe" style="${illVars(f)}">${g(f)}</span><span class="lbl">${esc(tx("traded"))}</span></li>`;
 }
 function renderLog(){
-  const lg=S.log.slice(1);
-  $("log").innerHTML=lg.map((x,i)=>(tradedOf(x,lg[i-1])&&!tradedOf(lg[i-1],lg[i-2])?marginDuel(lg[i-1],x):"")+`<li${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
+  const lg=S.phase==="duel"?S.log.slice(1):S.log.slice();
+  $("log").innerHTML=lg.map((x,i)=>(tradedOf(x,lg[i-1])&&!tradedOf(lg[i-1],lg[i-2])?marginDuel(lg[i-1],x):"")+`<li${x.st?` class="stitched"`:""}${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
   $("chronicle").hidden=S.log.length<2;
   const lo=inkLoser();$("chronEnd").textContent=!lo?"":lo==="foe"?tx("endByYou"):tx("endByFoe",L(rival().name));
 }
