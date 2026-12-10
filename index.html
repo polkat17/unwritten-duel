@@ -375,6 +375,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      colours along a jagged seam, with a soft two-chord sting when it opens. Visual only.
    - Torn margins (M.tear, tornNote, .ruling.torn, event field mend, log field st): losing a duel tears the rival's finishing line on the
      defeat panel; the next written spell that lands (even in a later climb) stitches it with a gold title card, a chime and a stitched Chronicle line.
+   - Sky memory (skyOf, drawSkyMemory, title field sky): a duel that ends while the sky is split keeps it behind the finale title; the winner's
+     half brightens and pushes the seam back, the loser's half dims to ink. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -402,10 +404,11 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Sky memory: when a duel ends while the sky is split, the finale film's last frame keeps the split sky behind the title, the winner's half brightening as the loser's half dims to ink.
-     8. Stitched legends: a spell that has mended a torn page three times earns a gold-thread border on its grimoire chip and its stitch chime plays under its kill-cam title, so comebacks become part of a spell's story.
+     7. Stitched legends: a spell that has mended a torn page three times earns a gold-thread border on its grimoire chip and its stitch chime plays under its kill-cam title, so comebacks become part of a spell's story.
+     8. Weather of the climb: each condition the player creates in a won duel leaves a faint tint in the next hall's sky (one tint per floor, fading over two floors), so the tower remembers the storms the player brought up its stairs.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-10",t:"Sky memory: when a duel ends while the sky is split between you and your rival, the finale film's closing title now keeps that split sky behind it, the winner's half brightening and driving the seam back as the loser's half fades to ink.",ru:"Память неба: если дуэль заканчивается, пока небо расколото между вами и соперником, финальный титр фильма теперь держит это расколотое небо за собой: половина победителя разгорается и оттесняет шов, а половина проигравшего угасает до цвета чернил."},
   {d:"2026-12-09",t:"Torn margins: losing a duel now rips a pixel tear across your rival's finishing line, and your next written spell that lands stitches the page back with a thread of gold and a bright chime.",ru:"Рваные поля: проигранная дуэль теперь оставляет пиксельный разрыв поперёк финального удара соперника, а ваше следующее написанное заклинание, достигшее цели, зашивает страницу золотой нитью под звонкий перезвон."},
   {d:"2026-12-09",t:"Split sky: when you and your rival each hold a battlefield condition of your own, the sky above the hall now divides between your two colours along a shimmering, jagged seam, so you can see the weather war you are fighting.",ru:"Расколотое небо: когда у вас и у соперника на поле есть по своему условию, небо над залом делится на два цвета вдоль мерцающего рваного шва, чтобы было видно, какую войну погод вы ведёте."},
   {d:"2026-12-08",t:"Living seam: when a duel ends on a traded blow, the finale film's closing title is now split down the clash seam in both your spells' colours, and the loser's half cracks away and falls in pixels.",ru:"Живой шов: когда дуэль заканчивается обменом ударами, финальный титр фильма теперь разделён по шву столкновения цветами обоих заклинаний, а половина проигравшего трескается и осыпается пикселями."},
@@ -2670,7 +2673,7 @@ function startFinale(){
 function finNext(){
   const F=A.fin;if(!F) return;F.i++;
   if(F.i>=F.steps.length){
-    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F)};
+    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F),sky:skyOf(F)};
     if(F.won) SFX.win();else SFX.lose();
     if(F.title.seam){tone(1568,1560,.5,"triangle",.03,.85);tone(180,55,.7,"square",.05,.9);tone(2400,600,.25,"sawtooth",.02,.9);}
     T.finT=setTimeout(()=>endFinale(false),2800);return;
@@ -2705,6 +2708,33 @@ function seamOf(F){
   const n=F.steps.length,a=F.steps[n-2],b=F.steps[n-1],ca=a&&a.ev.find(e=>e.t==="cast"),cb=b&&b.ev.find(e=>e.t==="cast");
   if(!tradedStep(a,ca,b,cb)) return null;
   const y=ca.who==="you"?ca:cb,f=y===ca?cb:ca;return {cy:palOf(y)[0],cf:palOf(f)[0]};
+}
+/* Sky memory (skyOf, drawSkyMemory, title field sky): a duel that ends while the sky is split keeps that split sky behind the
+   finale's closing title; the winner's half brightens and pushes the seam back while the loser's half dims to ink. Visual only. */
+function skyOf(F){
+  const st=F.steps[F.steps.length-1],sn=st&&(st.pre||st.post);if(!sn||!sn.field) return null;
+  const own=w=>{let b=null;for(const f of sn.field) if(f.by===w&&f.until>sn.t&&TAGS[f.tag]&&(!b||f.born>b.born)) b=f;return b;};
+  const fy=own("you"),ff=own("foe");return fy&&ff?{cy:TAGS[fy.tag].c,cf:TAGS[ff.tag].c}:null;
+}
+function inkC(h,k){
+  const n=parseInt(h.slice(1),16),r=n>>16,gg=n>>8&255,b=n&255,to=[26,24,34];
+  return "rgb("+Math.round(r+(to[0]-r)*k)+","+Math.round(gg+(to[1]-gg)*k)+","+Math.round(b+(to[2]-b)*k)+")";
+}
+function drawSkyMemory(sky,t0,won){
+  const el=A.vt-t0,a=clamp(el/450,0,1),ink=clamp((el-600)/1600,0,1),top=BAR,bot=Math.round((FLOOR-34)/H*RH),P=10;
+  const push=(won?1:-1)*ink*48,seam=y=>Math.round((RW/2+push+Math.sin(y*.045+A.vt/240)*10+Math.sin(y*.17+A.vt/90)*4)/P)*P;
+  rg.save();
+  for(let y=top;y<bot;y+=P){const sx=seam(y),fade=1-(y-top)/(bot-top);
+    for(const mine of [true,false]){const win=mine===won,c=mine?sky.cy:sky.cf;
+      rg.globalAlpha=a*.85*fade*(win?.32+.3*ink:.32*(1-ink*.35));
+      rg.fillStyle=win?c[1]:inkC(c[1],ink);rg.fillRect(mine?0:sx,y,mine?sx:RW-sx,P);}}
+  for(let y=top;y<bot;y+=P/2){const sx=seam(y);rg.globalAlpha=a*(.55+.45*Math.sin(A.vt/120+y*.12))*(1-(y-top)/(bot-top)*.6);
+    rg.fillStyle=won?sky.cy[0]:inkC(sky.cy[0],ink);rg.fillRect(sx-P/2,y,P/2,P/2);
+    rg.fillStyle=won?inkC(sky.cf[0],ink):sky.cf[0];rg.fillRect(sx,y,P/2,P/2);}
+  if(ink>0){rg.globalCompositeOperation="lighter";const c=won?sky.cy:sky.cf;
+    for(let i=0;i<14;i++){const x=won?((i*67+A.vt*.05)%(RW/2+push)):RW-((i*67+A.vt*.05)%(RW/2-push)),y=top+((i*41+A.vt*.03*(1+i%3))%(bot-top));
+      rg.globalAlpha=a*ink*.5*(.5+.5*Math.sin(A.vt/90+i));rg.fillStyle=i%3?c[0]:"#fff6d8";rg.fillRect(Math.round(x/5)*5,Math.round(y/5)*5,5,5);}}
+  rg.restore();
 }
 function drawSeamTitle(ti,a,won){
   const s=ti.seam,txt=ti.text.toUpperCase(),el=A.vt-ti.t0,cr=clamp((el-900)/1200,0,1),sc=1+(1-a)*1.5;
@@ -2798,6 +2828,7 @@ function composeRec(){
     const sz=fitText(F.tcard.text.toUpperCase(),RW*.9/sc,40);recText(F.tcard.text.toUpperCase(),0,0,sz,F.tcard.color,"center");if(F.tcard.sub) recText(F.tcard.sub.toUpperCase(),0,40,15,"#ebe6d8","center");rg.restore();}else F.tcard=null;}
   if(F.cut) (F.cut.clash?drawClashCut:drawCutIn)(F.cut);
   if(F.title){const a=Math.min(1,(A.vt-F.title.t0)/450);rg.fillStyle="rgba(0,0,0,"+(.45*a)+")";rg.fillRect(0,0,RW,RH);
+    if(F.title.sky) drawSkyMemory(F.title.sky,F.title.t0,F.won);
     if(F.title.seam) drawSeamTitle(F.title,a,F.won);
     rg.save();rg.translate(RW/2,RH/2-14);const sc=1+(1-a)*1.5;rg.scale(sc,sc);rg.globalAlpha=a;
     if(!F.title.seam) recText(F.title.text.toUpperCase(),0,0,fitText(F.title.text.toUpperCase(),RW*.8,64),F.won?"#ffd27a":"#de6a4f","center");recText(F.title.sub.toUpperCase(),0,56,18,"#ebe6d8","center");rg.restore();}
