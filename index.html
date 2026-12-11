@@ -158,6 +158,10 @@ textarea:disabled{opacity:.5}
 .spellchip.glyph b::before{content:none}
 .spellchip b svg.glyph{display:inline-block;vertical-align:-2px;margin-right:6px;image-rendering:pixelated;filter:drop-shadow(0 0 2px rgba(255,210,122,.55))}
 .killcap.sig{color:#fff1a8;letter-spacing:.06em}
+/* Stitched legends: a gold running stitch around the chip, and under the kill-cam caption. */
+.spellchip.stitched{background-image:repeating-linear-gradient(90deg,#ffd27a 0 4px,transparent 4px 8px),repeating-linear-gradient(90deg,#ffd27a 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,#ffd27a 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,#ffd27a 0 4px,transparent 4px 8px);background-size:100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 3px,0 calc(100% - 3px),3px 0,calc(100% - 3px) 0;background-repeat:no-repeat;animation:stitchGlow 2.4s steps(6) infinite}
+@keyframes stitchGlow{50%{filter:drop-shadow(0 0 3px rgba(255,210,122,.55))}}
+.killcap.stitchcap{border-bottom:2px dashed #ffd27a;padding-bottom:3px}
 .spellchip{position:relative}
 .spellchip.cracked::after,.spellchip.mended::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;image-rendering:pixelated;pointer-events:none}
 .spellchip.cracked::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath transform='translate(-1 0)' fill='%23b9a7c9' d='M9 0h1v1H9zM8 1h1v2H8zM7 3h1v1H7zM6 4h1v2H6zM7 5h1v1H7zM8 6h1v1H8zM5 6h1v1H5zM4 7h1v2H4zM3 9h1v1H3z'/%3E%3Cpath fill='%23060409' d='M9 0h1v1H9zM8 1h1v2H8zM7 3h1v1H7zM6 4h1v2H6zM7 5h1v1H7zM8 6h1v1H8zM5 6h1v1H5zM4 7h1v2H4zM3 9h1v1H3z'/%3E%3C/svg%3E") no-repeat center/contain}
@@ -377,6 +381,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      defeat panel; the next written spell that lands (even in a later climb) stitches it with a gold title card, a chime and a stitched Chronicle line.
    - Sky memory (skyOf, drawSkyMemory, title field sky): a duel that ends while the sky is split keeps it behind the finale title; the winner's
      half brightens and pushes the seam back, the loser's half dims to ink. Visual only.
+   - Weather of the climb (S.weather, S.made, weatherOf, drawWeather): the last condition the player created in a won duel tints the sky
+     of the next two halls (fainter on the second) with drifting streaks in its colours, and the duel's opening Chronicle line names it. Visual only.
+   - Stitched legends (b.stc, legendOf, .spellchip.stitched, .killcap.stitchcap): a book spell counts the torn pages it stitches; from three on its
+     chip wears a gold running stitch and its kill-cam caption carries a gold thread with the stitch chime. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -404,10 +412,12 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Stitched legends: a spell that has mended a torn page three times earns a gold-thread border on its grimoire chip and its stitch chime plays under its kill-cam title, so comebacks become part of a spell's story.
-     8. Weather of the climb: each condition the player creates in a won duel leaves a faint tint in the next hall's sky (one tint per floor, fading over two floors), so the tower remembers the storms the player brought up its stairs.
+     7. Rival weather: a rival who loses while the hall carries the player's weather (weatherOf) is shown, in the defeat line of the Chronicle, fading into that weather's colour, and the finale title's sky keeps the tint, so the storms the player carries are part of each victory's picture.
+     8. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-11",t:"Stitched legends: a grimoire spell that has stitched three torn pages now wears a gold running stitch around its chip, and when it ends a duel its kill-cam caption carries a gold thread and the stitch chime.",ru:"Сшитые легенды: заклинание из гримуара, зашившее три порванные страницы, теперь носит золотой шов по краю своей карточки, а когда оно заканчивает дуэль, его подпись в кадре добивания подчёркнута золотой нитью и звучит перезвон шва."},
+  {d:"2026-12-11",t:"Weather of the climb: the last condition you create in a duel you win now tints the sky of the next two halls with drifting streaks of its colour, so the tower remembers the storms you brought up its stairs.",ru:"Погода восхождения: последнее условие, созданное вами в выигранной дуэли, теперь окрашивает небо двух следующих залов плывущими полосами своего цвета, и башня помнит бури, которые вы принесли по её ступеням."},
   {d:"2026-12-10",t:"Sky memory: when a duel ends while the sky is split between you and your rival, the finale film's closing title now keeps that split sky behind it, the winner's half brightening and driving the seam back as the loser's half fades to ink.",ru:"Память неба: если дуэль заканчивается, пока небо расколото между вами и соперником, финальный титр фильма теперь держит это расколотое небо за собой: половина победителя разгорается и оттесняет шов, а половина проигравшего угасает до цвета чернил."},
   {d:"2026-12-09",t:"Torn margins: losing a duel now rips a pixel tear across your rival's finishing line, and your next written spell that lands stitches the page back with a thread of gold and a bright chime.",ru:"Рваные поля: проигранная дуэль теперь оставляет пиксельный разрыв поперёк финального удара соперника, а ваше следующее написанное заклинание, достигшее цели, зашивает страницу золотой нитью под звонкий перезвон."},
   {d:"2026-12-09",t:"Split sky: when you and your rival each hold a battlefield condition of your own, the sky above the hall now divides between your two colours along a shimmering, jagged seam, so you can see the weather war you are fighting.",ru:"Расколотое небо: когда у вас и у соперника на поле есть по своему условию, небо над залом делится на два цвета вдоль мерцающего рваного шва, чтобы было видно, какую войну погод вы ведёте."},
@@ -530,6 +540,7 @@ const TX={
   stLog:(k,you,n,r)=>({burn:(you?"you are":"they are")+" set burning ("+n+" a round, "+r+(r>1?" rounds)":" round)"),poison:"poison seeps into "+(you?"you":"them")+" ("+n+" a round, "+r+" rounds)",silence:(you?"you are":"they are")+" silenced for "+r+(r>1?" rounds":" round"),slow:(you?"your":"their")+" casting slows for "+r+(r>1?" rounds":" round"),weaken:(you?"your":"their")+" magic weakens for "+r+(r>1?" rounds":" round"),regen:(you?"you":"they")+" begin to mend ("+n+" a round)",haste:(you?"your":"their")+" casting quickens for "+r+(r>1?" rounds":" round"),empower:(you?"your":"their")+" power swells for "+r+(r>1?" rounds":" round")})[k],
   floorOf:(n,m)=>"Floor "+n+" of "+m,deepOf:n=>"Beyond the tower · floor "+n,
   omenLog:n=>"Today's omen hangs over the floor: "+n+". Whoever uses it first makes it theirs.",
+  weatherLog:n=>"The sky still remembers the storm you brought up the stairs: "+n+".",
   omenT:you=>you?"The omen answers you":"The omen answers your rival",
   dmg:n=>n+" damage",soaked:n=>" ("+n+" soaked by the ward)",wardAll:"the ward drinks all of it",wardRises:a=>"a ward of "+a+" rises",
   lifeBack:n=>n+" life returns",stolen:n=>n+" mana stolen",focusHolds:"Deep Focus holds your spell together",
@@ -549,6 +560,7 @@ const TX={
   stLog:(k,you,n,r)=>({burn:(you?"вы горите":"соперник горит")+" ("+n+" за раунд, раундов: "+r+")",poison:"яд проникает в "+(you?"вас":"соперника")+" ("+n+" за раунд, раундов: "+r+")",silence:(you?"вы немеете":"соперник немеет")+" (раундов: "+r+")",slow:(you?"ваше":"его")+" колдовство замедляется (раундов: "+r+")",weaken:(you?"ваша":"его")+" магия слабеет (раундов: "+r+")",regen:(you?"вы начинаете":"соперник начинает")+" восстанавливаться ("+n+" за раунд)",haste:(you?"ваше":"его")+" колдовство ускоряется (раундов: "+r+")",empower:(you?"ваша":"его")+" сила растёт (раундов: "+r+")"})[k],
   floorOf:(n,m)=>"Этаж "+n+" из "+m,deepOf:n=>"За башней · этаж "+n,
   omenLog:n=>"Над полем — знамение дня: «"+n+"». Кто первым его использует, тому оно и служит.",
+  weatherLog:n=>"Небо ещё помнит бурю, которую вы принесли по ступеням: "+n+".",
   omenT:you=>you?"Знамение отвечает вам":"Знамение отвечает сопернику",
   dmg:n=>n+" урона",soaked:n=>" ("+n+" поглотил щит)",wardAll:"щит поглощает всё",wardRises:a=>"поднимается щит на "+a,
   lifeBack:n=>"возвращается "+n+" жизни",stolen:n=>"украдено "+n+" маны",focusHolds:"глубокая сосредоточенность удерживает ваше заклинание",
@@ -718,7 +730,7 @@ function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
     foe:{hp:60,maxHp:60,mana:60,maxMana:100,regen:4.5,cast:null,nextAt:1500},
-    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:""};
+    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:""};
 }
 let S=fresh(),M=newMeta();
 const has=id=>S.relics.includes(id);
@@ -882,7 +894,7 @@ function startRun(daily){
 function startDuel(){
   const R=rival();
   S.phase="duel";S.bossPhase=0;S.t=0;S.effects=[];S.field=[];S.ev=[];S.uses={};S.queued=null;S.st={you:[],foe:[]};S.silEnd={};S.tickRound=1;
-  S.you.cast=null;S.you.focusUsed=false;S.you.mana=Math.min(S.you.maxMana,60+10*lvl("kindle"));S.omenBy="";
+  S.you.cast=null;S.you.focusUsed=false;S.you.mana=Math.min(S.you.maxMana,60+10*lvl("kindle"));S.omenBy="";S.made="";
   const deep=Math.max(0,S.floor-FLOORS),hp=Math.round((R.boss?240:70+S.floor*14)*(1+.05*deep));
   S.foe={hp,maxHp:hp,mana:60,maxMana:100,regen:3.5+.25*S.floor,cast:null,nextAt:0,gather:false};
   S.foeMul=(R.boss?1.3:.8+.065*S.floor)+.025*deep;
@@ -890,9 +902,13 @@ function startDuel(){
   S.log=[{t:0,title:floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
   if(om){S.field.push({tag:om,name:TAGS[om].name,by:"",born:-350,until:7000});S.log[0].text+=" "+tx("omenLog",L(TAGS[om].name));}
+  const wx=weatherOf();if(wx.length) S.log[0].text+=" "+tx("weatherLog",wx.map(w=>L(TAGS[w.tag].name)).join(", "));
   S.round=1;S.roundEnd=0;startRound();
 }
 /* Each round both mages commit at once: the rival chooses here, before it can see what the player picks. */
+/* Weather of the climb (S.weather, S.made, drawWeather): the last condition the player created in a won duel tints the sky of the
+   next two halls, fading on the second. One tint per floor. Visual (and one Chronicle line) only. */
+function weatherOf(){return (S.weather||[]).filter(w=>TAGS[w.tag]&&S.floor-w.f>=1&&S.floor-w.f<=2);}
 function startRound(){
   if(S.phase!=="duel") return;
   S.foe.gather=false;
@@ -929,7 +945,9 @@ function land(who){
   /* Omen duels: the first mage to use today's omen claims it; the rune in the sky keeps their colour for the rest of the duel. */
   if(ev[0].omen) S.omenBy=who;
   /* Torn margins: the first written spell that lands after a lost duel stitches the torn page (M.tear = who tore it). */
-  if(mine&&c.written&&M.tear){ev[0].mend=M.tear;pushLog(tx("stitchT"),tx("stitchLog",L(M.tear)),null,1);M.tear="";}
+  if(mine&&c.written&&M.tear){ev[0].mend=M.tear;pushLog(tx("stitchT"),tx("stitchLog",L(M.tear)),null,1);M.tear="";
+    /* Stitched legends: each book spell counts the pages it has mended (field stc); three make it a stitched legend. */
+    const sb=(M.book||[]).find(b=>b.name===c.name);if(sb){sb.stc=(sb.stc||0)+1;ev[0].stc=sb.stc;}}
   const bits=[];
   const surge=mine&&c.written?rollSurge(c):null,sm=surge==="overcharge"?1.6:1;
   if(surge){ev.push({t:"surge",who,kind:surge});bits.push(tx("surgeLog",surge));}
@@ -963,7 +981,7 @@ function land(who){
     const tgt=STATUS[l.kind].on==="self"?who:o,n=Math.round(l.n*(STATUS[l.kind].on==="self"?1:mult*sm));
     if(S[tgt].hp>0&&addStatus(tgt,{kind:l.kind,n,rounds:l.rounds},who,ev)) bits.push(tx("stLog",l.kind,tgt==="you",n,l.rounds));
   }
-  for(const cr of c.creates){addField(cr.tag,cr.name,who);ev.push({t:"field",tag:cr.tag,name:cr.name||TAGS[cr.tag].name});}
+  for(const cr of c.creates){if(mine) S.made=cr.tag;addField(cr.tag,cr.name,who);ev.push({t:"field",tag:cr.tag,name:cr.name||TAGS[cr.tag].name});}
   if(surge==="echo"){
     for(const f of S.field) f.until+=6000;
     const free=Object.keys(TAGS).filter(t=>!S.field.some(f=>f.tag===t)),t=free[Math.floor(Math.random()*free.length)];
@@ -1031,6 +1049,7 @@ function checkEnd(){
     gain(8+4*Math.min(S.floor,FLOORS*2));M.best=Math.max(M.best,Math.min(FLOORS,S.floor));
     if(S.endless) M.deep=Math.max(M.deep||0,S.floor);
     markDaily(S.floor);
+    if(S.made){S.weather=(S.weather||[]).filter(w=>S.floor-w.f<2);S.weather.push({tag:S.made,f:S.floor});}
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);S.phase="reward";}
   }else if(S.you.hp<=0){
@@ -1125,7 +1144,7 @@ Object.assign(TX.en,{
   behind:(n,a)=>"Behind "+n+" ("+a+")",clear:"The battlefield is clear.",
   roundUnfolds:r=>"Round "+r+" unfolds…",weighing:"Weighing your spell…",keepChan:left=>"Keep channelling · "+(left===1?"lands this round":left+" rounds to go"),cast:"Cast",
   focusBtn:n=>"Focus +"+n,watchRound:"Watch the round play out.",holdOn:n=>"You are channelling "+n+". Hold on, or a hard hit may break it.",chosen:"Your rival has already chosen. Both spells begin together.",
-  chipPower:(p,m)=>"Power "+p+" · "+m+" mana",chipSig:n=>" · ended "+n+(n===1?" duel":" duels"),sigT:"Signature spell",sigSub:n=>"Its "+n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" finishing blow",chipUses:s=>" · uses "+s,cracked:"Your page cracks!",crackT:"Broken three times: rewrite this spell to mend it",mendT:"Mended with gold",chipMakes:s=>" · makes "+s,
+  chipPower:(p,m)=>"Power "+p+" · "+m+" mana",chipSig:n=>" · ended "+n+(n===1?" duel":" duels"),sigT:"Signature spell",sigSub:n=>"Its "+n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" finishing blow",chipUses:s=>" · uses "+s,cracked:"Your page cracks!",crackT:"Broken three times: rewrite this spell to mend it",mendT:"Mended with gold",legendChip:"Stitched legend: this spell has mended three torn pages",legendT:"A stitched legend",legendK:n=>`${n} has mended three torn pages`,chipMakes:s=>" · makes "+s,
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
   restTitle:"Halfway up the tower, a moonlit altar. The next rival can wait.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
@@ -1200,7 +1219,7 @@ Object.assign(TX.ru,{
   behind:(n,a)=>"Под щитом «"+n+"» ("+a+")",clear:"Поле боя чисто.",
   roundUnfolds:r=>"Раунд "+r+" разыгрывается…",weighing:"Судья оценивает…",keepChan:left=>"Продолжать подготовку · "+(left===1?"сработает сейчас":"ещё "+left+(left<5?" раунда":" раундов")),cast:"Колдовать",
   focusBtn:n=>"Фокус +"+n,watchRound:"Смотрите, как разыгрывается раунд.",holdOn:n=>"Вы готовите «"+n+"». Держитесь — сильный удар может сорвать его.",chosen:"Соперник уже сделал выбор. Оба заклинания начнутся вместе.",
-  chipPower:(p,m)=>"Сила "+p+" · "+m+" маны",chipSig:n=>" · добиваний: "+n,sigT:"Коронное заклинание",sigSub:n=>"Добивающий удар № "+n,chipUses:s=>" · использует "+s,cracked:"Страница треснула!",crackT:"Сорвано трижды: перепишите заклинание, чтобы залатать его",mendT:"Залатано золотом",chipMakes:s=>" · создаёт "+s,
+  chipPower:(p,m)=>"Сила "+p+" · "+m+" маны",chipSig:n=>" · добиваний: "+n,sigT:"Коронное заклинание",sigSub:n=>"Добивающий удар № "+n,chipUses:s=>" · использует "+s,cracked:"Страница треснула!",crackT:"Сорвано трижды: перепишите заклинание, чтобы залатать его",mendT:"Залатано золотом",legendChip:"Сшитая легенда: это заклинание зашило три порванные страницы",legendT:"Сшитая легенда",legendK:n=>`«${n}» зашило уже три порванные страницы`,chipMakes:s=>" · создаёт "+s,
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
   restTitle:"На полпути вверх по башне — алтарь под луной. Следующий соперник подождёт.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
@@ -1431,6 +1450,7 @@ function crackMark(e){
 function inscribe(pk){
   const keep={};for(const k of ["name","el","shape","form","motion","palette","count","power","damage","absorb","heal","drain","breaks","creates","exploits","impact","text","written","insp","lethal","lasting"]) keep[k]=pk[k];
   const old=(M.book||[]).find(b=>b.name===pk.name);if(old&&old.sig) keep.sig=old.sig;
+  if(old&&old.stc) keep.stc=old.stc;
   if(old&&((old.brk||0)>=3||old.mend)) keep.mend=1;
   M.book=[keep].concat((M.book||[]).filter(b=>b.name!==pk.name)).slice(0,8);
   saveMeta();T.bookKey="";
@@ -1913,9 +1933,13 @@ function killCam(c,sig){
   for(const o of document.querySelectorAll(".killcap")) o.remove();
   const d=document.createElement("div");d.className="killcap px";
   d.textContent=tx("finishingBlow")+(c&&c.name?" · "+(c.who==="you"?c.name:L(c.name)):"");
-  if(sig){d.className="killcap px sig";d.textContent="\u2726 "+tx("sigT")+" · "+c.name+" \u2726";titleCard(c.name,"combo",tx("sigSub",sig));tone(523,1046,.7,"triangle",.07,.12);}
+  const st=c&&c.who==="you"&&legendOf(c.name);
+  if(st){d.classList.add("stitchcap");setTimeout(()=>SFX.stitch(),350);}
+  if(sig){d.className="killcap px sig"+(st?" stitchcap":"");d.textContent="\u2726 "+tx("sigT")+" · "+c.name+" \u2726";titleCard(c.name,"combo",tx("sigSub",sig));tone(523,1046,.7,"triangle",.07,.12);}
   $("floats").appendChild(d);
 }
+/* Stitched legends: a book spell that has mended three torn pages (stc>=3). */
+function legendOf(name){const b=(M.book||[]).find(x=>x.name===name);return !!(b&&(b.stc||0)>=3);}
 /* Signature spells: a grimoire spell that ends a duel counts it (book entry field sig); from its second finishing blow on, the kill cam names it. */
 function signatureOf(ev,c){
   const h=ev.find(e=>e.t==="hit"&&e.fatal);
@@ -2049,7 +2073,7 @@ function play(ev){
   if(ev[0]&&ev[0].t==="tick"){for(const e of ev.slice(1)) impact(e,e.dot?STATUS[e.dot].c:EL.void.c);return 900*(A.slow||1)+(fatal?FREEZE:0);}
   let arrive=0,pal=EL.void.c,hold=0;
   for(const e of ev){
-    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}if(e.mend){const ee=e;setTimeout(()=>{titleCard(tx("stitchT"),null,tx("stitchK",L(ee.mend)),"#ffd27a");if(!A.fin) SFX.stitch();},(arrive+(e.omen?1100:250))*(A.slow||1));hold+=600;}}
+    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}if(e.mend){const ee=e;setTimeout(()=>{titleCard(ee.stc===3?tx("legendT"):tx("stitchT"),null,ee.stc===3?tx("legendK",ee.name):tx("stitchK",L(ee.mend)),"#ffd27a");if(!A.fin){SFX.stitch();if(ee.stc===3) setTimeout(()=>SFX.stitch(),420);}},(arrive+(e.omen?1100:250))*(A.slow||1));hold+=600;}}
     else{const at=arrive,pp=pal;setTimeout(()=>impact(e,pp),at*(A.slow||1));}
   }
   return (calm?Math.min(hold,1400):hold)*(A.slow||1)+(fatal?FREEZE:0);
@@ -2306,6 +2330,17 @@ function drawShrine(now){
 }
 /* Split sky (drawSplitSky, A.split): while both mages each hold a condition of their own on the field, the sky above the hall
    divides between the newest condition's colours on each side along a living, jagged seam. Visual only. */
+function drawWeather(now){
+  const top=FLOOR-34;
+  for(const w of weatherOf()){
+    const age=S.floor-w.f,c=TAGS[w.tag].c,k=age===1?1:.45,sh=(hashStr(w.tag)%7)*5;
+    for(let y=0;y<top;y+=2){const fade=1-y/top;g.globalAlpha=.11*k*fade*fade;px(0,y,W,2,c[1]);}
+    for(let i=0;i<5;i++){const y=4+((i*9+sh)%(top-8)),len=18+(i*13+sh)%22,x=((now/(90+i*25)+i*37+sh)%(W+len))-len;
+      g.globalAlpha=.16*k*(1-y/top*.6);px(x,y,len,1,c[i%2?2:1]);px(x+3,y-1,len-6,1,c[0]);}
+    g.globalAlpha=1;
+    if(!calm&&Math.random()<.05*k) A.parts.push({x:Math.random()*W,y:Math.random()*top*.6,vx:(Math.random()-.5)*.008,vy:.006,life:1400,max:1400,c:c[0]});
+  }
+}
 function drawSplitSky(now){
   if(S.phase!=="duel"||!S.field) return;
   const own=w=>{let b=null;for(const f of S.field) if(f.by===w&&f.until>S.t&&(!b||f.born>b.born)) b=f;return b;};
@@ -2588,7 +2623,7 @@ function frame(now){
   A.dark+=(deep-A.dark)*.04;
   if(A.dark>.01){g.fillStyle="rgba(3,3,10,"+A.dark.toFixed(3)+")";g.fillRect(0,0,W,H);}
   for(const d of A.decals){px(d.x,FLOOR+3+d.o,3,1,"rgba(0,0,0,.55)");px(d.x+1,FLOOR+2+d.o,1,1,d.c);}
-  if(S.phase!=="home"){drawSplitSky(now);drawScars(now);drawField(now);}
+  if(S.phase!=="home"){if(S.phase==="duel") drawWeather(now);drawSplitSky(now);drawScars(now);drawField(now);}
   if(S.phase==="duel") drawLegend(now);
   if(S.phase==="home"){
     drawMage("you",now);
@@ -3000,9 +3035,9 @@ function renderLive(force){
   const nt=$("castNote"),msg=T.resolving?tx("watchRound"):chan?tx(chan.lethal?"holdLethal":"holdOn",chan.written?chan.name:L(chan.name)):T.note?T.note.msg:(T.sample?tx("chosen"):"");
   if(nt.textContent!==msg) nt.textContent=msg;
   nt.className="note"+(T.note&&T.note.warn&&!T.resolving&&!chan?" warn":"");
-  const book=M.book||[],bk=book.map(b=>b.name+(b.sig||0)+((b.brk||0)>=3?"x":b.mend?"m":"")+manaFor(Object.assign({},b,{written:true}),"you")).join("|");
+  const book=M.book||[],bk=book.map(b=>b.name+(b.sig||0)+((b.brk||0)>=3?"x":b.mend?"m":"")+((b.stc||0)>=3?"s":"")+manaFor(Object.assign({},b,{written:true}),"you")).join("|");
   if(bk!==T.bookKey){T.bookKey=bk;
-    $("book").innerHTML=book.map((b,i)=>`<button class="spellchip${b.sig?" sig":""}${(b.sig||0)>=3?" glyph":""}${(b.brk||0)>=3?" cracked":b.mend?" mended":""}"${(b.brk||0)>=3?` title="${esc(tx("crackT"))}"`:b.mend?` title="${esc(tx("mendT"))}"`:""} data-act="book" data-v="${i}" style="--elc:${b.palette?b.palette[1]:EL[b.el]?EL[b.el].c[1]:"#c9a2ff"}"><b>${glyphOf(b)}${esc(b.name)}</b><span>${tx("chipPower",b.power,manaFor(Object.assign({},b,{written:true}),"you"))}${b.sig?tx("chipSig",b.sig):""}${b.exploits&&b.exploits.length?tx("chipUses",esc(b.exploits.map(t=>TAGS[t]?L(TAGS[t].name):t).join("+"))):""}${b.creates&&b.creates.length?tx("chipMakes",esc(b.creates.map(x=>TAGS[x.tag]?L(TAGS[x.tag].name):x.tag).join("+"))):""}</span></button>`).join("");}
+    $("book").innerHTML=book.map((b,i)=>`<button class="spellchip${b.sig?" sig":""}${(b.sig||0)>=3?" glyph":""}${(b.brk||0)>=3?" cracked":b.mend?" mended":""}${(b.stc||0)>=3?" stitched":""}"${(b.brk||0)>=3?` title="${esc(tx("crackT"))}"`:(b.stc||0)>=3?` title="${esc(tx("legendChip"))}"`:b.mend?` title="${esc(tx("mendT"))}"`:""} data-act="book" data-v="${i}" style="--elc:${b.palette?b.palette[1]:EL[b.el]?EL[b.el].c[1]:"#c9a2ff"}"><b>${glyphOf(b)}${esc(b.name)}</b><span>${tx("chipPower",b.power,manaFor(Object.assign({},b,{written:true}),"you"))}${b.sig?tx("chipSig",b.sig):""}${b.exploits&&b.exploits.length?tx("chipUses",esc(b.exploits.map(t=>TAGS[t]?L(TAGS[t].name):t).join("+"))):""}${b.creates&&b.creates.length?tx("chipMakes",esc(b.creates.map(x=>TAGS[x.tag]?L(TAGS[x.tag].name):x.tag).join("+"))):""}</span></button>`).join("");}
   $("bookWrap").hidden=!book.length;
   const live=canAct()&&!S.you.cast;
   for(const btn of $("book").children){const pk=book[+btn.dataset.v];btn.disabled=!live||!pk||manaFor(Object.assign({},pk,{written:true}),"you")*.35>S.you.mana;}
