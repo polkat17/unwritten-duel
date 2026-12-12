@@ -199,7 +199,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
 .chron li.clash{list-style:none;border-left:0;padding:2px 0 2px 12px;display:flex;align-items:center;gap:6px;color:var(--dust);font-size:.85em}
 .clash svg{image-rendering:pixelated}.clash .side svg.glyph{margin:0;filter:drop-shadow(0 0 2px var(--ink,#ffd27a))}.clash .foe svg.glyph{transform:scaleX(-1)}
 .clash svg.blades{animation:clash 1.6s ease-in-out 2}@keyframes clash{50%{filter:drop-shadow(0 0 4px #fff6d8) brightness(1.4)}}.clash .lbl{font-style:italic;margin-left:4px}
-#chronEnd{color:var(--dust);font-style:italic}
+#chronEnd{color:var(--dust);font-style:italic}#chronEnd.wxfade{background:linear-gradient(90deg,var(--dust) 35%,var(--wx));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Torn margins: the rival's finishing line is ripped by a pixel tear; the next climb's first written spell stitches it in gold. */
 .ruling.torn h3{position:relative}.ruling.torn h3::after{content:"";position:absolute;left:-14px;right:-4px;top:50%;height:7px;margin-top:-3px;background:var(--slate);clip-path:polygon(0 40%,7% 40%,7% 0,15% 0,15% 60%,24% 60%,24% 20%,33% 20%,33% 70%,41% 70%,41% 10%,50% 10%,50% 50%,58% 50%,58% 0,67% 0,67% 60%,75% 60%,75% 30%,84% 30%,84% 70%,92% 70%,92% 20%,100% 20%,100% 100%,92% 100%,92% 90%,84% 90%,84% 100%,75% 100%,75% 80%,67% 80%,67% 100%,58% 100%,58% 70%,50% 70%,50% 100%,41% 100%,41% 85%,33% 85%,33% 100%,24% 100%,24% 80%,15% 80%,15% 100%,7% 100%,7% 70%,0 70%);filter:drop-shadow(0 1px 0 var(--foe));transform-origin:0 50%;animation:tearIn .7s .4s steps(8) both}@keyframes tearIn{from{transform:scaleX(0)}}
 #pEnd .ruling{min-height:0}.tornNote{display:block;margin-top:4px;font-style:normal;font-size:.8em;color:var(--dust)}.stitch{border-bottom:2px dashed var(--brass);padding-bottom:2px;color:var(--brass)}.chron li.stitched{border-left:2px dashed var(--brass)}#chronEnd:not(:empty)::before{content:" · "}
@@ -385,6 +385,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      of the next two halls (fainter on the second) with drifting streaks in its colours, and the duel's opening Chronicle line names it. Visual only.
    - Stitched legends (b.stc, legendOf, .spellchip.stitched, .killcap.stitchcap): a book spell counts the torn pages it stitches; from three on its
      chip wears a gold running stitch and its kill-cam caption carries a gold thread with the stitch chime. Visual only.
+   - Rival weather (wxWin, drawWxMemory, title field wx): a rival beaten under the player's weather fades into its colour in the Chronicle's
+     closing line (#chronEnd.wxfade, --wx), and the finale title's sky keeps the tint. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -412,10 +414,11 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Rival weather: a rival who loses while the hall carries the player's weather (weatherOf) is shown, in the defeat line of the Chronicle, fading into that weather's colour, and the finale title's sky keeps the tint, so the storms the player carries are part of each victory's picture.
-     8. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
+     7. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
+     8. Scarred weather: a lethal cataclysm that lands while the hall carries the player's weather leaves its scar (scarFor) in the weather's colours, and the scar's motes drift on that weather's streaks, so the storms the player carries mark the floors they fight on.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-12",t:"Rival weather: a rival you beat while your weather fills the hall now fades into its colour in the Chronicle's closing line, and the finale's victory title keeps that tinted sky.",ru:"Погода соперника: соперник, побеждённый под вашей погодой, теперь тает в её цвете в последней строке Хроники, а победный титр финала сохраняет это окрашенное небо."},
   {d:"2026-12-11",t:"Stitched legends: a grimoire spell that has stitched three torn pages now wears a gold running stitch around its chip, and when it ends a duel its kill-cam caption carries a gold thread and the stitch chime.",ru:"Сшитые легенды: заклинание из гримуара, зашившее три порванные страницы, теперь носит золотой шов по краю своей карточки, а когда оно заканчивает дуэль, его подпись в кадре добивания подчёркнута золотой нитью и звучит перезвон шва."},
   {d:"2026-12-11",t:"Weather of the climb: the last condition you create in a duel you win now tints the sky of the next two halls with drifting streaks of its colour, so the tower remembers the storms you brought up its stairs.",ru:"Погода восхождения: последнее условие, созданное вами в выигранной дуэли, теперь окрашивает небо двух следующих залов плывущими полосами своего цвета, и башня помнит бури, которые вы принесли по её ступеням."},
   {d:"2026-12-10",t:"Sky memory: when a duel ends while the sky is split between you and your rival, the finale film's closing title now keeps that split sky behind it, the winner's half brightening and driving the seam back as the loser's half fades to ink.",ru:"Память неба: если дуэль заканчивается, пока небо расколото между вами и соперником, финальный титр фильма теперь держит это расколотое небо за собой: половина победителя разгорается и оттесняет шов, а половина проигравшего угасает до цвета чернил."},
@@ -541,6 +544,7 @@ const TX={
   floorOf:(n,m)=>"Floor "+n+" of "+m,deepOf:n=>"Beyond the tower · floor "+n,
   omenLog:n=>"Today's omen hangs over the floor: "+n+". Whoever uses it first makes it theirs.",
   weatherLog:n=>"The sky still remembers the storm you brought up the stairs: "+n+".",
+  wxFade:(r,n)=>r+" fades into your "+n,
   omenT:you=>you?"The omen answers you":"The omen answers your rival",
   dmg:n=>n+" damage",soaked:n=>" ("+n+" soaked by the ward)",wardAll:"the ward drinks all of it",wardRises:a=>"a ward of "+a+" rises",
   lifeBack:n=>n+" life returns",stolen:n=>n+" mana stolen",focusHolds:"Deep Focus holds your spell together",
@@ -561,6 +565,7 @@ const TX={
   floorOf:(n,m)=>"Этаж "+n+" из "+m,deepOf:n=>"За башней · этаж "+n,
   omenLog:n=>"Над полем — знамение дня: «"+n+"». Кто первым его использует, тому оно и служит.",
   weatherLog:n=>"Небо ещё помнит бурю, которую вы принесли по ступеням: "+n+".",
+  wxFade:(r,n)=>r+" тает в вашей стихии: "+n,
   omenT:you=>you?"Знамение отвечает вам":"Знамение отвечает сопернику",
   dmg:n=>n+" урона",soaked:n=>" ("+n+" поглотил щит)",wardAll:"щит поглощает всё",wardRises:a=>"поднимается щит на "+a,
   lifeBack:n=>"возвращается "+n+" жизни",stolen:n=>"украдено "+n+" маны",focusHolds:"глубокая сосредоточенность удерживает ваше заклинание",
@@ -909,6 +914,9 @@ function startDuel(){
 /* Weather of the climb (S.weather, S.made, drawWeather): the last condition the player created in a won duel tints the sky of the
    next two halls, fading on the second. One tint per floor. Visual (and one Chronicle line) only. */
 function weatherOf(){return (S.weather||[]).filter(w=>TAGS[w.tag]&&S.floor-w.f>=1&&S.floor-w.f<=2);}
+/* Rival weather (wxWin, drawWxMemory, title field wx, #chronEnd): a rival beaten under the player's weather fades into its colour in
+   the Chronicle's closing line, and the finale title's sky keeps that tint. Visual only. */
+function wxWin(){const w=weatherOf().sort((a,b)=>b.f-a.f)[0];return w?{tag:w.tag,c:TAGS[w.tag].c}:null;}
 function startRound(){
   if(S.phase!=="duel") return;
   S.foe.gather=false;
@@ -2708,7 +2716,7 @@ function startFinale(){
 function finNext(){
   const F=A.fin;if(!F) return;F.i++;
   if(F.i>=F.steps.length){
-    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F),sky:skyOf(F)};
+    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F),sky:skyOf(F),wx:F.won?wxWin():null};
     if(F.won) SFX.win();else SFX.lose();
     if(F.title.seam){tone(1568,1560,.5,"triangle",.03,.85);tone(180,55,.7,"square",.05,.9);tone(2400,600,.25,"sawtooth",.02,.9);}
     T.finT=setTimeout(()=>endFinale(false),2800);return;
@@ -2769,6 +2777,15 @@ function drawSkyMemory(sky,t0,won){
   if(ink>0){rg.globalCompositeOperation="lighter";const c=won?sky.cy:sky.cf;
     for(let i=0;i<14;i++){const x=won?((i*67+A.vt*.05)%(RW/2+push)):RW-((i*67+A.vt*.05)%(RW/2-push)),y=top+((i*41+A.vt*.03*(1+i%3))%(bot-top));
       rg.globalAlpha=a*ink*.5*(.5+.5*Math.sin(A.vt/90+i));rg.fillStyle=i%3?c[0]:"#fff6d8";rg.fillRect(Math.round(x/5)*5,Math.round(y/5)*5,5,5);}}
+  rg.restore();
+}
+function drawWxMemory(c,t0){
+  const a=clamp((A.vt-t0)/700,0,1),top=BAR,bot=Math.round((FLOOR-34)/H*RH),P=10;
+  rg.save();
+  for(let y=top;y<bot;y+=P){const f=1-(y-top)/(bot-top);rg.globalAlpha=a*.3*f*f;rg.fillStyle=c[1];rg.fillRect(0,y,RW,P);}
+  for(let i=0;i<9;i++){const y=top+8+((i*53)%(bot-top-16)),len=90+(i*61)%110,x=((A.vt*(.04+i%3*.015)+i*173)%(RW+len))-len;
+    rg.globalAlpha=a*.35*(1-(y-top)/(bot-top)*.6);rg.fillStyle=c[i%2?2:1];rg.fillRect(Math.round(x/5)*5,Math.round(y/5)*5,len,5);
+    rg.fillStyle=c[0];rg.fillRect(Math.round(x/5)*5+15,Math.round(y/5)*5-5,len-30,5);}
   rg.restore();
 }
 function drawSeamTitle(ti,a,won){
@@ -2863,6 +2880,7 @@ function composeRec(){
     const sz=fitText(F.tcard.text.toUpperCase(),RW*.9/sc,40);recText(F.tcard.text.toUpperCase(),0,0,sz,F.tcard.color,"center");if(F.tcard.sub) recText(F.tcard.sub.toUpperCase(),0,40,15,"#ebe6d8","center");rg.restore();}else F.tcard=null;}
   if(F.cut) (F.cut.clash?drawClashCut:drawCutIn)(F.cut);
   if(F.title){const a=Math.min(1,(A.vt-F.title.t0)/450);rg.fillStyle="rgba(0,0,0,"+(.45*a)+")";rg.fillRect(0,0,RW,RH);
+    if(F.title.wx) drawWxMemory(F.title.wx.c,F.title.t0);
     if(F.title.sky) drawSkyMemory(F.title.sky,F.title.t0,F.won);
     if(F.title.seam) drawSeamTitle(F.title,a,F.won);
     rg.save();rg.translate(RW/2,RH/2-14);const sc=1+(1-a)*1.5;rg.scale(sc,sc);rg.globalAlpha=a;
@@ -3126,7 +3144,9 @@ function renderLog(){
   const lg=S.phase==="duel"?S.log.slice(1):S.log.slice();
   $("log").innerHTML=lg.map((x,i)=>(tradedOf(x,lg[i-1])&&!tradedOf(lg[i-1],lg[i-2])?marginDuel(lg[i-1],x):"")+`<li${x.st?` class="stitched"`:""}${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
   $("chronicle").hidden=S.log.length<2;
-  const lo=inkLoser();$("chronEnd").textContent=!lo?"":lo==="foe"?tx("endByYou"):tx("endByFoe",L(rival().name));
+  const lo=inkLoser(),ce=$("chronEnd"),wx=lo==="foe"?wxWin():null;
+  ce.textContent=!lo?"":lo==="foe"?tx("endByYou")+(wx?" · "+tx("wxFade",L(rival().name),L(TAGS[wx.tag].name)):""):tx("endByFoe",L(rival().name));
+  ce.className=wx?"wxfade":"";ce.style.setProperty("--wx",wx?(wx.tag==="shadow"?wx.c[0]:wx.c[1]):"");
 }
 
 /* ---------- boot ---------- */
