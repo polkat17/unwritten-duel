@@ -387,6 +387,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      chip wears a gold running stitch and its kill-cam caption carries a gold thread with the stitch chime. Visual only.
    - Rival weather (wxWin, drawWxMemory, title field wx): a rival beaten under the player's weather fades into its colour in the Chronicle's
      closing line (#chronEnd.wxfade, --wx), and the finale title's sky keeps the tint. Visual only.
+   - Scarred weather (scarFor field wx, scarDrift): the player's lethal cataclysm under their own weather (wxWin) leaves its scar in the
+     weather's colours with a "Storm-scarred!" float, and the wind keeps carrying its motes along the streaks. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -415,9 +417,10 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
      6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
      7. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
-     8. Scarred weather: a lethal cataclysm that lands while the hall carries the player's weather leaves its scar (scarFor) in the weather's colours, and the scar's motes drift on that weather's streaks, so the storms the player carries mark the floors they fight on.
+     8. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-13",t:"Scarred weather: a fatal cataclysm you land while your weather fills the hall now burns its scar into the floor in that weather's colours, and the wind keeps lifting its embers along the drifting streaks of your storm.",ru:"Шрам бури: смертельный катаклизм, обрушенный под вашей погодой, теперь выжигает на полу шрам её цветов, а ветер всё поднимает его искры и несёт вдоль бегущих полос вашей бури."},
   {d:"2026-12-12",t:"Rival weather: a rival you beat while your weather fills the hall now fades into its colour in the Chronicle's closing line, and the finale's victory title keeps that tinted sky.",ru:"Погода соперника: соперник, побеждённый под вашей погодой, теперь тает в её цвете в последней строке Хроники, а победный титр финала сохраняет это окрашенное небо."},
   {d:"2026-12-11",t:"Stitched legends: a grimoire spell that has stitched three torn pages now wears a gold running stitch around its chip, and when it ends a duel its kill-cam caption carries a gold thread and the stitch chime.",ru:"Сшитые легенды: заклинание из гримуара, зашившее три порванные страницы, теперь носит золотой шов по краю своей карточки, а когда оно заканчивает дуэль, его подпись в кадре добивания подчёркнута золотой нитью и звучит перезвон шва."},
   {d:"2026-12-11",t:"Weather of the climb: the last condition you create in a duel you win now tints the sky of the next two halls with drifting streaks of its colour, so the tower remembers the storms you brought up its stairs.",ru:"Погода восхождения: последнее условие, созданное вами в выигранной дуэли, теперь окрашивает небо двух следующих залов плывущими полосами своего цвета, и башня помнит бури, которые вы принесли по её ступеням."},
@@ -1142,7 +1145,7 @@ Object.assign(TX.en,{
   surgeT:"Wild surge",surgeK:k=>({overcharge:"Overcharge",echo:"Echo",refund:"Rebound",backlash:"Backlash"})[k],fatalT:"Fatal",lethalT:"Cataclysm",
   bDmg:n=>n+" damage",bWard:n=>"ward "+n,bHeal:n=>"heal "+n,bDrain:n=>"drain "+n,bBreak:"breaks casting",bCreates:s=>"creates "+s,bUses:s=>"uses "+s,
   blocked:"Blocked",wardF:n=>"Ward "+n,manaF:n=>n+" mana",broken:"Broken",answered:"Answered!",relive:"Tap to relive this moment",traded:"Traded blows",endByYou:"you wrote its ending",endByFoe:n=>n+" wrote its ending",staggered:"Staggered",wardDown:"Ward down",
-  gathered:"You gather your focus.",scarsAnswer:"Your scars answer",scarErased:"Mark erased!",
+  gathered:"You gather your focus.",scarsAnswer:"Your scars answer",scarErased:"Mark erased!",scarWeather:"Storm-scarred!",
   phNoClaude:"Written spells need Claude, which isn't available here.",
   phOnFloor:(n,h)=>n+" is on the floor. Use it: \""+h+"…\"",
   hints:{water:"Lightning leaps along the flooded floor",fire:"A gale whips the burning ground into a firestorm",roots:"I set the roots ablaze",storm:"I call the storm down as a single spear of lightning",ice:"The ice sheet shatters into a hail of blades",shadow:"I step through the shadows and strike from behind",wind:"I ride the wind and hurl it back as a blade",light:"I focus the light into a burning lance"},
@@ -1217,7 +1220,7 @@ Object.assign(TX.ru,{
   surgeT:"Дикий всплеск",surgeK:k=>({overcharge:"Перегрузка",echo:"Эхо",refund:"Отдача",backlash:"Откат"})[k],fatalT:"Смертельно",lethalT:"Катаклизм",
   bDmg:n=>n+" урона",bWard:n=>"щит "+n,bHeal:n=>"лечение "+n,bDrain:n=>"кража маны "+n,bBreak:"срывает колдовство",bCreates:s=>"создаёт: "+s,bUses:s=>"использует: "+s,
   blocked:"Отбито",wardF:n=>"Щит "+n,manaF:n=>n+" маны",broken:"Сорвано",answered:"Отвечено!",relive:"Нажмите, чтобы пережить этот миг снова",traded:"Обмен ударами",endByYou:"финал написали вы",endByFoe:n=>"финал написан рукой: "+n,staggered:"Сбито",wardDown:"Щит пал",
-  gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",scarErased:"Метка стёрта!",
+  gathered:"Вы сосредотачиваетесь.",scarsAnswer:"Шрамы отзываются",scarErased:"Метка стёрта!",scarWeather:"Шрам бури!",
   phNoClaude:"Для написанных заклинаний нужен Claude, а здесь он недоступен.",
   phOnFloor:(n,h)=>"На поле — «"+n+"». Используйте: «"+h+"…»",
   hints:{water:"Молния бежит по затопленному полу",fire:"Порыв ветра раздувает горящую землю в огненную бурю",roots:"Я поджигаю корни",storm:"Я обрушиваю грозу единым копьём молнии",ice:"Ледяная корка разлетается градом клинков",shadow:"Я прохожу сквозь тени и бью со спины",wind:"Я оседлываю ветер и бросаю его обратно клинком",light:"Я собираю свет в пылающее копьё"},
@@ -1874,11 +1877,25 @@ const SCAR_OF={fire:"scorch",storm:"scorch",light:"rune",water:"flood",ice:"fros
 function scarFor(e,b,t0){
   const lead=e.react&&e.react.lead,el=e.el;
   let k=lead&&SCAR_OF[lead]||(el==="ember"?"scorch":el==="thorn"?"roots":el==="tide"?((e.tags||[]).includes("ice")?"frost":"flood"):"rune");
-  const c=lead&&TAGS[lead]?TAGS[lead].c:palOf(e);
+  let c=lead&&TAGS[lead]?TAGS[lead].c:palOf(e);
+  /* Scarred weather: the player's lethal cataclysm under their own weather burns the scar in the weather's colours. */
+  const wx=e.lethal&&e.who==="you"&&S.phase==="duel"&&!A.fin?wxWin():null;if(wx) c=wx.c;
   const x=clamp(Math.round(b.x+(Math.random()*10-5)),14,W-14);
   if(e.lethal) for(const o of A.scars) if(o.who&&o.who!==e.who&&!o.die&&Math.abs(o.x-x)<=18) o.die=t0;
   if(A.scars.filter(o=>!o.die).length>=4){const i=A.scars.findIndex(o=>!o.die);if(i>=0) A.scars.splice(i,1);}
-  A.scars.push({k,c,t0,who:e.who,x,seed:Math.floor(Math.random()*997)});
+  A.scars.push({k,c,t0,who:e.who,x,wx:wx?1:0,seed:Math.floor(Math.random()*997)});
+  if(wx){floatAt(x,FLOOR-14,tx("scarWeather"),"info");tone(196,392,.8,"triangle",.03,.05);tone(294,587,.8,"triangle",.025,.2);}
+}
+/* The weather's wind keeps lifting motes off a storm-scarred floor and carries them along the drifting streaks (drawWeather). */
+function scarDrift(s,x,y,now){
+  const top=FLOOR-34;
+  for(let i=0;i<7;i++){
+    const p=((now/2600)+i/7+(s.seed%11)/11)%1,rise=Math.min(1,p*2.2);
+    const mx=x+p*p*90+Math.sin(p*11+i+s.seed)*2,my=y+1-rise*(y-top*.55-((i*7+s.seed)%12));
+    if(mx>W) continue;
+    g.globalAlpha=Math.sin(p*Math.PI)*.85;px(mx,my,1,1,s.c[i%3]);
+    if(i%2===0){g.globalAlpha*=.4;px(mx-2,my,2,1,s.c[1]);}
+  }
 }
 /* Scar duels: a lethal cataclysm that lands where the other mage already scarred the floor shatters the old scar into
    falling pixels with a crack of light (drawn into A.shards), so the hall keeps only the victor's mark. */
@@ -1916,6 +1933,7 @@ function drawScars(now){
     }
     if(k<1){g.globalAlpha=(1-k)*.8;glow(x,y+3,10,s.c[0],.25);}
     if(k>=1&&scarDrawn(s.who)) scarStream(s,x,y,now);
+    if(k>=1&&s.wx&&!calm) scarDrift(s,x,y,now);
     g.globalAlpha=1;
   }
 }
