@@ -389,6 +389,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      closing line (#chronEnd.wxfade, --wx), and the finale title's sky keeps the tint. Visual only.
    - Scarred weather (scarFor field wx, scarDrift): the player's lethal cataclysm under their own weather (wxWin) leaves its scar in the
      weather's colours with a "Storm-scarred!" float, and the wind keeps carrying its motes along the streaks. Visual only.
+   - Stolen Sky (cast event field sky={w,l}, skyTear, drawSkyTear, A.skyTear): a grand combination using one condition of each mage's
+     own gets a "Stolen Sky!" title, and the seam rips across the sky toward the loser's side as the caster's colours flood in. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -411,15 +413,16 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      change per run.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Ink wounds: in the Unwritten's second phase, every condition the player creates is drawn as handwriting across the ruled sky, and the boss can "cross out" one each round unless the player's spell is inspired (4+).
-     2. Stolen Sky: while the sky is split (drawSplitSky), a grand combination that uses one condition from each side lands as a "Stolen Sky" with its own title card, and the seam tears toward the loser of that exchange.
-     3. Altar visions: at the Moonlit Altar the cold flame shows, in drifting pixel smoke, a silhouette of the conditions the coming rival's book likes to create, so the player can write a counter-spell before the duel begins.
-     4. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
-     5. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
-     6. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     7. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
-     8. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
+     2. Altar visions: at the Moonlit Altar the cold flame shows, in drifting pixel smoke, a silhouette of the conditions the coming rival's book likes to create, so the player can write a counter-spell before the duel begins.
+     3. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
+     4. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
+     5. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
+     6. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
+     7. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
+     8. Sky in the finale: when the finale film replays a Stolen Sky, the rip crosses the whole letterboxed frame in slow motion and the closing title keeps the torn edge.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-14",t:"Stolen Sky: when a grand combination uses one of your conditions and one of your rival's, the sky now rips open toward the loser's side and the caster's colours flood in behind the tear, under a \"Stolen Sky!\" title.",ru:"Украденное небо: когда великая комбинация использует одно ваше условие и одно условие соперника, небо теперь разрывается в сторону проигравшего, а цвета заклинателя заливают его вслед за разрывом под титром «Украденное небо!»."},
   {d:"2026-12-13",t:"Scarred weather: a fatal cataclysm you land while your weather fills the hall now burns its scar into the floor in that weather's colours, and the wind keeps lifting its embers along the drifting streaks of your storm.",ru:"Шрам бури: смертельный катаклизм, обрушенный под вашей погодой, теперь выжигает на полу шрам её цветов, а ветер всё поднимает его искры и несёт вдоль бегущих полос вашей бури."},
   {d:"2026-12-12",t:"Rival weather: a rival you beat while your weather fills the hall now fades into its colour in the Chronicle's closing line, and the finale's victory title keeps that tinted sky.",ru:"Погода соперника: соперник, побеждённый под вашей погодой, теперь тает в её цвете в последней строке Хроники, а победный титр финала сохраняет это окрашенное небо."},
   {d:"2026-12-11",t:"Stitched legends: a grimoire spell that has stitched three torn pages now wears a gold running stitch around its chip, and when it ends a duel its kill-cam caption carries a gold thread and the stitch chime.",ru:"Сшитые легенды: заклинание из гримуара, зашившее три порванные страницы, теперь носит золотой шов по краю своей карточки, а когда оно заканчивает дуэль, его подпись в кадре добивания подчёркнута золотой нитью и звучит перезвон шва."},
@@ -953,6 +956,8 @@ function land(who){
   const grand=k>=2,mult=1+.5*k;
   if(used.length) S.field=S.field.filter(f=>!used.includes(f));
   ev.push({t:"cast",who,insp:mine&&c.written?c.insp:0,lethal:!!c.lethal,form:c.form,shape:c.shape,motion:c.motion,palette:c.palette,count:c.count,el:c.el,power:c.power,name:c.name,combo:k,tags:used.map(f=>f.tag),react:reactionOf(used.map(f=>f.tag)),stolen:used.some(f=>f.by&&f.by!==who),omen:used.some(f=>!f.by&&S.daily&&f.tag===omenOf(S.daily))&&!S.omenBy?omenOf(S.daily):""});
+  /* Stolen Sky: a grand combination that uses one condition of each mage's own tears the split sky toward the other side. */
+  {const mf=used.find(f=>f.by===who),tf=used.find(f=>f.by&&f.by!==who);if(grand&&mf&&tf) ev[0].sky={w:mf.tag,l:tf.tag};}
   /* Omen duels: the first mage to use today's omen claims it; the rune in the sky keeps their colour for the rest of the duel. */
   if(ev[0].omen) S.omenBy=who;
   /* Torn margins: the first written spell that lands after a lost duel stitches the torn page (M.tear = who tore it). */
@@ -1179,6 +1184,7 @@ Object.assign(TX.en,{
   keyHelp:`<ol><li>Open <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a> and press <b>Sign up</b> (top right). Sign up with your email or a Google account. It's free and needs no card.</li><li>Open the keys page: <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a> (or the menu at the top right, then <b>Keys</b>).</li><li>Press <b>Create</b> (Create API key), type any name, for example <b>duel</b>, and confirm.</li><li>A long key appears that starts with <code>sk-or-</code>. Press the copy button next to it. It is shown only once.</li><li>Come back here, paste the key into the box above and press <b>Save</b>.</li></ol><p>The key stays only on this device and goes only to OpenRouter. Don't send it to anyone. Free use allows about 50 spells a day; if you see "limit reached", wait a minute.</p><p>A Google Gemini key (starts with <code>AIza</code>, from aistudio.google.com/apikey) works too, but Google doesn't give them out in Russia.</p>`,
   errCode:"That passcode isn't right. Check it and enter it again.",errSetup:"The game's spell referee isn't set up yet. Your grimoire and the quick sigils still work.",
   codeSaved:"Passcode saved on this device.",shareTitle:"The Unwritten Duel",
+  skyT:"Stolen Sky!",skySub:mine=>mine?"Your sky swallows theirs":"Their sky swallows yours",
   finishingBlow:"Finishing blow",stolenSub:mine=>mine?"Turned on its maker":"Stolen from you",
   phaseSub:"Second phase · a new book of spells",
   dailyBegin:"Today's climb",dailyTag:"Today's climb",
@@ -1254,6 +1260,7 @@ Object.assign(TX.ru,{
   keyHelp:`<ol><li>Откройте сайт <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a> и нажмите <b>Sign up</b> (вверху справа). Зарегистрируйтесь по почте или через аккаунт Google. Это бесплатно, банковская карта не нужна.</li><li>Откройте страницу ключей: <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a> (или меню вверху справа, затем <b>Keys</b>).</li><li>Нажмите <b>Create</b> (создать ключ), впишите любое имя, например <b>duel</b>, и подтвердите.</li><li>Появится длинный ключ, который начинается с <code>sk-or-</code>. Нажмите кнопку копирования рядом с ним. Его покажут только один раз.</li><li>Вернитесь сюда, вставьте ключ в поле выше и нажмите <b>Сохранить</b>.</li></ol><p>Ключ хранится только на этом устройстве и уходит только в OpenRouter. Никому его не пересылайте. Бесплатно — около 50 заклинаний в день; если увидите «лимит исчерпан», подождите минуту.</p><p>Ключ Google Gemini (начинается с <code>AIza</code>, сайт aistudio.google.com/apikey) тоже подойдёт, но в России Google такие ключи не выдаёт.</p>`,
   errCode:"Пароль неверный. Проверьте и введите снова.",errSetup:"Судья заклинаний ещё не настроен. Гримуар и быстрые знаки работают.",
   codeSaved:"Пароль сохранён на этом устройстве.",shareTitle:"Ненаписанная дуэль",
+  skyT:"Украденное небо!",skySub:mine=>mine?"Ваше небо поглощает чужое":"Чужое небо поглощает ваше",
   finishingBlow:"Добивающий удар",stolenSub:mine=>mine?"Обращено против создателя":"Украдено у вас",
   phaseSub:"Вторая фаза · новая книга заклинаний",
   dailyBegin:"Восхождение дня",dailyTag:"Восхождение дня",
@@ -1819,7 +1826,9 @@ function launch(e){
   A.pose[e.who]={lunge:now+CHARGE+300};
   if(e.combo){
     const names=e.tags.map(t=>TAGS[t]?L(TAGS[t].name):t).join(" + "),rx=e.react;
-    if(rx&&TAGS[rx.lead]&&TAGS[rx.other]){
+    if(e.sky&&TAGS[e.sky.w]&&TAGS[e.sky.l]) skyTear(e,now);
+    if(e.sky) titleCard(tx("skyT"),"combo",(rx?L(rx.name)+" · ":"")+tx("skySub",e.who==="you"));
+    else if(rx&&TAGS[rx.lead]&&TAGS[rx.other]){
       titleCard(L(rx.name),"combo",tx("combo",e.combo>=2)+" · "+names+(e.stolen?" · "+tx("stolenSub",e.who==="you"):""));
       const span=estFor(e)+600;
       A.fx.push({type:"react",fx:rx.fx,t0:now,dur:span,hit:estFor(e)/span,a:gem(e.who,true),b:chest(o),dir:e.who==="you"?1:-1,c:TAGS[rx.lead].c,d:TAGS[rx.other].c,seed:Math.random()*1000});
@@ -2367,7 +2376,29 @@ function drawWeather(now){
     if(!calm&&Math.random()<.05*k) A.parts.push({x:Math.random()*W,y:Math.random()*top*.6,vx:(Math.random()-.5)*.008,vy:.006,life:1400,max:1400,c:c[0]});
   }
 }
+/* Stolen Sky (skyTear, drawSkyTear, A.skyTear): when a grand combination uses one condition of each mage, the seam rips across
+   the sky toward the loser's side and the caster's colours flood in behind it, then the torn sky settles. Visual only. */
+function skyTear(e,now){
+  A.skyTear={t0:now+CHARGE,dir:e.who==="you"?1:-1,w:TAGS[e.sky.w].c,l:TAGS[e.sky.l].c};
+  if(!calm){tone(196,98,1.1,"sawtooth",.02,CHARGE/1000);tone(523,784,.6,"triangle",.02,CHARGE/1000+.15);hiss(.9,.05,3000,500,CHARGE/1000);}
+}
+function drawSkyTear(now){
+  const K=A.skyTear;if(!K) return;
+  const age=now-K.t0;if(age<0) return;if(age>2600){A.skyTear=null;return;}
+  const top=FLOOR-34,p=clamp(age/1500,0,1),e=1-Math.pow(1-p,3),fade=age<1900?1:1-(age-1900)/700;
+  /* the seam travels from the middle of the sky toward the loser's wall */
+  const base=W/2+K.dir*e*(W/2-6);
+  const seam=y=>Math.round(base+Math.sin(y*.9+age/40)*(3-2*e)+((y*7)%5-2)*(1-e));
+  for(let y=0;y<top;y+=2){const sx=seam(y),f=1-y/top;g.globalAlpha=fade*.45*(.4+.6*f);
+    if(K.dir>0){px(0,y,sx,2,K.w[1]);px(sx,y,W-sx,2,K.l[2]);}else{px(sx,y,W-sx,2,K.w[1]);px(0,y,sx,2,K.l[2]);}}
+  /* the ragged rip itself, white-hot at the edge */
+  for(let y=0;y<top;y++){const sx=seam(y);g.globalAlpha=fade*(.7+.3*Math.sin(age/50+y));px(sx-K.dir,y,1,1,K.w[0]);px(sx,y,1,1,"#ffffff");
+    if((y+Math.floor(age/60))%4===0){g.globalAlpha=fade*.8;px(sx+K.dir,y,1+(y%3),1,K.l[0]);}}
+  g.globalAlpha=1;
+  if(!calm&&p<1&&Math.random()<.6){const y=Math.random()*top;A.parts.push({x:seam(y),y,vx:K.dir*(.02+Math.random()*.03),vy:.008+Math.random()*.01,life:700,max:700,c:Math.random()<.5?K.w[0]:K.l[1]});}
+}
 function drawSplitSky(now){
+  drawSkyTear(now);
   if(S.phase!=="duel"||!S.field) return;
   const own=w=>{let b=null;for(const f of S.field) if(f.by===w&&f.until>S.t&&(!b||f.born>b.born)) b=f;return b;};
   const fy=own("you"),ff=own("foe"),on=!!(fy&&ff);
