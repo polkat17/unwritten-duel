@@ -92,7 +92,7 @@ button.chip{background:transparent;cursor:pointer}
 .stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .float{position:absolute;transform:translate(-50%,-50%);font:700 clamp(11px,3.4vw,18px)/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000;white-space:nowrap;animation:floatUp 1.9s ease-out forwards}
-.float.heal{color:#b6ff8a}.float.dmg{color:#ffd27a}.float.info{color:#cfe9ff}
+.float.struck{text-decoration:line-through 3px #05020c;color:#c9a2ff}.float.heal{color:#b6ff8a}.float.dmg{color:#ffd27a}.float.info{color:#cfe9ff}
 @keyframes floatUp{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-13%}}
 .title{position:absolute;left:0;right:0;top:27%;text-align:center;font:700 clamp(13px,5vw,30px)/1.1 var(--pixel);padding:0 8px;white-space:normal;letter-spacing:.04em;text-transform:uppercase;text-shadow:3px 3px 0 #000;animation:slam 2.3s ease-out forwards}
 .title.combo{top:22%;font-size:clamp(15px,5.6vw,36px);color:#ffd27a;white-space:normal;padding:0 8px}
@@ -393,8 +393,12 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      own gets a "Stolen Sky!" title, and the seam rips across the sky toward the loser's side as the caster's colours flood in. Visual only.
    - Altar visions (visionOf, drawVisions): at the Moonlit Altar the flame's smoke shows silhouettes of the conditions the coming
      rival's book creates, and the rest panel names them (TX restVision). Visual only.
+   - Smoke that answers (answerOf, A.visBurn, SFX.answer, TX restAnswer): at the altar, a vision whose condition a grimoire spell already
+     exploits is pulled into the flame and burns out with a chime; the rest panel names the answering spell. Visual only.
    - Sky in the finale (drawFinTear, drawTornEdge, F.tear): when the finale film replays a Stolen Sky, the rip also crosses the whole letterboxed
      frame (bars included) in slow motion, and the closing title keeps that torn edge on the loser's side. Visual only.
+   - Ink wounds (inkWound, event "ink", inkFx, drawInk, A.ink): in the boss's second phase, a round where it gathers crosses out the player's
+     newest condition unless the player is channelling a written spell of inspiration 4+ (then the words flash gold: event field held).
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -416,16 +420,19 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      changes (up to roughly 400 changed lines). After that date, one small
      change per run.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
-     1. Ink wounds: in the Unwritten's second phase, every condition the player creates is drawn as handwriting across the ruled sky, and the boss can "cross out" one each round unless the player's spell is inspired (4+).
-     2. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
-     3. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
-     4. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
-     5. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
-     6. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
-     7. Smoke that answers: if the player inscribes a spell at the Moonlit Altar that exploits one of the visions, that silhouette is pulled into the flame and burns out with a chime, so the counter-spell is felt before the duel begins (visual only).
-     8. Torn-sky relic: a relic that makes the first Stolen Sky of each duel leave the caster's colour on the loser's half of the sky until the duel ends (visual first, a small mana trickle at most).
+     1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
+     2. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
+     3. Remembered answers: a rival whose glyph spell the player has broken in an earlier duel this climb enters wary of it, and gathers that spell behind a faint ward (visual first), so answering a rival's best magic is remembered up the tower.
+     4. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
+     5. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
+     6. Torn-sky relic: a relic that makes the first Stolen Sky of each duel leave the caster's colour on the loser's half of the sky until the duel ends (visual first, a small mana trickle at most).
+     7. Answer remembered: when a grimoire spell that burned a vision at the altar later exploits that same condition in the coming duel, its cast carries a cold-flame trail from the altar's colours and a soft echo of the burn chime (visual only).
+     8. Struck-out echoes: in the finale film, a condition the Unwritten crossed out is replayed with its ink strike and the player's inspired
+        "held" words glowing gold, so the closing title can mention the line that refused to be erased.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-16",t:"Ink wounds: in the Unwritten's second phase your battlefield conditions are written across the ruled sky in a glowing hand, and when the boss gathers its power it strikes the newest one out with a dripping line of ink, unless you are channelling an inspired spell, whose words glow gold and hold.",ru:"Чернильные раны: во второй фазе Ненаписанного ваши условия на поле боя вписаны светящимся почерком в разлинованное небо, и когда босс копит силу, он вычёркивает самое новое из них капающей чернильной чертой — если только вы не плетёте вдохновенное заклинание: тогда ваши слова вспыхивают золотом и держатся."},
+  {d:"2026-12-16",t:"Smoke that answers: at the Moonlit Altar, if your grimoire already holds a spell that uses one of the conditions in the smoke, that vision is pulled down into the flame and burns out with a chime, your spell's name rising from the fire.",ru:"Дым, получивший ответ: если у Лунного алтаря в вашем гримуаре уже есть заклинание, использующее одно из условий в дыму, это видение затягивает в пламя, и оно сгорает под перезвон, а над огнём поднимается имя вашего заклинания."},
   {d:"2026-12-15",t:"Sky in the finale: when the finale film replays a Stolen Sky, the rip now tears across the whole film frame in slow motion, right through the black bars, and the closing title keeps the torn edge.",ru:"Небо в финале: когда финальный фильм повторяет Украденное небо, разрыв теперь в замедлении рассекает весь кадр, прямо через чёрные полосы, а финальный титр сохраняет рваный край."},
   {d:"2026-12-15",t:"Altar visions: at the Moonlit Altar the cold flame's smoke now drifts up into glowing silhouettes of the conditions your next rival likes to create, named beneath the altar, so you can write your counter-spell before the duel begins.",ru:"Видения алтаря: у Лунного алтаря дым холодного пламени теперь поднимается светящимися силуэтами условий, которые любит создавать следующий соперник, и они названы под алтарём, чтобы вы успели написать контрзаклинание до начала дуэли."},
   {d:"2026-12-14",t:"Stolen Sky: when a grand combination uses one of your conditions and one of your rival's, the sky now rips open toward the loser's side and the caster's colours flood in behind the tear, under a \"Stolen Sky!\" title.",ru:"Украденное небо: когда великая комбинация использует одно ваше условие и одно условие соперника, небо теперь разрывается в сторону проигравшего, а цвета заклинателя заливают его вслед за разрывом под титром «Украденное небо!»."},
@@ -567,6 +574,7 @@ const TX={
   stitchT:"The page is mended",stitchK:n=>`The tear left by ${n} is stitched in gold`,stitchLog:n=>`Your first written spell stitches the page torn by ${n} with a thread of gold. The ink holds.`,tornNote:"The page is torn. Your next written spell that lands will stitch it.",
   doubleFall:"A double fall",doubleFallText:"Both of you go down. You are the one who gets back up.",
   phaseT:"The page tears",phaseLog:"The Unwritten tears the page. Its spell is erased, the floor is wiped, and spilled ink meets a blank page. Whoever joins them first casts an Eclipse.",
+  inkT:"Crossed out",inkK:"Inspired words cannot be struck",inkLog:n=>"The Unwritten draws a line of ink through your "+n+". Only inspired words hold on its page.",
   tiers:["Cantrip","Spell","Grand working","Cataclysm"],ranks:["Apprentice","Apprentice","Adept","Adept","Magus","Magus","Archmage","Archmage","Heir of the Unwritten"]
  },
  ru:{
@@ -588,6 +596,7 @@ const TX={
   stitchT:"Страница зашита",stitchK:n=>`Разрыв, оставленный соперником (${n}), зашит золотом`,stitchLog:n=>`Ваше первое написанное заклинание зашивает золотой нитью страницу, разорванную в прошлом бою (${n}). Чернила держатся.`,tornNote:"Страница порвана. Первое написанное заклинание, которое достигнет цели, зашьёт её.",
   doubleFall:"Двойное падение",doubleFallText:"Вы оба падаете. Встаёте — вы.",
   phaseT:"Страница рвётся",phaseLog:"Ненаписанный рвёт страницу. Его заклинание стёрто, поле очищено, пролитые чернила встречаются с чистым листом. Кто первым соединит их — сотворит Затмение.",
+  inkT:"Вычеркнуто",inkK:"Вдохновенные слова не вычеркнуть",inkLog:n=>"Ненаписанный проводит чернильную черту через ваше «"+n+"». На его странице держатся только вдохновенные слова.",
   tiers:["Заговор","Заклинание","Великое чародейство","Катаклизм"],ranks:["Ученик","Ученик","Адепт","Адепт","Маг","Маг","Архимаг","Архимаг","Наследник Ненаписанного"]
  }
 };
@@ -933,6 +942,19 @@ function startRound(){
   if(S.phase!=="duel") return;
   S.foe.gather=false;
   if(!S.foe.cast){const pk=foeThink();if(!pk||!beginCast("foe",pk,true)){S.foe.gather=true;focus("foe");}}
+  inkWound();
+}
+/* Ink wounds: in its second phase the Unwritten spends a gathering round crossing out the newest condition the player wrote,
+   unless the player is channelling an inspired (4+) written spell: inspired words hold. Event "ink" plays inkFx and drawInk. */
+function inkWound(){
+  const R=rival(),yc=S.you.cast;
+  if(!p2(R)||!S.foe.gather) return;
+  let f=null;for(const x of S.field) if(x.by==="you"&&(!f||x.born>f.born)) f=x;
+  if(!f) return;
+  if(yc&&yc.written&&yc.insp>=4){S.ev.push([{t:"ink",who:"foe",tag:f.tag,name:f.name,held:1}]);if(S.ev.length>12) S.ev.shift();return;}
+  S.field=S.field.filter(x=>x!==f);
+  pushLog(tx("inkT"),tx("inkLog",L(f.name)));
+  S.ev.push([{t:"ink",who:"foe",tag:f.tag,name:f.name}]);if(S.ev.length>12) S.ev.shift();
 }
 function focus(who){S[who].mana=clamp(S[who].mana+(who==="you"&&has("quill")?25:12),0,S[who].maxMana);}
 function endRound(){S.round++;startRound();}
@@ -1170,7 +1192,7 @@ Object.assign(TX.en,{
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
   restTitle:"Halfway up the tower, a moonlit altar. The next rival can wait.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
-  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",
+  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",
   yields:n=>n+" yields.",rewardNote:(m,f,n)=>"+"+m+" motes. You catch your breath and recover 30 life. Take one relic up to floor "+f+", where "+n+" waits.",
   endlessGo:"Climb beyond the tower",endlessNote:"The tower is yours, but the stair goes on into the dark. Rivals return stronger, the Unwritten waits on every eighth floor, and your deepest floor is remembered.",
   deepRec:n=>"Deepest floor beyond the tower: "+n+". ",deepChip:f=>"Beyond <b>"+f+"</b>",climbOn:"Climb on",noRelics:"No relic is left to take. The stair goes on.",
@@ -1246,7 +1268,7 @@ Object.assign(TX.ru,{
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
   restTitle:"На полпути вверх по башне — алтарь под луной. Следующий соперник подождёт.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
-  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",
+  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
   yields:n=>n+" сдаётся.",rewardNote:(m,f,n)=>"+"+m+" искр. Вы переводите дух и восстанавливаете 30 жизни. Возьмите одну реликвию на этаж "+f+", где ждёт "+n+".",
   endlessGo:"Подняться за пределы башни",endlessNote:"Башня ваша, но лестница уходит дальше во тьму. Соперники возвращаются сильнее, Ненаписанный ждёт на каждом восьмом этаже, а самый дальний этаж запоминается.",
   deepRec:n=>"Самый дальний этаж за башней: "+n+". ",deepChip:f=>"За башней <b>"+f+"</b>",climbOn:"Дальше вверх",noRelics:"Реликвий больше не осталось. Лестница ведёт дальше.",
@@ -1553,6 +1575,7 @@ const SFX={
   begin(el){tone(el==="ember"?220:el==="tide"?330:el==="thorn"?165:440,el==="void"?660:440,.25,"triangle",.07);},
   combo(k){MUS.swell(k);[196,262,330,392,523].slice(0,2+k).forEach((f,i)=>tone(f,f*1.01,.5,"sawtooth",.1,i*.06));tone(55,40,1.2,"sine",.5);hiss(1,.3,300,3000);},
   field(){hiss(.6,.15,200,1200);tone(110,140,.5,"triangle",.08);},
+  answer(){hiss(.6,.12,300,2600);tone(196,392,.5,"triangle",.07);[784,1046,1318].forEach((f,i)=>tone(f,f,.9,"sine",.07,.35+i*.1));},
   omen(){[523,659,784,1047].forEach((f,i)=>tone(f,f,1.1,"sine",.07,i*.09));tone(131,131,1.4,"triangle",.12);},
   hit(n){const v=clamp(.25+n/45,.25,.95);tone(140,34,.35+n/90,"sine",v);hiss(.22+n/140,v*.6,2600,160);},
   block(){tone(1200,900,.12,"triangle",.2);tone(1800,1500,.1,"sine",.12,.03);},
@@ -2111,6 +2134,7 @@ function play(ev){
   const fatal=ev.some(e=>e.t==="hit"&&e.fatal);
   if(fatal&&!A.fin){const c=ev.find(e=>e.t==="cast"&&e.who==="you")||ev.find(e=>e.t==="cast");killCam(c,signatureOf(ev,c));}
   if(ev[0]&&ev[0].t==="phase") return phaseFx(ev)*(A.slow||1);
+  if(ev[0]&&ev[0].t==="ink") return inkFx(ev[0])*(A.slow||1);
   if(ev[0]&&ev[0].t==="tick"){for(const e of ev.slice(1)) impact(e,e.dot?STATUS[e.dot].c:EL.void.c);return 900*(A.slow||1)+(fatal?FREEZE:0);}
   let arrive=0,pal=EL.void.c,hold=0;
   for(const e of ev){
@@ -2118,6 +2142,47 @@ function play(ev){
     else{const at=arrive,pp=pal;setTimeout(()=>impact(e,pp),at*(A.slow||1));}
   }
   return (calm?Math.min(hold,1400):hold)*(A.slow||1)+(fatal?FREEZE:0);
+}
+/* Ink wounds: in the Unwritten's second phase the player's conditions are written across the ruled sky in a cursive pixel hand
+   (drawInk); "ink" events strike one through with a dripping line (A.ink), or flash it gold when inspired words hold. */
+function inkRow(tag,name){const i=Math.max(0,Object.keys(TAGS).indexOf(tag));return {x:10+(i*23)%34,y:25+(i%4)*6,len:clamp(String(name||"").length*3,26,84),seed:i*7.3};}
+function scribble(r,k,ink,hi,now){
+  const n=Math.floor(r.len*k);
+  for(let x=0;x<n;x++){
+    const y=r.y+Math.round(Math.sin(x*.9+r.seed)*1.4+Math.sin(x*.31+r.seed)*.8);
+    px(r.x+x,y,1,1,ink);
+    if((x*5+Math.floor(r.seed))%11===0){px(r.x+x,y-3,1,3,ink);px(r.x+x+1,y-3,1,1,ink);}
+    if((x*3+Math.floor(r.seed))%13===0) px(r.x+x-1,y+1,1,2,ink);
+  }
+  if(hi&&n>0){const hx=k<1?n-1:Math.floor((now/14)%(r.len+40));if(hx<n) px(r.x+hx,r.y+Math.round(Math.sin(hx*.9+r.seed)*1.4+Math.sin(hx*.31+r.seed)*.8)-1,1,2,hi);}
+}
+function drawInk(now){
+  if(S.phase!=="duel"||!p2(rival())) {if(A.ink) A.ink.length=0;return;}
+  for(const f of S.field){
+    if(f.by!=="you") continue;
+    const r=inkRow(f.tag,f.name),a=clamp((f.until-S.t)/1400,0,1)*clamp((S.t-f.born)/350,0,1);if(a<=.02) continue;
+    g.globalAlpha=a*.3;px(r.x-3,r.y+3,r.len+6,1,"#7a6a9a");
+    g.globalAlpha=a*.9;scribble(r,clamp((S.t-f.born)/700,0,1),"#1a1030",TAGS[f.tag].c[1],now);
+  }
+  for(const s of A.ink||[]){
+    const p=(now-s.t0)/s.dur;if(p>=1) continue;
+    const r=s.r,sweep=clamp(p/.3,0,1),fade=p<.5?1:1-(p-.5)/.5;
+    if(s.held){g.globalAlpha=fade;scribble(r,1,"#ffd27a","#ffffff",now);glow(r.x+r.len/2,r.y,r.len/2,"#ffd27a",.08*fade);continue;}
+    g.globalAlpha=fade;scribble(r,1,"#1a1030",null,now);
+    const w=Math.round((r.len+8)*sweep);
+    for(let x=0;x<w;x++){const y=r.y-1+Math.round(x*.04);px(r.x-4+x,y,1,2,"#05020c");}
+    if(sweep>=1&&!calm&&!A.frozen&&Math.random()<.35*fade) A.parts.push({x:r.x+Math.random()*r.len,y:r.y+1,vx:0,vy:.02+Math.random()*.02,life:700,max:700,c:Math.random()<.7?"#120a1e":"#7a4fd6"});
+  }
+  g.globalAlpha=1;
+  if(A.ink) A.ink=A.ink.filter(s=>now-s.t0<s.dur);
+}
+function inkFx(e){
+  const now=A.vt,r=inkRow(e.tag,e.name);
+  (A.ink||(A.ink=[])).push({r,t0:now,dur:calm?1200:2200,held:!!e.held});
+  if(e.held){titleCard(tx("inkK"),null,q(L(e.name)),"#ffd27a");if(!A.fin) SFX.stitch();return 1200;}
+  titleCard(tx("inkT"),"combo",q(L(e.name)));floatAt(72,r.y+8,L(e.name),"struck");
+  if(!A.fin){hiss(.45,.35,2400,500);hiss(.2,.25,5000,1200,.32);tone(196,92,.7,"sawtooth",.12,.1);}
+  return calm?1100:1800;
 }
 /* The Unwritten tears the page: a rift opens down the arena, the hall swaps to "page" behind it (A.tearUntil), ink pours out. */
 function phaseFx(ev){
@@ -2372,13 +2437,27 @@ function drawShrine(now){
 }
 /* Altar visions (visionOf, drawVisions): the cold flame's smoke drifts up into silhouettes of the conditions the coming rival's
    book creates, each in that condition's colours, so the player can write a counter-spell before the duel. Visual only. */
+/* Smoke that answers (answerOf, A.visBurn): a vision whose condition a grimoire spell already exploits is pulled down into
+   the flame and burns out with a chime, the answering spell's name rising from it. Visual only. */
+function answerOf(tag){const b=(M.book||[]).find(x=>(x.exploits||[]).includes(tag));return b?b.name:"";}
 function visionOf(R){const out=[];for(const b of (R&&R.book)||[]) for(const c of b.creates||[]) if(TAGS[c.tag]&&!out.includes(c.tag)) out.push(c.tag);return out.slice(0,3);}
 function drawVisions(now,cx,k){
   const tags=visionOf(rival());if(!tags.length) return;
   const ap=clamp((k-.4)/.6,0,1);
+  A.visBurn=A.visBurn||{};
   tags.forEach((tag,i)=>{
-    const c=TAGS[tag].c,h=hashStr(tag),bx=cx-24-i*19+Math.sin(now/1300+i*2)*1.5,by=22+(i%2)*5+Math.sin(now/900+i)*1.5,
-      pul=.55+.45*Math.sin(now/600+i*1.7);
+    const c=TAGS[tag].c,h=hashStr(tag),pul=.55+.45*Math.sin(now/600+i*1.7),ans=answerOf(tag),
+      t0=(A.restT0||0)+1600+i*900,pf=ans?clamp((now-t0)/900,0,1):0,ease=pf*pf;
+    let bx=cx-24-i*19+Math.sin(now/1300+i*2)*1.5,by=22+(i%2)*5+Math.sin(now/900+i)*1.5;
+    if(ans&&pf>=1){
+      if(!A.visBurn[tag]){A.visBurn[tag]=now;SFX.answer();floatAt(cx,FLOOR-46,ans,"heal");
+        for(let j=0;j<(calm?4:14);j++) A.parts.push({x:cx,y:FLOOR-32,vx:(Math.random()-.5)*.05,vy:-.02-Math.random()*.03,life:900,max:900,c:j%2?c[0]:"#ffffff"});}
+      const bf=clamp((now-A.visBurn[tag])/700,0,1);
+      if(bf<1){glow(cx,FLOOR-32,10+16*bf,c[0],ap*.35*(1-bf));px(cx-1,FLOOR-36-Math.round(bf*6),2,2,c[0]);}
+      return;
+    }
+    if(pf>0){bx+=(cx-bx)*ease;by+=(FLOOR-35-by)*ease;}
+    const fade=1-ease*.8;
     /* a thread of smoke from the flame up to the vision */
     for(let j=0;j<12;j++){const f=j/12,x=cx+(bx-cx)*f+Math.sin(now/260+j+i*3)*(1+f),y=FLOOR-34+(by+5-(FLOOR-34))*f;
       g.globalAlpha=ap*.35*(1-f*.3);px(x,y,1,1,j%3?"#a8e6ff":c[1]);}
@@ -2387,8 +2466,8 @@ function drawVisions(now,cx,k){
       const d=Math.hypot((x-4)/4.5,(y-3)/3.5),bit=(h>>((x*7+y*3)%29))&1;
       if(d>1||(!bit&&d>.55)) continue;
       const drift=Math.sin(now/400+x*.7+y)*.6;
-      g.globalAlpha=ap*(.45+.35*pul)*(1-d*.4);px(bx-4+x+drift,by+y-Math.max(0,y-4)*.5,1,1,d<.4?c[0]:bit?c[1]:c[2]);}
-    glow(bx,by+3,10,c[1],ap*(.06+.04*pul));
+      g.globalAlpha=ap*fade*(.45+.35*pul)*(1-d*.4);px(bx-4+x+drift,by+y-Math.max(0,y-4)*.5,1,1,d<.4?c[0]:bit?c[1]:c[2]);}
+    glow(bx,by+3,10,c[1],ap*fade*(.06+.04*pul)+(pf>0?.12*ease:0));
     if(!calm&&ap>=1&&Math.random()<.04) A.parts.push({x:bx-3+Math.random()*6,y:by,vx:(Math.random()-.5)*.01,vy:-.008,life:1200,max:1200,c:c[0]});
   });
   g.globalAlpha=1;
@@ -2710,7 +2789,7 @@ function frame(now){
   A.dark+=(deep-A.dark)*.04;
   if(A.dark>.01){g.fillStyle="rgba(3,3,10,"+A.dark.toFixed(3)+")";g.fillRect(0,0,W,H);}
   for(const d of A.decals){px(d.x,FLOOR+3+d.o,3,1,"rgba(0,0,0,.55)");px(d.x+1,FLOOR+2+d.o,1,1,d.c);}
-  if(S.phase!=="home"){if(S.phase==="duel") drawWeather(now);drawSplitSky(now);drawScars(now);drawField(now);}
+  if(S.phase!=="home"){if(S.phase==="duel") drawWeather(now);drawSplitSky(now);drawScars(now);drawField(now);drawInk(now);}
   if(S.phase==="duel") drawLegend(now);
   if(S.phase==="home"){
     drawMage("you",now);
@@ -3050,7 +3129,7 @@ function duelOver(){
 }
 /* The shrine halfway up: the hall dims to the sanctum's moonlight, the rival's place holds an altar (drawShrine). */
 function restView(){
-  killOff();A.slow=1;T.paused=false;T.rep=[];T.lastSnap=null;T.video=null;T.vidNote="";A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.restT0=A.vt;A.clash=null;A.clashOf=S.log[0];
+  killOff();A.slow=1;T.paused=false;T.rep=[];T.lastSnap=null;T.video=null;T.vidNote="";A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.restT0=A.vt;A.visBurn={};A.clash=null;A.clashOf=S.log[0];
   for(const o of document.querySelectorAll(".arrive,.say")) o.remove();
   const d=document.createElement("div");d.className="arrive";
   d.innerHTML=`<small class="px">${esc(floorName(S.floor))}</small><b>${esc(tx("shrineName"))}</b><i>${esc(tx("shrineSub"))}</i>`;
@@ -3173,7 +3252,7 @@ function renderEnd(){
   const R=rival();
   if(S.phase==="rest"){
     const r=RELICS.find(x=>x.id===S.restRelic),card=(v,h,t,off)=>`<button class="card" data-act="rest" data-v="${v}" ${off?"disabled":""}><div><strong>${esc(h)}</strong><span>${esc(t)}</span></div></button>`;
-    $("pEnd").innerHTML=`<p class="result">${esc(tx("restTitle"))}</p><p class="note">${esc(tx("restNext",S.floor,L(R.name)))}${visionOf(R).length?" "+esc(tx("restVision",visionOf(R).map(t=>L(TAGS[t].name)).join(", "))):""}</p><div class="cards">`+
+    $("pEnd").innerHTML=`<p class="result">${esc(tx("restTitle"))}</p><p class="note">${esc(tx("restNext",S.floor,L(R.name)))}${visionOf(R).length?" "+esc(tx("restVision",visionOf(R).map(t=>L(TAGS[t].name)).join(", "))):""}${visionOf(R).some(answerOf)?" "+esc(tx("restAnswer",visionOf(R).filter(answerOf).map(t=>answerOf(t)+" ("+L(TAGS[t].name)+")").join(", "))):""}</p><div class="cards">`+
       card("heal",tx("restHeal"),tx("restHealText",Math.ceil(S.you.hp),S.you.maxHp),false)+
       card("relic",tx("restRelic"),r?L(r.name)+": "+L(r.text):tx("restNone"),!r)+
       card("motes",tx("restMotes"),tx("restMotesText",REST_MOTES),false)+`</div>`;
