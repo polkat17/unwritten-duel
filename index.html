@@ -399,6 +399,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      frame (bars included) in slow motion, and the closing title keeps that torn edge on the loser's side. Visual only.
    - Ink wounds (inkWound, event "ink", inkFx, drawInk, A.ink): in the boss's second phase, a round where it gathers crosses out the player's
      newest condition unless the player is channelling a written spell of inspiration 4+ (then the words flash gold: event field held).
+   - Answer remembered (altarEcho): in the duel right after the altar (S.rested and S.floor%FLOORS===REST_AT), a grimoire spell that
+     burned a vision there and now exploits that condition casts with a cold-flame ghost motion, rising motes and the burn chime. Visual only.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -426,11 +428,13 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      4. Rival's bookmark: when a rival is beaten by a spell, it re-enters a later floor of the same climb with a line naming that spell and casts its ward first in the duel's opening round, so the tower learns the player's favourite finisher.
      5. Weather duel: when the rival also carried weather from its own previous win (it beat the player in an earlier climb), both weathers fill the sky at the start of the duel and the first lethal cataclysm blows the loser's streaks out of the hall.
      6. Torn-sky relic: a relic that makes the first Stolen Sky of each duel leave the caster's colour on the loser's half of the sky until the duel ends (visual first, a small mana trickle at most).
-     7. Answer remembered: when a grimoire spell that burned a vision at the altar later exploits that same condition in the coming duel, its cast carries a cold-flame trail from the altar's colours and a soft echo of the burn chime (visual only).
      8. Struck-out echoes: in the finale film, a condition the Unwritten crossed out is replayed with its ink strike and the player's inspired
         "held" words glowing gold, so the closing title can mention the line that refused to be erased.
+     9. Altar in the Chronicle: the duel after the Moonlit Altar opens its Chronicle with a small cold-flame line naming the visions seen in the smoke,
+        and an answered vision's line turns gold when its answering spell lands (visual only).
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-17",t:"The altar remembers: in the duel after the Moonlit Altar, a grimoire spell whose answer burned a vision in the smoke now casts with a trail of cold blue flame and an echo of the altar's chime when it turns that same condition against your rival.",ru:"Алтарь помнит: в дуэли после Лунного алтаря заклинание из гримуара, сжёгшее видение в дыму, теперь оставляет след холодного синего пламени и эхо перезвона алтаря, когда обращает это самое условие против соперника."},
   {d:"2026-12-16",t:"Ink wounds: in the Unwritten's second phase your battlefield conditions are written across the ruled sky in a glowing hand, and when the boss gathers its power it strikes the newest one out with a dripping line of ink, unless you are channelling an inspired spell, whose words glow gold and hold.",ru:"Чернильные раны: во второй фазе Ненаписанного ваши условия на поле боя вписаны светящимся почерком в разлинованное небо, и когда босс копит силу, он вычёркивает самое новое из них капающей чернильной чертой — если только вы не плетёте вдохновенное заклинание: тогда ваши слова вспыхивают золотом и держатся."},
   {d:"2026-12-16",t:"Smoke that answers: at the Moonlit Altar, if your grimoire already holds a spell that uses one of the conditions in the smoke, that vision is pulled down into the flame and burns out with a chime, your spell's name rising from the fire.",ru:"Дым, получивший ответ: если у Лунного алтаря в вашем гримуаре уже есть заклинание, использующее одно из условий в дыму, это видение затягивает в пламя, и оно сгорает под перезвон, а над огнём поднимается имя вашего заклинания."},
   {d:"2026-12-15",t:"Sky in the finale: when the finale film replays a Stolen Sky, the rip now tears across the whole film frame in slow motion, right through the black bars, and the closing title keeps the torn edge.",ru:"Небо в финале: когда финальный фильм повторяет Украденное небо, разрыв теперь в замедлении рассекает весь кадр, прямо через чёрные полосы, а финальный титр сохраняет рваный край."},
@@ -1192,7 +1196,7 @@ Object.assign(TX.en,{
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
   restTitle:"Halfway up the tower, a moonlit altar. The next rival can wait.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
-  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",
+  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",altarEcho:t=>"The altar remembers · "+t,
   yields:n=>n+" yields.",rewardNote:(m,f,n)=>"+"+m+" motes. You catch your breath and recover 30 life. Take one relic up to floor "+f+", where "+n+" waits.",
   endlessGo:"Climb beyond the tower",endlessNote:"The tower is yours, but the stair goes on into the dark. Rivals return stronger, the Unwritten waits on every eighth floor, and your deepest floor is remembered.",
   deepRec:n=>"Deepest floor beyond the tower: "+n+". ",deepChip:f=>"Beyond <b>"+f+"</b>",climbOn:"Climb on",noRelics:"No relic is left to take. The stair goes on.",
@@ -1268,7 +1272,7 @@ Object.assign(TX.ru,{
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
   restTitle:"На полпути вверх по башне — алтарь под луной. Следующий соперник подождёт.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
-  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
+  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",altarEcho:t=>"Алтарь помнит · "+t,restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
   yields:n=>n+" сдаётся.",rewardNote:(m,f,n)=>"+"+m+" искр. Вы переводите дух и восстанавливаете 30 жизни. Возьмите одну реликвию на этаж "+f+", где ждёт "+n+".",
   endlessGo:"Подняться за пределы башни",endlessNote:"Башня ваша, но лестница уходит дальше во тьму. Соперники возвращаются сильнее, Ненаписанный ждёт на каждом восьмом этаже, а самый дальний этаж запоминается.",
   deepRec:n=>"Самый дальний этаж за башней: "+n+". ",deepChip:f=>"За башней <b>"+f+"</b>",climbOn:"Дальше вверх",noRelics:"Реликвий больше не осталось. Лестница ведёт дальше.",
@@ -1873,6 +1877,7 @@ function launch(e){
   A.fx.push({type:"motion",m,t0:now+CHARGE,dur,a:gem(e.who,true),b:self?chest(e.who):chest(o),c,s:big?4:1+tier(e.power),n:e.count||0,seed:Math.random()*1000,who:e.who,dir:e.who==="you"?1:-1});
   const sg=e.who==="you"&&e.name?(M.book||[]).find(x=>x.name===e.name&&x.sig):null;
   if(sg) sigEcho(e,m,dur,big?4:1+tier(e.power),self?chest("you"):chest(o),now,sg);
+  altarEcho(e,m,dur,big?4:1+tier(e.power),self?chest("you"):chest(o),now);
   if(e.lethal||e.combo>=2) scarFor(e,self?chest(e.who):chest(o),now+CHARGE+dur);
   if(e.lethal) A.fx.push({type:"cata",t0:now+CHARGE,dur:dur+500,a:gem(e.who,true),b:chest(o),c,el:e.el});
   if(big) A.dim={from:now,until:now+CHARGE+dur+300};
@@ -2022,6 +2027,18 @@ function sigEcho(e,m,dur,s,b,now,sg){
   if(A.legend.length<8) A.legend.push({t0:now+CHARGE+dur});
   if(A.legend.length>=5) A.dread=true;
   tone(784,1568,.6,"triangle",.035,(CHARGE+d)*(A.slow||1)/1000);
+}
+/* Answer remembered (altarEcho): in the duel right after the Moonlit Altar, a grimoire spell that burned a vision there and now
+   exploits that same condition casts with a cold-flame trail in the altar's colours and a soft echo of the burn chime. Visual only. */
+function altarEcho(e,m,dur,s,b,now){
+  if(e.who!=="you"||!e.combo||!e.name||!S.rested||S.floor%FLOORS!==REST_AT) return;
+  const vis=visionOf(rival()),t=(e.tags||[]).find(x=>vis.includes(x)&&answerOf(x)===e.name);if(!t||!TAGS[t]) return;
+  const tc=TAGS[t].c,a=gem("you",true),d=calm?0:220;
+  A.fx.push({type:"motion",m,t0:now+CHARGE+d,dur,a:{x:a.x,y:a.y+2},b,c:["#ffffff","#a8e6ff",tc[1]],s:Math.max(1,s-1),n:e.count||0,seed:Math.random()*1000,who:"you",dir:1,ghost:.38});
+  for(let j=0;j<(calm?4:18);j++) A.parts.push({x:a.x+(Math.random()-.5)*6,y:a.y+4+Math.random()*6,vx:(Math.random()-.5)*.03,vy:-.015-Math.random()*.03,life:900+j*30,max:1440,c:j%3?"#a8e6ff":j%2?"#ffffff":tc[0]});
+  floatAt(mid("you")+22,FLOOR-8,tx("altarEcho",L(TAGS[t].name)),"heal");
+  const dl=(CHARGE+d)*(A.slow||1)/1000;
+  hiss(.4,.05,300,2600,dl);[784,1046,1318].forEach((f,i)=>tone(f,f,.8,"sine",.035,dl+i*.1));
 }
 /* Glyph in the sky: a living-grimoire spell (sig 3+) flashes its 8x8 glyph large over the caster while it gathers (A.glyph). */
 function drawGlyph(now){
