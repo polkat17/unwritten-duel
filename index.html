@@ -227,7 +227,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
     </div>
   </header>
 
-  <div class="stage"><canvas id="cv" width="144" height="100" aria-label="The duelling ground"></canvas>
+  <div class="stage"><canvas id="cv" width="288" height="200" aria-label="The duelling ground"></canvas>
     <div class="hud" id="hud" hidden>
       <div class="hb you"><b class="px" id="nm-you">You</b><i class="bar life"><u id="hpb-you"></u></i><i class="bar mana"><u id="mpb-you"></u></i><i class="bar chan"><u id="chb-you"></u></i><span class="px num"><span id="hp-you"></span> · <span id="mp-you"></span></span><span class="px sts" id="sx-you"></span></div>
       <div class="hb foe"><b class="px" id="nm-foe"></b><i class="bar life"><u id="hpb-foe"></u></i><i class="bar mana"><u id="mpb-foe"></u></i><i class="bar chan"><u id="chb-foe"></u></i><span class="px num"><span id="hp-foe"></span> · <span id="mp-foe"></span></span><span class="px sts" id="sx-foe"></span></div>
@@ -404,6 +404,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      burned a vision there and now exploits that condition casts with a cold-flame ghost motion, rising motes and the burn chime. Visual only.
    - Altar in the Chronicle (altarLine, A.altarLit): the post-altar duel's Chronicle opens with a cold-flame line naming the smoke's visions;
      each turns gold when altarEcho fires for it. Visual only.
+   - Render scale (RS=2, 18 Dec 2026): the canvas is 288x200 pixels over the same 144x100 world; frame() sets g's transform each frame.
+     Draw in world units as before. Drop-in sheets use 64x80 frames to fill the extra detail. Keep the arena's 144/100 aspect.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -437,6 +439,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
         ember beside the spell's name, and the reward screen names the vision it fulfilled (visual only).
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-18",t:"A bigger canvas: the arena now draws at twice the detail, so spells move more smoothly and the hand-drawn mages coming next can show every fold of their robes.",ru:"Холст побольше: арена теперь рисуется с удвоенной детализацией, поэтому заклинания движутся плавнее, а новые рисованные маги смогут показать каждую складку мантии."},
   {d:"2026-12-18",t:"Altar in the Chronicle: the duel after the Moonlit Altar now opens its Chronicle with a cold-flame line naming the visions you saw in the smoke, and each one turns gold when the spell that answers it lands.",ru:"Алтарь в летописи: дуэль после Лунного алтаря теперь открывает летопись строкой холодного пламени с видениями из дыма, и каждое из них вспыхивает золотом, когда попадает отвечающее на него заклинание."},
   {d:"2026-12-17",t:"The altar remembers: in the duel after the Moonlit Altar, a grimoire spell whose answer burned a vision in the smoke now casts with a trail of cold blue flame and an echo of the altar's chime when it turns that same condition against your rival.",ru:"Алтарь помнит: в дуэли после Лунного алтаря заклинание из гримуара, сжёгшее видение в дыму, теперь оставляет след холодного синего пламени и эхо перезвона алтаря, когда обращает это самое условие против соперника."},
   {d:"2026-12-16",t:"Ink wounds: in the Unwritten's second phase your battlefield conditions are written across the ruled sky in a glowing hand, and when the boss gathers its power it strikes the newest one out with a dripping line of ink, unless you are channelling an inspired spell, whose words glow gold and hold.",ru:"Чернильные раны: во второй фазе Ненаписанного ваши условия на поле боя вписаны светящимся почерком в разлинованное небо, и когда босс копит силу, он вычёркивает самое новое из них капающей чернильной чертой — если только вы не плетёте вдохновенное заклинание: тогда ваши слова вспыхивают золотом и держатся."},
@@ -1729,7 +1732,10 @@ function musicTick(){
 
 /* ---------- arena ---------- */
 const W=144,H=100,FLOOR=80;
-const cv=$("cv"),g=cv.getContext("2d"),bg=document.createElement("canvas");bg.width=W;bg.height=H;
+/* Render scale (RS): the arena keeps its 144x100 world, but the canvas holds RS pixels per world pixel, so drop-in art
+   (64x80 frames) shows its full detail and motion moves in half-pixel steps. frame() sets the transform every frame. */
+const RS=2;
+const cv=$("cv"),g=cv.getContext("2d"),bg=document.createElement("canvas");cv.width=W*RS;cv.height=H*RS;bg.width=W;bg.height=H;
 const THEMES={
   court:{sky:["#0d1326","#141d3a","#1d2a4d","#2a3a5c"],far:"#101a2e",pil:"#3a4660",hi:"#56647f",floor:"#232b38",line:"#171d27",moon:"#e9e4d6"},
   forge:{sky:["#1a0d12","#2e1216","#4a1a17","#6b2a17"],far:"#1c0e10",pil:"#4a3030",hi:"#6d4a40",floor:"#2b2020",line:"#1b1414",moon:"#ffb36b"},
@@ -1772,8 +1778,8 @@ const HATS={
 const HAT_OF={varn:"hood",brakk:"horns",moth:"wide",hemlock:"antler",kesh:"cowl",vane:"halo",unwritten:"crown"};
 const SPR={};
 function sprite(hat,casting){const k=(HATS[hat]?hat:"point")+(casting?1:0);return SPR[k]||(SPR[k]=HATS[HATS[hat]?hat:"point"].map((r,i)=>r+STAFF[casting?1:0][i]).concat(casting?BODY_CAST:BODY));}
-/* Drop-in art. Publish a PNG sheet as art/<id>.png (id: you, varn, brakk, moth, hemlock, kesh, vane, unwritten) and it replaces the drawn sprite.
-   Sheet layout: frames 32 wide x 40 tall, facing right, feet on the bottom row of the frame, transparent background.
+/* Drop-in art. Publish a PNG sheet as art/<id>.png (id: you, varn, brakk, moth, hemlock, kesh, vane, unwritten; optional unwritten2 for its ink phase) and it replaces the drawn sprite.
+   Sheet layout: frames 64 wide x 80 tall (or the old 32x40; drawArt reads the size from the sheet), facing right, feet on the bottom row of the frame, transparent background.
    Rows: 0 idle (4 frames), 1 channel (4), 2 release (3), 3 hit (2), 4 fall (5). A missing sheet falls back to the drawn sprite. */
 const ART={},ART_FW=32,ART_FH=40,ART_ROW={idle:[0,4],channel:[1,4],release:[2,3],hit:[3,2],fall:[4,5]};
 function loadArt(id){if(id in ART) return;ART[id]=null;try{const im=new Image();im.onload=()=>{ART[id]=im;};im.src="art/"+id+".png";}catch(e){}}
@@ -2356,12 +2362,17 @@ function drawSprite(rows,pal,x,y,flip,tint,fade,now){
     if(ch==="c"&&c>0&&row[c-1]!=="c"&&((r+rip)&3)<2) g.fillRect(x+(flip?SW-c:c-1),y+r,1,1);
   }}
 }
-function drawArt(im,state,now,who,x,y,flip,flash,fade){
-  const [row,n]=ART_ROW[state]||ART_ROW.idle,fr=Math.floor(now/(state==="channel"?110:180))%n;
+/* A sheet may be drawn at 32x40 (1x) or 64x80 (2x, matches RS) per frame: the frame size is read from the sheet's height (5 rows). */
+function drawArt(im,state,now,who,x,y,flip,flash,fade,ink){
+  const [row,n]=ART_ROW[state]||ART_ROW.idle,ft=A.fallT||(A.fallT={});
+  if(state!=="fall") ft[who]=0;else if(!ft[who]||ft[who]>now) ft[who]=now;
+  /* the fall plays once and holds its last frame; the other rows loop */
+  const fr=state==="fall"?Math.min(n-1,Math.floor((now-ft[who])/180)):Math.floor(now/(state==="channel"?110:180))%n;
+  const fh=Math.max(1,Math.floor(im.height/5)),fw=Math.round(fh*ART_FW/ART_FH);
   const dx=Math.round(mid(who)-ART_FW/2+(x-POS[who].x)),dy=Math.round(FLOOR-ART_FH-(POS[who].y-y));
-  g.save();g.globalAlpha=1-clamp(fade,0,1);if(flash) g.filter="brightness(3)";
-  if(flip){g.translate(dx+ART_FW,dy);g.scale(-1,1);g.drawImage(im,fr*ART_FW,row*ART_FH,ART_FW,ART_FH,0,0,ART_FW,ART_FH);}
-  else g.drawImage(im,fr*ART_FW,row*ART_FH,ART_FW,ART_FH,dx,dy,ART_FW,ART_FH);
+  g.save();g.globalAlpha=1-clamp(fade,0,1);if(flash) g.filter="brightness(3)";else if(ink) g.filter="invert(.92) hue-rotate(180deg)";
+  if(flip){g.translate(dx+ART_FW,dy);g.scale(-1,1);g.drawImage(im,fr*fw,row*fh,fw,fh,0,0,ART_FW,ART_FH);}
+  else g.drawImage(im,fr*fw,row*fh,fw,fh,dx,dy,ART_FW,ART_FH);
   g.restore();
 }
 function drawMage(who,now){
@@ -2417,9 +2428,11 @@ function drawMage(who,now){
     }
   }
   if(dead&&Math.random()<.5){const q=chest(who);A.parts.push({x:q.x-5+Math.random()*10,y:q.y+Math.random()*8,vx:0,vy:-.03,life:600,max:600,c:"#ebe6d8"});}
-  const im=ART[artId];
+  let im=ART[artId],ink=false;
+  /* the Unwritten's ink phase: art/unwritten2.png if published, otherwise its pale sheet inverted to ink */
+  if(R&&R.boss&&S.bossPhase){loadArt("unwritten2");if(ART.unwritten2) im=ART.unwritten2;else ink=!!im;}
   if(low){g.save();g.beginPath();g.rect(0,0,W,FLOOR+1);g.clip();}
-  if(im){const st=dead?"fall":hit?"hit":pose.lunge>now||won?"release":c?"channel":"idle";drawArt(im,st,now,who,x,y,p.flip,hit&&pose.hit-now>160,A.fade[who]);}
+  if(im){const st=dead?"fall":hit?"hit":pose.lunge>now||won?"release":c?"channel":"idle";drawArt(im,st,now,who,x,y,p.flip,hit&&pose.hit-now>160,A.fade[who],ink);}
   else drawSprite(sprite(R?HAT_OF[R.id]:"point",!!(c||pose.lunge>now||won)),pal,x,y,p.flip,hit&&pose.hit-now>160?"#ffffff":null,A.fade[who],now);
   if(low) g.restore();
   if(c&&!dead){
@@ -2801,6 +2814,7 @@ function frame(now){
   if(A.n%8===0) humUpdate();
   musicTick();
   const sx=0,sy=0;
+  g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;g.globalAlpha=1;g.filter="none";
   g.fillStyle="#000";g.fillRect(0,0,W,H);
   g.drawImage(bg,sx,sy);
   if(A.theme!=="page"&&A.theme!=="sky") for(const s of A.stars){const v=Math.sin(now/600+s.ph);if(v>.2) px(s.x,s.y,1,1,v>.8?"#ffffff":"#8f9bb5");}
