@@ -94,9 +94,9 @@ button.chip{background:transparent;cursor:pointer}
 .float{position:absolute;transform:translate(-50%,-50%);font:700 clamp(11px,3.4vw,18px)/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000;white-space:nowrap;animation:floatUp 1.9s ease-out forwards}
 .float.struck{text-decoration:line-through 3px #05020c;color:#c9a2ff}.float.heal{color:#b6ff8a}.float.dmg{color:#ffd27a}.float.info{color:#cfe9ff}
 @keyframes floatUp{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-13%}}
-.title{position:absolute;left:0;right:0;top:27%;text-align:center;font:700 clamp(13px,5vw,30px)/1.1 var(--pixel);padding:0 8px;white-space:normal;letter-spacing:.04em;text-transform:uppercase;text-shadow:3px 3px 0 #000;animation:slam 2.3s ease-out forwards}
+.title{position:absolute;left:0;right:0;top:27%;text-align:center;font:700 clamp(13px,5vw,30px)/1.1 var(--pixel);padding:0 8px;white-space:normal;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 -1px 0 rgba(255,255,255,.35),2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000,3px 3px 0 #000,0 0 14px currentColor;animation:slam 2.3s ease-out forwards}
 .title.combo{top:22%;font-size:clamp(15px,5.6vw,36px);color:#ffd27a;white-space:normal;padding:0 8px}
-.title small{display:block;font-size:.42em;margin-top:6px;color:var(--chalk);letter-spacing:.12em}
+.title small{display:block;font-size:.42em;margin:6px auto 0;color:var(--chalk);letter-spacing:.12em;width:max-content;max-width:92%;padding:3px 10px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.65) 18%,rgba(0,0,0,.65) 82%,transparent);border-top:1px solid rgba(255,210,122,.45);border-bottom:1px solid rgba(255,210,122,.45);text-shadow:1px 1px 0 #000}
 @keyframes slam{0%{opacity:0;transform:scale(2.4)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
 .say{position:absolute;right:4%;top:20%;max-width:64%;background:rgba(8,10,14,.84);border:1px solid var(--line);padding:6px 10px;font:italic 400 clamp(13px,3.7vw,17px)/1.25 var(--voice);animation:sayIn 3.6s ease forwards}
 @keyframes sayIn{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
@@ -406,6 +406,14 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      each turns gold when altarEcho fires for it. Visual only.
    - Altar's last ember (altarTag, emberCheck, drawEmber, A.ember): winning the post-altar duel with a spell that answered a vision
      adds a cold-flame ember beside its name under the finale title and an emberNote on the reward screen. Visual only.
+   - Painted at full detail (19 Dec 2026, asked for by the player once the hand-drawn mages arrived): paintBg paints every hall pixel by
+     pixel at W*RS x H*RS (dithered BAYER sky, shaded moon/sun, lit ranges, scenery per hall in HALL_EXTRA, carved pillars, tiled floor);
+     A.ridge keeps stars off the mountains. glow() and orbAt() draw cached full-detail sprites (lsprite); lineTo and particles draw a
+     one-canvas-pixel core; spells snap to canvas pixels while drawFx runs (PXQ). drawField, drawShrine and glyph cells (gcell) are
+     painted at full detail too. New drawing should use canvas pixels (1/RS world units), not whole world pixels.
+   - Spell sheets (drawFxSheet, FX_SIZE, fxTint): art/fx_<motion>.png (plus fx_beam_impact.png) replace the code-drawn motions. Row 1 loops
+     while the spell travels or builds, row 2 plays once from the hit (MOT[m][1]). Sheets use key colours only (red/green/blue = the spell's
+     c[0]/c[1]/c[2]); never delete them. Without a sheet, or if pixels cannot be read, drawMotion draws the old code motion.
    - Render scale (RS=2, 18 Dec 2026): the canvas is 288x200 pixels over the same 144x100 world; frame() sets g's transform each frame.
      Draw in world units as before. Drop-in sheets use 64x80 frames to fill the extra detail. Keep the arena's 144/100 aspect.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
@@ -439,8 +447,12 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
         "held" words glowing gold, so the closing title can mention the line that refused to be erased.
      11. Ember relic trail: each vision answered at the altar and fulfilled by a finishing blow adds a tiny cold ember to the
         Moonlit Altar's flame on later climbs (stored count, visual only), so the shrine grows brighter the more prophecies you fulfil.
+     12. Painted reactions: optional art/fx_react_<name>.png sheets for the combination reactions (Steam Burst, Eclipse...), drawn in the same
+        key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-19",t:"Hand-drawn magic: every kind of spell, from bolts and meteors to pillars, tidal waves, chains and domes, now plays as a hand-painted animation in your spell's own colours.",ru:"Рисованная магия: каждый вид заклинаний, от стрел и метеоров до столпов, приливных волн, цепей и куполов, теперь играет рисованной анимацией в цветах вашего заклинания."},
+  {d:"2026-12-19",t:"The whole tower is repainted at twice the detail to match the new hand-drawn mages: moonlit and sunlit skies, lit mountain ranges, a castle, a volcano, a drowned shore, a dead wood, floating void islands and a sea of clouds, carved pillars, tiled floors, a new Moonlit Altar, and smoother, rounder magic.",ru:"Вся башня перерисована с удвоенной детализацией под новых рисованных магов: лунное и солнечное небо, освещённые горные хребты, замок, вулкан, затопленный берег, мёртвый лес, парящие острова пустоты и море облаков, резные колонны, плиточные полы, новый Лунный алтарь и более плавная, округлая магия."},
   {d:"2026-12-19",t:"Altar's last ember: win the duel after the Moonlit Altar with the spell that answered one of its visions, and the finale title now shows a cold blue ember beside that spell's name while the reward screen tells you which prophecy it fulfilled.",ru:"Последний уголёк алтаря: выиграйте дуэль после Лунного алтаря заклинанием, ответившим на одно из его видений, и финальный титр покажет холодный синий уголёк рядом с именем заклинания, а экран награды скажет, какое пророчество оно исполнило."},
   {d:"2026-12-18",t:"A bigger canvas: the arena now draws at twice the detail, so spells move more smoothly and the hand-drawn mages coming next can show every fold of their robes.",ru:"Холст побольше: арена теперь рисуется с удвоенной детализацией, поэтому заклинания движутся плавнее, а новые рисованные маги смогут показать каждую складку мантии."},
   {d:"2026-12-18",t:"Altar in the Chronicle: the duel after the Moonlit Altar now opens its Chronicle with a cold-flame line naming the visions you saw in the smoke, and each one turns gold when the spell that answers it lands.",ru:"Алтарь в летописи: дуэль после Лунного алтаря теперь открывает летопись строкой холодного пламени с видениями из дыма, и каждое из них вспыхивает золотом, когда попадает отвечающее на него заклинание."},
@@ -1793,38 +1805,189 @@ const A={vt:0,tearUntil:0,slow:1,fin:null,theme:"",parts:[],fx:[],pose:{you:{},f
 for(let i=0;i<34;i++) A.stars.push({x:(i*53+17)%W,y:(i*29+7)%54,ph:i*1.7});
 function gem(who,casting){const p=POS[who];return {x:p.x+(p.flip?3:20),y:p.y+(casting?2:7)-Math.round(A.lift[who])};}
 function chest(who){return {x:mid(who),y:POS[who].y+20-Math.round(A.lift[who])};}
-function px(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
+/* PXQ: while spells draw (drawFx, particles) positions snap to the canvas's own pixels (half a world unit), so magic moves smoothly. */
+let PXQ=1;
+function px(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x*PXQ)/PXQ,Math.round(y*PXQ)/PXQ,Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
+/* Soft light: a round, dithered bloom painted once per colour and radius at full detail (SPR cache) and added with "lighter". */
+const LSPR={};
+function lsprite(key,w,h,paint){let c=LSPR[key];if(c) return c;c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h);paint(im.data,w,h);x.putImageData(im,0,0);
+  if(Object.keys(LSPR).length>400) for(const k in LSPR) delete LSPR[k];return LSPR[key]=c;}
 function glow(x,y,r,col,a){
-  g.globalCompositeOperation="lighter";g.globalAlpha=a;g.fillStyle=col;
-  for(let k=r;k>0;k-=2){const h=Math.max(1,Math.round(k*.8));g.fillRect(Math.round(x-k),Math.round(y-h),k*2,h*2);}
+  r=Math.max(1,Math.round(r));const R=r*RS,cc=hexRGB(col.length===7?col:"#ffffff");
+  const sp=lsprite("g"+col+r,R*2,Math.round(R*1.7),(d,w,h)=>{for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){const q=Math.hypot((xx+.5-w/2)/(w/2),(yy+.5-h/2)/(h/2));if(q>=1) continue;
+    const v=Math.pow(1-q,1.6),lv=Math.floor(v*5),fr=v*5-lv,k=(lv+(fr*16>BAYER[(yy&3)*4+(xx&3)]+.5?1:0))/5;const i=(yy*w+xx)*4;d[i]=cc[0];d[i+1]=cc[1];d[i+2]=cc[2];d[i+3]=Math.round(255*k);}});
+  g.globalCompositeOperation="lighter";g.globalAlpha=Math.min(1,a*Math.max(1.5,r*.55));
+  g.drawImage(sp,Math.round((x-r)*RS)/RS,Math.round((y-r*.85)*RS)/RS,r*2,r*1.7);
   g.globalAlpha=1;g.globalCompositeOperation="source-over";
 }
+/* Painted halls (paintBg): each hall is painted once per theme at the canvas's full detail (W*RS x H*RS) into bg, pixel by pixel:
+   a dithered sky, a shaded moon or sun, two mountain ranges lit from the moon's side, the hall's own scenery, carved pillars with
+   braziers, a tiled floor and the etched duel circle. A.ridge[x] keeps the sky line so stars never twinkle over the mountains. */
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const hexRGB=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+const mixRGB=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];
+function hash2(x,y,s){let h=Math.imul((x|0)*374761393+(y|0)*668265263+(s|0)*2246822519,1274126177);h^=h>>>13;h=Math.imul(h,1103515245);return ((h^(h>>>16))>>>0)/4294967296;}
+function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const a=hash2(xi,yi,s),b=hash2(xi+1,yi,s),c=hash2(xi,yi+1,s),d=hash2(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+const HALL_EXTRA={
+  court:{acc:"#f2c76a",moss:null},forge:{acc:"#ff8a3d",moss:null},drowned:{acc:"#9fdcec",moss:"#2f6a5a"},thornwood:{acc:"#eaffb0",moss:"#3f6a2a"},
+  void:{acc:"#c9a2ff",moss:null},page:{acc:"#7a4fd6",moss:null},sky:{acc:"#ffe9a8",moss:null}
+};
 function paintBg(name){
-  const t=THEMES[name]||THEMES.court,b=bg.getContext("2d"),n=t.sky.length;
-  for(let y=0;y<FLOOR;y++){
-    const f=y/FLOOR*n,i=Math.min(n-1,Math.floor(f)),edge=f-i>.8&&i<n-1;
-    for(let x=0;x<W;x++){b.fillStyle=edge&&(x+y)%2?t.sky[i+1]:t.sky[i];b.fillRect(x,y,1,1);}
+  const t=THEMES[name]||THEMES.court,X=HALL_EXTRA[name]||HALL_EXTRA.court,NW=W*RS,NH=H*RS,NF=FLOOR*RS;
+  if(bg.width!==NW||bg.height!==NH){bg.width=NW;bg.height=NH;}
+  const b=bg.getContext("2d"),img=b.createImageData(NW,NH),d=img.data;
+  const set=(x,y,c,a)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=NW||y>=NH) return;const i=(y*NW+x)*4;if(a===undefined||a>=1){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];}else if(a>0){d[i]+=(c[0]-d[i])*a;d[i+1]+=(c[1]-d[i+1])*a;d[i+2]+=(c[2]-d[i+2])*a;}d[i+3]=255;};
+  const get=(x,y)=>{const i=(y*NW+x)*4;return [d[i],d[i+1],d[i+2]];};
+  const dz=(x,y,k)=>k*16>BAYER[(y&3)*4+(x&3)]+.5;
+  const sky=t.sky.map(hexRGB),n=sky.length,far=hexRGB(t.far),pil=hexRGB(t.pil),hi=hexRGB(t.hi),flo=hexRGB(t.floor),lin=hexRGB(t.line),moon=hexRGB(t.moon),acc=hexRGB(X.acc);
+  const black=[0,0,0],white=[255,255,255],page=name==="page",cloud=name==="sky";
+  /* sky: four dithered shades between each pair of stops */
+  const skyAt=(x,y)=>{const f=clamp(y/NF,0,1)*(n-1),i=Math.min(n-2,Math.floor(f)),q=(f-i)*4,j=Math.floor(q);return mixRGB(sky[i],sky[i+1],Math.min(4,j+(dz(x,y,q-j)?1:0))/4);};
+  for(let y=0;y<NF;y++) for(let x=0;x<NW;x++) set(x,y,skyAt(x,y));
+  /* the sky's own texture */
+  if(page){
+    for(let y=0;y<NF;y++) for(let x=0;x<NW;x++) if(hash2(x,y,7)<.05) set(x,y,mixRGB(get(x,y),[150,140,120],.25));
+    for(let y=16;y<NF-20;y+=14) for(let x=0;x<NW;x++) set(x,y,[120,110,170],.35+(hash2(x,y,3)<.1?.2:0));
+    for(let y=0;y<NF;y++){set(32,y,[199,55,47],.55);set(33,y,[199,55,47],.3);}
+    for(const [bx,by,r] of [[70,30,5],[150,22,3],[190,70,4],[60,92,3],[255,96,6]]) for(let yy=-r*2;yy<=r*2;yy++) for(let xx=-r*2;xx<=r*2;xx++){const q=Math.hypot(xx,yy)/r+vnoise((bx+xx)/3,(by+yy)/3,9)*.8;if(q<1.1) set(bx+xx,by+yy,[18,10,30],q<.8?.92:.5);else if(q<1.4&&hash2(bx+xx,by+yy,4)<.1) set(bx+xx,by+yy,[18,10,30],.8);}
+  }else if(name==="void"){
+    for(let y=0;y<NF;y++) for(let x=0;x<NW;x++){const v=vnoise(x/34,y/22,5)*.65+vnoise(x/11,y/9,6)*.35;if(v>.55){const k=Math.min(1,(v-.55)*3.2),q=k*3,j=Math.floor(q);set(x,y,mixRGB(get(x,y),j>=2?[201,162,255]:[122,79,214],(j+(dz(x,y,q-j)?1:0))/3*.45));}}
+  }else if(!cloud){
+    for(let y=0;y<NF*.6;y++) for(let x=0;x<NW;x++){const v=vnoise(x/40,y/9,11);if(v>.62&&dz(x,y,(v-.62)*3)) set(x,y,mixRGB(get(x,y),sky[n-1],.35));}
   }
-  if(name==="page"){b.fillStyle="rgba(58,36,88,.2)";for(let y=8;y<FLOOR-12;y+=7) b.fillRect(0,y,W,1);b.fillStyle="rgba(199,55,47,.4)";b.fillRect(16,0,1,FLOOR);}
-  if(name==="sky"){
-    for(let k=0;k<16;k++){const an=k/16*6.283;b.fillStyle=k%2?"rgba(255,233,168,.35)":"rgba(255,241,168,.6)";for(let r=12;r<17+(k%2?0:4);r++) b.fillRect(Math.round(112+Math.cos(an)*r),Math.round(22+Math.sin(an)*r),1,1);}
-    b.fillStyle=t.moon;for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++) if(x*x+y*y<=81) b.fillRect(112+x,22+y,1,1);
-    b.fillStyle="#ffffff";for(let y=-5;y<=-1;y++)for(let x=-5;x<=-1;x++) if(x*x+y*y<=14) b.fillRect(112+x,22+y,1,1);
-    for(let x=0;x<W;x++){const h=12+4*Math.sin(x*.13)+3*Math.sin(x*.31+2)+2*Math.abs(Math.sin(x*.05));b.fillStyle=t.far;b.fillRect(x,Math.round(FLOOR-h),1,Math.ceil(h));b.fillStyle="#ffffff";b.fillRect(x,Math.round(FLOOR-h),1,1);b.fillStyle="#aab4c8";b.fillRect(x,Math.round(FLOOR-h*.45),1,Math.ceil(h*.45));}
-    b.fillStyle="rgba(255,255,255,.55)";for(const [cx,cy,w] of [[22,16,22],[54,30,16],[86,12,12]]){b.fillRect(cx,cy,w,2);b.fillRect(cx+3,cy-1,w-8,1);}
+  /* moon, sun or black sun */
+  const MX=224,MY=cloud?44:40,MR=18;
+  if(cloud){
+    for(let k=0;k<24;k++){const an=k/24*6.283,len=k%2?34:48;for(let r=MR+4;r<len;r++){const x=MX+Math.cos(an)*r,y=MY+Math.sin(an)*r,a=(1-(r-MR)/(len-MR))*.55;if(dz(Math.round(x),Math.round(y),a*1.6)) set(x,y,[255,241,168],a+.2);}}
+    for(let r=MR+12;r>MR;r--) for(let an=0;an<6.283;an+=.5/r){const x=MX+Math.cos(an)*r,y=MY+Math.sin(an)*r;if(dz(Math.round(x),Math.round(y),(MR+12-r)/14)) set(x,y,[255,233,168],.5);}
+    for(let y=-MR;y<=MR;y++) for(let x=-MR;x<=MR;x++){const q=Math.hypot(x,y)/MR;if(q<=1) set(MX+x,MY+y,q<.55?[255,255,240]:q<.8?moon:mixRGB(moon,[255,200,110],.5));}
+  }else if(page){
+    for(let r=MR+14;r>MR;r--) for(let an=0;an<6.283;an+=.5/r){const x=MX+Math.cos(an)*r,y=MY+Math.sin(an)*r,w=Math.sin(an*7)*.5+.5;if(dz(Math.round(x),Math.round(y),(MR+14-r)/14*(.5+w*.5))) set(x,y,[122,79,214],.8);}
+    for(let y=-MR;y<=MR;y++) for(let x=-MR;x<=MR;x++){const q=Math.hypot(x,y)/MR;if(q<=1) set(MX+x,MY+y,q>.9?[58,36,88]:moon);}
   }else{
-  b.fillStyle=t.moon;for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++) if(x*x+y*y<=81&&(x-4)*(x-4)+(y+3)*(y+3)>52) b.fillRect(112+x,20+y,1,1);
-  b.fillStyle=t.far;for(let x=0;x<W;x++){const h=16+8*Math.sin(x*.09)+5*Math.sin(x*.23+1);b.fillRect(x,Math.round(FLOOR-h),1,Math.ceil(h));}
+    for(let r=MR+11;r>MR;r--) for(let an=0;an<6.283;an+=.5/r){const x=MX+Math.cos(an)*r,y=MY+Math.sin(an)*r;if(dz(Math.round(x),Math.round(y),(MR+11-r)/11*.55)) set(x,y,moon,.13);}
+    const cut=(x,y)=>Math.hypot(x-8,y+6)<MR*.86;
+    for(let y=-MR;y<=MR;y++) for(let x=-MR;x<=MR;x++){
+      const q=Math.hypot(x,y)/MR;if(q>1||cut(x,y)) continue;
+      const lit=clamp(1-(x+y)/(MR*2.2),0,1),cr=vnoise((x+40)/5,(y+40)/5,13);
+      let c=mixRGB(mixRGB(moon,black,.35),moon,Math.min(1,lit*1.4));
+      if(cr>.66) c=mixRGB(c,black,.18);if(q>.92) c=mixRGB(c,white,.25);
+      set(MX+x,MY+y,c);
+    }
   }
+  /* two ranges: far (hazy) and near, each lit along its ridge on the moon's side */
+  const ridge=new Array(NW).fill(NF);
+  const range=(base,amp,s,col,lit,haze)=>{
+    const h=x=>base+amp*(Math.sin(x*.018+s)*.5+Math.sin(x*.047+s*2)*.3+vnoise(x/14,s,s+1)*.5)+(vnoise(x/3,s*3,s)-.5)*3;
+    for(let x=0;x<NW;x++){
+      const top=Math.round(NF-h(x)),slope=h(x+1)-h(x-1);ridge[x]=Math.min(ridge[x],top);
+      for(let y=Math.max(0,top);y<NF;y++){
+        const dep=y-top;let c=col;
+        if(dep<3&&slope<-.15) c=mixRGB(col,lit,dep<1?.7:.4);
+        else if(slope<-.4&&dep<10&&hash2(x,y,s)<.5) c=mixRGB(col,lit,.18);
+        const st=vnoise(x/4,y/16,s+5);if(st>.7&&dep>4) c=mixRGB(c,black,.12);
+        const hz=(y-(NF-26))/26;if(haze&&hz>0&&dz(x,y,hz*.8)) c=mixRGB(c,haze,.35);
+        set(x,y,c);
+      }
+    }
+  };
+  const horizon=skyAt(0,NF-4);
+  if(cloud){
+    /* a sea of clouds: banks of round puffs, sunlit on top */
+    const bank=(base,amp,s,col,shade)=>{for(let x=0;x<NW;x++){const top=Math.round(NF-base-amp*(Math.abs(Math.sin(x*.06+s))*.7+vnoise(x/9,s,s)*.6));ridge[x]=Math.min(ridge[x],top);
+      for(let y=top;y<NF;y++){const dep=y-top;set(x,y,dep<2?white:dep<6?col:dz(x,y,Math.min(1,(dep-6)/14))?shade:col);}}};
+    bank(40,14,1,[216,221,230],[190,200,216]);bank(24,12,3,[236,238,244],[170,180,200]);bank(10,10,5,[255,255,255],[200,206,222]);
+    for(const [cx,cy,w] of [[40,32,46],[106,58,30],[168,26,22],[60,70,18]]) for(let x=0;x<w;x++){set(cx+x,cy,white,.75);set(cx+x,cy+1,white,.55);if(x>5&&x<w-12) set(cx+x,cy-1,white,.6);if(x>4) set(cx+x,cy+2,[200,210,230],.4);}
+  }else{
+    range(page?48:54,16,2.1,mixRGB(far,horizon,page?.1:.45),mixRGB(moon,horizon,.4),horizon);
+    range(page?30:34,18,4.7,far,mixRGB(far,moon,.3),null);
+  }
+  /* each hall's own scenery on the near range */
+  if(name==="court"){
+    const cx=58,top=NF-74;
+    for(const [ox,w,h,cap] of [[0,10,40,1],[12,22,26,0],[36,9,48,1],[47,20,22,0],[69,8,34,1]]){
+      for(let x=0;x<w;x++) for(let y=0;y<h;y++){set(cx+ox+x,top+48-h+y+26,mixRGB(far,black,.25));}
+      for(let x=0;x<w;x+=3) set(cx+ox+x,top+48-h+25,mixRGB(far,black,.25));
+      if(cap) for(let y=0;y<6;y++) for(let x=-y/2;x<w+y/2;x++) set(cx+ox+x,top+48-h+20+y,mixRGB(far,black,.3));
+      for(let y=6;y<h-4;y+=8) for(let x=2;x<w-2;x+=4) if(hash2(ox+x,y,2)<.45){set(cx+ox+x,top+48-h+26+y,acc);set(cx+ox+x,top+48-h+27+y,mixRGB(acc,black,.3));}
+    }
+  }else if(name==="forge"){
+    const vx=74,vt=NF-70;
+    for(let y=vt;y<NF;y++){const w=(y-vt)*1.25+6;for(let x=-w;x<=w;x++){set(vx+x,y,x>w-2?mixRGB(far,[255,138,61],.3):x<-w+2?mixRGB(far,black,.3):mixRGB(far,black,.15));}}
+    for(let x=-6;x<=6;x++){set(vx+x,vt,[255,210,122]);set(vx+x,vt+1,[255,138,61]);}
+    for(const s of [-1,1,.4]) {let x=vx+s*3;for(let y=vt+2;y<NF-10;y++){x+=(hash2(y,s*9,3)-.5)*1.6+s*.35;set(x,y,[255,138,61],.85);if(hash2(x,y,4)<.3) set(x+1,y,[199,55,47]);}}
+    for(let y=vt-60;y<vt;y++) for(let x=-24;x<=24;x++){const v=vnoise((vx+x)/7,y/9,8);const k=(1-Math.abs(x)/24)*((y-vt+60)/60);if(v*k>.32&&dz(vx+x,y,k)) set(vx+x,y,[40,22,24],.7);}
+    for(let y=NF-30;y<NF;y++){const k=(y-NF+30)/30;for(let x=0;x<NW;x++) if(dz(x,y,k*.55)) set(x,y,[199,55,47],.22);}
+  }else if(name==="drowned"){
+    const wl=NF-22;
+    for(let y=wl;y<NF;y++) for(let x=0;x<NW;x++){const k=(y-wl)/22;let c=mixRGB([22,82,90],[6,24,28],k);if(Math.sin(x*.21+y*1.7)>.85) c=mixRGB(c,[159,220,236],.35);set(x,y,c);}
+    for(let y=wl+1;y<NF;y+=2){const w=10+(y-wl)*.8;for(let x=-w;x<w;x++) if(hash2(x|0,y,6)<.55) set(MX+x+Math.sin(y)*3,y,moon,.55*(1-(y-wl)/24));}
+    for(let x=0;x<NW;x++) set(x,wl,[201,255,242],.35);
+    for(const [ax,aw,ah] of [[40,26,40],[96,20,30]]){
+      for(let x=0;x<aw;x++) for(let y=0;y<ah;y++){const inA=y>ah*.35&&Math.abs(x-aw/2)<aw/2-4&&(y-ah*.35)>-Math.sqrt(Math.max(0,(aw/2-4)**2-(x-aw/2)**2))*.9;if(!inA||y<ah*.35+0){}
+        const arch=Math.abs(x-aw/2)<aw/2-4&&y>ah*.3+ (1-Math.sqrt(Math.max(0,1-((x-aw/2)/(aw/2-4))**2)))*ah*.25;
+        if(!arch) set(ax+x,wl-ah+y+8,mixRGB(far,black,.2));}
+    }
+  }else if(name==="thornwood"){
+    const tree=(x0,h,s)=>{for(let y=0;y<h;y++){const w=Math.max(1,3-y/h*2+(y<5?2:0));for(let x=-w;x<=w;x++) set(x0+x+Math.sin(y*.15+s)*1.5,NF-y,mixRGB(far,black,.35));}
+      const br=(x,y,an,len,dep)=>{for(let i=0;i<len;i++){x+=Math.cos(an);y+=Math.sin(an);an+=(hash2(i,dep,s)-.5)*.35;set(x,y,mixRGB(far,black,.35));if(dep<2) set(x+1,y,mixRGB(far,black,.35));}
+        if(dep<4) {br(x,y,an-.5,len*.7,dep+1);br(x,y,an+.45,len*.65,dep+1);}else if(hash2(x|0,y|0,s)<.6){set(x,y+1,X.moss?hexRGB(X.moss):far);set(x,y+2,X.moss?hexRGB(X.moss):far,.6);}};
+      br(x0,NF-h,-1.57-.3,h*.35,0);br(x0,NF-h,-1.57+.4,h*.3,0);};
+    tree(48,62,1);tree(92,44,2);tree(196,52,3);tree(30,30,4);
+    for(let y=NF-14;y<NF;y++) for(let x=0;x<NW;x++) if(dz(x,y,(y-NF+14)/14*.6)) set(x,y,[234,255,176],.06);
+  }else if(name==="void"){
+    for(const [ix,iy,w] of [[60,70,26],[150,46,16],[110,98,12]]){
+      for(let y=0;y<w*.9;y++){const hw=w/2*(1-y/(w*.9))**.7;for(let x=-hw;x<=hw;x++) set(ix+x,iy+y,y<2?mixRGB(far,[201,162,255],.5):mixRGB(far,black,.1+y/w*.3));}
+      for(let x=-w/2;x<=w/2;x++) set(ix+x,iy-1,[94,75,138]);
+      for(let k=0;k<3;k++){const cx=ix-w/3+k*w/3,ch=4+k*2;for(let y=0;y<ch;y++) for(let x=-(ch-y)/3;x<=(ch-y)/3;x++) set(cx+x,iy-2-y,x<0?[201,162,255]:[122,79,214]);}
+    }
+  }else if(page){
+    for(let x=0;x<NW;x++) for(let y=ridge[x];y<NF;y++) if(hash2(x,y,2)<.04) set(x,y,[58,36,88]);
+    for(let x=0;x<NW;x++){const y=ridge[x];if(hash2(x,0,8)<.12){const len=4+hash2(x,1,8)*12;for(let i=0;i<len;i++) set(x,y+i,[18,10,30]);}}
+  }
+  A.ridge=ridge;
+  /* carved pillars with braziers */
   for(const x0 of [5,133]){
-    b.fillStyle=t.pil;b.fillRect(x0,24,6,FLOOR-24);b.fillRect(x0-1,22,8,3);b.fillRect(x0-1,FLOOR-3,8,3);
-    b.fillStyle=t.hi;b.fillRect(x0,25,1,FLOOR-28);b.fillRect(x0-1,22,8,1);
+    const px0=x0*RS,top=24*RS,bot=NF-6,w=12;
+    for(let y=top;y<bot;y++) for(let x=0;x<w;x++){
+      const lt=x<2?1:x<4?.55:x>w-3?-.6:x>w-5?-.3:0,flute=(x===4||x===8)?-.25:0,joint=(y-top)%22===0,nz=(vnoise(x/2,y/5,x0)-.5)*.25;
+      let c=lt>0?mixRGB(pil,hi,lt):mixRGB(pil,black,-lt*.55);
+      c=flute<0?mixRGB(c,black,.22):c;c=nz>0?mixRGB(c,hi,nz):mixRGB(c,black,-nz);
+      if(joint) c=mixRGB(c,black,.45);if(joint&&x<w-1) set(px0+x,y+1,mixRGB(pil,hi,.3));
+      set(px0+x,y,c);
+    }
+    for(let i=0;i<3;i++){let cx=px0+3+hash2(x0,i,1)*6,cy=top+20+i*38+hash2(i,x0,2)*10;for(let k=0;k<9;k++){set(cx,cy,mixRGB(pil,black,.6));cx+=hash2(k,i,x0)<.5?1:0;cy+=1;}}
+    for(const [y0,hh] of [[top-4,6],[bot,6]]) for(let y=0;y<hh;y++) for(let x=-2;x<w+2;x++){const e=y===0?hi:x<0?mixRGB(pil,hi,.4):x>=w?mixRGB(pil,black,.45):y===hh-1?mixRGB(pil,black,.4):pil;set(px0+x,y0+y,e);}
+    for(let y=top-10;y<top-4;y++) for(let x=-3+(y-top+10)*.4;x<w+3-(y-top+10)*.4;x++) set(px0+x,y,y===top-10?[150,150,150]:[60,58,64]);
+    for(let x=-3;x<w+3;x++) set(px0+x,top-10,[190,170,140]);
+    if(X.moss){let vx=px0+(x0<70?w-2:1);for(let y=top;y<bot;y++){vx+=Math.sin(y*.25+x0)*.6;set(vx,y,hexRGB(X.moss));if(hash2(vx|0,y,9)<.25){set(vx+1,y,acc,.6);set(vx-1,y,hexRGB(X.moss));}}}
+    if(name==="forge") for(let i=0;i<14;i++){const y=top+10+i*9;set(px0+5+Math.sin(i)*2,y,[255,138,61]);set(px0+6+Math.sin(i)*2,y+1,[199,55,47]);}
+    if(page) for(let i=0;i<3;i++){const dx=px0+2+i*4,len=6+hash2(i,x0,5)*18;for(let y=top-4;y<top-4+len;y++) set(dx,y,[18,10,30]);set(dx,top-4+len,[18,10,30]);set(dx+1,top-3+len,[18,10,30]);}
   }
-  b.fillStyle=t.floor;b.fillRect(0,FLOOR,W,H-FLOOR);
-  b.fillStyle=t.line;b.fillRect(0,FLOOR,W,1);
-  for(let r=0;r<3;r++){const y=FLOOR+6+r*6;b.fillRect(0,y,W,1);for(let x=(r%2)*9;x<W;x+=18) b.fillRect(x,y-5,1,5);}
-  b.fillStyle="rgba(235,230,216,.45)";
-  for(let a=0;a<120;a++){if(a%3===2) continue;const an=a/120*Math.PI*2;b.fillRect(Math.round(72+Math.cos(an)*56),Math.round(FLOOR+10+Math.sin(an)*8),1,1);}
+  /* tiled floor */
+  const tileRows=[[NF+1,8],[NF+9,10],[NF+19,10],[NF+29,11]];
+  for(let ri=0;ri<tileRows.length;ri++){const [y0,th]=tileRows[ri],tw=22+ri*6,off=ri%2?tw/2:0;
+    for(let y=y0;y<Math.min(NH,y0+th);y++) for(let x=0;x<NW;x++){
+      const tx=Math.floor((x+off)/tw),ox=(x+off)-tx*tw,oy=y-y0,tint=(hash2(tx,ri,4)-.5)*.16,nz=hash2(x,y,5);
+      let c=tint>0?mixRGB(flo,hi,tint):mixRGB(flo,black,-tint);
+      if(oy===0||ox===0) c=lin;else if(oy===1||ox===1) c=mixRGB(c,hi,.18);else if(oy===th-1||ox===tw-1) c=mixRGB(c,black,.2);
+      if(nz<.04) c=mixRGB(c,black,.25);else if(nz>.97) c=mixRGB(c,hi,.15);
+      if(X.moss&&(oy===0||ox===0)&&hash2(x,y,8)<.35) c=mixRGB(c,hexRGB(X.moss),.7);
+      set(x,y,c);
+    }
+    for(let k=0;k<3;k++){let cx=hash2(ri,k,6)*NW,cy=y0+2;for(let i=0;i<th+4;i++){set(cx,cy,mixRGB(flo,black,.5));cx+=(hash2(i,k,ri)-.5)*2.2;cy+=hash2(k,i,ri)<.6?1:0;if(cy>=y0+th-1) break;}}
+  }
+  for(let x=0;x<NW;x++){set(x,NF,mixRGB(hi,white,.15));set(x,NF+1,mixRGB(flo,black,.35),.8);}
+  if(name==="forge") for(let k=0;k<3;k++){let cx=40+k*96,cy=NF+3;for(let i=0;i<12;i++){set(cx,cy,[255,138,61]);if(i%3===0) set(cx+1,cy,[199,55,47]);cx+=(hash2(i,k,1)-.5)*3;cy+=hash2(k,i,2)<.4?1:0;if(cy>NH-2) break;}}
+  if(name==="drowned") for(let k=0;k<6;k++){const cx=15+k*48+hash2(k,1,1)*20,cy=NF+12+hash2(k,2,1)*20,rw=12+hash2(k,3,1)*14;for(let y=-2;y<=2;y++) for(let x=-rw;x<=rw;x++) if((x/rw)**2+(y/2.5)**2<1) set(cx+x,cy+y,(y===-2||hash2(x|0,y,k)<.15)?[159,220,236]:[22,82,90],.45);}
+  /* the etched duel circle */
+  const ccx=72*RS,ccy=NF+10*RS,rx=56*RS,ry=8*RS;
+  for(let a=0;a<720;a++){const an=a/720*6.283,x=ccx+Math.cos(an)*rx,y=ccy+Math.sin(an)*ry,dash=(a%24)<18;if(!dash) continue;set(x,y+1,black,.45);set(x,y,[235,230,216],.32+.18*(Math.sin(an)>0?1:0));}
+  for(let k=0;k<8;k++){const an=k/8*6.283+.2,x=ccx+Math.cos(an)*(rx+10),y=ccy+Math.sin(an)*(ry+3);for(const [dx,dy] of [[0,0],[1,0],[0,1],[-1,1],[1,2],[0,-1]]) set(x+dx,y+dy,acc,.35);}
+  /* vignette */
+  for(let y=0;y<NH;y++) for(let x=0;x<NW;x++){const v=Math.hypot((x-NW/2)/(NW*.62),(y-NH*.45)/(NH*.72));if(v>.8&&dz(x,y,(v-.8)*2.2)) set(x,y,black,.22);}
+  b.putImageData(img,0,0);
 }
 function spark(x,y,c,n,sp,life,cross){
   for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random()*.7)*sp;A.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life,max:life,c:c[Math.floor(Math.random()*c.length)],cross});}
@@ -2081,7 +2244,7 @@ function drawGlyph(now){
   const a=k<.15?k/.15:k>.7?(1-k)/.3:1;
   glow(x0+4*sc,y0+4*sc,G0.dur?18:16,G0.pal[1],.12*a);
   g.globalAlpha=a;
-  G0.rows.forEach((row,y)=>{for(let x=0;x<8;x++){const c=row.charCodeAt(fo?7-x:x)-49;if(c>=0&&c<3) px(x0+x*sc,y0+y*sc,sc,sc,G0.pal[c]);}});
+  G0.rows.forEach((row,y)=>{for(let x=0;x<8;x++){const c=row.charCodeAt(fo?7-x:x)-49;if(c>=0&&c<3) gcell(x0+x*sc,y0+y*sc,sc,G0.pal[c]);}});
   if(k<.15){g.globalAlpha=1-k/.15;px(x0-2,y0-2,8*sc+4,8*sc+4,fo?G0.pal[2]:GOLD[0]);}
   /* a bookmark replay is framed by four page corners, so it reads as a memory rather than a new spell */
   if(G0.dur){g.globalAlpha=a*.8;const e=8*sc+5;for(const [cx,cy,dx,dy] of [[-3,-3,1,1],[e-2,-3,-1,1],[-3,e-2,1,-1],[e-2,e-2,-1,-1]]){px(x0+cx,y0+cy,3,1,G0.pal[2]);px(x0+cx+(dx<0?2:0),y0+cy+(dy>0?0:-2),1,3,G0.pal[2]);}}
@@ -2101,6 +2264,9 @@ function dangerOf(R){
   let best=null,bv=-1;for(const b of bookOf(R)){const v=(b.lethal?1000:0)+(b.power||0)*20+(b.damage||0)+(b.drain||0);if(v>bv){bv=v;best=b;}}
   return best;
 }
+/* A glyph cell at full detail: the block with a lit upper-left edge, a shaded lower-right edge and a glint. */
+function gcell(x,y,sc,col){x=Math.round(x);y=Math.round(y);px(x,y,sc,sc,col);if(sc<2) return;const h=1/RS,a0=g.globalAlpha;
+  g.globalAlpha=a0*.4;g.fillStyle="#ffffff";g.fillRect(x,y,sc,h);g.fillRect(x,y,h,sc);g.fillStyle="#000000";g.fillRect(x,y+sc-h,sc,h);g.fillRect(x+sc-h,y,h,sc);g.globalAlpha=a0;}
 function drawRivalGlyph(now){
   const c=S.foe&&S.foe.cast,R=c&&rival(),d=R&&dangerOf(R);
   if(!d||c.name!==d.name){A.rglyph=0;return;}
@@ -2110,7 +2276,7 @@ function drawRivalGlyph(now){
   const a=k<1?Math.min(1,k*3):.55+.35*Math.sin(now/220);
   glow(x0+4*sc,y0+4*sc,18,pal[1],.14*a);
   g.globalAlpha=a;
-  rows.forEach((row,y)=>{for(let x=0;x<8;x++){const q=row.charCodeAt(7-x)-49;if(q>=0&&q<3) px(x0+x*sc,y0+y*sc,sc,sc,pal[q]);}});
+  rows.forEach((row,y)=>{for(let x=0;x<8;x++){const q=row.charCodeAt(7-x)-49;if(q>=0&&q<3) gcell(x0+x*sc,y0+y*sc,sc,pal[q]);}});
   if(k<.25){g.globalAlpha=1-k/.25;px(x0-2,y0-2,8*sc+4,8*sc+4,pal[2]);}
   g.globalAlpha=1;
 }
@@ -2256,16 +2422,111 @@ function drawTear(f,p,now){
   glow(cx,reach/2,8+Math.round(open/4),"#c9a2ff",.12*a);
   if(!calm&&!A.frozen&&Math.random()<.7) A.parts.push({x:cx+(Math.random()-.5)*(open+6),y:Math.random()*reach,vx:(Math.random()-.5)*.09,vy:-.015-Math.random()*.03,life:1000,max:1000,c:Math.random()<.6?"#120a1e":"#7a4fd6",cross:Math.random()<.2});
 }
+/* A shaded sphere of magic at full detail: rim in the deep colour, body, a lit core toward the upper left and a white glint. */
 function orbAt(x,y,r,c){
-  glow(x,y,r+3,c[1],.12);
-  for(let yy=-r;yy<=r;yy++) for(let xx=-r;xx<=r;xx++){const d=xx*xx+yy*yy;if(d>r*r) continue;px(x+xx,y+yy,1,1,d>(r-1)*(r-1)?c[2]:d>(r*.45)*(r*.45)?c[1]:c[0]);}
+  glow(x,y,r+3,c[1],.12);r=Math.max(1,Math.round(r));
+  const R=r*RS+1,k0=hexRGB(c[0]),k1=hexRGB(c[1]),k2=hexRGB(c[2]);
+  const sp=lsprite("o"+c.join("")+r,R*2,R*2,(d,w)=>{for(let yy=0;yy<w;yy++) for(let xx=0;xx<w;xx++){const dx=(xx+.5-R)/R,dy=(yy+.5-R)/R,q=Math.hypot(dx,dy);if(q>1) continue;
+    const l=Math.hypot(dx+.35,dy+.35),dth=BAYER[(yy&3)*4+(xx&3)]/16;let col=q>.82?k2:l<.32+dth*.12?k0:q>.62+dth*.1?mixRGB(k1,k2,.45):k1;
+    if(Math.hypot(dx+.42,dy+.42)<.16) col=[255,255,255];const i=(yy*w+xx)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255;}});
+  g.drawImage(sp,Math.round((x-R/RS)*RS)/RS,Math.round((y-R/RS)*RS)/RS,R*2/RS,R*2/RS);
 }
 function drawCharge(f,p,now){
   const q=gem(f.who,true),c=f.c,r=(1-p)*(10+f.s*4)+1;
   glow(q.x,q.y,3+Math.round(p*(5+f.s*2)),c[1],.12);
   for(let i=0;i<8+f.s*3;i++){const an=i*.785+now/90;px(q.x+Math.cos(an)*r,q.y+Math.sin(an)*r,1,1,c[i%3]);}
 }
+/* Drop-in spell sheets (art/fx_<motion>.png, drawn in Claude Design, 19 Dec 2026): row 1 is the travel or build-up loop, row 2 the impact,
+   played once from the moment the spell lands. Frame sizes are FX_SIZE (canvas pixels). The sheets are painted only in key colours,
+   red = brightest, green = body, blue = deep, which fxTint swaps for each spell's own three colours (white and black stay). A missing
+   sheet, or a browser that refuses to read its pixels, falls back to the code-drawn motion. */
+const FX_SIZE={bolt:[64,32],orb:[48,48],meteor:[64,64],pillar:[48,160],wave:[96,64],burst:[96,96],beam:[32,32],beam_impact:[48,48],lightning:[48,160],rain:[96,160],
+  spikes:[96,64],vortex:[64,96],chains:[96,96],curse:[64,64],swarm:[64,64],volley:[32,16],wall:[48,96],dome:[96,96],aura:[64,96]};
+const FXI={},FXT={};
+function loadFx(k){if(k in FXI) return;FXI[k]=null;try{const im=new Image();im.onload=()=>{FXI[k]=im;};im.onerror=()=>{FXI[k]=false;};im.src="art/fx_"+k+".png";}catch(e){FXI[k]=false;}}
+function fxTint(k,c){
+  const im=FXI[k];if(!im) return null;const key=k+c.join("");if(key in FXT) return FXT[key];
+  try{const cv2=document.createElement("canvas");cv2.width=im.width;cv2.height=im.height;const x=cv2.getContext("2d");x.drawImage(im,0,0);
+    const id=x.getImageData(0,0,im.width,im.height),d=id.data,K=c.map(hexRGB);
+    for(let i=0;i<d.length;i+=4){if(!d[i+3]) continue;const r=d[i],gg=d[i+1],bb=d[i+2];let q=null;
+      if(r>200&&gg<60&&bb<60) q=K[0];else if(gg>200&&r<60&&bb<60) q=K[1];else if(bb>200&&r<60&&gg<60) q=K[2];
+      if(q){d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];}}
+    x.putImageData(id,0,0);if(Object.keys(FXT).length>160) for(const z in FXT) delete FXT[z];return FXT[key]=cv2;
+  }catch(e){FXI[k]=false;return null;}
+}
+/* draw frame (col,row) of sheet k centred at x (or anchored at its bottom on y when bottom) at scale sc, mirrored when dir<0 */
+function fxFrame(sh,k,col,row,x,y,sc,dir,bottom,rot){
+  const [fw,fh]=FX_SIZE[k],cols=Math.max(1,Math.floor(sh.width/fw)),w=fw/RS*sc,h=fh/RS*sc;col=Math.min(cols-1,Math.max(0,col));
+  g.save();g.translate(Math.round(x*RS)/RS,Math.round(y*RS)/RS);if(rot) g.rotate(rot);if(dir<0) g.scale(-1,1);
+  g.drawImage(sh,col*fw,row*fh,fw,fh,-w/2,bottom?-h:-h/2,w,h);g.restore();return cols;
+}
+function drawFxSheet(f,q,now){
+  const m=f.m;if(!FX_SIZE[m]) return false;loadFx(m);if(m==="beam") loadFx("beam_impact");
+  const sh=fxTint(m,f.c);if(!sh) return false;
+  const a=f.a,b=f.b,s=f.s,dir=f.dir||(b.x>=a.x?1:-1),c=f.c,cols=Math.max(1,Math.floor(sh.width/FX_SIZE[m][0]));
+  const hitq=clamp(MOT[m][1]/MOT[m][0],.2,.95),tall=m==="pillar"||m==="lightning"||m==="rain",sc=tall?1:s>=4?1.5:1;
+  const loop=Math.floor(now/85)%cols,p2=clamp((q-hitq)/Math.max(.05,1-hitq),0,.999),imp=Math.floor(p2*cols),landed=q>=hitq;
+  const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}),rnd=k=>{const v=Math.sin(f.seed+k*12.9898)*43758.5453;return v-Math.floor(v);};
+  const ground=FLOOR+1;
+  switch(m){
+  case "bolt":case "orb":case "swarm":{
+    if(!landed){const t=q/hitq,e2=m==="orb"?(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2):t,pp=at(e2),y=pp.y-(m==="bolt"?Math.sin(t*3.1416)*6:0);
+      glow(pp.x,y,6+s*2,c[1],.1);fxFrame(sh,m,loop,0,pp.x,y,sc,dir);
+      if(m==="swarm"){fxFrame(sh,m,(loop+2)%cols,0,pp.x-dir*10,y+6*Math.sin(now/120),sc*.75,dir);fxFrame(sh,m,(loop+4)%cols,0,pp.x-dir*16,y-6*Math.sin(now/140),sc*.6,dir);}
+      if(Math.random()<.5) A.parts.push({x:pp.x-dir*3,y:y+(Math.random()-.5)*3,vx:-dir*.02,vy:(Math.random()-.5)*.02,life:320,max:320,c:c[Math.floor(Math.random()*3)]});}
+    else{glow(b.x,b.y,8+s*3,c[1],.12*(1-p2));fxFrame(sh,m,imp,1,b.x,b.y,sc,dir);}
+    break;}
+  case "meteor":{
+    const sx=b.x-dir*60,sy=-14;
+    if(!landed){const t=q/hitq,e2=t*t,x=sx+(b.x-sx)*e2,y=sy+(b.y-sy)*e2;glow(x,y,8+s*2,c[1],.12);fxFrame(sh,m,loop,0,x,y,sc,dir);
+      if(Math.random()<.8) A.parts.push({x:x-dir*4,y:y-3,vx:-dir*.02,vy:-.02,life:500,max:500,c:c[Math.floor(Math.random()*3)]});}
+    else{glow(b.x,b.y,12+s*3,c[1],.14*(1-p2));fxFrame(sh,m,imp,1,b.x,b.y,sc*1.25,dir);}
+    break;}
+  case "volley":{
+    const n=f.n||4+s*2;
+    for(let i=0;i<n;i++){const t=clamp((q-i*.045)/Math.max(.3,hitq-.05),0,1);const pp=at(t),off=(rnd(i)-.5)*14,y=pp.y-Math.sin(t*3.1416)*(4+off);
+      if(t<1&&t>0) fxFrame(sh,m,(loop+i)%cols,0,pp.x,y,sc,dir);
+      else if(t>=1){const pi=Math.floor(clamp((q-i*.045-hitq)/.25,0,.999)*cols);if(q-i*.045-hitq<.25) fxFrame(sh,m,pi,1,b.x+(rnd(i+7)-.5)*8,b.y+(rnd(i+9)-.5)*10,sc,dir);}}
+    break;}
+  case "beam":{
+    const imp2=FXI.beam_impact?fxTint("beam_impact",c):null;
+    if(q<.35){const k=q/.35;glow(a.x,a.y,3+k*(4+s),c[1],.12);if(imp2) fxFrame(imp2,"beam_impact",Math.floor(now/85)%4,0,a.x,a.y,.5+k*.5,dir);break;}
+    const k=Math.min(1,(q-.35)/.15),end={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k},len=Math.hypot(end.x-a.x,end.y-a.y),rot=Math.atan2(end.y-a.y,(end.x-a.x)*dir)*dir,seg=16*(s>=4?1.25:1),dis=q>.85;
+    for(let d0=0;d0<len;d0+=seg){const x=a.x+(end.x-a.x)*((d0+seg/2)/Math.max(1,len)),y=a.y+(end.y-a.y)*((d0+seg/2)/Math.max(1,len));
+      fxFrame(sh,m,dis?Math.floor((q-.85)/.15*cols):(loop+Math.floor(d0/seg))%cols,dis?1:0,x,y,seg/16,dir,false,rot);}
+    glow(end.x,end.y,8+s*2,c[1],.12);
+    if(k>=1&&imp2) fxFrame(imp2,"beam_impact",dis?Math.floor((q-.85)/.15*4):loop%4,dis?1:0,b.x,b.y,sc,dir);
+    break;}
+  case "lightning":case "pillar":case "rain":case "vortex":case "aura":{
+    const x=m==="aura"?b.x:b.x;
+    if(!landed) fxFrame(sh,m,loop,0,x,ground,sc,dir,true);
+    else{fxFrame(sh,m,imp,1,x,ground,sc,dir,true);if(m!=="aura") glow(x,FLOOR-16,12+s*2,c[1],.08*(1-p2));}
+    if(m==="lightning"&&landed&&p2<.3) A.flash=Math.max(A.flash||0,now+40);
+    break;}
+  case "wave":{
+    const t=Math.min(1,q/hitq),x=a.x+(b.x-a.x)*t;
+    if(!landed) fxFrame(sh,m,loop,0,x-dir*10,ground,sc,dir,true);else fxFrame(sh,m,imp,1,b.x-dir*6,ground,sc,dir,true);
+    break;}
+  case "spikes":{
+    const x=b.x-dir*14;
+    if(!landed) fxFrame(sh,m,Math.floor(q/hitq*cols),0,x,ground,sc,dir,true);else fxFrame(sh,m,imp,1,x,ground,sc,dir,true);
+    break;}
+  case "burst":case "chains":case "curse":{
+    if(!landed) fxFrame(sh,m,m==="burst"?loop:Math.floor(q/hitq*cols),0,b.x,b.y,sc,dir);
+    else{glow(b.x,b.y,10+s*3,c[1],.1*(1-p2));fxFrame(sh,m,imp,1,b.x,b.y,sc,dir);}
+    break;}
+  case "wall":case "dome":{
+    const x=m==="wall"?mid(f.who)+f.dir*14:b.x,grow=clamp(q/.15,0,1);
+    g.save();g.globalAlpha*=grow;
+    if(q<.75) fxFrame(sh,m,loop,0,x,ground,sc,dir,true);else fxFrame(sh,m,Math.floor((q-.75)/.25*cols),1,x,ground,sc,dir,true);
+    g.restore();
+    break;}
+  default: return false;
+  }
+  return true;
+}
 function drawMotion(f,q,now){
+  if(drawFxSheet(f,q,now)) return;
   const ga=f.ghost||1,c=f.c,a=f.a,b=f.b,s=f.s,dir=b.x>=a.x?1:-1,rnd=k=>{const v=Math.sin(f.seed+k*12.9898)*43758.5453;return v-Math.floor(v);};
   const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
   switch(f.m){
@@ -2471,7 +2732,8 @@ function lineTo(a,b,pts,c1,c2){
   for(let i=0;i<=n;i++){
     const f=i/n,x=a.x+(b.x-a.x)*f;let y=a.y+(b.y-a.y)*f;
     if(pts){const s=f*(pts.length-1),k=Math.floor(s),fr=s-k;y+=pts[k]+((pts[Math.min(pts.length-1,k+1)]-pts[k])*fr);}
-    px(x,y,1,1,i%3?c1:c2);
+    g.globalAlpha*=.55;px(x,y,1,1,i%3?c2:c1);g.globalAlpha/=.55;
+    g.fillStyle=i%3?c1:c2;g.fillRect(Math.round(x*RS)/RS,Math.round(y*RS)/RS,1/RS,1/RS);
   }
 }
 /* How each battlefield condition looks. a = fade in/out, c = the tag's three colours. */
@@ -2479,15 +2741,27 @@ function lineTo(a,b,pts,c1,c2){
 function drawShrine(now){
   const cx=112,k=A.restT0===undefined?1:clamp((now-A.restT0)/900,0,1),fl=Math.sin(now/170)+Math.sin(now/97)*.5,pul=.5+.5*Math.sin(now/700);
   g.save();g.globalAlpha=k;
-  g.fillStyle="rgba(200,220,255,"+(.05+.03*pul).toFixed(3)+")";g.fillRect(cx-7,0,14,FLOOR-26);g.fillRect(cx-4,0,8,FLOOR-26);
-  px(cx-15,FLOOR-3,30,3,"#3a4660");px(cx-15,FLOOR-3,30,1,"#56647f");px(cx-12,FLOOR-6,24,3,"#3a4660");px(cx-12,FLOOR-6,24,1,"#6d7a96");
-  px(cx-5,FLOOR-23,10,17,"#3a4660");px(cx-5,FLOOR-23,1,17,"#6d7a96");px(cx+4,FLOOR-23,1,17,"#1d2a4d");
-  for(let i=0;i<3;i++){const on=.35+.65*Math.max(0,Math.sin(now/500-i*1.3));px(cx-1,FLOOR-20+i*5,2,1,"rgba(168,230,255,"+on.toFixed(2)+")");px(cx-2+(i%2)*3,FLOOR-19+i*5,1,1,"rgba(168,230,255,"+(on*.7).toFixed(2)+")");}
-  px(cx-8,FLOOR-26,16,3,"#56647f");px(cx-8,FLOOR-26,16,1,"#8f9bb5");px(cx-5,FLOOR-28,10,2,"#2a3a5c");
-  const h=7+Math.round(fl);
-  for(let y=0;y<h;y++){const w=Math.max(1,Math.round((1-y/h)*5+(y%2?0:.5)));px(cx-w/2+Math.round(Math.sin(now/120+y)*.6),FLOOR-29-y,w,1,y<h*.35?"#ffffff":y<h*.7?"#a8e6ff":"#3a78b8");}
-  glow(cx,FLOOR-32,22,"#a8e6ff",.06+.03*pul);
-  for(const x of [cx-11,cx+9]){px(x,FLOOR-9,2,3,"#e9e4d6");px(x,FLOOR-9,1,3,"#ffffff");px(x+(Math.floor(now/140+x)%2?1:0),FLOOR-11,1,2,"#ffd27a");glow(x+1,FLOOR-10,4,"#ffb36b",.07);}
+  /* moonlight shaft, dithered at full detail */
+  const shaft=lsprite("shaft",28*RS,(FLOOR-26)*RS,(d,w,h)=>{for(let y=0;y<h;y++) for(let x=0;x<w;x++){const e=Math.abs(x-w/2)/(w/2),v=(1-e)*(1-e)*(.35+.65*y/h);if(v*16>BAYER[(y&3)*4+(x&3)]+.5){const i=(y*w+x)*4;d[i]=200;d[i+1]=220;d[i+2]=255;d[i+3]=Math.round(60+v*80);}}});
+  g.globalAlpha=k*(.22+.12*pul);g.drawImage(shaft,cx-14,0,28,FLOOR-26);g.globalAlpha=k;
+  /* the carved altar: two steps, a fluted pillar with glowing runes, a bowl */
+  const alt=lsprite("altar",34*RS,30*RS,(d,w,h)=>{const st=[58,70,96],lt=[109,122,150],dk=[22,30,50],top=[143,155,181];
+    const put=(x,y,c)=>{if(x<0||y<0||x>=w||y>=h) return;const i=(y*w+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;};
+    const block=(x0,y0,bw,bh)=>{for(let y=0;y<bh;y++) for(let x=0;x<bw;x++){const nz=hash2(x0+x,y0+y,3);let c=y===0?top:y===1?lt:x<2?lt:x>bw-3?dk:st;if(nz<.08) c=mixRGB(c,dk,.5);else if(nz>.95) c=mixRGB(c,top,.4);if(y===bh-1) c=mixRGB(c,[0,0,0],.4);put(x0+x,y0+y,c);}};
+    block(0,h-6,w,6);block(6,h-12,w-12,6);
+    const pw=20,px0=(w-pw)/2;for(let y=8;y<h-12;y++) for(let x=0;x<pw;x++){const lt2=x<3?.6:x<5?.3:x>pw-4?-.5:0,fl2=(x%5===0)?-.2:0;let c=lt2>0?mixRGB(st,top,lt2):mixRGB(st,dk,-lt2);if(fl2) c=mixRGB(c,dk,.3);if(hash2(x,y,5)<.05) c=mixRGB(c,dk,.4);put(px0+x,y,c);}
+    for(let y=0;y<4;y++) for(let x=-y;x<w-12+y;x++) put(6+x+0,4+y,y===0?top:y===3?dk:lt);
+    for(let y=0;y<4;y++) for(let x=4+y;x<w-4-y;x++) put(x,y,y===3?[40,52,80]:[30,40,64]);});
+  g.drawImage(alt,cx-17,FLOOR-30,34,30);
+  for(let i=0;i<3;i++){const on=.35+.65*Math.max(0,Math.sin(now/500-i*1.3));g.fillStyle="rgba(168,230,255,"+on.toFixed(2)+")";const ry=FLOOR-19+i*4.5;g.fillRect(cx-1.5,ry,3,.5);g.fillRect(cx-.5,ry-1,.5,2);g.fillRect(cx+.5,ry+.5,.5,1);glow(cx,ry,2,"#a8e6ff",.06*on);}
+  /* the cold flame: layered tongues at full detail */
+  const h=9+fl;
+  for(let y=0;y<h*RS;y++){const t=y/(h*RS),w=Math.max(.5,(1-t)*(1-t)*6+Math.sin(now/90+y*.7)*.4),sw=Math.sin(now/120+y*.35)*(t*1.6);
+    g.fillStyle=t<.3?"#ffffff":t<.6?"#a8e6ff":"#3a78b8";g.fillRect(Math.round((cx-w/2+sw)*RS)/RS,FLOOR-30-y/RS,Math.round(w*RS)/RS,1/RS);
+    if(t<.55){g.fillStyle="#ffffff";g.fillRect(Math.round((cx-w/5+sw)*RS)/RS,FLOOR-30-y/RS,Math.max(.5,Math.round(w*.4*RS)/RS),1/RS);}}
+  glow(cx,FLOOR-34,22,"#a8e6ff",.06+.03*pul);
+  for(const x of [cx-14,cx+12]){g.fillStyle="#e9e4d6";g.fillRect(x,FLOOR-9.5,2,3.5);g.fillStyle="#ffffff";g.fillRect(x,FLOOR-9.5,.5,3.5);g.fillStyle="#b8ae98";g.fillRect(x+1.5,FLOOR-9.5,.5,3.5);
+    const fx=x+.5+(Math.floor(now/140+x)%2?.5:0);g.fillStyle="#ffd27a";g.fillRect(fx,FLOOR-11.5,1,2);g.fillStyle="#ffffff";g.fillRect(fx+.25,FLOOR-11,.5,1);glow(x+1,FLOOR-10.5,4,"#ffb36b",.07);}
   drawVisions(now,cx,k);
   g.restore();
   if(!calm&&k>=1&&Math.random()<.2) A.parts.push({x:cx-2+Math.random()*4,y:FLOOR-34-Math.random()*3,vx:(Math.random()-.5)*.012,vy:-.012-Math.random()*.014,life:1800,max:1800,c:Math.random()<.6?"#a8e6ff":"#ffffff"});
@@ -2578,34 +2852,51 @@ function drawSplitSky(now){
   g.globalAlpha=1;
   if(!calm&&k>.6&&Math.random()<.12){const y=Math.random()*top;A.parts.push({x:seam(y),y,vx:(Math.random()-.5)*.02,vy:.01,life:500,max:500,c:Math.random()<.5?cy[0]:cf[0]});}
 }
+/* How each battlefield condition looks, painted at full detail (h = half a world unit, one canvas pixel). a = fade, c = the tag's three colours. */
 function drawField(now){
+  const h=1/RS,F=(x,y,w,hh,col)=>{g.fillStyle=col;g.fillRect(Math.round(x*RS)/RS,Math.round(y*RS)/RS,Math.max(h,Math.round(w*RS)/RS),Math.max(h,Math.round(hh*RS)/RS));};
+  const dz=(i,j,k)=>k*16>BAYER[(j&3)*4+(i&3)]+.5;
   for(const f of S.field){
     const a=clamp((f.until-S.t)/1400,0,1)*clamp((S.t-f.born)/350,0,1);if(a<=0.02) continue;
     const c=TAGS[f.tag].c;g.globalAlpha=a;
     if(f.tag==="water"){
-      for(let x=0;x<W;x++){const y=FLOOR+Math.round(Math.sin(x*.35+now/260)*.8);px(x,y,1,1,(x+Math.floor(now/120))%9===0?c[0]:c[1]);px(x,y+1,1,3,c[2]);}
-      if(Math.random()<.2) A.parts.push({x:Math.random()*W,y:FLOOR,vx:0,vy:-.015,life:300,max:300,c:c[0]});
+      for(let i=0;i<W*RS;i++){const x=i*h,y=FLOOR-.5+Math.sin(x*.3+now/300)*.6+Math.sin(x*.9-now/170)*.25;
+        F(x,y+h,h,3.5,c[2]);F(x,y+h,h,1,c[1]);F(x,y,h,h,(i+Math.floor(now/90))%23<2?"#ffffff":c[0]);
+        if(dz(i,Math.floor(now/200),.25)) F(x,y+1.5,h,h,c[1]);}
+      for(let k=0;k<3;k++){const t=((now/1600+k/3)%1),cx=20+((k*53+Math.floor(now/1600+k/3)*37)%104),rx=2+t*9;g.globalAlpha=a*(1-t)*.8;for(let an=0;an<6.283;an+=.25) F(cx+Math.cos(an)*rx,FLOOR+1.5+Math.sin(an)*rx*.18,h,h,c[0]);}
+      g.globalAlpha=a;if(Math.random()<.2) A.parts.push({x:Math.random()*W,y:FLOOR,vx:0,vy:-.015,life:300,max:300,c:c[0]});
     }else if(f.tag==="fire"){
-      for(let x=4;x<W;x+=8){const h=3+((x*7+Math.floor(now/90))%5);for(let y=0;y<h;y++) px(x+Math.round(Math.sin(now/80+y+x)*.6),FLOOR-y,y<h-2?2:1,1,y<1?c[2]:y<h-2?c[1]:c[0]);}
+      for(let x0=2;x0<W;x0+=5){const ph=x0*1.7,ht=3+2.5*(.5+.5*Math.sin(now/110+ph))+1.5*Math.sin(now/57+ph*2);
+        for(let j=0;j<ht*RS;j++){const t=j/(ht*RS),w=(1-t)*(1-t)*3.2+.5,sw=Math.sin(now/70+j*.6+ph)*t*1.2;F(x0-w/2+sw,FLOOR-j*h,w,h,t<.25?c[2]:t<.6?c[1]:c[0]);
+          if(t<.5&&t>.1) F(x0-w/6+sw,FLOOR-j*h,Math.max(h,w/3),h,c[0]);}}
       glow(72,FLOOR-2,30,c[1],.03);
       if(Math.random()<.25) A.parts.push({x:Math.random()*W,y:FLOOR-3,vx:(Math.random()-.5)*.01,vy:-.03,life:700,max:700,c:c[1]});
     }else if(f.tag==="ice"){
-      px(0,FLOOR,W,2,c[1]);px(0,FLOOR+2,W,1,c[2]);
-      for(let x=3;x<W;x+=11){px(x,FLOOR-3,1,3,c[0]);px(x+1,FLOOR-1,1,1,c[1]);px(x-1,FLOOR-1,1,1,c[1]);}
-      px((now/12)%(W+12)-12,FLOOR,8,1,"#ffffff");
+      F(0,FLOOR,W,2.5,c[1]);F(0,FLOOR,W,h,"#ffffff");F(0,FLOOR+2,W,1,c[2]);
+      for(let i=0;i<W*RS;i+=7) F(i*h,FLOOR+.5,1,h,c[0]);
+      for(let x=3;x<W;x+=9){const ht=2.5+((x*7)%5)*.7;for(let j=0;j<ht*RS;j++){const w=(1-j/(ht*RS))*2.4+h;F(x-w/2,FLOOR-j*h,w/2,h,c[0]);F(x,FLOOR-j*h,w/2,h,c[2]);}F(x-.5,FLOOR-ht,h,h,"#ffffff");}
+      const gx=(now/12)%(W+24)-12;g.globalAlpha=a*.85;for(let k=0;k<8;k++) F(gx+k,FLOOR+.5-(k*.2),1,h,"#ffffff");g.globalAlpha=a;
     }else if(f.tag==="storm"){
-      for(let x=0;x<W;x++){const h=6+Math.round(3*Math.sin(x*.2+now/700)+2*Math.sin(x*.07));px(x,0,1,h,c[2]);if((x+Math.floor(now/200))%5===0) px(x,h,1,1,c[1]);}
+      for(let i=0;i<W*RS;i++){const x=i*h,ht=6+3*Math.sin(x*.2+now/700)+2*Math.sin(x*.07)+1.2*Math.abs(Math.sin(x*.55+now/900));
+        F(x,0,h,ht,c[2]);if(dz(i,Math.floor(ht*RS),.5)) F(x,ht-1,h,h,c[1]);F(x,ht-.5,h,h,(i+Math.floor(now/60))%40<3?"#ffffff":c[2]);}
       if(Math.random()<.012&&!calm){const x0=10+Math.random()*(W-20),pts=[0,Math.random()*8-4,Math.random()*8-4,Math.random()*8-4,0];A.fx.push({type:"zig",t0:now,dur:140,a:{x:x0,y:8},b:{x:x0+Math.random()*20-10,y:FLOOR},c:c,pts});A.flash=now+60;}
     }else if(f.tag==="roots"){
-      for(let k=0;k<12;k++){const x0=6+k*12,h=5+((k*5)%6)+Math.round(Math.sin(now/600+k));for(let y=0;y<h;y++) px(x0+Math.round(Math.sin(y*.8+k)*1.5),FLOOR-y,1,1,y<2?c[2]:c[1]);if(k%2) px(x0+2,FLOOR-h+1,1,1,c[0]);}
+      for(let k=0;k<12;k++){const x0=6+k*12,ht=5+((k*5)%6)+Math.sin(now/600+k);
+        for(let j=0;j<ht*RS;j++){const y=j*h,t=j/(ht*RS),w=Math.max(h,(1-t)*2.2),cx=x0+Math.sin(y*.8+k)*1.5;F(cx-w/2,FLOOR-y,w,h,c[2]);F(cx-w/2,FLOOR-y,h,h,c[1]);if(j%5===2&&t<.8) F(cx+(j%2?w/2:-w/2-h),FLOOR-y,h,h,c[0]);}
+        if(k%2) F(x0+1.5,FLOOR-ht+1,1,1,c[0]);}
     }else if(f.tag==="shadow"){
-      for(let y=FLOOR-16;y<FLOOR+4;y++) for(let x=(y+Math.floor(now/180))%3;x<W;x+=3) px(x,y,1,1,y<FLOOR-8?c[1]:c[2]);
+      const sh=Math.floor(now/160)%4,cc=[hexRGB(c[1]),hexRGB(c[2])];
+      const sp=lsprite("sh"+c.join("")+sh,W*RS,20*RS,(d,w,hh)=>{for(let j=0;j<hh;j++){const k=1-Math.abs(j/hh-.6)/.6;for(let i=0;i<w;i++) if(dz(i+sh,j+((i>>3)&1),k*.55*(.6+.4*Math.sin(i*.05)))){const o=(j*w+i)*4,q=j<8*RS?cc[0]:cc[1];d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255;}}});
+      g.drawImage(sp,0,FLOOR-16,W,20);
       if(Math.random()<.15) A.parts.push({x:Math.random()*W,y:FLOOR-Math.random()*14,vx:(Math.random()-.5)*.01,vy:-.01,life:900,max:900,c:c[0]});
     }else if(f.tag==="wind"){
-      for(let k=0;k<12;k++){const x=((now/5+k*41)%(W+30))-30,y=12+(k*17)%60;px(x,y,10-(k%4),1,k%2?c[1]:c[0]);}
+      for(let k=0;k<12;k++){const x=((now/5+k*41)%(W+30))-30,y=12+(k*17)%60,len=12-(k%4)*1.5;
+        for(let j=0;j<len*RS;j++){const t=j/(len*RS);g.globalAlpha=a*(.25+.75*t);F(x+j*h,y+Math.sin(t*3+k)*1.2,h,h,t>.8?c[0]:c[1]);}
+        g.globalAlpha=a;F(x+len,y+Math.sin(3+k)*1.2-h,h,h,"#ffffff");}
     }else if(f.tag==="light"){
-      g.globalAlpha=a*.35;for(const x0 of [28,72,116]) for(let y=0;y<FLOOR;y++) px(x0+y*.15-4,y,7,1,c[1]);
-      g.globalAlpha=a;if(Math.random()<.2) A.parts.push({x:Math.random()*W,y:Math.random()*FLOOR,vx:0,vy:.01,life:800,max:800,c:c[0]});
+      const cc=[hexRGB(c[0]),hexRGB(c[1])],sp=lsprite("li"+c.join(""),W*RS,FLOOR*RS,(d,w)=>{for(const x0 of [28,72,116]) for(let j=0;j<FLOOR*RS;j++){const y=j*h,ww=7+y*.05;for(let i=0;i<ww*RS;i++){const e=Math.abs(i/(ww*RS)-.5)*2,X=Math.round((x0+y*.15-ww/2)*RS)+i;if(X<0||X>=w||!dz(i,j,(1-e)*.38)) continue;const o=(j*w+X)*4,q=e<.3?cc[0]:cc[1];d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255;}}});
+      g.globalAlpha=a*(.8+.2*Math.sin(now/600));g.drawImage(sp,0,0,W,FLOOR);g.globalAlpha=a;
+      if(Math.random()<.2) A.parts.push({x:Math.random()*W,y:Math.random()*FLOOR,vx:0,vy:.01,life:800,max:800,c:c[0]});
     }
     g.globalAlpha=1;
   }
@@ -2837,8 +3128,8 @@ function frame(now){
   const sx=0,sy=0;
   g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;g.globalAlpha=1;g.filter="none";
   g.fillStyle="#000";g.fillRect(0,0,W,H);
-  g.drawImage(bg,sx,sy);
-  if(A.theme!=="page"&&A.theme!=="sky") for(const s of A.stars){const v=Math.sin(now/600+s.ph);if(v>.2) px(s.x,s.y,1,1,v>.8?"#ffffff":"#8f9bb5");}
+  g.drawImage(bg,sx,sy,W,H);
+  if(A.theme!=="page"&&A.theme!=="sky") for(const s of A.stars){const v=Math.sin(now/600+s.ph);if(v<=.2||(A.ridge&&s.y*RS>=A.ridge[Math.round(s.x*RS)]-2)) continue;g.fillStyle=v>.8?"#ffffff":"#8f9bb5";g.fillRect(s.x,s.y,.5,.5);if(v>.93){g.globalAlpha=.5;g.fillRect(s.x-.5,s.y,1.5,.5);g.fillRect(s.x,s.y-.5,.5,1.5);g.globalAlpha=1;}}
   for(const x0 of [7,135]){px(x0,19,2,3,"#ff8a3d");px(x0+(Math.floor(now/130)%2),17,1,2,"#ffd27a");glow(x0+1,19,5,"#ff8a3d",.06);}
   if(S.floor>FLOORS&&S.phase!=="home") drawBeyond(now);
   if(S.daily&&S.phase!=="home"&&S.phase!=="rest") drawOmen(now);
@@ -2861,10 +3152,13 @@ function frame(now){
   else{drawMage("you",now);drawMage("foe",now);if(S.st) drawStatus(now,dt);}
   if(S.phase!=="home"&&S.phase!=="rest"&&!calm){const wx=WEATHER[A.theme];if(wx){const k=A.entry?clamp((now-A.entry.t0)/ENTRY_MS,0,1):1;if(Math.random()<wx.r*k*dt/16) A.parts.push(wx.f());}}
   if(A.dim&&now<A.dim.until){const k=Math.min(1,(now-A.dim.from)/300)*Math.min(1,(A.dim.until-now)/300);g.fillStyle="rgba(4,4,12,"+(.45*k).toFixed(3)+")";g.fillRect(0,0,W,H);}
-  A.fx=A.fx.filter(f=>drawFx(f,now));
+  PXQ=RS;A.fx=A.fx.filter(f=>drawFx(f,now));
   const pdt=frozen?0:dt*vis/(A.slow||1);
   for(const q of A.parts){q.x+=q.vx*pdt;q.y+=q.vy*pdt;q.life-=pdt;if(q.life<=0) continue;
-    if(q.cross){px(q.x-1,q.y,3,1,q.c);px(q.x,q.y-1,1,3,q.c);}else if(q.life>q.max*.3||Math.floor(now/50)%2) px(q.x,q.y,1,1,q.c);}
+    const qx=Math.round(q.x*RS)/RS,qy=Math.round(q.y*RS)/RS,hr=.5;g.fillStyle=q.c;
+    if(q.cross){g.fillRect(qx-1,qy,2+hr,hr);g.fillRect(qx,qy-1,hr,2+hr);g.globalAlpha=.6;g.fillRect(qx-.5,qy-.5,1+hr,1+hr);g.globalAlpha=1;}
+    else if(q.life>q.max*.3||Math.floor(now/50)%2){const lf=q.life/q.max;if(lf>.45){g.globalAlpha=.45;g.fillRect(qx-hr,qy,1+hr,hr);g.fillRect(qx,qy-hr,hr,1+hr);g.globalAlpha=1;}g.fillRect(qx,qy,lf>.2?1:hr,lf>.2?1:hr);}}
+  PXQ=1;
   A.parts=A.parts.filter(q=>q.life>0);if(A.parts.length>460) A.parts.splice(0,A.parts.length-460);
   if(A.flash>now&&!frozen){g.fillStyle="rgba(255,255,255,"+Math.min(.6,(A.flash-now)/260).toFixed(3)+")";g.fillRect(0,0,W,H);}
   if(frozen&&A.rt<A.freeze.inv){g.globalCompositeOperation="difference";g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.globalCompositeOperation="source-over";}
