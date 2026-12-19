@@ -422,6 +422,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      c[0]/c[1]/c[2]); never delete them. Without a sheet, or if pixels cannot be read, drawMotion draws the old code motion.
    - Render scale (RS=2, 18 Dec 2026): the canvas is 288x200 pixels over the same 144x100 world; frame() sets g's transform each frame.
      Draw in world units as before. Drop-in sheets use 64x80 frames to fill the extra detail. Keep the arena's 144/100 aspect.
+   - Anime close-ups (drawPortrait, FACE, portraitArt): finale cut-ins crop each mage's face from its art sheet; add a FACE entry for any new rival sheet.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
      sprites (see ART below for the frame layout). Never delete art files.
    DIRECTION FROM THE PLAYER:
@@ -473,6 +474,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-19",t:"Anime close-ups: the finale film's cut-ins now show a face close-up of each mage, cut from their new hand-drawn portraits, lit from behind by the spell's colours, with a glint of light across the eyes as the spell is named.",ru:"Аниме-крупные планы: вставки финального фильма теперь показывают лицо каждого мага крупным планом, взятым из новых рисованных портретов, подсвеченное сзади цветами заклинания, с бликом света в глазах в момент, когда звучит имя заклинания."},
   {d:"2026-12-19",t:"A friendlier first duel: anyone can now write spells on the website without a key (the tower's scribe reads them), your first rival goes easy on you, and short tips and tap-to-try spell ideas guide your first two duels.",ru:"Первая дуэль стала дружелюбнее: на сайте теперь можно писать заклинания без ключа (их читает писец башни), первый соперник щадит новичка, а короткие подсказки и идеи заклинаний, которые можно взять одним касанием, ведут вас через первые две дуэли."},
   {d:"2026-12-19",t:"Hand-drawn magic: every kind of spell, from bolts and meteors to pillars, tidal waves, chains and domes, now plays as a hand-painted animation in your spell's own colours.",ru:"Рисованная магия: каждый вид заклинаний, от стрел и метеоров до столпов, приливных волн, цепей и куполов, теперь играет рисованной анимацией в цветах вашего заклинания."},
   {d:"2026-12-19",t:"The whole tower is repainted at twice the detail to match the new hand-drawn mages: moonlit and sunlit skies, lit mountain ranges, a castle, a volcano, a drowned shore, a dead wood, floating void islands and a sea of clouds, carved pillars, tiled floors, a new Moonlit Altar, and smoother, rounder magic.",ru:"Вся башня перерисована с удвоенной детализацией под новых рисованных магов: лунное и солнечное небо, освещённые горные хребты, замок, вулкан, затопленный берег, мёртвый лес, парящие острова пустоты и море облаков, резные колонны, плиточные полы, новый Лунный алтарь и более плавная, округлая магия."},
@@ -3438,6 +3440,39 @@ function drawSeamTitle(ti,a,won){
       rg.globalAlpha=a*(1-cr);rg.fillStyle=i%3?lc:"#fff6d8";rg.fillRect(Math.round(x),Math.round(y),i%2?4:6,i%2?4:6);}}
   rg.restore();
 }
+/* Anime close-ups (drawPortrait, FACE, portraitArt, 19 Dec 2026, asked for by the player): the finale's cut-ins show a head-and-shoulders
+   close-up cut from the mage's own hand-drawn sheet (art/<id>.png, idle row, breathing frames), scaled up as crisp pixels, with a rim light
+   in the spell's colours and an eye glint that flashes as the cut-in lands. FACE is each sheet's face centre in its 64x80 frame.
+   Without the sheet the old drawn sprite is used. */
+const FACE={you:[32,25],varn:[34,24],brakk:[32,24],hemlock:[34,24],kesh:[34,25],moth:[32,27],vane:[32,24],unwritten:[36,15],unwritten2:[35,15]},PORT_BOX=30,PORT={};
+function portraitArt(mine,R){
+  if(mine){loadArt("you");return ART.you?{im:ART.you,id:"you"}:null;}
+  if(R.boss&&p2(R)){loadArt("unwritten2");loadArt("unwritten");if(ART.unwritten2) return {im:ART.unwritten2,id:"unwritten2"};if(ART.unwritten) return {im:ART.unwritten,id:"unwritten",ink:true};return null;}
+  loadArt(R.id);return ART[R.id]?{im:ART[R.id],id:R.id}:null;
+}
+function portraitBox(a,fr){const fh=Math.floor(a.im.height/5),fw=Math.round(fh*ART_FW/ART_FH),s=fh/80,[fx,fy]=FACE[a.id]||[32,24],b=PORT_BOX*s;
+  return {x:fr*fw+fx*s-b/2,y:(fy+3)*s-b/2,b};}
+function rimOf(a,fr,col){
+  const key=a.id+fr+col;let c=PORT[key];if(c) return c;const q=portraitBox(a,fr);
+  c=document.createElement("canvas");c.width=c.height=Math.round(q.b);const x=c.getContext("2d");x.imageSmoothingEnabled=false;
+  x.drawImage(a.im,q.x,q.y,q.b,q.b,0,0,q.b,q.b);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,q.b,q.b);
+  if(Object.keys(PORT).length>80) for(const k in PORT) delete PORT[k];return PORT[key]=c;
+}
+function drawPortrait(a,mine,x,y,k,c,p){
+  const fr=Math.floor(A.vt/220)%4,q=portraitBox(a,fr),sz=PORT_BOX*k,rim=rimOf(a,fr,c[1]),ga=rg.globalAlpha;
+  rg.save();rg.imageSmoothingEnabled=false;
+  if(mine) rg.translate(x,y);else{rg.translate(x+sz,y);rg.scale(-1,1);}
+  /* rim light behind the head and back, as if the spell blazes in front of them */
+  rg.globalAlpha=ga*.85;rg.drawImage(rim,-2*k,-k,sz,sz);rg.globalAlpha=ga*.5;rg.drawImage(rim,-3*k,0,sz,sz);rg.globalAlpha=ga;
+  if(a.ink) rg.filter="invert(.92) hue-rotate(180deg)";
+  rg.drawImage(a.im,q.x,q.y,q.b,q.b,0,0,sz,sz);rg.filter="none";
+  /* eye glint: one band of the spell's light across the eyes and a four-point star, once, as the cut-in lands */
+  const gl=p>.2&&p<.52?Math.sin((p-.2)/.32*Math.PI):0;
+  if(gl>0){const ex=(PORT_BOX/2+1)*k,ey=(PORT_BOX/2-4)*k;rg.globalCompositeOperation="lighter";rg.globalAlpha=ga*gl;
+    rg.fillStyle=c[1];rg.fillRect(ex-4*k,ey,10*k,k);rg.fillStyle="#ffffff";rg.fillRect(ex+k,ey,2*k,k);
+    const st=Math.round((2+3*gl)*k/2);rg.fillRect(ex+2*k-st,ey,st*2,k*.5);rg.fillRect(ex+2*k-k*.25,ey-st+k*.25,k*.5,st*2);}
+  rg.restore();
+}
 function drawClashCut(cut){
   const p=(A.vt-cut.t0)/cut.dur;if(p<0||p>1) return;
   const R=A.fin.rival,enter=Math.min(1,p/.2),leave=p>.82?(p-.82)/.18:0,by=RH/2-118,bh=236,sk=34,top=by-sk,bot=by+bh+sk;
@@ -3454,8 +3489,9 @@ function drawClashCut(cut){
       rg.fillStyle=i%3?c[1]:c[0];rg.globalAlpha=(1-leave)*(.3+(i%4)*.12);rg.fillRect(mine?x:RW-x-len,yy,len,i%4?2:4);}
     rg.globalAlpha=1-leave;
     const base=mine?YOU_PAL:p2(R)?R.phase2.pal:R.pal,pal=Object.assign({e:c[0],w:"#8a6a44",b:"#2a2320",g:c[0],c:base.H},base);
-    const sx=mine?-SWk+enter*(SWk*.85+6)+p*18:RW-enter*(SWk*.85+6)-p*18;
-    drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
+    const sx=mine?-SWk+enter*(SWk*.85+6)+p*18:RW-enter*(SWk*.85+6)-p*18,art=portraitArt(mine,R);
+    if(art){const kk=7,sz=PORT_BOX*kk;drawPortrait(art,mine,mine?-sz+enter*(sz+24)+p*18:RW-enter*(sz+24)-p*18,(mine?bot:by+bh-sk)-sz+14,kk,c,p);}
+    else drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
     rg.restore();
   }
   rg.globalCompositeOperation="lighter";rg.globalAlpha=(1-leave)*.5;rg.strokeStyle="#fff6d8";
@@ -3488,9 +3524,11 @@ function drawCutIn(cut){
   const k=9,sw=SW*k,sh=SH*k,base=mine?YOU_PAL:p2(R)?R.phase2.pal:R.pal,pal=Object.assign({e:c[0],w:"#8a6a44",b:"#2a2320",g:c[0],c:base.H},base);
   const sx=mine?-sw+enter*(sw*.9+30)+p*30:RW-enter*(sw*.9+30)-p*30,sy=by+bh-sh*.82;
   rg.fillStyle="rgba(0,0,0,.35)";rg.fillRect(0,by+bh*.5,RW,2);
-  drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
+  const art=portraitArt(mine,R);
+  if(art){const kk=8,sz=PORT_BOX*kk;drawPortrait(art,mine,mine?-sz+enter*(sz+50)+p*24:RW-enter*(sz+50)-p*24,(mine?by+bh+sk:by+bh-sk)-sz+18,kk,c,p);}
+  else{drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
   rg.globalCompositeOperation="lighter";rg.globalAlpha=(1-leave)*.35;rg.fillStyle=c[1];
-  const gx=mine?sx+20*k:sx+3*k,gy=sy+2*k;rg.beginPath();rg.arc(gx,gy,26+12*Math.sin(A.vt/60),0,6.283);rg.fill();
+  const gx=mine?sx+20*k:sx+3*k,gy=sy+2*k;rg.beginPath();rg.arc(gx,gy,26+12*Math.sin(A.vt/60),0,6.283);rg.fill();}
   rg.globalCompositeOperation="source-over";rg.globalAlpha=1-leave;
   const name=(mine?e.name:L(e.name)).toUpperCase(),tx0=mine?RW-30:30,size=fitText(name,RW*.55,40);
   recText(mine?tx("you"):L(R.name),tx0,by+bh*.36,16,"#ebe6d8",mine?"right":"left");
