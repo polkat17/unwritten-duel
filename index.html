@@ -404,6 +404,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      burned a vision there and now exploits that condition casts with a cold-flame ghost motion, rising motes and the burn chime. Visual only.
    - Altar in the Chronicle (altarLine, A.altarLit): the post-altar duel's Chronicle opens with a cold-flame line naming the smoke's visions;
      each turns gold when altarEcho fires for it. Visual only.
+   - Altar's last ember (altarTag, emberCheck, drawEmber, A.ember): winning the post-altar duel with a spell that answered a vision
+     adds a cold-flame ember beside its name under the finale title and an emberNote on the reward screen. Visual only.
    - Render scale (RS=2, 18 Dec 2026): the canvas is 288x200 pixels over the same 144x100 world; frame() sets g's transform each frame.
      Draw in world units as before. Drop-in sheets use 64x80 frames to fill the extra detail. Keep the arena's 144/100 aspect.
    - Drop-in art: PNG sheets published as art/<id>.png replace the drawn
@@ -435,10 +437,11 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      6. Torn-sky relic: a relic that makes the first Stolen Sky of each duel leave the caster's colour on the loser's half of the sky until the duel ends (visual first, a small mana trickle at most).
      8. Struck-out echoes: in the finale film, a condition the Unwritten crossed out is replayed with its ink strike and the player's inspired
         "held" words glowing gold, so the closing title can mention the line that refused to be erased.
-     10. Altar's last ember: if the player wins the post-altar duel with a spell that answered a vision, the finale title carries a small cold-flame
-        ember beside the spell's name, and the reward screen names the vision it fulfilled (visual only).
+     11. Ember relic trail: each vision answered at the altar and fulfilled by a finishing blow adds a tiny cold ember to the
+        Moonlit Altar's flame on later climbs (stored count, visual only), so the shrine grows brighter the more prophecies you fulfil.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-19",t:"Altar's last ember: win the duel after the Moonlit Altar with the spell that answered one of its visions, and the finale title now shows a cold blue ember beside that spell's name while the reward screen tells you which prophecy it fulfilled.",ru:"Последний уголёк алтаря: выиграйте дуэль после Лунного алтаря заклинанием, ответившим на одно из его видений, и финальный титр покажет холодный синий уголёк рядом с именем заклинания, а экран награды скажет, какое пророчество оно исполнило."},
   {d:"2026-12-18",t:"A bigger canvas: the arena now draws at twice the detail, so spells move more smoothly and the hand-drawn mages coming next can show every fold of their robes.",ru:"Холст побольше: арена теперь рисуется с удвоенной детализацией, поэтому заклинания движутся плавнее, а новые рисованные маги смогут показать каждую складку мантии."},
   {d:"2026-12-18",t:"Altar in the Chronicle: the duel after the Moonlit Altar now opens its Chronicle with a cold-flame line naming the visions you saw in the smoke, and each one turns gold when the spell that answers it lands.",ru:"Алтарь в летописи: дуэль после Лунного алтаря теперь открывает летопись строкой холодного пламени с видениями из дыма, и каждое из них вспыхивает золотом, когда попадает отвечающее на него заклинание."},
   {d:"2026-12-17",t:"The altar remembers: in the duel after the Moonlit Altar, a grimoire spell whose answer burned a vision in the smoke now casts with a trail of cold blue flame and an echo of the altar's chime when it turns that same condition against your rival.",ru:"Алтарь помнит: в дуэли после Лунного алтаря заклинание из гримуара, сжёгшее видение в дыму, теперь оставляет след холодного синего пламени и эхо перезвона алтаря, когда обращает это самое условие против соперника."},
@@ -1203,7 +1206,7 @@ Object.assign(TX.en,{
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
   restTitle:"Halfway up the tower, a moonlit altar. The next rival can wait.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
-  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",altarEcho:t=>"The altar remembers · "+t,altarLog:t=>"The altar's smoke foretold: "+t,
+  restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",altarEcho:t=>"The altar remembers · "+t,altarLog:t=>"The altar's smoke foretold: "+t,emberNote:(n,t)=>"A cold ember glows: "+n+" fulfilled the altar's vision of "+t+".",
   yields:n=>n+" yields.",rewardNote:(m,f,n)=>"+"+m+" motes. You catch your breath and recover 30 life. Take one relic up to floor "+f+", where "+n+" waits.",
   endlessGo:"Climb beyond the tower",endlessNote:"The tower is yours, but the stair goes on into the dark. Rivals return stronger, the Unwritten waits on every eighth floor, and your deepest floor is remembered.",
   deepRec:n=>"Deepest floor beyond the tower: "+n+". ",deepChip:f=>"Beyond <b>"+f+"</b>",climbOn:"Climb on",noRelics:"No relic is left to take. The stair goes on.",
@@ -1279,7 +1282,7 @@ Object.assign(TX.ru,{
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
   restTitle:"На полпути вверх по башне — алтарь под луной. Следующий соперник подождёт.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
-  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",altarEcho:t=>"Алтарь помнит · "+t,altarLog:t=>"Дым алтаря предсказал: "+t,restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
+  restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",altarEcho:t=>"Алтарь помнит · "+t,altarLog:t=>"Дым алтаря предсказал: "+t,emberNote:(n,t)=>"Тлеет холодный уголёк: «"+n+"» исполнило видение алтаря — "+t+".",restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
   yields:n=>n+" сдаётся.",rewardNote:(m,f,n)=>"+"+m+" искр. Вы переводите дух и восстанавливаете 30 жизни. Возьмите одну реликвию на этаж "+f+", где ждёт "+n+".",
   endlessGo:"Подняться за пределы башни",endlessNote:"Башня ваша, но лестница уходит дальше во тьму. Соперники возвращаются сильнее, Ненаписанный ждёт на каждом восьмом этаже, а самый дальний этаж запоминается.",
   deepRec:n=>"Самый дальний этаж за башней: "+n+". ",deepChip:f=>"За башней <b>"+f+"</b>",climbOn:"Дальше вверх",noRelics:"Реликвий больше не осталось. Лестница ведёт дальше.",
@@ -2040,9 +2043,27 @@ function sigEcho(e,m,dur,s,b,now,sg){
 }
 /* Answer remembered (altarEcho): in the duel right after the Moonlit Altar, a grimoire spell that burned a vision there and now
    exploits that same condition casts with a cold-flame trail in the altar's colours and a soft echo of the burn chime. Visual only. */
+function altarTag(e){
+  if(!e||e.who!=="you"||!e.combo||!e.name||!S.rested||S.floor%FLOORS!==REST_AT) return "";
+  const vis=visionOf(rival());return (e.tags||[]).find(x=>vis.includes(x)&&answerOf(x)===e.name&&TAGS[x])||"";
+}
+/* Altar's last ember (A.ember, drawEmber, TX emberNote): winning the post-altar duel with a spell that answered a vision puts a
+   cold-flame ember beside the spell's name under the finale title, and the reward screen names the vision it fulfilled. Visual only. */
+function emberCheck(ev,c){
+  const t=altarTag(c),won=ev.some(e=>e.t==="hit"&&e.fatal&&e.who==="foe"&&!e.dot);
+  A.ember=t&&won?{f:S.floor,tag:t,name:c.name}:null;
+}
+function drawEmber(name,y,a){
+  const sz=fitText(name,RW*.6,15),w=rg.measureText(name).width;recText(name,0,y,sz,"#cfefff","center");
+  for(const sx of [-1,1]){const x=sx*(w/2+24);for(let i=0;i<6;i++){const k=((A.vt/520+i/6)%1);
+    rg.globalAlpha=a*(1-k)*.9;rg.fillStyle=i%2?"#a8e6ff":"#ffffff";rg.fillRect(Math.round(x-3+Math.sin(A.vt/180+i*2)*3),Math.round(y-2-k*30),5,5);}
+    const fl=Math.round(Math.sin(A.vt/140)*2);rg.globalAlpha=a;rg.fillStyle="#3c7fae";rg.fillRect(x-8,y+4,16,8);rg.fillStyle="#62b8e8";rg.fillRect(x-6,y-6+fl,12,12);
+    rg.fillStyle="#a8e6ff";rg.fillRect(x-4,y-12+fl,8,14);rg.fillStyle="#ffffff";rg.fillRect(x-2,y-6+fl,4,8);}
+  rg.globalAlpha=a;
+}
 function altarEcho(e,m,dur,s,b,now){
-  if(e.who!=="you"||!e.combo||!e.name||!S.rested||S.floor%FLOORS!==REST_AT) return;
-  const vis=visionOf(rival()),t=(e.tags||[]).find(x=>vis.includes(x)&&answerOf(x)===e.name);if(!t||!TAGS[t]) return;
+  const t=altarTag(e);if(!t) return;
+  const vis=visionOf(rival());
   const tc=TAGS[t].c,a=gem("you",true),d=calm?0:220;
   A.fx.push({type:"motion",m,t0:now+CHARGE+d,dur,a:{x:a.x,y:a.y+2},b,c:["#ffffff","#a8e6ff",tc[1]],s:Math.max(1,s-1),n:e.count||0,seed:Math.random()*1000,who:"you",dir:1,ghost:.38});
   for(let j=0;j<(calm?4:18);j++) A.parts.push({x:a.x+(Math.random()-.5)*6,y:a.y+4+Math.random()*6,vx:(Math.random()-.5)*.03,vy:-.015-Math.random()*.03,life:900+j*30,max:1440,c:j%3?"#a8e6ff":j%2?"#ffffff":tc[0]});
@@ -2161,7 +2182,7 @@ function drawLegend(now){
 function killOff(){A.kill=null;A.freeze=null;cv.parentNode.classList.remove("kill");for(const o of document.querySelectorAll(".killcap")) o.remove();}
 function play(ev){
   const fatal=ev.some(e=>e.t==="hit"&&e.fatal);
-  if(fatal&&!A.fin){const c=ev.find(e=>e.t==="cast"&&e.who==="you")||ev.find(e=>e.t==="cast");killCam(c,signatureOf(ev,c));}
+  if(fatal&&!A.fin){const c=ev.find(e=>e.t==="cast"&&e.who==="you")||ev.find(e=>e.t==="cast");killCam(c,signatureOf(ev,c));emberCheck(ev,c);}
   if(ev[0]&&ev[0].t==="phase") return phaseFx(ev)*(A.slow||1);
   if(ev[0]&&ev[0].t==="ink") return inkFx(ev[0])*(A.slow||1);
   if(ev[0]&&ev[0].t==="tick"){for(const e of ev.slice(1)) impact(e,e.dot?STATUS[e.dot].c:EL.void.c);return 900*(A.slow||1)+(fatal?FREEZE:0);}
@@ -2911,7 +2932,8 @@ function startFinale(){
 function finNext(){
   const F=A.fin;if(!F) return;F.i++;
   if(F.i>=F.steps.length){
-    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F),sky:skyOf(F),wx:F.won?wxWin():null};
+    A.slow=1;F.caption="";F.title={text:F.won?tx("victory"):tx("defeat"),sub:L(F.rival.name),t0:A.vt,seam:seamOf(F),sky:skyOf(F),wx:F.won?wxWin():null,ember:F.won&&A.ember&&A.ember.f===F.floor?A.ember:null};
+    if(F.title.ember) [784,1046,1318].forEach((f,i)=>tone(f,f,.9,"sine",.03,1.1+i*.12));
     if(F.won) SFX.win();else SFX.lose();
     if(F.title.seam){tone(1568,1560,.5,"triangle",.03,.85);tone(180,55,.7,"square",.05,.9);tone(2400,600,.25,"sawtooth",.02,.9);}
     T.finT=setTimeout(()=>endFinale(false),2800);return;
@@ -3102,7 +3124,7 @@ function composeRec(){
     if(F.tear) drawTornEdge(F.tear,a);
     if(F.title.seam) drawSeamTitle(F.title,a,F.won);
     rg.save();rg.translate(RW/2,RH/2-14);const sc=1+(1-a)*1.5;rg.scale(sc,sc);rg.globalAlpha=a;
-    if(!F.title.seam) recText(F.title.text.toUpperCase(),0,0,fitText(F.title.text.toUpperCase(),RW*.8,64),F.won?"#ffd27a":"#de6a4f","center");recText(F.title.sub.toUpperCase(),0,56,18,"#ebe6d8","center");rg.restore();}
+    if(!F.title.seam) recText(F.title.text.toUpperCase(),0,0,fitText(F.title.text.toUpperCase(),RW*.8,64),F.won?"#ffd27a":"#de6a4f","center");recText(F.title.sub.toUpperCase(),0,56,18,"#ebe6d8","center");if(F.title.ember) drawEmber(F.title.ember.name,88,a);rg.restore();}
   rg.fillStyle="#000";rg.fillRect(0,0,RW,BAR);rg.fillRect(0,RH-BAR,RW,BAR);
   const bw=200;for(const [w,x,col,al] of [["you",24,"#62bda7","left"],["foe",RW-24,"#de6a4f","right"]]){
     const m=S[w],bx=al==="left"?x:x-bw;rg.fillStyle="#243136";rg.fillRect(bx,30,bw,7);rg.fillStyle=col;rg.fillRect(al==="left"?bx:bx+bw*(1-clamp(m.hp/m.maxHp,0,1)),30,bw*clamp(m.hp/m.maxHp,0,1),7);
@@ -3297,7 +3319,7 @@ function renderEnd(){
   }
   if(S.phase==="reward"){
     const next=rivalAt(S.floor+1),gone=!S.choices.length;
-    $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
+    $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
     $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(tx("wonText")):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}
