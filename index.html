@@ -173,6 +173,10 @@ textarea:disabled{opacity:.5}
 .sigils button b{font:400 14px var(--display);color:var(--chalk)}
 .sigils button span{font-size:12px}
 .sigils button:disabled{opacity:.4;cursor:default}
+/* First duels (coachLine, ideasFor): a row of example spells that fill the page when tapped; never casts by itself. */
+.ideas{display:flex;flex-wrap:wrap;gap:6px}.ideas .lbl{font-size:12px;color:var(--dust);align-self:center}
+.ideas button{background:transparent;border:1px dashed var(--brass);border-radius:2px;padding:8px 10px;min-height:40px;cursor:pointer;color:var(--chalk);font:inherit;font-size:13.5px;font-style:italic;text-align:left;line-height:1.25;max-width:100%}
+.ideas button:disabled{opacity:.4;cursor:default}.note.coach{color:var(--brass)}
 .waiting{font:italic 400 18px/1.4 var(--voice);color:var(--dust)}
 .result{font:400 clamp(22px,6vw,30px)/1.2 var(--display);text-wrap:balance}
 .lede{font:italic 400 clamp(19px,5vw,23px)/1.3 var(--voice);text-wrap:balance}
@@ -250,8 +254,9 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
     <p class="note" id="dailyNote"></p>
     <div class="coderow" id="codeHome" hidden><label class="px label" for="codeIn1" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn1" data-t="codeSave">Save</button></div><details class="keyhelp" open><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
     <div class="keyline" id="keyLine" hidden><span id="keyWho"></span><button class="btn ghost" data-act="forgetkey" data-t="keyChange">Change</button></div>
+    <p class="note coach" id="firstNote" data-t="firstNote" hidden>Your first rival goes easy on newcomers. Describe any magic you like: there are no wrong answers, and bolder words make stronger spells.</p>
     <p class="note" id="homeNote"></p>
-    <p class="label px" data-t="sanctum">Sanctum · spend motes on lasting power</p>
+    <p class="label px" id="sanctumLabel" data-t="sanctum">Sanctum · spend motes on lasting power</p>
     <div class="cards" id="shop"></div>
     <p class="label px" id="codexLabel"></p>
     <div class="codex" id="codex"></div>
@@ -268,7 +273,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
       <p><b>Quick sigils.</b> Spark, Shield and Snap cost nothing to think up and are deliberately weak. Use them while you learn, or when you are stuck.</p>
       <p><b>Usage.</b> Each new spell you write asks Claude once. Recasts, sigils and your rivals cost nothing.</p>
     </div></details>
-    <details><summary class="px" data-t="whatsNew">What's new</summary><div class="body" id="changelog"></div></details>
+    <details id="newsBox"><summary class="px" data-t="whatsNew">What's new</summary><div class="body" id="changelog"></div></details>
   </section>
 
   <section id="duel" class="panel" hidden>
@@ -276,6 +281,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
       <div class="panel" id="pCast">
         <div class="coderow" id="codeDesk" hidden><label class="px label" for="codeIn2" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn2" data-t="codeSave">Save</button></div><details class="keyhelp"><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
         <textarea id="spell" maxlength="320" enterkeyhint="send" aria-label="Your spell"></textarea>
+        <div class="ideas" id="ideas" hidden></div>
         <p class="note" id="castNote" style="min-height:2.8em"></p>
         <div class="panel" style="gap:6px" id="bookWrap"><p class="px label" data-t="grimoire">Your grimoire · tap to recast</p><div class="book" id="book"></div></div>
         <div class="panel" style="gap:6px"><p class="px label" data-t="sigilsLabel">Quick sigils · free and weak, for when you're stuck</p><div class="sigils" id="sigils"></div></div>
@@ -433,9 +439,25 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      palette that the referee picks from the player's words. Making the
      motions richer is the best way to make written spells feel unique. Spectacle scales with power and
      with combinations.
-   SPRINT: through 20 Nov 2026 (Pacific/Auckland) runs may make larger
-     changes (up to roughly 400 changed lines). After that date, one small
-     change per run.
+   - Tower's scribe (scribe, SCRIBE, 19 Dec 2026): when no referee can be reached (no Claude, the website without a key or passcode,
+     or a failed call) a written spell is read by word rules (English and Russian) into the referee's JSON shape and goes through normalize.
+     It caps inspiration at 4. A stranger on the website can play at once; the key box shows on the home screen only after the first duel.
+   - First duels (M.guide, S.gentle, guided, newcomer, coachLine, ideasFor): M.guide counts finished duels. The very first duel's rival
+     has 70% life, hits softer and rarely breaks casting. While M.guide<2 the cast note gives one coaching line at the right moment and an
+     Ideas row offers example spells that fill the page when tapped (never cast). A newcomer's home hides the sanctum, codex, daily climb
+     and news. Old saves with runs or a grimoire start at M.guide=2.
+   SPRINT: 20 Dec 2026 - 2 Jan 2027 (Pacific/Auckland), one big run a day (up to roughly 600 changed lines), launch-ready goals below.
+   SPRINT GOALS (20 Dec - 2 Jan), work on the first unticked one:
+     [~] G1. The first five minutes. Done 19 Dec: scribe so strangers can write spells without a key, gentle first rival, coaching
+         lines, Ideas row, simpler first home. Remaining: a clearer title screen moment (the arena shown behind the title on first visit),
+         a short celebratory line when the first written spell lands, check the whole flow at 360 px in both languages.
+     [ ] G2. Never broken: global error catcher with a calm recovery screen, versioned and backed-up saves, no dead ends, touch everywhere.
+     [ ] G3. Phone first: 360-430 px layout, big touch targets, art preloaded behind a themed loading screen, fast first paint.
+     [ ] G4. Rewards worth playing for: visible unlocks, run summary celebrating the best spell, achievements, a reason to return tomorrow.
+     [ ] G5. Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
+     [ ] G6. A shareable site: title, description, icons, link preview image from the art, web manifest, short how-to-play. Both languages.
+     [ ] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
+     [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      2. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
@@ -451,6 +473,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-19",t:"A friendlier first duel: anyone can now write spells on the website without a key (the tower's scribe reads them), your first rival goes easy on you, and short tips and tap-to-try spell ideas guide your first two duels.",ru:"Первая дуэль стала дружелюбнее: на сайте теперь можно писать заклинания без ключа (их читает писец башни), первый соперник щадит новичка, а короткие подсказки и идеи заклинаний, которые можно взять одним касанием, ведут вас через первые две дуэли."},
   {d:"2026-12-19",t:"Hand-drawn magic: every kind of spell, from bolts and meteors to pillars, tidal waves, chains and domes, now plays as a hand-painted animation in your spell's own colours.",ru:"Рисованная магия: каждый вид заклинаний, от стрел и метеоров до столпов, приливных волн, цепей и куполов, теперь играет рисованной анимацией в цветах вашего заклинания."},
   {d:"2026-12-19",t:"The whole tower is repainted at twice the detail to match the new hand-drawn mages: moonlit and sunlit skies, lit mountain ranges, a castle, a volcano, a drowned shore, a dead wood, floating void islands and a sea of clouds, carved pillars, tiled floors, a new Moonlit Altar, and smoother, rounder magic.",ru:"Вся башня перерисована с удвоенной детализацией под новых рисованных магов: лунное и солнечное небо, освещённые горные хребты, замок, вулкан, затопленный берег, мёртвый лес, парящие острова пустоты и море облаков, резные колонны, плиточные полы, новый Лунный алтарь и более плавная, округлая магия."},
   {d:"2026-12-19",t:"Altar's last ember: win the duel after the Moonlit Altar with the spell that answered one of its visions, and the finale title now shows a cold blue ember beside that spell's name while the reward screen tells you which prophecy it fulfilled.",ru:"Последний уголёк алтаря: выиграйте дуэль после Лунного алтаря заклинанием, ответившим на одно из его видений, и финальный титр покажет холодный синий уголёк рядом с именем заклинания, а экран награды скажет, какое пророчество оно исполнило."},
@@ -777,12 +800,12 @@ const UPGRADES=[
   {id:"focus",name:"Deep Focus",text:"Once per duel, a spell of yours that would be broken only staggers",costs:[120]},
   {id:"study",name:"Quick Study",text:"Begin each climb with a random relic",costs:[150]}
 ];
-function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:""};}
+function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0};}
 function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
     foe:{hp:60,maxHp:60,mana:60,maxMana:100,regen:4.5,cast:null,nextAt:1500},
-    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:""};
+    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:"",gentle:false};
 }
 let S=fresh(),M=newMeta();
 const has=id=>S.relics.includes(id);
@@ -858,6 +881,55 @@ function normalize(raw,written){
   pk.lasting=pk.lasting.filter(l=>!STATUS[l.kind].perN||l.n>0);
   if(flex===0&&!flat&&!pk.breaks&&!pk.creates.length){pk.damage=Math.round(room*.85);pk.form="attack";}
   return pk;
+}
+/* The tower's scribe (scribe, SCRIBE): when no AI referee can be reached (a stranger on the website without a key, a file opened
+   offline, or a referee call that fails), a written spell is read by simple rules from its words, in English or Russian, so the duel
+   never stops. It returns the same shape as the referee's JSON and goes through normalize. It never rates above inspiration 4, so
+   Claude's full judgement stays the way to the grandest magic. Pure engine code (no DOM): the Node balance check can call it. */
+const SCRIBE={
+  tags:{water:/flood|tide|water|wave|sea\b|ocean|drown|river|torrent|вод|потоп|затоп|волн|прилив|мор[еяю]|утоп|рек[аиу]|поток/,
+    fire:/fire|flame|burn|blaze|inferno|ember|lava|magma|scorch|огон|огн|плам|гор[иея]|пожар|лав[аыу]|жар|пепел/,
+    ice:/\bice|frost|freez|snow|glacier|hail|cold|лёд|лед|мороз|снег|стуж|град|холод/,
+    storm:/storm|lightning|thunder|cloud|гроз|молни|гром|туч|шторм/,
+    roots:/root|vine|thorn|tree|earth|stone|rock|briar|корн|корен|лоз|шип|дерев|земл|камен|скал/,
+    shadow:/shadow|dark|night|void|abyss|тен[ьи]|тьм|ноч|мрак|бездн/,
+    wind:/wind|gale|gust|tornado|whirl|hurricane|ветер|ветр|вихр|ураган|смерч/,
+    light:/light(?!ning)|\bsun|radiant|holy|dawn|star|свет|солн|луч|сиян|звезд|рассвет/},
+  el:{water:"tide",ice:"tide",fire:"ember",roots:"thorn"},
+  motion:[[/meteor|comet|метеор|комет/,"meteor"],[/lightning|thunderbolt|молни/,"lightning"],[/beam|\bray|laser|луч/,"beam"],[/rain|hail|дожд|град/,"rain"],
+    [/wave|tsunami|волн|цунами/,"wave"],[/pillar|column|geyser|erupt|столп|колонн|гейзер|изверж/,"pillar"],[/spike|thorn|шип/,"spikes"],
+    [/vortex|whirl|tornado|maelstrom|вихр|смерч|водоворот/,"vortex"],[/chain|shackle|bind|цеп|оков|скова/,"chains"],[/\borb|sphere|ball|сфер|шар/,"orb"],
+    [/swarm|bees|wasps|locust|crows|рой|пчёл|пчел|\bос[ыа]|саранч|ворон/,"swarm"],[/arrow|volley|shard|needle|dagger|стрел|осколк|игл|кинжал/,"volley"],
+    [/\bwall|rampart|стен[ау]/,"wall"],[/explo|burst|blast|nova|взрыв|вспышк/,"burst"],[/curse|hex|doom|прокля|порч/,"curse"]],
+  ward:/shield|\bward|barrier|protect|armou?r|\bdome|щит|защит|барьер|купол|оберег/,
+  heal:/\bheal|\bmend|restore|regenerat|\bcure|исцел|леч|восстанов|залеч/,
+  brk:/interrupt|disrupt|dispel|counter|break (their|his|her) (spell|casting|concentration)|shatter (their|his|her) (spell|casting)|сорв|прерв|развеи|сбив/,
+  floor:/floor|ground|arena|\bhall|battlefield|(на|из|по) пол|пол[ауе]([^а-яё]|$)|землю|арен|зал([ауе]|[^а-яё]|$)|поле боя/,
+  hit:/strike|\bhit|smash|crush|hurl|pierce|impale|\bbind|\b(him|her|them|their|my rival|foe|enemy)\b|удар|бью|бьёт|пронз|швыр|связ|соперник|враг|(^|[^а-яё])(ему|его|её|ей|него|неё)([^а-яё]|$)/,
+  big:/huge|giant|massive|enormous|colossal|great|thousand|titanic|огромн|гигант|велик|колосс|тысяч|исполин/g,
+  lethal:/unmake|annihilat|obliterat|erase (him|her|them|my rival)|drop (a|the) mountain|call down the sun|стереть (его|её|ее|соперник)|уничтож|обрушиваю гору|обрушить гору|испепел/,
+  poison:/poison|venom|toxic|plague|яд|отрав|токсич|чум/,silence:/silence|\bmute|steal (their|his|her) voice|немот|безмолв|лишаю голоса/
+};
+function scribe(text){
+  const t=String(text||"").toLowerCase(),R_=SCRIBE,words=t.split(/[^a-z0-9\u0400-\u04ff]+/).filter(w=>w.length>1);
+  const tags=Object.keys(R_.tags).filter(k=>R_.tags[k].test(t)),onField=S.field.map(f=>f.tag);
+  const exploits=tags.filter(k=>onField.includes(k)),creates=tags.filter(k=>!exploits.includes(k)).slice(0,2),lethal=R_.lethal.test(t);
+  let form=R_.heal.test(t)?"heal":R_.ward.test(t)?"ward":R_.brk.test(t)?"break":"attack";
+  if(form==="attack"&&!lethal&&creates.length&&!exploits.length&&R_.floor.test(t)&&!R_.hit.test(t)) form="field";
+  const mo=(R_.motion.find(m=>m[0].test(t))||[])[1],big=(t.match(R_.big)||[]).length;
+  const power=lethal?9:clamp(3+Math.min(2,big)+(creates.length>1?1:0)+(exploits.length?1:0)+(words.length>14?1:0),2,7);
+  const variety=tags.length+(mo?1:0);
+  const insp=words.length<4?1:clamp(2+(words.length>=9&&variety>=2?1:0)+(exploits.length?1:0),1,4);
+  const main=exploits[0]||creates[0]||tags[0],lasting=[];
+  if(R_.poison.test(t)) lasting.push({kind:"poison",n:4,rounds:3});else if(main==="fire"&&form==="attack") lasting.push({kind:"burn",n:3,rounds:2});
+  if(R_.silence.test(t)) lasting.push({kind:"silence",rounds:1});else if(main==="ice"&&form==="attack") lasting.push({kind:"slow",rounds:1});
+  const skip=/^(the|and|with|from|into|onto|that|this|then|their|them|his|her|its|my|your|his|над|под|его|её|она|они|оно|это|как|что|для|все|всё|мой|моя|мою|моих|моей|моим|свои|свой|своих|себя|себе|меня|ему|всех|через)$/;
+  const name=String(text).trim().split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}'-]/gu,"")).filter(w=>w.length>2&&!skip.test(w.toLowerCase())).slice(0,3)
+    .map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+  const motion=mo||(form==="ward"?"dome":form==="heal"?"aura":form==="break"?"lightning":main==="water"?"wave":main==="roots"?"spikes":main==="storm"?"lightning":main==="wind"?"vortex":"bolt");
+  return {valid:true,name:name||"Wild Working",power,inspiration:insp,lethal,element:R_.el[main]||"void",form,shape:SHAPES.includes(motion)?motion:"bolt",motion,
+    palette:(TAGS[main]||EL.void).c.slice(),damage:form==="attack"||form==="break"||lethal?999:0,absorb:form==="ward"?999:0,heal:form==="heal"?999:0,breaks:form==="break",
+    creates:creates.map(k=>({tag:k,name:L(TAGS[k].name)})),exploits,lasting};
 }
 function manaFor(pk,who){
   let m=6*pk.power;
@@ -950,6 +1022,9 @@ function startDuel(){
   const deep=Math.max(0,S.floor-FLOORS),hp=Math.round((R.boss?240:70+S.floor*14)*(1+.05*deep));
   S.foe={hp,maxHp:hp,mana:60,maxMana:100,regen:3.5+.25*S.floor,cast:null,nextAt:0,gather:false};
   S.foeMul=(R.boss?1.3:.8+.065*S.floor)+.025*deep;
+  /* First duel (S.gentle): a newcomer's first rival is softer and rarely breaks their casting, so the first written spell gets to land. */
+  S.gentle=(M.guide||0)<1&&S.floor===1&&!S.daily&&!S.endless;
+  if(S.gentle){S.foe.hp=S.foe.maxHp=Math.round(hp*.7);S.foeMul*=.75;}
   if(has("gambit")) S.effects.push({owner:"you",name:"Opening Gambit",absorb:15,el:"void",until:6000});
   S.log=[{t:0,title:floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
@@ -1088,12 +1163,12 @@ function foeThink(){
   const yc=S.you.cast,seen=yc?S.t-yc.start:0;
   /* the rival can feel a cataclysm gathering and fights to stop it */
   if(yc&&yc.lethal&&seen>=500){
-    if(!ward("you")&&rnd()<Math.min(.9,R.brk+.45)){const b=ok.filter(x=>x.breaks);if(b.length) return pick(b);}
+    if(!ward("you")&&rnd()<Math.min(.9,R.brk+.45)*(S.gentle?.35:1)){const b=ok.filter(x=>x.breaks);if(b.length) return pick(b);}
     if(!ward("foe")&&rnd()<.7){const w=ok.filter(x=>x.form==="ward");if(w.length) return pick(w);}
   }
   if(yc&&seen>=500){
     const big=seen>=ROUND;
-    if(big&&!ward("you")&&rnd()<R.brk){const b=ok.filter(x=>x.breaks);if(b.length) return pick(b);}
+    if(big&&!ward("you")&&rnd()<R.brk*(S.gentle?.25:1)){const b=ok.filter(x=>x.breaks);if(b.length) return pick(b);}
     if(big&&!ward("foe")&&rnd()<R.wrd){const w=ok.filter(x=>x.form==="ward");if(w.length) return pick(w);}
   }
   const combos=ok.filter(x=>x.exploits.length&&x.exploits.every(on));
@@ -1120,10 +1195,11 @@ function checkEnd(){
     if(S.endless) M.deep=Math.max(M.deep||0,S.floor);
     markDaily(S.floor);
     if(S.made){S.weather=(S.weather||[]).filter(w=>S.floor-w.f<2);S.weather.push({tag:S.made,f:S.floor});}
+    M.guide=(M.guide||0)+1;
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);S.phase="reward";}
   }else if(S.you.hp<=0){
-    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";
+    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;M.guide=(M.guide||0)+1;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";
   }
 }
 function update(dt){
@@ -1171,6 +1247,15 @@ const T={sample:null,ready:false,busy:false,composing:false,paused:false,resolvi
 const $=id=>document.getElementById(id);
 /* Words the page shows (the engine's own sentences live in TX above). */
 Object.assign(TX.en,{
+  scribeRead:"Read by the tower's scribe. With a free AI key on the home screen, Claude judges your words in full and the most inspired spells grow stronger still.",
+  scribeFallback:" The tower's scribe read your spell instead.",
+  coachFirst:"Describe any spell in your own words, as wild as you like, and press Cast. Or tap an idea to start from it.",
+  coachThreat:n=>n+" is gathering something big. Break it, ward yourself, or strike while they are busy.",
+  coachCombo:n=>n+" is still on the floor. Write a spell that uses it: that makes a combination, and it hits much harder.",
+  coachFocus:"Low on mana. Tap Focus to recover it.",
+  ideasLbl:"Ideas",
+  ideas:["I flood the hall with a roaring black tide","A meteor of green fire falls on my rival's head","Thorny vines burst from the floor and bind their arms","I wrap myself in a shield of singing glass","Storm clouds boil over the arena","A swarm of burning moths pours from my sleeves"],
+  firstNote:"Your first rival goes easy on newcomers. Describe any magic you like: there are no wrong answers, and bolder words make stronger spells.",
   lede:"You have no spellbook. Write any spell you can imagine and it is cast at once. Floods, fire, storms and roots stay on the battlefield, and the next spell that uses them can end the duel.",
   begin:"Begin the climb",sanctum:"Sanctum · spend motes on lasting power",howTo:"How a duel works",whatsNew:"What's new",language:"Language",
   help:`<p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you write, and neither of you sees the other's choice until the round plays out. Take as long as you like to think.</p>
@@ -1247,6 +1332,15 @@ Object.assign(TX.en,{
   codexLabel:(n,m)=>"Reaction codex · "+n+" of "+m+" discovered",newReaction:"New reaction!",unknownRx:"Undiscovered"
 });
 Object.assign(TX.ru,{
+  scribeRead:"Прочитано писцом башни. Со своим бесплатным ключом ИИ (на главном экране) Claude оценит ваши слова полностью, и самые вдохновенные заклинания станут ещё сильнее.",
+  scribeFallback:" Заклинание прочитал писец башни.",
+  coachFirst:"Опишите любое заклинание своими словами, чем безумнее, тем лучше, и нажмите «Колдовать». Или коснитесь идеи, чтобы начать с неё.",
+  coachThreat:n=>n+" копит что-то большое. Сорвите это, закройтесь щитом или бейте, пока соперник занят.",
+  coachCombo:n=>"«"+n+"» всё ещё на поле. Напишите заклинание, которое это использует: получится комбинация, и она ударит гораздо сильнее.",
+  coachFocus:"Мало маны. Нажмите «Фокус», чтобы восстановить её.",
+  ideasLbl:"Идеи",
+  ideas:["Я затопляю зал ревущим чёрным приливом","Метеор зелёного огня падает на голову соперника","Колючие лозы вырываются из пола и связывают ему руки","Я окутываю себя щитом из поющего стекла","Над ареной вскипают грозовые тучи","Из моих рукавов вырывается рой горящих мотыльков"],
+  firstNote:"Первый соперник щадит новичков. Описывайте любую магию: неправильных ответов нет, а чем смелее слова, тем сильнее заклинание.",
   lede:"У вас нет книги заклинаний. Напишите любое заклинание, какое придумаете, — и оно тут же сотворится. Потопы, огонь, грозы и корни остаются на поле боя, и следующее заклинание, которое их использует, может закончить дуэль.",
   begin:"Начать восхождение",sanctum:"Святилище · тратьте искры на постоянную силу",howTo:"Как идёт дуэль",whatsNew:"Что нового (на английском)",language:"Язык",
   help:`<p><b>Раунды.</b> Каждый раунд вы и соперник действуете одновременно. Пока вы пишете, соперник уже сделал выбор, и никто не видит чужого хода, пока раунд не разыграется. Думайте сколько угодно.</p>
@@ -1452,20 +1546,22 @@ async function castWritten(){
   const box=$("spell"),text=box.value.trim();
   if(!canAct()||S.you.cast) return;
   if(hasSt("you","silence")){T.note={warn:true,msg:tx("silencedNote")};renderLive(true);return;}
-  if(!T.sample){T.note={warn:true,msg:tx("noClaude")};renderLive(true);return;}
-  if(WEB&&!canReferee()){T.needCode=true;T.note={warn:true,msg:tx("codeNeeded")};renderStatic();return;}
   if(text.length<3){T.note={warn:true,msg:tx("writeFirst")};renderLive(true);box.focus();return;}
+  /* No referee reachable (no Claude here, or the website without a key or passcode): the tower's scribe reads the words instead. */
+  const viaScribe=!T.sample||(WEB&&!canReferee());
   T.busy=true;T.note={msg:tx("reading")};renderLive(true);
-  try{
-    const raw=await T.sample.json(refereePrompt(text),{modelTier:TIER,cache:false})||{};
-    if(S.phase!=="duel"){T.busy=false;renderStatic();return;}
-    if(raw.valid===false) T.note={warn:true,msg:str(raw.reason,220)||tx("notMagic")};
-    else{
-      const pk=normalize(Object.assign({},raw,{el:raw.element,text}),true);
-      box.value="";S.draftText="";box.blur();T.composing=false;
-      inscribe(pk);fire(pk,true);
-    }
-  }catch(e){T.note={warn:true,msg:copyFor(e)+tx("stillWork")};}
+  let raw=null,after=null;
+  if(viaScribe){await new Promise(r=>setTimeout(r,450));raw=scribe(text);if(!T.scribeSaid){T.scribeSaid=true;after={msg:tx("scribeRead")};}}
+  else{try{raw=await T.sample.json(refereePrompt(text),{modelTier:TIER,cache:false})||{};}
+    catch(e){raw=scribe(text);after={warn:true,msg:copyFor(e)+tx("scribeFallback")};}}
+  if(S.phase!=="duel"){T.busy=false;renderStatic();return;}
+  if(raw.valid===false) T.note={warn:true,msg:str(raw.reason,220)||tx("notMagic")};
+  else{
+    const pk=normalize(Object.assign({},raw,{el:raw.element,text}),true);
+    box.value="";S.draftText="";box.blur();T.composing=false;
+    inscribe(pk);fire(pk,true);
+    if(after) T.note=after;
+  }
   T.busy=false;if(T.needCode) renderStatic();renderLive(true);
 }
 /* Living grimoire (glyphOf): a signature spell with 3+ finishing blows shows an 8x8 pixel glyph of its MOTION on its chip,
@@ -3517,6 +3613,7 @@ document.addEventListener("click",e=>{
     else if(/^sk-|^[A-Za-z0-9_-]{30,}$/.test(val)){inp.value="";T.note={warn:true,msg:tx("keyOther")};renderStatic();return;}
     else{try{localStorage.removeItem("ud.key");localStorage.setItem("ud.code",inp.value.trim());}catch(x){}T.note={msg:tx("codeSaved")};}
     inp.value="";T.needCode=false;renderStatic();return;}
+  if(act==="idea"){const t=ideasFor()[+v];if(t&&canAct()&&!S.you.cast){box.value=t;S.draftText=t;T.note=null;box.focus();renderLive(true);}return;}
   if(act==="forgetkey"){try{localStorage.removeItem("ud.key");localStorage.removeItem("ud.code");}catch(x){}T.needCode=true;T.note=null;renderStatic();return;}
   if(A.fin) return;
   if(act==="run"){if(S.phase==="home"){startRun();beginDuelView();}}
@@ -3542,10 +3639,35 @@ box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposi
 /* ---------- render ---------- */
 function setBar(id,v,max){const el=$(id);if(el) el.style.width=clamp(v/max*100,0,100)+"%";}
 function placeholder(){
-  if(!T.sample) return tx("phNoClaude");
   const f=S.field;
   if(f.length){const t=f[f.length-1];return tx("phOnFloor",L(t.name),tx("hints")[t.tag]||tx("hints").light);}
   return tx("phDefault");
+}
+/* First duels (M.guide counts finished duels; below 2 the player is still being guided): one plain line at the right moment in the
+   cast note (coachLine) and a row of example spells (ideasFor) that fill the page when tapped. The row stays the same height all duel. */
+function guided(){return (M.guide||0)<2;}
+function newcomer(){return !(M.guide||0)&&!M.runs&&!(M.book||[]).length;}
+function coachLine(){
+  if(!guided()||S.phase!=="duel") return "";
+  const fc=S.foe.cast,mine=S.field.filter(f=>f.by==="you").pop();
+  if(!Object.keys(S.uses).length) return tx("coachFirst");
+  if(fc&&S.t-fc.start>=500&&(fc.power||0)>=5) return tx("coachThreat",L(rival().name));
+  if(mine) return tx("coachCombo",L(mine.name));
+  if(S.you.mana<24) return tx("coachFocus");
+  return "";
+}
+function ideasFor(){
+  const out=[],base=tx("ideas");
+  for(const f of S.field.slice().reverse()){const h=tx("hints")[f.tag];if(h&&!out.includes(h)) out.push(h);if(out.length) break;}
+  const off=(S.round+S.floor)%base.length;
+  for(let i=0;out.length<3&&i<base.length;i++){const b=base[(off+i)%base.length];if(!out.includes(b)) out.push(b);}
+  return out;
+}
+function renderIdeas(){
+  const el=$("ideas"),on=guided()&&S.phase==="duel";el.hidden=!on;if(!on) return;
+  const list=ideasFor(),key=list.join("|")+LANG;
+  if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=`<span class="lbl px">${esc(tx("ideasLbl"))}</span>`+list.map((t,i)=>`<button data-act="idea" data-v="${i}">${esc(t)}</button>`).join("");}
+  const live=canAct()&&!S.you.cast&&!T.busy;for(const b of el.querySelectorAll("button")) b.disabled=!live;
 }
 function renderLive(force){
   if(S.phase!=="duel"||A.fin) return;
@@ -3579,15 +3701,17 @@ function renderLive(force){
   /* The desk keeps one shape all duel long, so the page never jumps: buttons change their words and switch on and off. */
   const cb=$("castBtn"),chan=S.you.cast,left=chan?Math.max(1,Math.ceil((chan.end-S.t)/ROUND)):0;
   cb.dataset.act=chan&&!T.resolving?"cont":"cast";
-  cb.disabled=!canAct()||(!chan&&!T.sample);
+  cb.disabled=!canAct()||(!chan&&!T.ready);
   const label=T.resolving?tx("roundUnfolds",S.round):T.busy?tx("weighing"):chan?tx("keepChan",left):tx("cast");
   if(cb.textContent!==label) cb.textContent=label;
-  box.disabled=!T.sample||!!chan||T.resolving;
+  box.disabled=!T.ready||!!chan||T.resolving;
   $("focusBtn").disabled=!canAct();$("focusBtn").textContent=tx("focusBtn",has("quill")?25:12);
   $("focusBtn").disabled=!canAct()||!!chan;
-  const nt=$("castNote"),msg=T.resolving?tx("watchRound"):chan?tx(chan.lethal?"holdLethal":"holdOn",chan.written?chan.name:L(chan.name)):T.note?T.note.msg:(T.sample?tx("chosen"):"");
+  const coach=!T.resolving&&!chan&&!T.note?coachLine():"";
+  const nt=$("castNote"),msg=T.resolving?tx("watchRound"):chan?tx(chan.lethal?"holdLethal":"holdOn",chan.written?chan.name:L(chan.name)):T.note?T.note.msg:(coach||tx("chosen"));
   if(nt.textContent!==msg) nt.textContent=msg;
-  nt.className="note"+(T.note&&T.note.warn&&!T.resolving&&!chan?" warn":"");
+  nt.className="note"+(T.note&&T.note.warn&&!T.resolving&&!chan?" warn":coach?" coach":"");
+  renderIdeas();
   const book=M.book||[],bk=book.map(b=>b.name+(b.sig||0)+((b.brk||0)>=3?"x":b.mend?"m":"")+((b.stc||0)>=3?"s":"")+manaFor(Object.assign({},b,{written:true}),"you")).join("|");
   if(bk!==T.bookKey){T.bookKey=bk;
     $("book").innerHTML=book.map((b,i)=>`<button class="spellchip${b.sig?" sig":""}${(b.sig||0)>=3?" glyph":""}${(b.brk||0)>=3?" cracked":b.mend?" mended":""}${(b.stc||0)>=3?" stitched":""}"${(b.brk||0)>=3?` title="${esc(tx("crackT"))}"`:(b.stc||0)>=3?` title="${esc(tx("legendChip"))}"`:b.mend?` title="${esc(tx("mendT"))}"`:""} data-act="book" data-v="${i}" style="--elc:${b.palette?b.palette[1]:EL[b.el]?EL[b.el].c[1]:"#c9a2ff"}"><b>${glyphOf(b)}${esc(b.name)}</b><span>${tx("chipPower",b.power,manaFor(Object.assign({},b,{written:true}),"you"))}${b.sig?tx("chipSig",b.sig):""}${b.exploits&&b.exploits.length?tx("chipUses",esc(b.exploits.map(t=>TAGS[t]?L(TAGS[t].name):t).join("+"))):""}${b.creates&&b.creates.length?tx("chipMakes",esc(b.creates.map(x=>TAGS[x.tag]?L(TAGS[x.tag].name):x.tag).join("+"))):""}</span></button>`).join("");}
@@ -3621,6 +3745,9 @@ function renderEnd(){
   }
 }
 function renderHome(){
+  /* A newcomer's home is just the idea, the language and one button; the sanctum, codex, daily climb and news appear after the first duel. */
+  const nw=newcomer();for(const id of ["dailyBtn","dailyNote","sanctumLabel","shop","codexLabel","codex","newsBox"]) $(id).hidden=nw;
+  $("firstNote").hidden=!nw;
   $("homeNote").textContent=(M.best?tx("best",Math.min(M.best,FLOORS),FLOORS):"")+(M.wins?tx("towers",M.wins):"")+(M.deep>FLOORS?tx("deepRec",M.deep):"")+((M.book||[]).length?tx("holds",M.book.length):"")+(T.cloud?tx("savedCloud"):tx("savedDevice"));
   {const day=dayKey(Date.now()),om=omenOf(day);$("dailyNote").textContent=tx("dailyNote",L(TAGS[om].name),M.daily&&M.daily.d===day?M.daily.best:null);}
   $("shop").innerHTML=UPGRADES.map(u=>{const l=lvl(u.id),max=l>=u.costs.length,c=max?0:u.costs[l];
@@ -3649,8 +3776,9 @@ function renderStatic(){
   $("home").hidden=!home;$("duel").hidden=home;$("hud").hidden=!duel;$("actbar").hidden=!duel;$("desk").hidden=!duel;
   $("chipFloor").hidden=home;$("chipFloor").innerHTML=(S.floor>FLOORS?tx("deepChip",S.floor):tx("floorChip",S.floor,FLOORS))+(duel?tx("roundChip",S.round):"");
   $("chipMotes").innerHTML=tx("motesChip",M.motes);$("chipMotes").hidden=duel;
+  /* Without a key or passcode the scribe reads spells, so a newcomer is never asked for one; veterans see the key box on the home screen. */
   const needRef=WEB&&(!canReferee()||T.needCode);
-  $("codeHome").hidden=!needRef;$("codeDesk").hidden=!(needRef&&duel);
+  $("codeHome").hidden=!(needRef&&(T.needCode||!newcomer()));$("codeDesk").hidden=!(WEB&&T.needCode&&duel);
   $("keyLine").hidden=!(WEB&&home&&!needRef);if(WEB&&home&&!needRef) $("keyWho").textContent=tx("keyWho",keyKind());
   if(home){$("pEnd").hidden=true;renderHome();return;}
   $("nm-you").textContent=tx("youRank",tx("ranks")[clamp(M.wins?8:M.best,0,8)]);
@@ -3698,6 +3826,7 @@ function start(data){
       const s=JSON.parse(localStorage.getItem("ud.run2")||"null");if(s&&s.v===2&&s.you&&s.foe&&s.phase) S=Object.assign(fresh(),s);}catch(e){}
   if(data&&data.S&&data.M&&data.S.v===2){S=Object.assign(fresh(),data.S);M=Object.assign(newMeta(),data.M);}
   if(!Array.isArray(M.book)) M.book=[];
+  if(!M.guide&&(M.runs||M.book.length)) M.guide=2;
   LANG=M.lang==="ru"||M.lang==="en"?M.lang:(/^ru|^uk|^be|^kk/i.test(navigator.language||"")?"ru":"en");
   T.rep=[];applyLang();
   S.ev=[];
