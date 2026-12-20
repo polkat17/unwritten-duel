@@ -1,0 +1,18 @@
+{
+  "name": "The Unwritten Duel",
+  "short_name": "Unwritten Duel",
+  "description": "A turn-based duel of written magic. Write any spell in your own words and watch it land.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12191c",
+  "theme_color": "#12191c",
+  "lang": "en",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

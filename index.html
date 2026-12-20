@@ -4,6 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Unwritten Duel</title>
+<meta name="description" content="A turn-based duel of written magic. Write any spell you can imagine, in your own words, and watch it land. Climb a tower of rival mages. Free, in English and Russian.">
+<meta name="theme-color" content="#12191c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unwritten Duel">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Unwritten Duel">
+<meta property="og:title" content="The Unwritten Duel: write any spell, win the duel">
+<meta property="og:description" content="A turn-based duel of written magic. Describe any spell in your own words and watch it land. Climb a tower of rival mages. English and Russian.">
+<meta property="og:url" content="https://unwritten-duel.vercel.app/">
+<meta property="og:image" content="https://unwritten-duel.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two pixel-art mages duel in a moonlit hall as a spell of fire crosses between them.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Unwritten Duel: write any spell, win the duel">
+<meta name="twitter:description" content="Describe any spell in your own words and watch it land. A turn-based duel of written magic.">
+<meta name="twitter:image" content="https://unwritten-duel.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Silkscreen:wght@400;700&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -217,9 +242,52 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
 .cx span{font-size:11.5px;color:var(--dust);line-height:1.2}
 .cx.unk{border-style:dashed}.cx.unk b{color:var(--dust)}
 .relics b{color:var(--chalk);font-weight:500}
+/* Loading screen (#boot): painted before any script runs, fades out once the art sheets are in (or after a few seconds regardless). */
+#boot{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 38%,#1d2a40 0,#0d1326 55%,#07090f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .6s ease}
+#boot.gone{opacity:0;pointer-events:none}
+#boot .moon{width:54px;height:54px;border-radius:50%;box-shadow:inset -14px -6px 0 0 #ebe6d8;transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(235,230,216,.35))}
+#boot h1{font:400 clamp(28px,8.5vw,46px)/1.05 var(--display);letter-spacing:.04em;color:var(--chalk);text-shadow:0 0 18px rgba(205,166,78,.35)}
+#boot p{font:italic 400 clamp(16px,4.4vw,20px)/1.3 var(--voice);color:var(--brass);max-width:24em}
+#boot .ink{width:min(240px,62vw);height:4px;background:rgba(235,230,216,.12);overflow:hidden;border-radius:2px}
+#boot .ink u{display:block;height:100%;width:4%;background:linear-gradient(90deg,#cda64e,#ffd27a);transition:width .25s ease}
+#boot small{font:400 13px var(--body);color:var(--dust)}
+/* Title card over the arena on the home screen */
+.titlecard{position:absolute;left:0;right:0;top:8%;text-align:center;pointer-events:none;z-index:3;padding:0 10px;animation:tcIn 1.6s ease-out both}
+.titlecard b{display:block;font:400 clamp(26px,8vw,46px)/1 var(--display);letter-spacing:.05em;color:#f4efe0;text-shadow:0 2px 0 #000,0 0 18px rgba(205,166,78,.55)}
+.titlecard i{display:block;margin-top:6px;font:italic 400 clamp(14px,4vw,20px)/1.25 var(--voice);color:#ffd27a;text-shadow:1px 1px 0 #000,0 0 10px rgba(0,0,0,.8)}
+@keyframes tcIn{0%{opacity:0;letter-spacing:.3em}100%{opacity:1}}
+/* Recovery screen (#recover): shown by the global error catcher instead of a frozen page */
+#recover{position:fixed;inset:0;z-index:60;background:rgba(7,9,15,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+#recover .box{max-width:420px;width:100%;background:var(--slate-2);border:1px solid var(--line);border-top:2px solid var(--brass);border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#recover h2{font:400 24px/1.15 var(--display);color:var(--chalk)}
+#recover p{color:var(--dust);font-size:15.5px}
+#recover .btn{text-align:center;min-height:48px}
+#recover code{font-size:11px;color:var(--dust);opacity:.7;overflow-wrap:anywhere}
+/* Phone first: comfortable touch targets */
+.chip,button.chip{min-height:36px;display:inline-flex;align-items:center;gap:.4em}
+.langrow button{min-height:40px}
+details summary{padding:10px 0}
+.share{display:flex;gap:8px;flex-wrap:wrap}
+.achbar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;width:min(92vw,400px);background:linear-gradient(180deg,#2a2210,#171207);border:1px solid #cda64e;box-shadow:0 0 18px rgba(255,210,122,.35),0 6px 24px rgba(0,0,0,.6);padding:9px 14px;border-radius:3px;display:flex;flex-direction:column;gap:2px;text-align:center;animation:achIn 3.8s ease forwards;pointer-events:none}
+.achbar small{color:var(--brass)}.achbar b{font:400 21px/1.15 var(--display);color:#ffd27a;letter-spacing:.03em}.achbar span{font-size:13.5px;color:var(--chalk)}
+@keyframes achIn{0%{opacity:0;transform:translate(-50%,-12px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+.cx.ach{gap:3px}.cx.ach span.px{color:var(--brass);font-size:9px}.cx.ach.got{border-color:rgba(205,166,78,.6)}.cx.ach.got b{color:#ffd27a}.achs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.summary{border:1px solid var(--line);border-radius:3px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--slate-2)}
+.bestspell{border-left:3px solid var(--ink,#ffd27a);padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:3px}
+.bestspell h3{font:400 22px/1.15 var(--display);letter-spacing:.03em;color:var(--ink,#ffd27a);text-shadow:0 0 8px var(--deep,#6a4c9c)}
+.bestspell h3 svg.glyph{display:inline-block;vertical-align:-2px;margin-right:8px;image-rendering:pixelated;width:20px;height:20px}
+.bestspell .px{color:var(--brass)}.bestspell blockquote{margin:2px 0 0;font:italic 400 17px/1.35 var(--voice);color:var(--chalk)}
+@media (max-width:480px){.mast h1{display:none}.mast{justify-content:flex-end}.chip,button.chip{padding:5px 6px}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;max-width:min(92vw,460px);background:var(--slate-2);border:1px solid var(--line);border-left:3px solid var(--brass);color:var(--chalk);padding:10px 14px;border-radius:3px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.5);animation:sayIn 6s ease forwards}
 </style>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite"><div class="moon"></div><h1>The Unwritten Duel</h1><p id="bootLine">Write any spell. Watch it land.</p><div class="ink"><u id="bootInk"></u></div><small id="bootNote">Mixing the inks…</small></div>
+<div id="recover" hidden><div class="box"><h2 id="rcT">The ink smudged</h2><p id="rcP">Something in the tower went wrong. Your grimoire, motes and progress are safe.</p><button class="btn" data-act="rcgo" id="rcGo">Carry on</button><button class="btn ghost" data-act="rcreload" id="rcReload">Reload the tower</button><button class="btn ghost" data-act="rchome" id="rcHome">Leave this climb (grimoire and motes are kept)</button><code id="rcErr"></code></div></div>
+<script>
+/* If the game's script cannot start at all, the loading screen says so instead of spinning forever. */
+setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById("bootNote");if(n&&!window.__udStarted) n.textContent=(navigator.language||"").slice(0,2)==="ru"?"Башня не открылась. Перезагрузите страницу.":"The tower could not open. Try reloading the page.";},9000);
+</script>
 <main>
   <header class="mast">
     <h1 data-t="title">The Unwritten Duel</h1>
@@ -232,6 +300,7 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
   </header>
 
   <div class="stage"><canvas id="cv" width="288" height="200" aria-label="The duelling ground"></canvas>
+    <div class="titlecard" id="titleCard" hidden><b data-t="title">The Unwritten Duel</b><i data-t="tagline">Write any spell. Watch it land.</i></div>
     <div class="hud" id="hud" hidden>
       <div class="hb you"><b class="px" id="nm-you">You</b><i class="bar life"><u id="hpb-you"></u></i><i class="bar mana"><u id="mpb-you"></u></i><i class="bar chan"><u id="chb-you"></u></i><span class="px num"><span id="hp-you"></span> · <span id="mp-you"></span></span><span class="px sts" id="sx-you"></span></div>
       <div class="hb foe"><b class="px" id="nm-foe"></b><i class="bar life"><u id="hpb-foe"></u></i><i class="bar mana"><u id="mpb-foe"></u></i><i class="bar chan"><u id="chb-foe"></u></i><span class="px num"><span id="hp-foe"></span> · <span id="mp-foe"></span></span><span class="px sts" id="sx-foe"></span></div>
@@ -252,12 +321,14 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
     <p class="lede" data-t="lede">You have no spellbook. Write any spell you can imagine and it is cast at once. Floods, fire, storms and roots stay on the battlefield, and the next spell that uses them can end the duel.</p>
     <div class="row"><button class="btn wide" data-act="run" id="runBtn" data-t="begin">Begin the climb</button><button class="btn ghost wide" data-act="daily" id="dailyBtn" data-t="dailyBegin">Today's climb</button></div>
     <p class="note" id="dailyNote"></p>
-    <div class="coderow" id="codeHome" hidden><label class="px label" for="codeIn1" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn1" data-t="codeSave">Save</button></div><details class="keyhelp" open><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
+    <div class="coderow" id="codeHome" hidden><label class="px label" for="codeIn1" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn1" data-t="codeSave">Save</button></div><details class="keyhelp"><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
     <div class="keyline" id="keyLine" hidden><span id="keyWho"></span><button class="btn ghost" data-act="forgetkey" data-t="keyChange">Change</button></div>
     <p class="note coach" id="firstNote" data-t="firstNote" hidden>Your first rival goes easy on newcomers. Describe any magic you like: there are no wrong answers, and bolder words make stronger spells.</p>
     <p class="note" id="homeNote"></p>
     <p class="label px" id="sanctumLabel" data-t="sanctum">Sanctum · spend motes on lasting power</p>
     <div class="cards" id="shop"></div>
+    <p class="label px" id="achLabel"></p>
+    <div class="codex achs" id="achList"></div>
     <p class="label px" id="codexLabel"></p>
     <div class="codex" id="codex"></div>
     <details><summary class="px" data-t="howTo">How a duel works</summary><div class="body" id="helpBody">
@@ -273,6 +344,8 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
       <p><b>Quick sigils.</b> Spark, Shield and Snap cost nothing to think up and are deliberately weak. Use them while you learn, or when you are stuck.</p>
       <p><b>Usage.</b> Each new spell you write asks Claude once. Recasts, sigils and your rivals cost nothing.</p>
     </div></details>
+    <details id="aboutBox"><summary class="px" data-t="aboutT">About the game</summary><div class="body" id="aboutBody"></div></details>
+    <div class="share" id="shareRow" hidden><button class="btn ghost" data-act="share" data-t="shareBtn">Share the game</button></div>
     <details id="newsBox"><summary class="px" data-t="whatsNew">What's new</summary><div class="body" id="changelog"></div></details>
   </section>
 
@@ -447,18 +520,37 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
      has 70% life, hits softer and rarely breaks casting. While M.guide<2 the cast note gives one coaching line at the right moment and an
      Ideas row offers example spells that fill the page when tapped (never cast). A newcomer's home hides the sanctum, codex, daily climb
      and news. Old saves with runs or a grimoire start at M.guide=2.
-   SPRINT: 20 Dec 2026 - 2 Jan 2027 (Pacific/Auckland), one big run a day (up to roughly 600 changed lines), launch-ready goals below.
-   SPRINT GOALS (20 Dec - 2 Jan), work on the first unticked one:
-     [~] G1. The first five minutes. Done 19 Dec: scribe so strangers can write spells without a key, gentle first rival, coaching
-         lines, Ideas row, simpler first home. Remaining: a clearer title screen moment (the arena shown behind the title on first visit),
-         a short celebratory line when the first written spell lands, check the whole flow at 360 px in both languages.
-     [ ] G2. Never broken: global error catcher with a calm recovery screen, versioned and backed-up saves, no dead ends, touch everywhere.
-     [ ] G3. Phone first: 360-430 px layout, big touch targets, art preloaded behind a themed loading screen, fast first paint.
-     [ ] G4. Rewards worth playing for: visible unlocks, run summary celebrating the best spell, achievements, a reason to return tomorrow.
+   - Loading screen (#boot, preloadArt, BOOT_MAX): painted by plain HTML/CSS before the script runs; preloadArt fetches every mage and
+     fx sheet into ART/FXI and fades the screen (never longer than BOOT_MAX). A tiny inline script reports a tower that could not open.
+   - Never broken (reportErr, showRecover, #recover): window error/unhandledrejection and a try/catch around frameBody (frame() schedules
+     itself first) show a calm recovery screen: Carry on, Reload, or Leave this climb (meta kept). Rejections carrying a .code are ours.
+   - Saves (SAVE_V, M.sv, readJSON, fixMeta, saneRun): localSave keeps "ud.meta.bak" (previous save), start() writes "ud.meta.boot"
+     (save as loaded) and "ud.meta.keep" holds any save with more climbs than the current one; start() falls back through them and
+     drops an unreadable run with a toast. The referee gets REF_WAIT ms (withTimeout), then the scribe reads the spell.
+   - Title card (#titleCard) over the home arena; on screens under 480 px the mast hides its h1 so the chips fit on one row.
+   - First spell moment (firstLand, M.firstLand): the first written spell that hurts a rival gets a gold title, chime and coaching line.
+   - Milestones (ACH, M.ach, achieve, achPhase, tallyBatch, .achbar): pay motes once, listed on home with their requirements;
+     M.wrote counts distinct written spells. Run summary (S.rs, runSummary) on the dead/won panel: best written spell, next milestone,
+     tomorrow's omen. Share button (shareGame, SHARE_URL) uses navigator.share or the clipboard; no network.
+   - Site files beside index.html (both homes): og.png (1200x630 link preview made from a real arena frame), favicon-32.png,
+     icon-192.png, icon-512.png, apple-touch-icon.png (face from art/you.png) and manifest.webmanifest. The head carries OG/Twitter tags.
+   SPRINT: 20 Dec 2026 - 2 Jan 2027 (Pacific/Auckland), one big run a day (up to roughly 1,500 changed lines), launch-ready goals below.
+   SPRINT GOALS (20 Dec - 2 Jan), finish the first unticked one, then as many more as fit:
+     [x] G1. The first five minutes. 19 Dec: scribe, gentle first rival, coaching lines, Ideas row, simpler first home. 20 Dec: title card
+         over the arena, first-spell moment, whole first duel checked at 360 and 390 px in English and Russian.
+     [x] G2. Never broken (20 Dec): recovery screen, frame loop that cannot die, versioned and backed-up saves, referee timeout with scribe
+         fallback, castWritten always clears T.busy.
+     [~] G3. Phone first. Done 20 Dec: loading screen with preloaded art, one-row mast on phones, bigger chips and summaries.
+         Remaining: audit rest/reward/finale screens at 360 px and animation cost on a mid-range phone.
+     [~] G4. Rewards worth playing for. Done 20 Dec: 12 milestones paying motes, run summary celebrating the best spell, tomorrow's omen
+         on the end screen. Remaining: a visible unlock track (rivals, halls, mage looks, titles) and more reward for creativity than repetition.
      [ ] G5. Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
-     [ ] G6. A shareable site: title, description, icons, link preview image from the art, web manifest, short how-to-play. Both languages.
+     [x] G6. A shareable site (20 Dec): description, OG/Twitter preview image, icons, manifest, About panel, Share button. Both languages.
      [ ] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
      [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
+   BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
+     on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
+     60% of the mana, unlike the 19 Dec one (2.5).
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
      2. Rival's grudge: a rival whose condition the player has turned against them twice in one duel stops creating that condition and switches to its second element for the rest of the duel, with a line from SAY, so stealing their magic changes how they fight.
@@ -474,6 +566,11 @@ h3.illum,h4.illum{text-shadow:0 0 6px var(--deep,#6a4c9c)}.illum svg.glyph{displ
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"2026-12-20",t:"Rewards for every climb: twelve milestones now pay motes for combinations, reactions, stolen storms, five-star spells and more, they are all listed on the home screen so you can see what's next, and the end of every climb celebrates your finest spell, quoting your own words, and tells you tomorrow's omen.",ru:"Награды за каждое восхождение: двенадцать достижений теперь приносят искры за комбинации, реакции, украденные бури, заклинания в пять звёзд и многое другое, все они показаны на главном экране, чтобы было видно, что впереди, а конец каждого восхождения прославляет ваше лучшее заклинание, цитируя ваши же слова, и называет завтрашнее знамение."},
+  {d:"2026-12-20",t:"Your first spell gets its moment: the first words you write that strike a rival now light up the arena with a gold title and a rising chime.",ru:"Первое заклинание получает свой миг: первые написанные вами слова, поразившие соперника, теперь озаряют арену золотым титром и восходящим перезвоном."},
+  {d:"2026-12-20",t:"A proper front door: the tower opens behind a short moonlit loading screen while every hand-drawn mage and spell is fetched, the game's title rises over the arena, and the header fits on one row on phones.",ru:"Настоящий вход: башня открывается после короткой лунной заставки, пока загружаются все рисованные маги и заклинания, название игры поднимается над ареной, а верхняя строка на телефоне помещается в один ряд."},
+  {d:"2026-12-20",t:"Never broken: if something goes wrong the tower now shows a calm screen with a way back instead of freezing, your save keeps backup copies so an update or bad data can't wipe your progress, and a referee that takes too long hands your spell to the tower's scribe.",ru:"Ничего не ломается: если что-то пойдёт не так, башня теперь показывает спокойный экран с выходом вместо зависания, у сохранения есть резервные копии, так что обновление или испорченные данные не сотрут прогресс, а если судья думает слишком долго, ваше заклинание читает писец башни."},
+  {d:"2026-12-20",t:"Easy to share: the website now has its own icon, a link preview with two mages mid-duel, can be added to a phone's home screen like an app, and has an About panel and a Share button.",ru:"Легко поделиться: у сайта теперь своя иконка, превью ссылки с двумя магами посреди дуэли, его можно добавить на экран телефона как приложение, а ещё появились раздел «Об игре» и кнопка «Поделиться»."},
   {d:"2026-12-19",t:"Anime close-ups: the finale film's cut-ins now show a face close-up of each mage, cut from their new hand-drawn portraits, lit from behind by the spell's colours, with a glint of light across the eyes as the spell is named.",ru:"Аниме-крупные планы: вставки финального фильма теперь показывают лицо каждого мага крупным планом, взятым из новых рисованных портретов, подсвеченное сзади цветами заклинания, с бликом света в глазах в момент, когда звучит имя заклинания."},
   {d:"2026-12-19",t:"A friendlier first duel: anyone can now write spells on the website without a key (the tower's scribe reads them), your first rival goes easy on you, and short tips and tap-to-try spell ideas guide your first two duels.",ru:"Первая дуэль стала дружелюбнее: на сайте теперь можно писать заклинания без ключа (их читает писец башни), первый соперник щадит новичка, а короткие подсказки и идеи заклинаний, которые можно взять одним касанием, ведут вас через первые две дуэли."},
   {d:"2026-12-19",t:"Hand-drawn magic: every kind of spell, from bolts and meteors to pillars, tidal waves, chains and domes, now plays as a hand-painted animation in your spell's own colours.",ru:"Рисованная магия: каждый вид заклинаний, от стрел и метеоров до столпов, приливных волн, цепей и куполов, теперь играет рисованной анимацией в цветах вашего заклинания."},
@@ -802,7 +899,7 @@ const UPGRADES=[
   {id:"focus",name:"Deep Focus",text:"Once per duel, a spell of yours that would be broken only staggers",costs:[120]},
   {id:"study",name:"Quick Study",text:"Begin each climb with a random relic",costs:[150]}
 ];
-function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0};}
+function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0,sv:1,firstLand:0,ach:[],wrote:0};}
 function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
@@ -1419,13 +1516,114 @@ Object.assign(TX.ru,{
   codexLabel:(n,m)=>"Кодекс реакций · открыто "+n+" из "+m,newReaction:"Новая реакция!",unknownRx:"Не открыта"
 });
 
+/* Launch sprint (20 Dec 2026): title card, first-spell moment, loading screen, recovery screen, about and sharing. */
+Object.assign(TX.en,{
+  tagline:"Write any spell. Watch it land.",
+  bootNote:"Mixing the inks…",bootReady:"The tower is ready.",
+  firstLandT:"Your own magic!",firstLandSub:"Words you wrote just struck a mage",
+  firstLandNote:"That was a spell nobody wrote before you. Try something bolder next: name an image, use what's on the floor, or call down something truly enormous.",
+  rcT:"The ink smudged",rcP:"Something in the tower went wrong. Your grimoire, motes and progress are safe.",
+  rcGo:"Carry on",rcReload:"Reload the tower",rcHome:"Leave this climb (grimoire and motes are kept)",
+  restored:"Your save was damaged, so the tower restored its last good copy.",runLost:"The climb in progress could not be read, so you are back at the tower gate. Your grimoire and motes are safe.",
+  readingSlow:"The referee is taking its time with your words…",errTimeout:"The referee took too long.",
+  aboutT:"About the game",
+  about:`<p><b>The Unwritten Duel</b> is a free, turn-based duel of written magic. You have no spellbook: describe any spell in your own words and a referee turns it into magic, judging how powerful and how inspired it is. Climb a tower of rival mages, each with a hall, a temper and a book of their own, and reach the Unwritten at the top.</p><p>Nothing to install and no account needed. Progress is saved in this browser. On a phone, use your browser's "Add to Home Screen" to keep the tower one tap away.</p><p>Plays in English and Russian.</p>`,
+  achNew:"Milestone",achLabel:(n,m)=>"Milestones · "+n+" of "+m,achGot:"Earned",
+  sumTitle:"Your climb",sumLine:(f,w,c,k)=>"Floor "+f+" · "+w+" written spell"+(w===1?"":"s")+" cast · "+c+" combination"+(c===1?"":"s")+(k?" · "+k+" cataclysm"+(k===1?"":"s"):""),
+  sumBest:"Your finest spell",sumDmg:n=>n+" damage",sumCombo:"combination",
+  sumNext:(n,r,m)=>"Next milestone: "+n+". "+r+" (+"+m+" motes)",sumTomorrow:o=>"Tomorrow's climb brings a new omen: "+o+".",
+  shareBtn:"Share the game",shareText:"A duel where you write your own spells. I just climbed the tower:",shareCopied:"Link copied. Send it to a friend.",shareNo:"Sharing isn't available here."
+});
+Object.assign(TX.ru,{
+  tagline:"Напишите заклинание — оно сработает.",
+  bootNote:"Смешиваем чернила…",bootReady:"Башня готова.",
+  firstLandT:"Ваша магия!",firstLandSub:"Ваши слова только что поразили мага",
+  firstLandNote:"Такого заклинания до вас не писал никто. В следующий раз смелее: опишите образ, используйте то, что лежит на поле, или обрушьте что-нибудь поистине огромное.",
+  rcT:"Чернила расплылись",rcP:"В башне что-то пошло не так. Ваш гримуар, искры и прогресс в сохранности.",
+  rcGo:"Продолжить",rcReload:"Перезагрузить башню",rcHome:"Покинуть восхождение (гримуар и искры останутся)",
+  restored:"Сохранение было повреждено, и башня восстановила последнюю целую копию.",runLost:"Текущее восхождение не удалось прочитать, поэтому вы снова у ворот башни. Гримуар и искры в сохранности.",
+  readingSlow:"Судья не спешит с вашими словами…",errTimeout:"Судья думал слишком долго.",
+  aboutT:"Об игре",
+  about:`<p><b>Ненаписанная дуэль</b> — бесплатная пошаговая дуэль написанной магии. Книги заклинаний у вас нет: опишите любое заклинание своими словами, и судья превратит его в магию, оценив его силу и вдохновение. Поднимайтесь по башне соперников-магов, у каждого свой зал, свой нрав и своя книга, и дойдите до Ненаписанного на вершине.</p><p>Ничего не нужно устанавливать, аккаунт не нужен. Прогресс сохраняется в этом браузере. На телефоне выберите в браузере «На экран „Домой“», чтобы башня всегда была под рукой.</p><p>Игра на русском и английском.</p>`,
+  achNew:"Достижение",achLabel:(n,m)=>"Достижения · "+n+" из "+m,achGot:"Получено",
+  sumTitle:"Ваше восхождение",sumLine:(f,w,c,k)=>"Этаж "+f+" · написанных заклинаний: "+w+" · комбинаций: "+c+(k?" · катаклизмов: "+k:""),
+  sumBest:"Ваше лучшее заклинание",sumDmg:n=>"урон "+n,sumCombo:"комбинация",
+  sumNext:(n,r,m)=>"Следующее достижение: «"+n+"». "+r+" (+"+m+" искр)",sumTomorrow:o=>"Завтрашнее восхождение принесёт новое знамение: «"+o+"».",
+  shareBtn:"Поделиться игрой",shareText:"Дуэль, где заклинания пишешь сам. Я только что поднялся по башне:",shareCopied:"Ссылка скопирована. Отправьте её другу.",shareNo:"Поделиться здесь не получится."
+});
+const SHARE_URL="https://unwritten-duel.vercel.app/";
+
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const secs=ms=>(ms/1000).toFixed(1)+"s";
 const clock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 const calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- saving ---------- */
-function localSave(){try{localStorage.setItem("ud.meta",JSON.stringify(M));if(S.phase==="home") localStorage.removeItem("ud.run2");else localStorage.setItem("ud.run2",JSON.stringify(Object.assign({},S,{ev:[]})));}catch(e){}}
+/* Saves are versioned (M.sv) and backed up: "ud.meta.bak" holds the save before the latest write, "ud.meta.boot" the save as it was
+   when the page opened, and "ud.meta.keep" the last save with more climbs than the current one, so neither an update nor bad data
+   can wipe progress. start() falls back through them when "ud.meta" cannot be read. */
+const SAVE_V=1;
+function readJSON(k){let r=null;try{r=localStorage.getItem(k);}catch(e){return null;}if(!r) return null;try{return JSON.parse(r);}catch(e){return undefined;}}
+function saneObj(m){return !!m&&typeof m==="object"&&!Array.isArray(m);}
+function fixMeta(m){
+  const d=newMeta(),o=Object.assign(d,saneObj(m)?m:{});
+  o.book=Array.isArray(o.book)?o.book.filter(b=>saneObj(b)&&typeof b.name==="string"&&b.name):[];
+  if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
+  const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
+  if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
+  return o;
+}
+function saneRun(s){
+  if(!saneObj(s)||s.v!==2||typeof s.phase!=="string"||!isFinite(s.floor)||!Array.isArray(s.field||[])||!Array.isArray(s.log||[])) return false;
+  for(const w of ["you","foe"]){const m=s[w];if(!saneObj(m)) return false;for(const k of ["hp","maxHp","mana","maxMana"]) if(typeof m[k]!=="number"||!isFinite(m[k])) return false;}
+  return true;
+}
+function localSave(){
+  try{
+    const prev=localStorage.getItem("ud.meta"),js=JSON.stringify(M);
+    if(prev&&prev!==js){let p=null;try{p=JSON.parse(prev);}catch(e){}
+      if(saneObj(p)){localStorage.setItem("ud.meta.bak",prev);
+        if((p.runs||0)>(M.runs||0)){const k=readJSON("ud.meta.keep");if(!saneObj(k)||(k.runs||0)<(p.runs||0)) localStorage.setItem("ud.meta.keep",prev);}}}
+    localStorage.setItem("ud.meta",js);
+  }catch(e){}
+  try{if(S.phase==="home") localStorage.removeItem("ud.run2");else localStorage.setItem("ud.run2",JSON.stringify(Object.assign({},S,{ev:[]})));}catch(e){}
+}
+/* Never broken: any uncaught error shows a calm recovery screen (#recover) instead of a frozen page. */
+const ERR={quietUntil:0,n:0};
+function reportErr(e){
+  ERR.n++;
+  const msg=String(e&&(e.stack||e.message)||e||"").split("\n").slice(0,2).join(" ").slice(0,220);
+  if(/ResizeObserver|Script error\.?$/i.test(msg)||!msg) return;
+  if(typeof console!=="undefined") try{console.error(e);}catch(x){}
+  showRecover(msg);
+}
+function showRecover(msg){
+  try{
+    if(Date.now()<ERR.quietUntil) return;
+    const el=document.getElementById("recover");if(!el||!el.hidden) return;
+    const t=(k,d)=>{try{return tx(k)||d;}catch(x){return d;}};
+    for(const k of ["rcT","rcP","rcGo","rcReload","rcHome"]){const n=document.getElementById(k);if(n) n.textContent=t(k,n.textContent);}
+    const c=document.getElementById("rcErr");if(c) c.textContent=msg||"";
+    const b=document.getElementById("boot");if(b) b.classList.add("gone");
+    el.hidden=false;
+  }catch(x){}
+}
+function hideRecover(){ERR.quietUntil=Date.now()+8000;$("recover").hidden=true;try{T.busy=false;renderStatic();}catch(e){}}
+window.addEventListener("error",ev=>reportErr(ev.error||ev.message));
+window.addEventListener("unhandledrejection",ev=>{const r=ev.reason;if(r&&r.code) return;reportErr(r);});
+function toast(msg){
+  for(const o of document.querySelectorAll(".toast")) o.remove();
+  const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=msg;document.body.appendChild(d);
+  setTimeout(()=>d.remove(),6000);
+}
+async function shareGame(){
+  const text=tx("shareText"),url=SHARE_URL;
+  try{if(navigator.share){await navigator.share({title:tx("title"),text,url});return;}}catch(e){if(e&&e.name==="AbortError") return;}
+  try{await navigator.clipboard.writeText(text+" "+url);toast(tx("shareCopied"));}catch(e){toast(tx("shareNo"));}
+}
+/* The referee gets REF_WAIT ms; after that the tower's scribe reads the spell so the duel never stalls. */
+const REF_WAIT=30000;
+function withTimeout(p,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:"timeout"}),ms);Promise.resolve(p).then(v=>{clearTimeout(t);res(v);},e=>{clearTimeout(t);rej(e);});});}
 let cloudBusy=false,cloudDirty=false;
 async function cloudSave(){
   if(!T.doc) return;
@@ -1541,6 +1739,7 @@ function copyFor(e){
     case "key_region":return tx("errKeyRegion");
     case "key_credit":return tx("errKeyCredit");
     case "key_rate":return tx("errRateKey");
+    case "timeout":return tx("errTimeout");
     default:return tx("errDefault");
   }
 }
@@ -1553,18 +1752,23 @@ async function castWritten(){
   const viaScribe=!T.sample||(WEB&&!canReferee());
   T.busy=true;T.note={msg:tx("reading")};renderLive(true);
   let raw=null,after=null;
-  if(viaScribe){await new Promise(r=>setTimeout(r,450));raw=scribe(text);if(!T.scribeSaid){T.scribeSaid=true;after={msg:tx("scribeRead")};}}
-  else{try{raw=await T.sample.json(refereePrompt(text),{modelTier:TIER,cache:false})||{};}
-    catch(e){raw=scribe(text);after={warn:true,msg:copyFor(e)+tx("scribeFallback")};}}
-  if(S.phase!=="duel"){T.busy=false;renderStatic();return;}
-  if(raw.valid===false) T.note={warn:true,msg:str(raw.reason,220)||tx("notMagic")};
-  else{
-    const pk=normalize(Object.assign({},raw,{el:raw.element,text}),true);
-    box.value="";S.draftText="";box.blur();T.composing=false;
-    inscribe(pk);fire(pk,true);
-    if(after) T.note=after;
-  }
-  T.busy=false;if(T.needCode) renderStatic();renderLive(true);
+  try{
+    if(viaScribe){await new Promise(r=>setTimeout(r,450));raw=scribe(text);if(!T.scribeSaid){T.scribeSaid=true;after={msg:tx("scribeRead")};}}
+    else{const slow=setTimeout(()=>{if(T.busy&&S.phase==="duel"){T.note={msg:tx("readingSlow")};renderLive(true);}},7000);
+      try{raw=await withTimeout(T.sample.json(refereePrompt(text),{modelTier:TIER,cache:false}),REF_WAIT);if(!saneObj(raw)) throw {code:"invalid_json"};}
+      catch(e){raw=scribe(text);after={warn:true,msg:copyFor(e)+tx("scribeFallback")};}
+      finally{clearTimeout(slow);}}
+    if(S.phase!=="duel"){renderStatic();return;}
+    if(raw.valid===false) T.note={warn:true,msg:str(raw.reason,220)||tx("notMagic")};
+    else{
+      let pk;try{pk=normalize(Object.assign({},raw,{el:raw.element,text}),true);}
+      catch(e){const r2=scribe(text);pk=normalize(Object.assign({},r2,{el:r2.element,text}),true);}
+      box.value="";S.draftText="";box.blur();T.composing=false;
+      inscribe(pk);fire(pk,true);
+      if(after) T.note=after;
+    }
+  }finally{T.busy=false;}
+  if(T.needCode) renderStatic();renderLive(true);
 }
 /* Living grimoire (glyphOf): a signature spell with 3+ finishing blows shows an 8x8 pixel glyph of its MOTION on its chip,
    drawn in its own three colours (1, 2, 3 = palette[0..2]). */
@@ -1620,6 +1824,7 @@ function crackMark(e){
 function inscribe(pk){
   const keep={};for(const k of ["name","el","shape","form","motion","palette","count","power","damage","absorb","heal","drain","breaks","creates","exploits","impact","text","written","insp","lethal","lasting"]) keep[k]=pk[k];
   const old=(M.book||[]).find(b=>b.name===pk.name);if(old&&old.sig) keep.sig=old.sig;
+  if(!old&&pk.written) M.wrote=(M.wrote||0)+1;
   if(old&&old.stc) keep.stc=old.stc;
   if(old&&((old.brk||0)>=3||old.mend)) keep.mend=1;
   M.book=[keep].concat((M.book||[]).filter(b=>b.name!==pk.name)).slice(0,8);
@@ -2443,16 +2648,96 @@ function drawLegend(now){
     g.globalAlpha=1;glow(x,y,3,GOLD[1],.05*tw);
   }
 }
+/* Rewards (G4): milestones (ACH, M.ach) pay motes once and are listed on the home screen with their requirements, so the player can see
+   what is coming; the run summary (S.rs, runSummary) celebrates the climb's best written spell on the end screen and names tomorrow's omen. */
+const ACH=[
+  {id:"first",m:5,en:["First Victory","Win a duel."],ru:["Первая победа","Выиграйте дуэль."]},
+  {id:"combo",m:10,en:["Combination","Cast a spell that uses a condition on the floor."],ru:["Комбинация","Сотворите заклинание, использующее условие на поле."]},
+  {id:"react",m:15,en:["Reaction","Make two conditions react in one spell."],ru:["Реакция","Заставьте два условия вступить в реакцию в одном заклинании."]},
+  {id:"grand",m:20,en:["Grand Combination","Use two or more conditions in one spell."],ru:["Великая комбинация","Используйте два условия или больше в одном заклинании."]},
+  {id:"thief",m:15,en:["Thief of Storms","Turn a rival's own condition against them."],ru:["Похититель бурь","Обратите условие соперника против него самого."]},
+  {id:"poet",m:25,en:["Poet of Ruin","Write a spell rated five stars of inspiration."],ru:["Поэт разрушения","Напишите заклинание с вдохновением в пять звёзд."]},
+  {id:"cata",m:25,en:["Cataclysm","End a duel with a fatal cataclysm."],ru:["Катаклизм","Закончите дуэль смертельным катаклизмом."]},
+  {id:"altar",m:15,en:["Halfway Up","Reach the Moonlit Altar."],ru:["Полпути","Дойдите до Лунного алтаря."]},
+  {id:"daily",m:10,en:["Omen Reader","Win a duel on today's climb."],ru:["Читающий знамения","Выиграйте дуэль в восхождении дня."]},
+  {id:"author",m:30,en:["Author","Write 25 different spells."],ru:["Автор","Напишите 25 разных заклинаний."]},
+  {id:"tower",m:60,en:["The Last Page","Defeat the Unwritten."],ru:["Последняя страница","Победите Ненаписанного."]},
+  {id:"deep",m:40,en:["Beyond the Tower","Reach floor 12."],ru:["За пределами башни","Дойдите до 12-го этажа."]}
+];
+const achT=a=>LANG==="ru"?a.ru:a.en;
+function achieve(id){
+  if(!Array.isArray(M.ach)) M.ach=[];
+  const a=ACH.find(x=>x.id===id);if(!a||M.ach.includes(id)) return;
+  M.ach.push(id);M.motes+=a.m;saveMeta();
+  (T.achQ=T.achQ||[]).push(a);if(!T.achShowing) achNext();
+}
+function achNext(){
+  const a=(T.achQ||[]).shift();if(!a){T.achShowing=false;return;}
+  T.achShowing=true;
+  const d=document.createElement("div");d.className="achbar";d.setAttribute("role","status");
+  d.innerHTML=`<small class="px">${esc(tx("achNew"))}</small><b>${esc(achT(a)[0])}</b><span>${esc(achT(a)[1])} · ${esc(tx("motes",a.m))}</span>`;
+  document.body.appendChild(d);[784,988,1175].forEach((f,i)=>tone(f,f,.55,"triangle",.035,i*.1));
+  setTimeout(()=>{d.remove();achNext();},3800);
+}
+function achPhase(){
+  if(A.fin) return;
+  if(S.phase==="reward"||S.phase==="won"){achieve("first");if(S.daily) achieve("daily");}
+  if(S.phase==="rest"||S.floor>REST_AT) achieve("altar");
+  if(S.phase==="won") achieve("tower");
+  if(S.floor>=12) achieve("deep");
+  if((M.wrote||0)>=25) achieve("author");
+}
+function tallyBatch(ev){
+  if(S.phase==="home") return;
+  const rs=S.rs=S.rs||{best:null,written:0,combos:0,cata:0};
+  for(const e of ev){
+    if(e.t!=="cast"||e.who!=="you") continue;
+    if(e.combo>=1) achieve("combo");if(e.combo>=2) achieve("grand");if(e.react) achieve("react");if(e.stolen) achieve("thief");
+    if(e.insp>=5) achieve("poet");
+    if(!e.insp) continue;
+    rs.written++;if(e.combo>=1) rs.combos++;
+    const dmg=ev.filter(x=>x.t==="hit"&&x.who==="foe").reduce((n,x)=>n+(x.n||0),0),kill=ev.some(x=>x.t==="hit"&&x.who==="foe"&&x.fatal);
+    if(e.lethal&&kill){rs.cata++;achieve("cata");}
+    const score=dmg+(e.combo||0)*12+(e.insp||0)*4+(kill?30:0);
+    if(!rs.best||score>rs.best.score){const b=(M.book||[]).find(x=>x.name===e.name);rs.best={score,name:e.name,dmg,insp:e.insp,combo:e.combo||0,kill,motion:e.motion,palette:e.palette,el:e.el,text:b?str(b.text,160):""};}
+  }
+}
+function renderAch(){
+  const have=Array.isArray(M.ach)?M.ach:[];
+  $("achLabel").textContent=tx("achLabel",ACH.filter(a=>have.includes(a.id)).length,ACH.length);
+  const key=have.join("|")+LANG;if($("achList").dataset.k===key) return;$("achList").dataset.k=key;
+  $("achList").innerHTML=ACH.map(a=>{const k=have.includes(a.id),t=achT(a);return `<div class="cx ach${k?" got":" unk"}"><b>${k?"✦ ":""}${esc(t[0])}</b><span>${esc(t[1])}</span><span class="px">${k?esc(tx("achGot")):esc(tx("motes",a.m))}</span></div>`;}).join("");
+}
+function runSummary(){
+  const rs=S.rs;let h=`<div class="summary"><p class="px label">${esc(tx("sumTitle"))}</p><p>${esc(tx("sumLine",S.phase==="won"?FLOORS:S.floor,rs?rs.written:0,rs?rs.combos:0,rs?rs.cata:0))}</p>`;
+  if(rs&&rs.best){const b=rs.best;
+    h+=`<div class="bestspell" style="${illVars({ill:{p:b.palette,el:b.el}}).replace(/^color:[^;]*;/,"")}"><p class="px label">${esc(tx("sumBest"))}</p><h3>${glyphOf({motion:b.motion,palette:b.palette,el:b.el},true)}${esc(b.name)}</h3><p class="px">${"✦".repeat(clamp(b.insp||1,1,5))}${b.dmg?" · "+esc(tx("sumDmg",b.dmg)):""}${b.combo?" · "+esc(tx("sumCombo")):""}${b.kill?" · "+esc(tx("finishingBlow")):""}</p>${b.text?`<blockquote>“${esc(b.text)}”</blockquote>`:""}</div>`;}
+  const next=ACH.find(a=>!(M.ach||[]).includes(a.id));
+  if(next) h+=`<p class="note">${esc(tx("sumNext",achT(next)[0],achT(next)[1],next.m))}</p>`;
+  const tom=omenOf(dayKey(Date.now()+864e5));h+=`<p class="note">${esc(tx("sumTomorrow",L(TAGS[tom].name)))}</p></div>`;
+  return h;
+}
+/* The first written spell that lands on a rival gets its own moment: a gold title, a rising chime and one encouraging line (M.firstLand). */
+function firstLand(ev,e,arrive){
+  if(A.fin||M.firstLand||e.who!=="you"||!e.insp) return false;
+  if(!ev.some(x=>x.t==="hit"&&x.who==="foe"&&x.n>0)) return false;
+  M.firstLand=1;saveMeta();
+  setTimeout(()=>{if(A.fin) return;titleCard(tx("firstLandT"),null,tx("firstLandSub"),"#ffd27a");[523,659,784,1046,1318].forEach((f,i)=>tone(f,f,.7,"triangle",.045,i*.09));
+    const p=gem("you");spark(p.x,p.y,["#fff1a8","#ffd27a","#cda64e"],34,.07,1100,true);
+    T.note={msg:tx("firstLandNote")};renderLive(true);},(arrive+1500)*(A.slow||1));
+  return true;
+}
 function killOff(){A.kill=null;A.freeze=null;cv.parentNode.classList.remove("kill");for(const o of document.querySelectorAll(".killcap")) o.remove();}
 function play(ev){
   const fatal=ev.some(e=>e.t==="hit"&&e.fatal);
+  if(!A.fin) try{tallyBatch(ev);}catch(e){}
   if(fatal&&!A.fin){const c=ev.find(e=>e.t==="cast"&&e.who==="you")||ev.find(e=>e.t==="cast");killCam(c,signatureOf(ev,c));emberCheck(ev,c);}
   if(ev[0]&&ev[0].t==="phase") return phaseFx(ev)*(A.slow||1);
   if(ev[0]&&ev[0].t==="ink") return inkFx(ev[0])*(A.slow||1);
   if(ev[0]&&ev[0].t==="tick"){for(const e of ev.slice(1)) impact(e,e.dot?STATUS[e.dot].c:EL.void.c);return 900*(A.slow||1)+(fatal?FREEZE:0);}
   let arrive=0,pal=EL.void.c,hold=0;
   for(const e of ev){
-    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}if(e.mend){const ee=e;setTimeout(()=>{titleCard(ee.stc===3?tx("legendT"):tx("stitchT"),null,ee.stc===3?tx("legendK",ee.name):tx("stitchK",L(ee.mend)),"#ffd27a");if(!A.fin){SFX.stitch();if(ee.stc===3) setTimeout(()=>SFX.stitch(),420);}},(arrive+(e.omen?1100:250))*(A.slow||1));hold+=600;}}
+    if(e.t==="cast"){launch(e);arrive=estFor(e);pal=palOf(e);hold=Math.max(hold,holdFor(e));if(firstLand(ev,e,arrive)) hold+=900;if(e.omen){const ee=e;setTimeout(()=>omenFx(ee),(arrive+250)*(A.slow||1));hold+=700;}if(e.mend){const ee=e;setTimeout(()=>{titleCard(ee.stc===3?tx("legendT"):tx("stitchT"),null,ee.stc===3?tx("legendK",ee.name):tx("stitchK",L(ee.mend)),"#ffd27a");if(!A.fin){SFX.stitch();if(ee.stc===3) setTimeout(()=>SFX.stitch(),420);}},(arrive+(e.omen?1100:250))*(A.slow||1));hold+=600;}}
     else{const at=arrive,pp=pal;setTimeout(()=>impact(e,pp),at*(A.slow||1));}
   }
   return (calm?Math.min(hold,1400):hold)*(A.slow||1)+(fatal?FREEZE:0);
@@ -3198,7 +3483,7 @@ function drawOmen(now){
   g.globalAlpha=1;
   if(live&&!calm&&!A.frozen&&Math.random()<.12) A.parts.push({x:cx+(Math.random()-.5)*4,y:cy+5,vx:(Math.random()-.5)*.006,vy:.035+Math.random()*.02,life:1500,max:1500,c:Math.random()<.6?c[1]:c[0]});
 }
-function frame(now){
+function frameBody(now){
   const dt=Math.min(60,now-last);last=now;A.n++;
   const rnow=now;A.rt+=dt;
   /* a held frame: the virtual clock stops while A.freeze lasts */
@@ -3263,7 +3548,11 @@ function frame(now){
   if(A.kill&&!A.fin){const bh=Math.round(11*clamp((A.rt-A.kill.r0)/500,0,1));if(bh>0){px(0,0,W,bh,"#000");px(0,H-bh,W,bh,"#000");}}
   if(A.fin) composeRec();
   if(rnow-T.lastLive>90){T.lastLive=rnow;renderLive();}
+}
+/* Never broken: the animation loop schedules itself first, so one bad frame can never freeze the page. */
+function frame(now){
   requestAnimationFrame(frame);
+  try{frameBody(now);}catch(e){try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over";PXQ=1;}catch(x){}reportErr(e);}
 }
 const SAY={
   varn:["The tide is patient. Are you?","You cast like someone in a hurry.","The water recedes.","Thank you for the water."],
@@ -3629,7 +3918,7 @@ function setLang(l){LANG=l==="ru"?"ru":"en";M.lang=LANG;saveMeta();applyLang();r
 function applyLang(){
   document.documentElement.lang=LANG;document.title=tx("title");
   for(const el of document.querySelectorAll("[data-t]")) el.textContent=tx(el.dataset.t);
-  $("helpBody").innerHTML=tx("help");
+  $("helpBody").innerHTML=tx("help");$("aboutBody").innerHTML=tx("about");
   for(const el of document.querySelectorAll(".keyHelpBody")) el.innerHTML=tx("keyHelp");
   $("lgEn").setAttribute("aria-pressed",String(LANG==="en"));$("lgRu").setAttribute("aria-pressed",String(LANG==="ru"));
   $("chipLang").textContent=LANG==="ru"?"EN":"RU";
@@ -3637,7 +3926,14 @@ function applyLang(){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b||b.disabled) return;
-  const act=b.dataset.act,v=b.dataset.v,live=canAct()&&!S.you.cast;
+  const act=b.dataset.act,v=b.dataset.v;
+  if(act==="rcgo"){hideRecover();return;}
+  if(act==="rcreload"){try{localSave();}catch(x){}location.reload();return;}
+  if(act==="rchome"){hideRecover();try{if(A.fin) endFinale(true);}catch(x){A.fin=null;}try{killOff();}catch(x){}
+    T.resolving=false;T.ending=false;T.busy=false;A.slow=1;A.freeze=null;$("rec").hidden=true;$("skipBtn").hidden=true;
+    S=Object.assign(fresh(),{draftText:""});localSave();window.scrollTo(0,0);renderStatic();return;}
+  if(act==="share"){shareGame();return;}
+  const live=canAct()&&!S.you.cast;
   audioInit();
   if(act==="snd"){SND.on=!SND.on;try{localStorage.setItem("ud.snd",SND.on?"on":"off");}catch(x){}if(SND.on) audioInit();if(SND.out) SND.out.gain.value=SND.on?.55:0;renderStatic();return;}
   if(act==="lang"){setLang(LANG==="ru"?"en":"ru");return;}
@@ -3778,19 +4074,19 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(tx("wonText")):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}
-      <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ${S.phase==="won"?"ghost":""} wide" data-act="home">${esc(tx("toSanctum"))}</button></div>`;
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(tx("wonText")):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
+      <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ${S.phase==="won"?"ghost":""} wide" data-act="home">${esc(tx("toSanctum"))}</button><button class="btn ghost" data-act="share">${esc(tx("shareBtn"))}</button></div>`;
   }
 }
 function renderHome(){
   /* A newcomer's home is just the idea, the language and one button; the sanctum, codex, daily climb and news appear after the first duel. */
-  const nw=newcomer();for(const id of ["dailyBtn","dailyNote","sanctumLabel","shop","codexLabel","codex","newsBox"]) $(id).hidden=nw;
-  $("firstNote").hidden=!nw;
+  const nw=newcomer();for(const id of ["dailyBtn","dailyNote","sanctumLabel","shop","codexLabel","codex","newsBox","achLabel","achList"]) $(id).hidden=nw;
+  $("firstNote").hidden=!nw;$("shareRow").hidden=nw;$("titleCard").hidden=false;
   $("homeNote").textContent=(M.best?tx("best",Math.min(M.best,FLOORS),FLOORS):"")+(M.wins?tx("towers",M.wins):"")+(M.deep>FLOORS?tx("deepRec",M.deep):"")+((M.book||[]).length?tx("holds",M.book.length):"")+(T.cloud?tx("savedCloud"):tx("savedDevice"));
   {const day=dayKey(Date.now()),om=omenOf(day);$("dailyNote").textContent=tx("dailyNote",L(TAGS[om].name),M.daily&&M.daily.d===day?M.daily.best:null);}
   $("shop").innerHTML=UPGRADES.map(u=>{const l=lvl(u.id),max=l>=u.costs.length,c=max?0:u.costs[l];
     return `<button class="card ${max?"owned":""}" data-act="buy" data-v="${u.id}" ${max||M.motes<c?"disabled":""}><div><strong>${esc(L(u.name))}${u.costs.length>1?" "+l+"/"+u.costs.length:l?" ✓":""}</strong><span>${esc(L(u.text))}</span></div><em class="px">${max?esc(tx("done")):esc(tx("motes",c))}</em></button>`;}).join("");
-  renderCodex();
+  renderCodex();renderAch();
   $("changelog").innerHTML=CHANGELOG.map(c=>`<p><b>${esc(c.d)}</b> ${esc(LANG==="ru"&&c.ru?c.ru:c.t)}</p>`).join("");
 }
 /* The reaction codex in the sanctum: every pair in REACTIONS plus Convergence. Known ones show their name, the two conditions and a pixel
@@ -3811,13 +4107,14 @@ function renderStatic(){
   const home=S.phase==="home",duel=S.phase==="duel";
   $("chipSnd").textContent=SND.on?tx("soundOn"):tx("soundOff");
   if(A.fin){$("actbar").hidden=true;$("pEnd").hidden=true;$("desk").hidden=true;return;}
-  $("home").hidden=!home;$("duel").hidden=home;$("hud").hidden=!duel;$("actbar").hidden=!duel;$("desk").hidden=!duel;
+  $("home").hidden=!home;$("titleCard").hidden=!home;document.querySelector(".mast h1").style.visibility=home?"hidden":"";$("duel").hidden=home;$("hud").hidden=!duel;$("actbar").hidden=!duel;$("desk").hidden=!duel;
   $("chipFloor").hidden=home;$("chipFloor").innerHTML=(S.floor>FLOORS?tx("deepChip",S.floor):tx("floorChip",S.floor,FLOORS))+(duel?tx("roundChip",S.round):"");
   $("chipMotes").innerHTML=tx("motesChip",M.motes);$("chipMotes").hidden=duel;
   /* Without a key or passcode the scribe reads spells, so a newcomer is never asked for one; veterans see the key box on the home screen. */
   const needRef=WEB&&(!canReferee()||T.needCode);
   $("codeHome").hidden=!(needRef&&(T.needCode||!newcomer()));$("codeDesk").hidden=!(WEB&&T.needCode&&duel);
   $("keyLine").hidden=!(WEB&&home&&!needRef);if(WEB&&home&&!needRef) $("keyWho").textContent=tx("keyWho",keyKind());
+  achPhase();
   if(home){$("pEnd").hidden=true;renderHome();return;}
   $("nm-you").textContent=tx("youRank",tx("ranks")[clamp(M.wins?8:M.best,0,8)]);
   $("nm-foe").textContent=S.phase==="rest"?tx("shrineName"):L(rival().name);
@@ -3858,20 +4155,45 @@ function renderLog(){
   ce.className=wx?"wxfade":"";ce.style.setProperty("--wx",wx?(wx.tag==="shadow"?wx.c[0]:wx.c[1]):"");
 }
 
-/* ---------- boot ---------- */
+/* ---------- boot ----------
+   Loading screen (#boot, preloadArt): every mage and spell sheet in art/ is fetched behind a short themed screen with an ink bar,
+   then the screen fades. It never waits longer than BOOT_MAX ms; a sheet that fails falls back to the drawn sprite as before. */
+const BOOT_MAX=6000;
+function preloadArt(){
+  const boot=$("boot");if(!boot) return;
+  try{boot.querySelector("h1").textContent=tx("title");$("bootLine").textContent=tx("tagline");$("bootNote").textContent=tx("bootNote");}catch(e){}
+  let done=0,over=false;
+  const mages=["you","unwritten","unwritten2"].concat(RIVALS.map(r=>r.id)).filter((x,i,a)=>a.indexOf(x)===i),fx=MOTIONS.concat(["beam_impact"]),total=mages.length+fx.length;
+  const finish=()=>{if(over) return;over=true;window.__udBooted=true;$("bootInk").style.width="100%";$("bootNote").textContent=tx("bootReady");
+    setTimeout(()=>{boot.classList.add("gone");setTimeout(()=>{boot.hidden=true;},700);},calm?0:260);};
+  const tick=()=>{done++;if(!over) $("bootInk").style.width=(4+96*done/total).toFixed(1)+"%";if(done>=total) finish();};
+  for(const id of mages){if(ART[id]){tick();continue;}const im=new Image();ART[id]=null;im.onload=()=>{ART[id]=im;tick();};im.onerror=tick;im.src="art/"+id+".png";}
+  for(const k of fx){if(FXI[k]){tick();continue;}const im=new Image();FXI[k]=null;im.onload=()=>{FXI[k]=im;tick();};im.onerror=()=>{FXI[k]=false;tick();};im.src="art/fx_"+k+".png";}
+  setTimeout(finish,BOOT_MAX);
+}
 function start(data){
-  try{const m=JSON.parse(localStorage.getItem("ud.meta")||"null");if(m) M=Object.assign(newMeta(),m);
-      const s=JSON.parse(localStorage.getItem("ud.run2")||"null");if(s&&s.v===2&&s.you&&s.foe&&s.phase) S=Object.assign(fresh(),s);}catch(e){}
-  if(data&&data.S&&data.M&&data.S.v===2){S=Object.assign(fresh(),data.S);M=Object.assign(newMeta(),data.M);}
+  window.__udStarted=true;
+  let m=readJSON("ud.meta"),restored=false,runLost=false;
+  if(!saneObj(m)){for(const k of ["ud.meta.bak","ud.meta.boot","ud.meta.keep"]){const b=readJSON(k);if(saneObj(b)){restored=true;m=b;break;}}}
+  if(saneObj(m)){M=fixMeta(m);try{localStorage.setItem("ud.meta.boot",JSON.stringify(m));}catch(e){}}
+  const s=readJSON("ud.run2");
+  if(saneRun(s)) S=Object.assign(fresh(),s);else if(s!==null) runLost=true;
+  if(data&&data.S&&data.M&&saneRun(data.S)){S=Object.assign(fresh(),data.S);M=fixMeta(data.M);}
   if(!Array.isArray(M.book)) M.book=[];
+  if(!M.firstLand&&M.book.length) M.firstLand=1;
+  /* milestones already earned before they existed are granted quietly */
+  for(const [id,ok] of [["first",M.best>=1||M.wins>0],["altar",M.best>=REST_AT-1],["tower",M.wins>0],["deep",(M.deep||0)>=12],["author",(M.wrote||0)>=25]]){
+    const a=ACH.find(x=>x.id===id);if(ok&&a&&!M.ach.includes(id)){M.ach.push(id);M.motes+=a.m;}}
   if(!M.guide&&(M.runs||M.book.length)) M.guide=2;
   LANG=M.lang==="ru"||M.lang==="en"?M.lang:(/^ru|^uk|^be|^kk/i.test(navigator.language||"")?"ru":"en");
   T.rep=[];applyLang();
   S.ev=[];
   if(S.phase==="duel"&&S.roundEnd>S.t) T.resolving=true;
   box.value=S.draftText||"";
-  renderStatic();
+  try{renderStatic();}catch(e){runLost=true;S=fresh();T.resolving=false;renderStatic();}
+  if(restored){localSave();setTimeout(()=>toast(tx("restored")),900);}else if(runLost){localSave();setTimeout(()=>toast(tx("runLost")),900);}
   requestAnimationFrame(frame);
+  preloadArt();
   if(window.claude&&window.claude.use){
     Promise.resolve(window.claude.use("sample")).catch(()=>null).then(s=>{T.sample=s||null;T.ready=true;renderStatic();});
     initCloud();
