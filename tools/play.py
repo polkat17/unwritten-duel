@@ -23,7 +23,7 @@ def page(pw,w,h,meta=None):
 with sync_playwright() as pw:
     p=page(pw,390,844);S=lambda n,f=False:p.screenshot(path=f'{OUT}/{n}.png',full_page=f)
     S('home',True);p.click('[data-act=door][data-v=cards]');p.click('[data-act=school][data-v="1"]');p.click('[data-act=school][data-v="3"]');S('starter',True)
-    p.click('[data-act=startdeck]');p.wait_for_timeout(2600);S('duel');hs=set();n=0;t=time.time()
+    p.click('[data-act=startdeck]');p.wait_for_timeout(3600);S('lesson');p.click('[data-act=skiplesson]');p.click('#runBtn');p.wait_for_timeout(2600);S('duel');hs=set();n=0;t=time.time()
     while time.time()-t<240 and not p.is_visible('#pEnd') and p.query_selector('#rec[hidden]'):
         if p.is_visible('#chand'):hs.add(p.evaluate('document.documentElement.scrollHeight'))
         e=p.query_selector('#cmsg [data-act=cont]:not([disabled])')
