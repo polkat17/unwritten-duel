@@ -1,7 +1,7 @@
 """Browser check for The Unwritten Duel. Usage: python3 tools/play.py [outdir] (run from the repo root; needs google-chrome and playwright).
 Serves the repo, plays a card duel as a newcomer (EN, 390x844) and a written duel (RU, 360x740), saves screenshots to outdir, and prints page errors,
 the page heights seen during the card duel (there must be exactly one) and card texts that overflow. Google Fonts are blocked in most sandboxes: if
-/tmp/udf/node_modules/@fontsource exists (npm i --prefix /tmp/udf @fontsource/inter @fontsource/pixelify-sans) the real fonts are used."""
+/tmp/udf/node_modules/@fontsource exists (npm i --prefix /tmp/udf @fontsource/inter @fontsource/cormorant-sc) the real fonts are used."""
 import sys,time,http.server,threading,functools,os,json
 from playwright.sync_api import sync_playwright
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/ud-shots';os.makedirs(OUT,exist_ok=True)
@@ -9,7 +9,7 @@ F='/tmp/udf/node_modules/@fontsource/'
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
-CSS=''.join("@font-face{font-family:'%s';font-weight:%d;src:url(https://fonts.gstatic.com/%s/files/%s-%s-%d-normal.woff2);unicode-range:%s}"%(n,w,d,d,sub,w,r) for n,d in(('Inter','inter'),('Pixelify Sans','pixelify-sans')) for w in(400,500,600,700) for sub,r in(('cyrillic','U+0400-04FF'),('latin','U+0000-00FF,U+2000-206F')))
+CSS=''.join("@font-face{font-family:'%s';font-weight:%d;src:url(https://fonts.gstatic.com/%s/files/%s-%s-%d-normal.woff2);unicode-range:%s}"%(n,w,d,d,sub,w,r) for n,d in(('Inter','inter'),('Cormorant SC','cormorant-sc')) for w in(400,500,600,700,800) for sub,r in(('cyrillic','U+0400-04FF'),('latin','U+0000-00FF,U+2000-206F')))
 def route(r):
     u=r.request.url
     if 'googleapis' in u:return r.fulfill(body=CSS,content_type='text/css')
