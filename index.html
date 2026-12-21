@@ -505,6 +505,16 @@ html[lang=ru] .btn{font-size:22px}html[lang=ru] .btn.ghost{font-size:19px}html[l
 .stn{position:absolute;left:calc(5px*var(--k));top:calc(36px*var(--k));width:21px;height:21px;border-radius:50%;background:rgba(4,6,12,.84);display:grid;place-items:center;opacity:.8}.stn svg{width:15px;height:15px}.stn.win{opacity:1;box-shadow:0 0 0 1.5px #7de3d6,0 0 12px 2px #7de3d6;background:#06232a}.stn.win svg{filter:drop-shadow(0 0 3px currentColor)}
 .cards-on #csig button.win:not(:disabled){box-shadow:inset 0 0 0 1.5px #7de3d6,0 0 14px 1px rgba(125,227,214,.65)}.reads{color:#7de3d6;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.tell,.tell *{animation:none!important}}
+.cpage{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 8px;margin:2px 0 4px}.runes{display:flex;gap:5px}.rn{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 34%,#05070c),#05070c 78%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 70%,#223);animation:rnIn .4s cubic-bezier(.2,1.6,.4,1)}.rn .em{vertical-align:0}.rn.no{background:none;box-shadow:inset 0 0 0 1px rgba(159,180,201,.28);animation:none}.rn.sv{box-shadow:inset 0 0 0 2px #f2f8ff,0 0 9px rgba(220,240,255,.75)}
+@keyframes rnIn{from{transform:scale(2);opacity:0}}.runes.y.full .rn{animation:rnG 1.5s ease-in-out infinite}.runes.f.full .rn{animation:rnW .9s ease-in-out infinite}@keyframes rnG{50%{filter:brightness(1.5) drop-shadow(0 0 6px #7de3d6)}}@keyframes rnW{50%{filter:brightness(1.6) drop-shadow(0 0 7px #ff7d92)}}
+.vs{text-align:center;font:400 15px/1.1 var(--display);color:#a9bccb;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vs em{font-style:normal;color:#ff9fb0}.speak{height:33px;min-width:0;border:0;cursor:pointer;color:#eafffb;background:linear-gradient(#12464a,#07191f);box-shadow:inset 0 0 0 1px #7de3d6,0 0 14px rgba(125,227,214,.55);animation:rnG 1.5s ease-in-out infinite}.speak b{font:400 18px/1 var(--display)}.speak.on{background:#7de3d6;color:#04191c;animation:none}.speak:disabled{filter:brightness(.6);animation:none}
+.vsub{grid-column:1/-1;margin:0;height:2.7em;overflow:hidden;font-size:12.5px;line-height:1.35;color:#a9bccb;text-align:center}.vsub b{color:#7de3d6;font-weight:600}.vsub.warn{color:#ff9fb0}
+.versefx{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 7%;background:radial-gradient(ellipse at 50% 50%,rgba(2,4,9,.86),rgba(2,4,9,.5) 60%,transparent);animation:vfO 1.9s ease-out forwards}@keyframes vfO{0%{opacity:0}10%,66%{opacity:1}100%{opacity:0}}
+.versefx .vr{display:flex;gap:12px}.versefx .vr>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#05070c;box-shadow:0 0 0 1px var(--rc),0 0 18px var(--rc);animation:rnIn .4s cubic-bezier(.2,1.6,.4,1) backwards}.versefx p{margin:0;font:400 clamp(25px,7.8vw,42px)/1.05 var(--display);color:#fff;text-shadow:0 0 14px var(--b),0 0 34px var(--b)}.versefx p span{white-space:nowrap}.versefx u{text-decoration:none;display:inline-block;animation:vfL .34s ease-out backwards}@keyframes vfL{from{opacity:0;transform:translateY(9px) rotate(9deg);filter:blur(5px)}}.versefx small{font:400 14px/1 var(--display);color:var(--c)}
+.verses{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:#a9bccb;margin-bottom:12px}
+.cards-on #cmsg{height:80px}.cards-on #cduel{gap:8px}
+.cards-on .statusrow{display:none}#telltx{display:none}.cards-on #telltx:not(:empty){display:block;position:absolute;right:27%;top:32%;margin:0;max-width:44%;text-align:right;font-size:13px;line-height:1.25;color:#d5e2ee;z-index:2;pointer-events:none;text-shadow:0 1px 2px #000,0 0 6px #000,0 0 12px #000}
+@media (prefers-reduced-motion:reduce){.rn,.speak,.versefx *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -532,13 +542,14 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
       <div class="hb you"><b class="px" id="nm-you">You</b><i class="bar life"><u id="hpb-you"></u></i><i class="bar mana"><u id="mpb-you"></u></i><i class="bar chan"><u id="chb-you"></u></i><span class="px num"><span id="hp-you"></span> · <span id="mp-you"></span></span><span class="px sts" id="sx-you"></span></div>
       <div class="hb foe"><b class="px" id="nm-foe"></b><i class="bar life"><u id="hpb-foe"></u></i><i class="bar mana"><u id="mpb-foe"></u></i><i class="bar chan"><u id="chb-foe"></u></i><span class="px num"><span id="hp-foe"></span> · <span id="mp-foe"></span></span><span class="px sts" id="sx-foe"></span></div>
     </div>
-    <div id="floats"></div><div id="tell" class="tell" hidden></div>
+    <div id="floats"></div><div id="tell" class="tell" hidden></div><p id="telltx"></p>
     <canvas id="rec" width="720" height="500" hidden></canvas>
     <button class="skip px" id="skipBtn" data-act="skipfin" hidden>Skip</button>
   </div>
 
   <div class="actbar" id="actbar" hidden>
     <div class="row"><button class="btn wide" id="castBtn" data-act="cast">Cast</button><button class="btn ghost" data-act="focus" id="focusBtn">Gather focus</button></div>
+    <div id="cpage" class="cpage"></div>
     <div class="statusrow"><p class="status" id="st-you"></p><p class="status" id="st-foe"></p></div>
   </div>
   <div id="cduel"><div id="cres"></div><div id="cfloor"></div><div id="cmsg" role="status"></div><div id="chandT"></div><div id="chand"></div><div id="csig"></div><p id="csigT"><span data-t="deckN">Deck</span><span data-t="sigReady">Quick sigils · always ready</span><span data-t="discN">Discard</span></p></div>
@@ -563,12 +574,14 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     <div class="cards" id="shop"></div>
     <p class="label px" id="achLabel"></p>
     <div class="codex achs" id="achList"></div>
+    <p class="label px" id="versesT"></p><div id="verses" class="verses"></div>
     <p class="label px" id="codexLabel"></p>
     <div class="codex" id="codex"></div>
     </div></details>
     <details><summary class="px" data-t="howTo">How a duel works</summary><div class="body" id="helpBody">
       <p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
-      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Be three reads ahead and your rival reels and loses a round; each time they read you, you slip back one. Some rivals bluff, and from the second floor they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and from the second floor they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Your page.</b> A duel is a race to finish a sentence. Every card or written spell writes a rune on your page, and three runes make a verse you can speak for free, alongside your next spell. Order matters: the last rune counts twice. Three alike make a Chorus. Your rival is writing too, and speaks when their page is full. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished line follows you into the next duel. There are 512 verses to find.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
       <p><b>Wild magic.</b> Claude rates how inspired each spell is, from ✦ to ✦✦✦✦✦. A flat "fireball" is weak. A vivid, surprising spell that plays off the battlefield or your rival can be two and a half times as strong. Inspired spells sometimes surge: they overcharge, echo across the battlefield or give mana back. Bland ones can lash back at you. Recasting the same idea fades its inspiration.</p>
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
@@ -631,7 +644,9 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      (INSPIRATION 1-5 multiplies a written spell's budget up to x2.5) and spells whose words should be fatal must be fatal
      (lethal cataclysms: slow, fragile to any break, kill if they land unless a ward saves the target). Never nerf these back
      into a numbers game; balance by giving rivals answers (breaks, wards), not by shrinking the player's magic.
-   - Reading the rival (22 Dec): stances, tells, bluffs, reads and reeling; engine: setTell, clash, BLUFF, READS; page: renderTell, clashFx, stanceChip.
+   - The page (22 Dec), THE GAME'S OWN IDEA, keep it central: runes, verses, smudging, the rival's verse; see the comment above RUNE_FX. Fields: S.page,
+     S.speak, M.verses. Page: renderPage, verseIn, #cpage.
+   - Reading the rival (22 Dec): stances, tells, bluffs; engine: setTell, clash, BLUFF; page: renderTell, clashFx, stanceChip.
      tools/sim.js plays bots that follow the tell (READ=0: bots that ignore it). Expected AVG floor ~4.6 and ~4.1; if the gap closes, reading has
      stopped mattering. The tell is shown over the rival, in the status line, and as a lit sigil on every card that beats it.
    - Everything between ENGINE-START and ENGINE-END must stay free of DOM
@@ -801,7 +816,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
      60% of the mana, unlike the 19 Dec one (2.5).
-   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since stances: CARD_HP 1.15, CARD_MUL 1.5. Knobs: CARD_HP, CARD_MUL,
+   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since verses: CARD_HP 1.55, CARD_MUL 1.55, written rivals +15% life. Knobs: CARD_HP, CARD_MUL,
      softM (Resonance lifts wards, healing and drains by 45% of what it lifts damage). Without them bots won half of all climbs.
    - Spellbook duel (S.mode "cards", CARDS, cardPk, castCard, cardPre/cardUse/cardPost, reactFx, strike, cardOffers; page: renderCards, renderLift,
      renderDoors, renderView, cardAct; markup #cbar #cduel #lift #cview; body.cards-on). A card is data in cardSet(); a twist is its fx id. Texts mark
@@ -835,7 +850,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
-  {d:"22 Dec 2026",t:"Read your rival. Every mage now shows a stance before you choose: Strike beats Weave, Guard beats Strike, Weave beats Guard. Read them right and your magic is stronger; get three reads ahead and they reel and lose a round. But some of them bluff, and they notice your habits.",ru:"Читайте соперника. Теперь каждый маг показывает стойку до вашего хода: Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. Угадали — ваша магия сильнее; опередили на три чтения — соперник оглушён и пропускает раунд. Но некоторые блефуют и замечают ваши привычки."},
+  {d:"22 Dec 2026",t:"The duel is now a race to finish a sentence. Every spell writes a rune on your page, and three runes make a verse you can speak: 512 of them, each with its own name. Your rival is writing one too, so smudge their ink before they speak.",ru:"Дуэль теперь — гонка за последнюю строку. Каждое заклинание пишет руну на вашей странице, а три руны складываются в стих: их 512, и у каждого своё имя. Соперник тоже пишет — сотрите его чернила, пока он не заговорил."},
+  {d:"22 Dec 2026",t:"Read your rival. Every mage now shows a stance before you choose: Strike beats Weave, Guard beats Strike, Weave beats Guard. Read them right and your magic is stronger. But some of them bluff, and they notice your habits.",ru:"Читайте соперника. Теперь каждый маг показывает стойку до вашего хода: Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. Угадали — ваша магия сильнее. Но некоторые блефуют и замечают ваши привычки."},
   {d:"22 Dec 2026",t:"The tower has turned to dark fantasy: seven new gothic halls under a great moon, every mage and portrait repainted in shadow and moonlight, and a new look of black glass, silver thorns and witchfire.",ru:"Башня погрузилась в тёмное фэнтези: семь новых готических залов под огромной луной, все маги и портреты перерисованы в тенях и лунном свете, а вокруг — чёрное стекло, серебряные шипы и ведьмин огонь."},
   {d:"22 Dec 2026",t:"Duels move faster and hit harder: no more waiting between spells, light that floods the hall, bigger blows, faces that cross the arena before great magic, and a richer look everywhere.",ru:"Дуэли стали быстрее и мощнее: никакого ожидания между заклинаниями, свет заливает зал, удары тяжелее, перед великой магией арену пересекает лицо мага, и всё вокруг выглядит богаче."},
   {d:"22 Dec 2026",t:"A second door opens: the Spellbook duel. Choose two schools, build a deck from 64 spell cards and win by combining what lies on the floor. The whole game also has a new look, hand-drawn reactions and face close-ups in the finale.",ru:"Открылась вторая дверь — «Дуэль книги». Выберите две школы, соберите колоду из 64 карт заклинаний и побеждайте, соединяя то, что лежит на поле. А ещё у всей игры новый облик, нарисованные реакции и крупные планы лиц в финале."},
@@ -1398,7 +1414,7 @@ function startRun(daily,mode){
 function startDuel(){
   const R=rival();
   S.phase="duel";S.bossPhase=0;S.t=0;S.effects=[];S.field=[];S.ev=[];S.uses={};S.queued=null;S.st={you:[],foe:[]};S.silEnd={};S.tickRound=1;
-  S.you.cast=null;S.you.focusUsed=false;S.you.mana=Math.min(S.you.maxMana,60+10*lvl("kindle"));S.omenBy="";S.made="";S.reads=0;S.reel=0;S.clashR=0;S.hist=[];
+  S.you.cast=null;S.you.focusUsed=false;S.you.mana=Math.min(S.you.maxMana,60+10*lvl("kindle"));S.omenBy="";S.made="";S.page={you:pageOf().you,foe:[]};S.speak=0;S.open=0;S.reel=0;S.clashR=0;S.hist=[];
   const deep=Math.max(0,S.floor-FLOORS),hp=Math.round((R.boss?240:70+S.floor*14)*(1+.05*deep));
   S.foe={hp,maxHp:hp,mana:60,maxMana:100,regen:3.5+.25*S.floor,cast:null,nextAt:0,gather:false};
   S.foeMul=(R.boss?1.3:.8+.065*S.floor)+.025*deep;
@@ -1406,6 +1422,7 @@ function startDuel(){
   S.gentle=(M.guide||0)<1&&S.floor===1&&!S.daily&&!S.endless;
   if(S.gentle){S.foe.hp=S.foe.maxHp=Math.round(hp*.7);S.foeMul*=.75;}
   if(isCards()){dealCards();S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*CARD_HP);S.foeMul*=S.gentle?1:CARD_MUL;}
+  else S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*1.15);/* verses help the written duel too */
   if(has("gambit")) S.effects.push({owner:"you",name:"Opening Gambit",absorb:15,el:"void",until:6000});
   S.log=[{t:0,title:floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
@@ -1433,9 +1450,8 @@ function startRound(){
    Strike beats Weave, Guard beats Strike, Weave beats Guard. The rival shows a stance before the player chooses (S.foe.tell); each rival bluffs
    at its own rate (BLUFF; never in the first gentle duel, and Eye relics see through it). clash() runs once a round, when both have committed:
    a won Strike hits a quarter harder, a won Guard is 40% stronger and rises before the blow, a won Weave gives 15 mana (and a card in card mode).
-   The rival gets smaller versions. Each clash won adds one to S.reads, each lost takes one away; READS of them make the rival reel: its channel breaks and it loses its next
-   round. From floor 2 a rival punishes a habit: the same stance twice running is often answered with the one that beats it (foeThink). */
-const BEATS={strike:"weave",guard:"strike",weave:"guard"},ANSWER={weave:"strike",strike:"guard",guard:"weave"},READS=3;
+   The rival gets smaller versions. Exchanges also decide what is written on the page (below). From floor 2 a rival punishes a habit: the same stance twice running is often answered with the one that beats it (foeThink). */
+const BEATS={strike:"weave",guard:"strike",weave:"guard"},ANSWER={weave:"strike",strike:"guard",guard:"weave"};
 const BLUFF={varn:.12,brakk:.06,moth:.38,hemlock:.15,kesh:.1,vane:.32,unwritten:.28};
 const stanceOf=c=>!c?"weave":c.form==="ward"?"guard":c.form==="field"||c.form==="heal"?"weave":"strike";
 const bluffRate=()=>S.gentle||has("eye")?0:BLUFF[rival().id]||0;
@@ -1444,26 +1460,91 @@ function setTell(){
   if(!on&&Math.random()<bluffRate()){f.bluff=1;f.tell=["strike","guard","weave"].filter(x=>x!==f.stance)[Math.random()<.5?0:1];}
 }
 function clash(){
-  const f=S.foe;if(!f.tell||S.clashR===S.round) return;S.clashR=S.round;
-  const yc=S.you.cast,fc=f.cast,yn=yc&&yc.start>=S.t,fn=fc&&fc.start>=S.t,ys=yn?stanceOf(yc):"weave",fs=f.stance;
+  const f=S.foe;if(!f.tell) return;
+  const pg=pageOf(),yc=S.you.cast,fc=f.cast,yn=yc&&yc.start>=S.t,fn=fc&&fc.start>=S.t,ys=yn?stanceOf(yc):"weave",fs=f.stance;
   S.hist=(S.hist||[]).concat(ys).slice(-3);
   const win=BEATS[ys]===fs?"you":BEATS[fs]===ys?"foe":"",ev={t:"clash",who:win,me:ys,foe:fs,bluff:f.bluff?1:0};
   if(win==="you"){
     if(ys==="strike") yc.damage=Math.round(yc.damage*1.25);
     if(ys==="guard"){yc.absorb=Math.round(yc.absorb*1.4);if(fn&&fc.end-S.t<=ROUND) yc.end=Math.min(yc.end,S.t+40);}
     if(ys==="weave"){S.you.mana=clamp(S.you.mana+15,0,S.you.maxMana);if(isCards()) drawCards(1);}
-    S.reads=(S.reads||0)+1;S.won=(S.won||0)+1;
-    if(S.reads>=READS){S.reads=0;S.reel=1;ev.reel=1;}
+    S.won=(S.won||0)+1;if(pg.foe.length){ev.smudge=pg.foe.pop();}
   }else if(win==="foe"){
-    S.reads=Math.max(0,(S.reads||0)-1);
+    if(yn&&(yc.card||yc.written)&&pg.you.length<3) ev.smudge=1;
     if(fs==="strike"&&fn) fc.damage=Math.round(fc.damage*1.2);
     if(fs==="guard"&&fn) fc.absorb=Math.round(fc.absorb*1.15);
     if(fs==="weave") f.mana=clamp(f.mana+8,0,f.maxMana);
   }
-  ev.reads=ev.reel?READS:S.reads||0;
+  if(yn&&win!=="foe"&&(yc.card||yc.written)&&pg.you.length<3){pg.you.push({s:runeOf(yc),v:win==="you"?1:0});ev.wrote=1;}
+  if(fn&&win!=="you"&&pg.foe.length<3) pg.foe.push({s:runeOf(fc),v:0});
   if(win) pushLog(tx("clashT",win==="you"),tx("clashLog",win==="you",ys,fs,L(rival().name),!!f.bluff,isCards()));
-  if(ev.reel&&fc&&!fn){f.cast=null;}
   S.ev.push([ev]);if(S.ev.length>12) S.ev.shift();
+}
+/* ---------- The page (runes and verses) ----------
+   The heart of the game in both modes: a race to finish a sentence. Every card or written spell writes its school's rune on your page (S.page.you)
+   unless the rival won the exchange; every rival spell writes on theirs (S.page.foe) unless you won it. Winning an exchange also smudges
+   the last rune on the rival's page, and a rune written while winning is silver (v:1). Three runes make a verse. The player speaks it when they like (S.speak, free,
+   first thing in the round); the rival speaks its own verse (FOE_VERSE) at the start of the round after its page fills, unless that round's exchange
+   smudges it. A player's verse is the sum of its three runes (RUNE_FX), the last one doubled, so order matters: 512 verses, each with its own name
+   (verseName) and remembered in M.verses. Three alike is a Chorus (a quarter stronger). Three silver runes make the rival reel for a round. */
+const RUNE_FX=[{d:7,burn:3},{d:4,drain:10},{d:5,ab:6,slow:1},{d:11,pierce:1},{d:3,heal:9},{d:6,draw:1},{d:3,ab:12},{d:5,weaken:1}];
+const RUNE_MO=["orb","wave","spikes","lightning","chains","vortex","beam","curse"],SCHOOL_EL=["ember","tide","tide","void","thorn","void","void","void"];
+const VERSE_MUL=1;
+const FOE_VERSE={
+  varn:{en:"The Long Drowning",ru:"Долгое утопление",s:1,d:15,drain:20},brakk:{en:"Anvil Song",ru:"Песнь наковальни",s:0,d:13,burn:4},moth:{en:"The Lantern Takes Its Due",ru:"Фонарь берёт своё",s:7,d:12,erase:1,heal:10},
+  hemlock:{en:"Old Growth",ru:"Древняя поросль",s:4,d:10,heal:22,poison:3},kesh:{en:"Prophecy of Ash",ru:"Пророчество пепла",s:0,d:26},vane:{en:"Glare of Heaven",ru:"Сияние небес",s:6,d:14,weaken:2,slow:1},
+  unwritten:{en:"The Sentence Is Struck Out",ru:"Приговор вычеркнут",s:7,d:18,erase:1,weaken:1}};
+function pageOf(){if(!S.page||!S.page.you||!S.page.foe) S.page={you:[],foe:[]};return S.page;}
+function runeOf(c){
+  if(c.card&&CARD[c.card]) return CARD[c.card].school;
+  const t=(c.creates[0]&&c.creates[0].tag)||c.exploits.find(x=>x!=="*"),i=SCHOOLS.findIndex(x=>x.tag===t);
+  return i>=0?i:{ember:0,tide:1,thorn:4,void:7}[c.el]||0;
+}
+/* What a page of three runes does when spoken. */
+function verseOf(pg){
+  const v={d:0,burn:0,drain:0,ab:0,heal:0,draw:0,slow:0,weaken:0,pierce:0},cho=pg.every(x=>x.s===pg[0].s),k=(cho?1.25:1)*VERSE_MUL*(1+.06*(S.floor-1));
+  pg.forEach((x,i)=>{const f=RUNE_FX[x.s],m=i===2?2:1;for(const q in f) v[q]+=f[q]*m;});
+  for(const q of ["d","burn","drain","ab","heal"]) v[q]=Math.round(v[q]*k);
+  v.burn=Math.min(8,v.burn);v.ab=Math.min(45,v.ab);v.heal=Math.min(40,v.heal);v.drain=Math.min(40,v.drain);v.draw=Math.min(3,v.draw);v.slow=Math.min(2,v.slow);v.weaken=Math.min(3,v.weaken);v.chorus=cho;v.perfect=pg.every(x=>x.v);v.name=verseName(pg);v.key=pg.map(x=>x.s).join("");return v;
+}
+function speakVerse(on){if(S.phase!=="duel"||pageOf().you.length<3) return false;S.speak=on?1:0;return true;}
+function sayVerse(who,v,runes){
+  const o=other(who),mine=who==="you",sc=mine?runes[2].s:v.s,ev=[],w0=S[o].hp,name=mine?v.name:LANG==="ru"?v.ru:v.en,first=mine&&!(M.verses&&M.verses[v.key]);
+  ev.push({t:"cast",who,insp:0,lethal:false,form:"attack",shape:"burst",motion:RUNE_MO[sc],palette:SCHOOLS[sc].c,count:1,el:SCHOOL_EL[sc],power:6,name,combo:0,card:"",res:0,end:"",tags:[],react:null,stolen:false,omen:"",verse:{runes:runes.map(x=>x.s),first,chorus:!!v.chorus,perfect:!!v.perfect}});
+  if(v.ab){const a=Math.max(v.ab,(ward(who)||{absorb:0}).absorb);S.effects=S.effects.filter(e=>!(e.owner===who&&e.absorb>0));S.effects.push({owner:who,name,absorb:a,el:"void",until:S.t+5000});ev.push({t:"ward",who,n:a});}
+  if(v.heal){const b=S[who].hp;S[who].hp=clamp(b+v.heal,0,S[who].maxHp);if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
+  const dealt=hurt(o,Math.round(v.d*(mine?1:S.foeMul)),SCHOOL_EL[sc],!!v.pierce,ev).dealt;
+  if(S[o].hp>0){
+    if(v.drain){const d=Math.min(Math.floor(S[o].mana),v.drain);if(d){S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);ev.push({t:"drain",who:o,n:d});}}
+    if(v.burn) addStatus(o,st("burn",2,v.burn),who,ev);if(v.poison) addStatus(o,st("poison",3,v.poison),who,ev);
+    if(v.slow) addStatus(o,st("slow",v.slow),who,ev);if(v.weaken) addStatus(o,st("weaken",v.weaken),who,ev);
+    if(v.erase) S.page.you=[];
+    if(v.perfect){S.reel=1;ev[0].verse.reel=1;if(S.foe.cast&&S.foe.cast.start<S.t){ev.push({t:"broken",who:"foe",name:S.foe.cast.name});S.foe.cast=null;}}
+  }
+  if(mine){if(v.draw&&isCards()) drawCards(v.draw);else if(v.draw) S.you.mana=clamp(S.you.mana+8*v.draw,0,S.you.maxMana);M.verses=M.verses||{};M.verses[v.key]=(M.verses[v.key]||0)+1;}
+  pushLog(name,tx("verseLog",mine,name,L(rival().name),dealt),{m:RUNE_MO[sc],p:SCHOOLS[sc].c.slice(0,3),el:SCHOOL_EL[sc],g:1,r:mine?0:1});
+  S.ev.push(ev);if(S.ev.length>12) S.ev.shift();
+}
+/* The opening of a round, once both have committed: the player's verse, then the exchange, then the rival's verse if it survived. */
+/* One step at a time: each returns true when it has something to show, and the clock waits for it (update), so two verses never overlap. */
+function openRound(){
+  const pg=pageOf(),n0=S.ev.length;
+  while((S.open||0)<3){
+    const k=S.open||0;S.open=k+1;
+    if(k===0){S.foeFull=pg.foe.length>=3;if(S.speak&&pg.you.length>=3){const v=verseOf(pg.you),ru=pg.you;pg.you=[];S.speak=0;sayVerse("you",v,ru);checkEnd();}S.speak=0;}
+    if(k===1) clash();
+    if(k===2&&S.foeFull&&pg.foe.length>=3&&!S.foe.reel&&FOE_VERSE[rival().id]){const ru=pg.foe;pg.foe=[];sayVerse("foe",FOE_VERSE[rival().id],ru);checkEnd();}
+    if(S.ev.length>n0||S.phase!=="duel") break;
+  }
+  if(S.open>=3||S.phase!=="duel"){S.clashR=S.round;S.open=0;}
+  return S.ev.length>n0;
+}
+const VN={en:[["Burning","Drowned","Frozen","Thundering","Rooted","Howling","Radiant","Hollow"],["Ember","Tide","Winter","Storm","Thorn","Gale","Dawn","Shadow"],["Devours","Drowns","Stills","Splits","Mends","Scatters","Shelters","Forgets"]],
+  ru:[["Пламя","Прилив","Стужа","Гроза","Чаща","Вихрь","Рассвет","Мрак"],["пламени","прилива","стужи","грозы","чащи","вихря","рассвета","мрака"],["пожирает","топит","сковывает","раскалывает","исцеляет","развеивает","хранит","стирает"]]};
+function verseName(pg){
+  const [a,b,c]=pg.map(x=>x.s),ru=LANG==="ru",N=VN[ru?"ru":"en"];
+  if(pg.length===3&&a===b&&b===c) return ru?"Хор "+N[1][a]:"Chorus of "+N[1][a];
+  return ru?N[0][a]+(b!=null?" "+N[1][b]:"")+(c!=null?", что "+N[2][c]:""):N[0][a]+(b!=null?" "+N[1][b]:"")+(c!=null?" that "+N[2][c]:"");
 }
 /* Ink wounds: in its second phase the Unwritten spends a gathering round crossing out the newest condition the player wrote,
    unless the player is channelling an inspired (4+) written spell: inspired words hold. Event "ink" plays inkFx and drawInk. */
@@ -1642,7 +1723,7 @@ function checkEnd(){
 function update(dt){
   if(S.phase!=="duel") return;
   if(S.tickRound!==S.round){S.tickRound=S.round;tickStatus();checkEnd();if(S.phase!=="duel") return;}
-  clash();
+  if(S.clashR!==S.round){if(openRound()||S.phase!=="duel") return;}
   S.t+=dt;const s=dt/1000;
   for(const w of ["you","foe"]) S[w].mana=clamp(S[w].mana+S[w].regen*s,0,S[w].maxMana);
   S.effects=S.effects.filter(e=>e.until>S.t);
@@ -1786,7 +1867,7 @@ const cardText=(id,r)=>fill(LANG==="ru"?CARD[id].tru:CARD[id].ten,INSP_MULT[r||2
 const cardShort=(id,r)=>fill(LANG==="ru"?CARD[id].sru:CARD[id].sen,INSP_MULT[r||2],softM(r));
 const cardMana=id=>CARD[id].pk.mana!=null?CARD[id].pk.mana:6*CARD[id].power;
 /* Card-mode balance: Resonance lifts damage in full but wards, healing and drains by half as much; rivals are tougher and hit harder than in the written duel. */
-const CARD_HP=1.15,CARD_MUL=1.5;
+const CARD_HP=1.55,CARD_MUL=1.55;
 const softM=r=>1+(INSP_MULT[r||2]-1)*.45;
 const DECK_MIN=12,DECK_MAX=15,HAND_MAX=6;
 /* Shared progress for card mode: own = copies of each card, deck = the ids in it, rx = reactions caused in card mode (three open a Word). */
@@ -1964,7 +2045,8 @@ Object.assign(TX.en,{
   lede:"You have no spellbook. Write any spell you can imagine and it is cast at once. Floods, fire, storms and roots stay on the battlefield, and the next spell that uses them can end the duel.",
   begin:"Begin the climb",sanctum:"Sanctum · spend motes on lasting power",howTo:"How a duel works",whatsNew:"What's new",language:"Language",
   help:`<p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
-      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Be three reads ahead and your rival reels and loses a round; each time they read you, you slip back one. Some rivals bluff, and from the second floor they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and from the second floor they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Your page.</b> A duel is a race to finish a sentence. Every card or written spell writes a rune on your page, and three runes make a verse you can speak for free, alongside your next spell. Order matters: the last rune counts twice. Three alike make a Chorus. Your rival is writing too, and speaks when their page is full. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished line follows you into the next duel. There are 512 verses to find.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
       <p><b>Wild magic.</b> Claude rates how inspired each spell is, from ✦ to ✦✦✦✦✦. A flat "fireball" is weak. A vivid, surprising spell that plays off the battlefield or your rival can be two and a half times as strong. Inspired spells sometimes surge: they overcharge, echo across the battlefield or give mana back. Bland ones can lash back at you. Recasting the same idea fades its inspiration.</p>
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
@@ -1992,9 +2074,13 @@ Object.assign(TX.en,{
   descr:(n,tier,p,cost,r,bits)=>n+": "+tier.toLowerCase()+" of power "+p+", "+cost+" mana, "+(r===1?"lands this round":"channels for "+r+" rounds")+". "+bits+".",
   bInsp:n=>"✦".repeat(n)+"·".repeat(5-n)+" "+["","flat","sound","vivid","inspired","astonishing"][n],bLethal:"a cataclysm: fatal if it lands",
   holdLethal:n=>"You are gathering "+n+". If it lands, it is fatal, but any breaking spell will shatter it. A ward on you keeps it safe.",
-  stance:k=>({strike:"Strike",guard:"Guard",weave:"Weave"})[k],bluffs:b=>b<=0?"":b<.09?"never seems to bluff":b<.2?"rarely bluffs":"often bluffs",reelSt:"Reeling. Loses this round.",readsL:n=>"Reads "+"◆".repeat(n)+"◇".repeat(Math.max(0,3-n)),
+  stance:k=>({strike:"Strike",guard:"Guard",weave:"Weave"})[k],bluffs:b=>b<=0?"":b<.09?"never seems to bluff":b<.2?"rarely bluffs":"often bluffs",reelSt:"Reeling. Loses this round.",
   tellTip:(n,k,a)=>n+" shows "+k+". "+a+" beats it.",tellReel:n=>n+" is reeling and will do nothing this round. Use it.",
   clashT:y=>y?"You read them":"They read you",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Strike",guard:"Guard",weave:"Weave"};return y?(bl?"You saw through the bluff: your ":"Your ")+N[a]+" beats "+N[b]+", "+({strike:"a quarter harder",guard:"a stronger ward",weave:cm?"15 mana and a card":"15 mana"})[a]+".":n+"'s "+N[b]+" beats your "+N[a]+(bl?". It was a bluff.":".");},
+  verseLog:(y,v,n,d)=>(y?"You speak “"+v+"”":n+" speaks “"+v+"”")+(d?": "+d+" damage.":": the ward drinks all of it."),speakB:"Speak",speakOn:"Speaking…",pageT:"Your page",foePage:"Their page",foeReady:"Will speak!",smudged:"Smudged!",
+  pageHint0:"Every spell writes a rune. Three make a verse.",verseNew:"never spoken before",verseCho:"a Chorus",versePer:"written in silver",versesL:(n,m)=>"Verses spoken · "+n+" of "+m,versesNone:"Write three runes in a duel and speak them. Order matters, and the last rune counts twice.",
+  foeWarn:n=>n+"’s page is full. Win this exchange to smudge it.",
+  vfx:v=>[v.d+" damage"+(v.pierce?" through half a ward":""),v.ab&&"ward "+v.ab,v.heal&&"heal "+v.heal,v.burn&&"burn "+v.burn,v.drain&&"drain "+v.drain,v.draw&&(isCards()?"draw "+v.draw:"+"+8*v.draw+" mana"),v.slow&&"slow",v.weaken&&"weaken",v.perfect&&"your rival reels"].filter(Boolean).join(", "),
   reelT:n=>n+" reels",reelS:"One free round. Make it count.",readF:"Read!",readBluff:"Bluffed!",
   stChip:(k,n,r)=>({burn:"Burning",poison:"Poison",silence:"Silenced",slow:"Slowed",weaken:"Weakened",regen:"Mending",haste:"Haste",empower:"Empowered"})[k]+((k==="burn"||k==="poison"||k==="regen")?" "+n:"")+" ("+r+")",
   silencedNote:"You are silenced: no new spells this round. Gather focus while it passes.",
@@ -2056,7 +2142,8 @@ Object.assign(TX.ru,{
   lede:"У вас нет книги заклинаний. Напишите любое заклинание, какое придумаете, — и оно тут же сотворится. Потопы, огонь, грозы и корни остаются на поле боя, и следующее заклинание, которое их использует, может закончить дуэль.",
   begin:"Начать восхождение",sanctum:"Святилище · тратьте искры на постоянную силу",howTo:"Как идёт дуэль",whatsNew:"Что нового (на английском)",language:"Язык",
   help:`<p><b>Раунды.</b> Каждый раунд вы и соперник действуете одновременно. Соперник выбирает раньше вас и показывает стойку. Думайте сколько угодно.</p>
-      <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Опередите соперника на три чтения — он оглушён и пропустит раунд; каждый раз, когда он читает вас, вы теряете одно. Некоторые соперники блефуют, а со второго этажа они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать.</p>
+      <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Некоторые соперники блефуют, а со второго этажа они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать.</p>
+      <p><b>Ваша страница.</b> Дуэль — это гонка: кто первым допишет фразу. Каждая карта или написанное заклинание оставляет руну, а три руны складываются в стих, который можно произнести бесплатно вместе со следующим заклинанием. Порядок важен: последняя руна считается дважды. Три одинаковые — это Хор. Соперник тоже пишет и заговорит, когда его страница заполнится. Выиграйте обмен — и сотрёте его последнюю руну; проиграете — ваша новая руна не ляжет на страницу. Руна, написанная при победе в обмене, становится серебряной, а стих из одного серебра оглушает соперника на раунд. Незаконченная строка переходит с вами в следующую дуэль. Всего стихов 512.</p>
       <p><b>Пишите и колдуйте.</b> Опишите заклинание и нажмите «Колдовать». Claude прочтёт его и оценит силу. Сила 1–3 срабатывает в этом раунде, 4–6 — в следующем, 7–9 — ещё через раунд, а 10 готовится четыре раунда. Пока вы готовите заклинание, другое сотворить нельзя, а сильный удар может сбить или сорвать его. Внутри раунда слабые заклинания срабатывают первыми.</p>
       <p><b>Дикая магия.</b> Claude оценивает, насколько вдохновенно заклинание, от ✦ до ✦✦✦✦✦. Плоский «огненный шар» слаб. Яркое, неожиданное заклинание, которое играет с полем боя или с соперником, может быть в два с половиной раза сильнее. Вдохновенные заклинания иногда вскипают: перегружаются, отзываются эхом по полю или возвращают ману. Скучные могут ударить по вам самим. Повтор той же идеи гасит вдохновение.</p>
       <p><b>Катаклизмы.</b> Опишите магию, которая явно уничтожила бы мага, и она станет катаклизмом: медленным, дорогим и смертельным, если дойдёт. Пока он собирается, любое срывающее заклинание его разобьёт, поэтому сначала прикройтесь щитом или бейте, пока соперник занят. Соперник почувствует, что он надвигается.</p>
@@ -2084,9 +2171,13 @@ Object.assign(TX.ru,{
   descr:(n,tier,p,cost,r,bits)=>"«"+n+"»: "+tier.toLowerCase()+" силы "+p+", "+cost+" маны, "+(r===1?"срабатывает в этом раунде":"готовится "+r+(r<5?" раунда":" раундов"))+". "+bits+".",
   bInsp:n=>"✦".repeat(n)+"·".repeat(5-n)+" "+["","плоско","крепко","ярко","вдохновенно","поразительно"][n],bLethal:"катаклизм: смертелен, если дойдёт",
   holdLethal:n=>"Вы собираете «"+n+"». Если оно дойдёт, это смерть, но любое срывающее заклинание его разобьёт. Щит на вас его бережёт.",
-  stance:k=>({strike:"Удар",guard:"Защита",weave:"Плетение"})[k],bluffs:b=>b<=0?"":b<.09?"почти не блефует":b<.2?"редко блефует":"часто блефует",reelSt:"Оглушение. Пропуск раунда.",readsL:n=>"Чтение "+"◆".repeat(n)+"◇".repeat(Math.max(0,3-n)),
+  stance:k=>({strike:"Удар",guard:"Защита",weave:"Плетение"})[k],bluffs:b=>b<=0?"":b<.09?"почти не блефует":b<.2?"редко блефует":"часто блефует",reelSt:"Оглушение. Пропуск раунда.",
   tellTip:(n,k,a)=>"Стойка соперника ("+n+"): "+k+". Лучший ответ: "+a+".",tellReel:n=>"Соперник ("+n+") оглушён и пропустит этот раунд. Не упустите момент.",
   clashT:y=>y?"Вы прочли соперника":"Соперник прочёл вас",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Удар",guard:"Защита",weave:"Плетение"},K={strike:"Удар",guard:"Защиту",weave:"Плетение"};return y?(bl?"Вы разгадали блеф. ":"")+N[a]+" побеждает "+K[b]+": "+({strike:"урон на четверть больше",guard:"щит крепче",weave:cm?"15 маны и карта":"15 маны"})[a]+".":n+": "+N[b]+" побеждает "+K[a]+(bl?". Это был блеф.":".");},
+  verseLog:(y,v,n,d)=>(y?"Вы произносите: «"+v+"»":n+" произносит: «"+v+"»")+(d?". Урон: "+d+".":". Щит поглотил всё."),speakB:"Сказать",speakOn:"Звучит…",pageT:"Ваша страница",foePage:"Их страница",foeReady:"Заговорит!",smudged:"Стёрто!",
+  pageHint0:"Каждое заклинание пишет руну. Три руны — стих.",verseNew:"прежде не звучал",verseCho:"Хор",versePer:"написан серебром",versesL:(n,m)=>"Прозвучало стихов · "+n+" из "+m,versesNone:"Напишите в дуэли три руны и произнесите их. Порядок важен, а последняя руна считается дважды.",
+  foeWarn:n=>"Страница соперника ("+n+") заполнена. Выиграйте обмен, чтобы стереть руну.",
+  vfx:v=>["урон "+v.d+(v.pierce?" сквозь половину щита":""),v.ab&&"щит "+v.ab,v.heal&&"лечение "+v.heal,v.burn&&"огонь "+v.burn,v.drain&&"кража маны "+v.drain,v.draw&&(isCards()?"карт: "+v.draw:"+"+8*v.draw+" маны"),v.slow&&"замедление",v.weaken&&"слабость",v.perfect&&"соперник оглушён"].filter(Boolean).join(", "),
   reelT:n=>n+": оглушение",reelS:"Свободный раунд. Используйте его.",readF:"Прочитано!",readBluff:"Блеф!",
   stChip:(k,n,r)=>({burn:"Горит",poison:"Яд",silence:"Немота",slow:"Замедл.",weaken:"Слабость",regen:"Лечение",haste:"Ускор.",empower:"Мощь"})[k]+((k==="burn"||k==="poison"||k==="regen")?" "+n:"")+" ("+r+")",
   silencedNote:"Вы онемели: в этом раунде новых заклинаний нет. Соберите фокус, пока это пройдёт.",
@@ -3256,7 +3347,7 @@ function tallyBatch(ev){
     if(e.t!=="cast"||e.who!=="you") continue;
     if(e.combo>=1) achieve("combo");if(e.combo>=2) achieve("grand");if(e.react) achieve("react");if(e.stolen) achieve("thief");
     if(e.insp>=5) achieve("poet");
-    if(!e.insp&&!e.card) continue;
+    if(!e.insp&&!e.card&&!e.verse) continue;
     rs.written++;if(e.combo>=1) rs.combos++;
     const dmg=ev.filter(x=>x.t==="hit"&&x.who==="foe").reduce((n,x)=>n+(x.n||0),0),kill=ev.some(x=>x.t==="hit"&&x.who==="foe"&&x.fatal);
     if(e.lethal&&kill){rs.cata++;achieve("cata");}
@@ -3300,15 +3391,33 @@ function renderTell(){
   const el=$("tell"),on=S.phase==="duel"&&canAct()&&!!S.foe.tell&&!A.fin;el.hidden=!on;if(!on) return;
   const k=S.foe.reel?"reel":S.foe.tell,key=k+S.round;if(el.dataset.k===key) return;el.dataset.k=key;el.className="tell "+k+(S.round===1?" late":"");el.innerHTML=S.foe.reel?"<b>✶ ✶ ✶</b>":stanceSvg(k);
 }
+/* The two pages: three slots each, the player's verse and its Speak button between them. Always one height. */
+function renderPage(){
+  const pg=pageOf(),live=canAct(),row=(l,w)=>`<div class="runes ${w}${l.length>2?" full":""}">${[0,1,2].map(i=>l[i]?`<i class="rn${l[i].v?" sv":""}" style="--rc:${SCHOOLS[l[i].s].c[1]}">${emblem(l[i].s,1.25)}</i>`:`<i class="rn no"></i>`).join("")}</div>`;
+  const y=pg.you,f=pg.foe,v=y.length>2?verseOf(y):null;
+  const mid=v?`<button class="speak${S.speak?" on":""}" data-act="speak" ${live?"":"disabled"}><b>${esc(tx(S.speak?"speakOn":"speakB"))}</b></button>`:`<span class="vs">${f.length>2?`<em>${esc(tx("foeReady"))}</em>`:esc(y.length?verseName(y)+"…":tx("pageT"))}</span>`;
+  const sub=v?`<b>${esc(v.name)}</b> ${esc(tx("vfx",v))}`:f.length>2?esc(tx("foeWarn",L(rival().name))):esc(y.length||(M.verses&&Object.keys(M.verses).length>3)?"":tx("pageHint0"));
+  setHtml("cpage",row(y,"y")+mid+row(f.slice().reverse().length?f:[], "f")+`<p class="vsub${f.length>2&&!v?" warn":""}">${sub}</p>`);
+}
+/* A verse writes itself across the hall in the ink of its last rune before it strikes. */
+function verseIn(e){
+  const v=e.verse,c=palOf(e),d=document.createElement("div");d.className="versefx "+e.who;d.style.cssText=`--a:${c[2]};--b:${c[1]};--c:${c[0]}`;let k=0;
+  const notes=[v.first&&tx("verseNew"),v.chorus&&tx("verseCho"),v.perfect&&tx("versePer")].filter(Boolean).join(" · ");
+  d.innerHTML=`<div class="vr">${v.runes.map((s,i)=>`<i style="animation-delay:${i*110}ms;--rc:${SCHOOLS[s].c[1]}">${emblem(s,2)}</i>`).join("")}</div><p>${esc(e.name).split(" ").map(w=>`<span>${w.replace(/&[a-z#0-9]+;|./gu,x=>`<u style="animation-delay:${260+(k++)*24}ms">${x}</u>`)}</span>`).join(" ")}</p>${notes?`<small>${esc(notes)}</small>`:""}`;
+  cv.parentNode.appendChild(d);setTimeout(()=>d.remove(),1900);
+  const base=e.who==="you"?392:196;[0,1,2].forEach(i=>tone(base*[1,1.25,1.5][i],base*[1,1.25,1.5][i],.5,"triangle",.05,i*.11));hiss(.9,.05,900,2600);
+  if(v.reel) setTimeout(()=>{if(!A.fin) titleCard(tx("reelT",L(rival().name)),"combo",tx("reelS"));},2700);
+  return calm?900:1250;
+}
 function clashFx(e){
   if(A.fin) return 0;
-  const reel=()=>{if(e.reel){titleCard(tx("reelT",L(rival().name)),"combo",tx("reelS"));tone(520,130,.7,"triangle",.07);const p=chest("foe");spark(p.x,p.y-8,["#ffffff","#7de3d6","#b28cff"],46,.11,900);}};
-  if(!e.who||calm){if(e.who) floatText(e.who,tx(e.who==="you"?"readF":"readBluff"),e.who==="you"?"heal":"info");reel();return e.reel?900:0;}
+  if(e.smudge&&e.who) setTimeout(()=>{if(!A.fin) floatText(e.who==="you"?"foe":"you",tx("smudged"),"info");},620);
+  if(!e.who||calm){if(e.who) floatText(e.who,tx(e.who==="you"?"readF":"readBluff"),e.who==="you"?"heal":"info");return 0;}
   const d=document.createElement("div");d.className="clash "+(e.who==="you"?"w":"l");d.innerHTML=`<i class="a">${stanceSvg(e.me)}</i><i class="b">${stanceSvg(e.foe)}</i><u></u>`;
   cv.parentNode.appendChild(d);setTimeout(()=>d.remove(),900);hiss(.16,.05,1800,5200);
   setTimeout(()=>{if(A.fin) return;if(e.who==="you"){tone(660,990,.28,"triangle",.07);tone(990,1320,.3,"sine",.045,.07);}else tone(240,110,.35,"sawtooth",.04);
-    if(e.who==="you"||e.bluff) floatText(e.who==="you"?"you":"foe",tx(e.who==="you"?"readF":"readBluff"),e.who==="you"?"heal":"info");reel();},300);
-  return e.reel?1250:560;
+    if(e.who==="you"||e.bluff) floatText(e.who==="you"?"you":"foe",tx(e.who==="you"?"readF":"readBluff"),e.who==="you"?"heal":"info");},300);
+  return 560;
 }
 function play(ev){
   const fatal=ev.some(e=>e.t==="hit"&&e.fatal);
@@ -4010,6 +4119,7 @@ function lean(who,k,ms){
 }
 /* The caster's face crosses the arena before a grand combination, a Word or a cataclysm (mages with a portrait sheet only). Returns how long the spell waits. */
 function cutIn(e){
+  if(e.verse) return A.fin?0:verseIn(e);
   if(calm||A.fin||!(e.combo>=2||e.lethal||e.power>=9)) return 0;const id=e.who==="you"?"you":rival().id;if(!portraitOf(id)) return 0;
   const c=palOf(e),d=document.createElement("div");d.className="cut "+e.who;d.style.cssText=`--a:${c[2]};--b:${c[1]};--c:${c[0]}`;
   d.innerHTML=`<i class="port" style="--f:1;--s:1.75;background-image:url(art/dark/portraits/${id}.png)"></i><b>${esc(e.who==="you"?e.name:L(e.name))}</b>`;
@@ -4125,7 +4235,7 @@ function frameBody(now){
     if(S.t<S.roundEnd) update(Math.min(dt*PACE,S.roundEnd-S.t));
     let hold=0;
     while(S.ev.length){const batch=S.ev.shift(),pre=T.lastSnap||snapState();hold=Math.max(hold,play(batch));const post=snapState();T.rep.push({ev:batch,pre,post});if(T.rep.length>4) T.rep.shift();T.lastSnap=post;}
-    if(hold) T.holdUntil=now+hold;
+    if(hold){T.holdUntil=now+hold;renderPage();}
     if(S.phase!==before) T.ending=true;
     else if(S.t>=S.roundEnd&&!hold){T.resolving=false;A.focusYou=false;endRound();localSave();renderStatic();}
   }
@@ -4569,6 +4679,7 @@ document.addEventListener("click",e=>{
   const live=canAct()&&!S.you.cast;
   audioInit();
   if(act==="unlift"&&e.target.closest(".lbox")) return;
+  if(act==="speak"){if(canAct()){speakVerse(!S.speak);SFX.tick();renderLive(true);}return;}
   if(!A.fin&&cardAct(act,v,live)) return;
   if(act==="snd"){SND.on=!SND.on;try{localStorage.setItem("ud.snd",SND.on?"on":"off");}catch(x){}if(SND.on) audioInit();if(SND.out) SND.out.gain.value=SND.on?.55:0;renderStatic();return;}
   if(act==="lang"){setLang(LANG==="ru"?"en":"ru");return;}
@@ -4640,7 +4751,7 @@ function renderIdeas(){
 }
 function renderLive(force){
   if(S.phase!=="duel"||A.fin) return;
-  renderTell();
+  renderTell();renderPage();
   if(isCards()) try{renderCards();}catch(e){reportErr(e);}
   const R=rival();
   for(const w of ["you","foe"]){
@@ -4651,7 +4762,7 @@ function renderLive(force){
     const c=m.cast;let st="",prog=0;
     if(w==="you"){
       if(c){prog=(S.t-c.start)/(c.end-c.start);const left=Math.max(1,Math.ceil((c.end-S.t)/ROUND));st=esc(tx("chanYou",c.written?c.name:L(c.name),left));}
-      else st=T.busy?tx("shaping"):T.resolving?"":(S.foe.tell&&isCards()?"":tx("yourTurn"))+(S.foe.tell?` <span class="reads">${esc(tx("readsL",S.reads||0))}</span>`:"");
+      else st=T.busy?tx("shaping"):T.resolving?"":(S.foe.tell&&isCards()?"":tx("yourTurn"))+("");
     }else if(c&&(S.t-c.start>=500||T.resolving)){
       const el=S.t-c.start,rd=Math.floor(el/ROUND)+1;
       if(el<500){st=tx("beginsCast");prog=0;}
@@ -4659,8 +4770,9 @@ function renderLive(force){
     }else st=A.entry?tx("arriving"):S.foe.reel?tx("reelSt"):S.foe.gather&&T.resolving?tx("foeFocus"):S.foe.tell&&!T.resolving?`<b style="color:${STANCE[S.foe.tell][0]}">${esc(tx("stance",S.foe.tell))}</b>${bluffRate()?" · "+esc(tx("bluffs",bluffRate())):""}`:tx("foeChosen");
     $("chb-"+w).style.width=clamp(prog*100,0,100)+"%";
     $("chb-"+w).style.background=c&&(w==="you"||S.t-c.start>=500)?EL[c.el].c[1]:"var(--chalk)";
-    const wd=ward(w);if(wd) st+=(isCards()&&st?" · ":"<br>")+esc(tx("behind",L(wd.name),Math.round(wd.absorb)));
+    const wd=ward(w);if(wd&&!isCards()) st+="<br>"+esc(tx("behind",L(wd.name),Math.round(wd.absorb)));
     if($("st-"+w).innerHTML!==st) $("st-"+w).innerHTML=st;
+    if(w==="foe"&&isCards()){const tl=$("telltx"),show=canAct()?st:"";if(tl.innerHTML!==show) tl.innerHTML=show;}
   }
   const fk=S.field.map(f=>f.tag+f.name+Math.ceil((f.until-S.t)/1000)).join("|");
   if(fk!==T.fieldKey){T.fieldKey=fk;
@@ -4719,7 +4831,7 @@ function renderEnd(){
 function renderHome(){
   /* A newcomer's home is just the idea, the language and one button; the sanctum, codex, daily climb and news appear after the first duel. */
   renderDoors();$("menuBox").hidden=newcomer();document.querySelector(".langrow").hidden=!newcomer();
-  const nw=newcomer();for(const id of ["hstats","dailyBtn","dailyNote","sanctumLabel","shop","codexLabel","codex","newsBox","achLabel","achList"]) $(id).hidden=nw;
+  const nw=newcomer();for(const id of ["hstats","dailyBtn","dailyNote","sanctumLabel","shop","versesT","verses","codexLabel","codex","newsBox","achLabel","achList"]) $(id).hidden=nw;
   $("firstNote").hidden=!nw||myMode()==="cards";$("shareRow").hidden=nw;$("titleCard").hidden=false;
   $("homeNote").textContent=(M.best?tx("best",Math.min(M.best,FLOORS),FLOORS):"")+(M.wins?tx("towers",M.wins):"")+(M.deep>FLOORS?tx("deepRec",M.deep):"")+((M.book||[]).length?tx("holds",M.book.length):"")+(T.cloud?tx("savedCloud"):tx("savedDevice"));
   {const day=dayKey(Date.now()),om=omenOf(day);$("dailyNote").textContent=tx("dailyNote",L(TAGS[om].name),M.daily&&M.daily.d===day?M.daily.best:null);}
@@ -4731,6 +4843,7 @@ function renderHome(){
 /* The reaction codex in the sanctum: every pair in REACTIONS plus Convergence. Known ones show their name, the two conditions and a pixel
    emblem in their colours; the rest are grey silhouettes. */
 function renderCodex(){
+  {const V=M.verses||{},ks=Object.keys(V);$("versesT").textContent=tx("versesL",ks.length,512);$("verses").innerHTML=ks.length?ks.sort((a,b)=>V[b]-V[a]).slice(0,12).map(k=>{const pg=[...k].map(x=>({s:+x}));return `<span>${pg.map(x=>emblem(x.s,1)).join("")} ${esc(verseName(pg))}${V[k]>1?" ×"+V[k]:""}</span>`;}).join(""):`<span>${esc(tx("versesNone"))}</span>`;}
   const list=Object.keys(REACTIONS).map(k=>({name:REACTIONS[k].name,tags:k.split("+")})).concat([{name:"Convergence",tags:[]}]),known=Array.isArray(M.codex)?M.codex:[];
   const n=list.filter(r=>known.includes(r.name)).length,key=known.join("|")+LANG;
   $("codexLabel").textContent=tx("codexLabel",n,list.length);
@@ -4880,7 +4993,7 @@ function renderCards(){
   for(const id of S.hand) if(CARD[id].pk.end) loadFx("end_"+CARD[id].pk.end);
   setHtml("cbar",`<div class="side me"><p><span class="nmx">${esc(tx("you"))}</span><span id="cbY"></span></p><i class="lb"><s></s><u></u></i></div><div class="rnd"><small>${esc(tx("lastR",""))}</small><b id="cbR"></b></div><div class="side foe"><p><span id="cbF"></span><span class="nmx">${esc(L(R.name))}</span></p><i class="lb"><s></s><u></u></i></div>`);
   {const t=(id,v)=>{const e=$(id);if(e&&e.textContent!==String(v)) e.textContent=v;},w=(sel,k)=>{const v=clamp(k*100,0,100).toFixed(1)+"%";for(const e of $("cbar").querySelectorAll(sel)) if(e.style.width!==v) e.style.width=v;};
-    const hy=hpv("you"),hf=hpv("foe");t("cbY",hy+" / "+Y.maxHp);t("cbF",hf+" / "+S.foe.maxHp);t("cbR",S.round);w(".me .lb *",hy/Y.maxHp);w(".foe .lb *",hf/S.foe.maxHp);}
+    const hy=hpv("you"),hf=hpv("foe");const wy=ward("you"),wf=ward("foe");t("cbY",hy+" / "+Y.maxHp+(wy?" +"+Math.round(wy.absorb):""));t("cbF",hf+" / "+S.foe.maxHp+(wf?" +"+Math.round(wf.absorb):""));t("cbR",S.round);w(".me .lb *",hy/Y.maxHp);w(".foe .lb *",hf/S.foe.maxHp);}
   const why={school:"whySchool",combo:"whyCombo",react:"whyReact",repeat:"whyRepeat"}[S.resWhy],pop=S.resAt===S.round&&S.resUp&&why;
   setHtml("cres",`<div class="cp${pop&&S.resUp>0?" up":""}" title="${esc(tx("resHow"))}"><p><span>${esc(tx("resT"))}</span><b>x${INSP_MULT[S.res]}</b></p><div class="stars">${[1,2,3,4,5].map(i=>`<i class="${i<=S.res?"on":""}"></i>`).join("")}</div></div><div class="cp mana"><p><span>${esc(tx("manaT"))}</span><b>${Math.floor(Y.mana)} / ${Y.maxMana}</b></p><i class="lb"><u style="width:${clamp(Y.mana/Y.maxMana*100,0,100).toFixed(0)}%"></u></i></div>`);
   setHtml("cfloor",`<span class="fl">${esc(tx("floorT"))}</span>`+(S.field.length?S.field.map(f=>`<span class="cn ${f.by==="you"?"me":f.by?"th":""}">${icon(f.tag)}${esc(tagName(f.tag))} · ${esc(f.by==="you"?tx("yours"):f.by?L(R.name).split(" ").pop():tx("omenOwn"))} · ${f.keep?"∞":Math.max(1,Math.ceil((f.until-S.t)/ROUND))}</span>`).join(""):`<span class="fl">${esc(tx("nothingYet"))}</span>`));
