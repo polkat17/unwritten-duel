@@ -563,6 +563,22 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .collh{display:flex;justify-content:space-between;align-items:center}.inkb{display:flex;gap:6px;align-items:center;font-weight:600;color:#cfe0f0}.filt.rar{align-items:center}.filt.rar button{min-width:44px;min-height:40px;line-height:1;padding:0 12px;color:#cfe0f0;font:500 14px/1 var(--body);display:grid;place-items:center}.filt.rar>i{flex:1}.gemb{width:16px;height:16px;background:url(art/cards/gems.png) calc(-16px*var(--g)) 0/64px 16px;image-rendering:pixelated}
 .gc small .ic{margin-right:3px}.gc.miss .cd{filter:brightness(.42) saturate(.35)}.gc.unk{cursor:default}.cback{display:block;width:72px;height:104px;background:url(art/cards/back.png) 0 0/72px 104px;image-rendering:pixelated;filter:saturate(.4) brightness(.55)}
 @media (prefers-reduced-motion:reduce){.rw.gift,.ranks .new b{animation:none}}
+/* folios */
+#deckBtn,#folBtn{flex:1 1 calc(50% - 6px);min-width:0;padding-inline:6px;font-size:18px}
+.purse{display:flex;gap:18px;justify-content:flex-end;margin-top:-46px;height:46px;align-items:center;pointer-events:none}.purse span{display:flex;gap:6px;align-items:center;font-weight:600;color:#dbe7f3}
+.folst{position:relative;height:330px;overflow:hidden;display:grid;place-items:center;margin:0 -16px;background:radial-gradient(46% 44% at 50% 52%,color-mix(in srgb,var(--rg,#7de3d6) 34%,transparent),transparent),radial-gradient(70% 34% at 50% 100%,rgba(125,227,214,.16),transparent);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.folst .rays{position:absolute;width:620px;height:620px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent) 0 4deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 82%);mask:radial-gradient(closest-side,#000 10%,transparent 82%);animation:spin 60s linear infinite;opacity:.5}@keyframes spin{to{rotate:360deg}}
+.folst .ring{position:absolute;width:292px;height:292px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(159,180,201,.45),inset 0 0 0 9px rgba(4,6,10,.35),inset 0 0 0 10px rgba(159,180,201,.22),0 0 50px color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent);background:repeating-conic-gradient(rgba(200,216,232,.5) 0 .5deg,transparent .5deg 11.25deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);animation:spin 90s linear infinite reverse}
+.book{display:block;width:192px;height:256px;background:url(art/ui/folio.png) 0 0/1344px 256px;image-rendering:pixelated;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) contrast(1.12) brightness(.86) drop-shadow(0 18px 18px #000);position:relative;z-index:1}.shop .book{animation:bobb 4.200s ease-in-out infinite}.opening .book{animation:folOpen 1.300s steps(6) forwards}@keyframes folOpen{to{background-position-x:-1152px}}
+.open .book{background-position-x:-1152px;opacity:.5;translate:0 44px}.open .rays{opacity:.8}.r2 .rays,.r3 .rays{opacity:1;animation-duration:22s}.opening .rays{animation:rayIn 1.400s ease-in both}@keyframes rayIn{0%{opacity:0;scale:.3}60%{opacity:.2;scale:.6}}
+.mt,.fsp{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#eafffb;box-shadow:0 0 8px 2px var(--rg,#7de3d6);z-index:4}.mt{animation:mote 6s linear infinite;animation-delay:var(--d)}@keyframes mote{0%{transform:rotate(var(--a)) translateX(var(--r)) scale(.4);opacity:0}30%{opacity:.9}100%{transform:rotate(calc(var(--a) + 70deg)) translateX(calc(var(--r) + 40px)) scale(.9);opacity:0}}
+.folv{cursor:pointer;position:relative;--rg:#7de3d6}.folv .folst{height:400px}.flip{position:absolute;left:50%;top:66px;width:180px;height:260px;margin-left:-90px;transform-style:preserve-3d;animation:flipIn .8s cubic-bezier(.3,.7,.2,1) both;z-index:3}.flip>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .cback{width:180px;height:260px;background-size:180px 260px;filter:saturate(.5);transform:rotateY(180deg)}.flip .cd{box-shadow:0 0 0 1px #04060a,0 0 44px color-mix(in srgb,var(--rg) 75%,transparent)}.flip .cd.big .rl{font-size:12px;line-height:1.2}html[lang=ru] .flip .cd.big .rl{font-size:10.8px}.flip .cd.big .nm{font-size:calc(var(--n,17)*1.06px)!important}
+@keyframes flipIn{0%{transform:perspective(900px) translateY(70px) scale(.3) rotateY(180deg);filter:brightness(2.4)}45%{transform:perspective(900px) translateY(-12px) scale(1.04) rotateY(180deg)}100%{transform:perspective(900px) rotateY(0)}}
+.fsay{min-height:66px;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center;margin-top:-6px}.fsay h3,.foltx h3{font-size:29px;line-height:1.05;margin:0}.fsay .rt{flex-direction:row;font-size:14.5px;gap:9px;align-items:center}.fsay .rt b:empty{display:none}.fdots{display:flex;gap:12px;justify-content:center;margin:10px 0 6px}.fdots i{width:11px;height:11px;rotate:45deg;box-shadow:inset 0 0 0 1px #5a6a80}.fdots .on{background:var(--rg);box-shadow:0 0 12px var(--rg)}
+.foltx{text-align:center;display:flex;flex-direction:column;gap:9px;align-items:center;margin-top:-8px}.foltx .lb{width:min(280px,90%)}.fsum{text-align:center}.fgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px}.fgrid button{background:none;border:0;padding:0;color:inherit;cursor:pointer;animation:deal .35s ease-out both}.fgrid .cd{box-shadow:0 0 0 1px #04060a,0 0 22px color-mix(in srgb,var(--rg) 55%,transparent)}.fgrid .rt{min-height:28px;align-items:center;margin-top:9px}.fgrid .rt b{justify-content:center;gap:4px;max-width:101px}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin-left:5px;border-radius:12px;background:#7de3d6;color:#04110f;font:700 13px/1 var(--body);vertical-align:3px}.btn.lit{box-shadow:0 0 22px rgba(125,227,214,.4),inset 0 0 0 1px #7de3d6}.folcta{display:flex;align-items:center;justify-content:center;gap:14px}.folcta .book{width:36px;height:48px;background-size:252px 48px;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) drop-shadow(0 0 9px #7de3d6)}
+@media (max-width:400px){.folv .folst{height:356px}.flip{top:44px}}
+@media (prefers-reduced-motion:reduce){.folst *,.flip{animation:none!important}.opening .book{background-position-x:-1152px}}
 </style>
 </head>
 <body>
@@ -617,7 +633,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     <button class="btn ghost" data-act="lesson" id="lessonBtn"></button>
     <button class="btn" data-act="openletter" id="letterBtn" hidden></button>
     <button class="btn ghost" data-act="sendview" id="sendBtn"></button>
-    <div class="row"><button class="btn ghost wide" data-act="opendeck" id="deckBtn" hidden>Edit your deck</button><button class="btn ghost wide" data-act="daily" id="dailyBtn" data-t="dailyBegin">Today's climb</button></div>
+    <div class="row"><button class="btn ghost wide" data-act="opendeck" id="deckBtn" hidden>Edit your deck</button><button class="btn ghost wide" data-act="folios" id="folBtn" hidden></button><button class="btn ghost wide" data-act="daily" id="dailyBtn" data-t="dailyBegin">Today's climb</button></div>
     <div class="hstats" id="hstats"></div>
     <p class="note" id="dailyNote"></p>
     <div class="coderow" id="codeHome" hidden><label class="px label" for="codeIn1" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn1" data-t="codeSave">Save</button></div><details class="keyhelp"><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
@@ -902,6 +918,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    - Drawn effects (drawSheet, RXART): art/fx_react_<id>.png replaces the code-drawn reaction when loaded; art/fx_end_<id>.png plays for a Word.
    - The collection (22 Dec): own, got, seen, ink, gifts in M.cards; addCopy, rankOf, scribeCard, mark3, GIFT, RANK3 in the engine; renderDetail (the full
      card), giftRow and the deck screen's All view on the page. got decides the rank, own what a deck may hold. cardText/cardPk already include the rank.
+   - Folios (22 Dec): openFolio, openMail, FOLIO, PITY, M.cards.{fol,free,pity,mail} in the engine; renderFolio, folioGo, folioTurn (T.fol) on the page.
+     Cards are granted before the animation, so leaving early loses nothing. To give the player cards later, push ids into M.cards.mail.
    - Portraits (portraitOf, drawClose): add an id to its list when art/portraits/<id>.png arrives.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
@@ -918,6 +936,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"22 Dec 2026",t:"Folios: five cards behind a wax seal, turned one at a time, the rarest last. Your first folio is a gift; after that each costs 60 motes, and by the tenth a Word of Ending is certain once you have woken one.",ru:"Фолианты: пять карт под сургучной печатью, открываются по одной, самая редкая — последней. Первый фолиант — подарок, дальше каждый стоит 60 искр, а к десятому Слово Конца выпадет наверняка, если вы уже разбудили хотя бы одно."},
   {d:"22 Dec 2026",t:"Your cards now grow. Two copies raise a card to Rank II, four to Rank III, where it learns the mark of its school. Spare copies become ink, and ink scribes any card you have met. The first time a rival falls in a Spellbook duel, they leave you a card of their own.",ru:"Теперь ваши карты растут. Две копии дают карте ранг II, четыре — ранг III, и она получает знак своей школы. Лишние копии становятся чернилами, а чернилами можно переписать любую встреченную карту. Побеждённый впервые в дуэли книги соперник оставит вам свою карту."},
   {d:"22 Dec 2026",t:"The tower has a story. On the stairs between duels something is always waiting: say what you do in your own words and a game master answers, or choose a road with your cards, and a twenty-sided die decides. Learn the truth of all six mages and the book can be finished. In the duels, three lanterns now swing between you and your rival, and the halls breathe magic of their own.",ru:"У башни появилась история. На лестнице между дуэлями всегда кто-то ждёт: скажите своими словами, что делаете, и мастер игры ответит — или выберите путь с картами, а решит двадцатигранная кость. Узнайте правду обо всех шести магах, и книгу можно будет дописать. А в дуэлях между вами и соперником теперь качаются три фонаря, и залы дышат собственной магией."},
   {d:"22 Dec 2026",t:"Write yourself into someone's tower. Send a letter, and whoever opens it duels your shade, which casts the spells you wrote, in your words. Then they can send theirs back, and the score between you is kept.",ru:"Впишите себя в чужую башню. Отправьте письмо — и тот, кто его откроет, сразится с вашей тенью: она колдует заклинаниями, которые написали вы, вашими словами. А потом пришлёт свою, и счёт между вами сохранится."},
@@ -2187,7 +2206,7 @@ const CARD_HP=1.82,CARD_MUL=1.66;
 const softM=r=>1+(INSP_MULT[r||2]-1)*.45;
 const DECK_MIN=12,DECK_MAX=15,HAND_MAX=6;
 /* Shared progress for card mode: own = copies of each card, deck = the ids in it, rx = reactions caused in card mode (three open a Word). */
-function newCards(){return {own:{},deck:[],rx:{},picks:0,got:{},ink:0,seen:{},gifts:[]};}
+function newCards(){return {own:{},deck:[],rx:{},picks:0,got:{},ink:0,seen:{},gifts:[],fol:0,free:0,pity:0,fol0:0,mail:[]};}
 /* The collection: own = copies a deck may use (never more than RARITY.max), got = copies ever received, which is what ranks a card: two make
    Rank II (every number +15%, a Word costs 10 mana less), four Rank III (its school's mark, RANK3). A copy past what a deck allows still counts
    towards the rank and also leaves SPARE ink; ink scribes a copy of any card already met (seen) for INKCOST. GIFT: what each rival leaves the first time it falls. */
@@ -2205,6 +2224,26 @@ function addCopy(id,noInk){
 /* Null when the card can be scribed now, else why not. */
 function scribeBlock(id){const C=M.cards;if(!C.seen[id]&&!C.own[id]) return "unseen";if(CARD[id].rarity===3&&!C.own[id]&&!wordOpen(id)) return "word";if(rankOf(id)===3&&C.own[id]>=copiesMax(id)) return "full";if(C.ink<INKCOST[CARD[id].rarity]) return "ink";return null;}
 function scribeCard(id){if(scribeBlock(id)) return null;M.cards.ink-=INKCOST[CARD[id].rarity];return addCopy(id,true);}
+/* Folios: five cards for FOLIO motes, the fourth at least uncommon. pity counts folios since the last Word of Ending; the PITY-th holds one for certain,
+   as soon as the player has woken any Word (wordOpen): until then the count waits. free = folios already paid for (the first one is a gift, fol0),
+   mail = cards owed to the player (milestones, the card of the day), opened like a folio. Both return what addCopy says about each card, rarest last. */
+const FOLIO=60,PITY=10;
+function firstFolio(C){if(C.deck.length&&!C.fol0){C.fol0=1;C.free+=1;}}
+function wordsOpen(){return CARDS.some(c=>c.rarity===3&&(wordOpen(c.id)||M.cards.own[c.id]));}
+function folioCard(rar,not){
+  const C=M.cards,ds=new Set(C.deck.map(id=>CARD[id]&&CARD[id].school)),l=CARDS.filter(c=>c.rarity===rar&&!not.includes(c.id)&&(rar<3||wordOpen(c.id)||C.own[c.id]));
+  const w=c=>(rankOf(c.id)===3&&C.own[c.id]>=copiesMax(c.id)?.12:C.own[c.id]?.6:1)*(ds.has(c.school)?1.7:1);let t=l.reduce((a,c)=>a+w(c),0)*Math.random();
+  for(const c of l){t-=w(c);if(t<=0) return c.id;}return l.length?l[0].id:null;
+}
+function openFolio(){
+  const C=M.cards;if(C.free>0) C.free--;else if(M.motes>=FOLIO) M.motes-=FOLIO;else return null;
+  const w=wordsOpen(),ids=[];C.fol++;C.pity=Math.min(PITY,C.pity+1);let leg=false;
+  for(let i=0;i<5;i++){const x=Math.random();let r=x<.012?3:x<.1?2:x<.38?1:0;if(i===3&&!r) r=1;if(i===4&&C.fol===1) r=2;if(i===4&&!leg&&C.pity>=PITY) r=3;
+    if(r===3&&(!w||leg)) r=2;if(r===3) leg=true;ids.push(folioCard(r,ids)||folioCard(0,ids));}
+  if(leg) C.pity=0;
+  return ids.sort((a,b)=>CARD[a].rarity-CARD[b].rarity).map(id=>addCopy(id));
+}
+function openMail(){const C=M.cards,l=C.mail.filter(id=>CARD[id]).slice(0,12);C.mail=C.mail.slice(12);return l.sort((a,b)=>CARD[a].rarity-CARD[b].rarity).map(id=>addCopy(id));}
 /* Rank III, as the card lands: one small thing from its school. */
 function mark3(c,who,ev){
   const o=other(who),sc=CARD[c.card].school;if(S[o].hp<=0) return;
@@ -2687,7 +2726,7 @@ function fixMeta(m){
   if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
   const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
   if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];
-  {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);const C=o.cards;if(!(C.ink>=0)) C.ink=0;for(const id in C.own){if(!CARD[id]||!(C.own[id]>0)){delete C.own[id];continue;}C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
+  {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);const C=o.cards;if(!(C.ink>=0)) C.ink=0;for(const id in C.own){if(!CARD[id]||!(C.own[id]>0)){delete C.own[id];continue;}C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}for(const k of ["fol","free","pity"]) if(!(C[k]>=0)) C[k]=0;C.mail=C.mail.filter(id=>CARD[id]);firstFolio(C);}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
   return o;
 }
 function saneRun(s){
@@ -5279,7 +5318,7 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${isCards()?`<div class="row"><button class="btn ghost wide" data-act="opendeck">${esc(tx("deckEdit"))}</button></div>`:finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=6&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=6&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${isCards()&&(M.cards.free||M.cards.mail.length||M.motes>=FOLIO)?`<button class="btn ghost folcta" data-act="folios"><i class="book"></i><span>${esc(M.cards.free?tx("folFree"):M.cards.mail.length?tx("folMail",Math.min(12,M.cards.mail.length)):tx("folB",FOLIO))}</span></button>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
       <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(isCards()?tx("earnedC",S.earned):tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ghost wide" data-act="home">${esc(tx("toSanctum"))}</button><button class="btn ghost" data-act="share">${esc(tx("shareBtn"))}</button></div>`;
   }
 }
@@ -5319,7 +5358,7 @@ function renderStatic(){
   $("chipSnd").textContent=SND.on?tx("soundOn"):tx("soundOff");
   if(A.fin){$("actbar").hidden=true;$("pEnd").hidden=true;$("desk").hidden=true;return;}
   $("home").hidden=!home;$("titleCard").hidden=!home;document.querySelector(".mast h1").style.visibility=home?"hidden":"";$("duel").hidden=home;$("hud").hidden=!duel;$("actbar").hidden=!duel;$("desk").hidden=!duel;
-  $("chipFloor").hidden=home;$("chipFloor").innerHTML=(S.floor>FLOORS?tx("deepChip",S.floor):tx("floorChip",S.floor,FLOORS))+(duel?tx("roundChip",S.round):"");
+  $("chipFloor").hidden=home||S.phase==="home";$("chipFloor").innerHTML=(S.floor>FLOORS?tx("deepChip",S.floor):tx("floorChip",S.floor,FLOORS))+(duel?tx("roundChip",S.round):"");
   $("chipMotes").innerHTML=tx("motesChip",M.motes);$("chipMotes").hidden=duel;
   /* Without a key or passcode the scribe reads spells, so a newcomer is never asked for one; veterans see the key box on the home screen. */
   const needRef=WEB&&(!canReferee()||T.needCode);
@@ -5393,7 +5432,11 @@ Object.assign(TX.en,{
   notYet:"Not yet earned",howEarn:"How to earn it",earnL:(n,k)=>"Cause "+n+" in Spellbook duels · "+Math.min(3,k)+" of 3",earnA:n=>"Then it can appear among rewards, and can be scribed for "+n+" ink.",
   allC:"All",mineC:"Yours",unmet:"Not met yet",unmetS:"Rewards and rivals carry the cards you have not met.",collN:(a,b)=>"Collection · "+a+" of "+b,addedT:(n,k)=>"+1 "+n+" · "+k+" / 15",remT:(n,k)=>"−1 "+n+" · "+k+" / 15",
   giftT:n=>n+" leaves you a card",giftS:"Yours for beating them the first time. It waits in your collection.",upTag:k=>"Rank "+["","I","II","III"][k],inkTag:n=>"+"+n+" ink",
-  tookUp:(n,k)=>n+" rises to Rank "+["","I","II","III"][k]+".",tookOwn:n=>n+" joins your collection."
+  tookUp:(n,k)=>n+" rises to Rank "+["","I","II","III"][k]+".",tookOwn:n=>n+" joins your collection.",
+  folT:"Folios",folN:"Folio of five",folS:"Five cards, at least one uncommon",folP:"A Word of Ending is certain by the tenth",folPw:"First wake a Word: cause one reaction three times in Spellbook duels",folInk:"A copy your deck cannot hold becomes ink, and still counts towards the card's rank.",
+  folB:n=>"Open a folio · "+n+" motes",folFree:"Open your free folio",folMail:n=>"Open your gifts · "+n+(n===1?" card":" cards"),folShort:n=>n+" more motes to the next folio",folHome:"Folios",folNew:"Open a folio",
+  folC:(i,n)=>"Card "+i+" of "+n+(i<n?" · the rarest turns last":""),folNext:"Turn the next card",folAll:"Show all",folSee:"See what you have",folDone:"Done",folAgain:n=>"Another · "+n,folAgainF:"Another, free",isNew:"New",
+  folSum:(a,k,i)=>[a?a+" new card"+(a===1?"":"s"):"",k?k+" rank"+(k===1?"":"s")+" gained":"",i?"+"+i+" ink":""].filter(Boolean).join(" · ")||"Copies kept for your ranks",folR:["The seal breaks","Something rarer","Rare magic","A Word of Ending"]
 });
 Object.assign(TX.ru,{
   chooseFight:"Как вы сразитесь сегодня?",doorW:"Дуэль слов",doorWs:"Напишите любое заклинание. Судья оценит ваши слова.",doorC:"Дуэль книги",doorCs:"Играйте картами. Собирайте комбинации на поле.",
@@ -5418,7 +5461,11 @@ Object.assign(TX.ru,{
   notYet:"Ещё не заслужено",howEarn:"Как заслужить",earnL:(n,k)=>"Вызовите реакцию «"+n+"» в дуэлях книги · "+Math.min(3,k)+" из 3",earnA:n=>"Тогда карта появится среди наград, и её можно будет переписать за "+n+" чернил.",
   allC:"Все",mineC:"Ваши",unmet:"Ещё не встречалась",unmetS:"Новые карты приходят в наградах и от соперников.",collN:(a,b)=>"Собрание · "+a+" из "+b,addedT:(n,k)=>"+1 «"+n+"» · "+k+" / 15",remT:(n,k)=>"−1 «"+n+"» · "+k+" / 15",
   giftT:n=>n+" оставляет вам карту",giftS:"Ваша за первую победу над этим соперником. Она ждёт в собрании.",upTag:k=>"Ранг "+["","I","II","III"][k],inkTag:n=>"+"+n+" чернил",
-  tookUp:(n,k)=>"«"+n+"»: теперь ранг "+["","I","II","III"][k]+".",tookOwn:n=>"«"+n+"» теперь в собрании."
+  tookUp:(n,k)=>"«"+n+"»: теперь ранг "+["","I","II","III"][k]+".",tookOwn:n=>"«"+n+"» теперь в собрании.",
+  folT:"Фолианты",folN:"Фолиант на пять карт",folS:"Пять карт, хотя бы одна необычная",folP:"К десятому Слово Конца выпадет наверняка",folPw:"Сначала разбудите Слово: трижды вызовите одну реакцию в дуэлях книги",folInk:"Копия, которой нет места в колоде, станет чернилами, но всё равно зачтётся в ранг карты.",
+  folB:n=>"Открыть · "+n+" искр",folFree:"Открыть бесплатный фолиант",folMail:n=>"Открыть подарки · карт: "+n,folShort:n=>"До следующего фолианта искр: "+n,folHome:"Фолианты",folNew:"Открыть фолиант",
+  folC:(i,n)=>"Карта "+i+" из "+n+(i<n?" · самая редкая — последней":""),folNext:"Открыть следующую",folAll:"Показать все",folSee:"Посмотреть всё",folDone:"Готово",folAgain:n=>"Ещё один · "+n,folAgainF:"Ещё один, даром",isNew:"Новая",
+  folSum:(a,k,i)=>[a?"новых карт: "+a:"",k?"новых рангов: "+k:"",i?"+"+i+" чернил":""].filter(Boolean).join(" · ")||"Копии пойдут на ранги",folR:["Печать сломана","Кое-что пореже","Редкая магия","Слово Конца"]
 });
 const ICON={motes:0,ink:1,deck:2,disc:3,draw:4,redraw:5,res:6,crown:7,folio:8,relic:10,spark:11,shield:12,snap:13,focus:14,fire:15,water:16,ice:17,storm:18,wind:19,roots:20,light:21,shadow:22};
 const icon=(k,s)=>`<i class="ic" style="--s:${s||1};--x:${ICON[k]%8};--y:${Math.floor(ICON[k]/8)}"></i>`;
@@ -5530,6 +5577,7 @@ function renderDoors(){
   $("runBtn").textContent=myMode()==="written"?tx("goW"):D.length?tx("goC2"):tx("goC");
   $("dailyBtn").textContent=tx("dailyBegin")+" · "+tx("doorW").toLowerCase();
   $("deckBtn").hidden=!D.length;$("deckBtn").textContent=tx("deckEdit");
+  {const C=M.cards,b=$("folBtn"),n=C.free+(C.mail.length?1:0)+Math.floor(M.motes/FOLIO);b.hidden=!D.length||newcomer();b.innerHTML=esc(tx("folHome"))+(n?` <em class="badge">${Math.min(99,n)}</em>`:"");b.classList.toggle("lit",C.free>0||C.mail.length>0);}
 }
 function renderView(){
   const v=T.view,el=$("cview");el.hidden=!v;if(!v) return;
@@ -5550,6 +5598,7 @@ function renderView(){
   if(v==="taught"){
     el.innerHTML=`<div class="taught"><i class="port" style="--f:3;--s:1.6"></i><h2 class="pt">${esc(tx("taughtT"))}</h2><p class="lede">${esc(tx("taughtS"))}</p><ul>${tx("taughtL").map(([k,t])=>`<li>${stanceSvg(k)}<span>${esc(t)}</span></li>`).join("")}</ul>${T.firstTaught?`<p class="note coach">${esc(tx("taughtM",40))}</p>`:""}<button class="btn wide" data-act="run">${esc(tx("taughtGo"))}</button><button class="btn ghost" data-act="vback">${esc(tx("toSanctum"))}</button></div>`;return;
   }
+  if(v==="folio"){renderFolio(el,head);return;}el.dataset.fol="";
   if(v==="starter"){
     const p=T.pick=T.pick||[],two=p.length===2;
     let h=head(tx("startT"))+`<p class="note">${esc(tx("startS"))}</p><div class="schools">${SCHOOLS.map((s,i)=>`<button class="sch${p.includes(i)?" sel":""}" data-act="school" data-v="${i}" aria-pressed="${p.includes(i)}" style="--sc:${s.c[1]}">${emblem(i,2)}<b>${esc(schoolName(i))}</b><em>${esc(s.role[LANG==="ru"?1:0])}</em><small>${esc(s.plan[LANG==="ru"?1:0])}</small></button>`).join("")}</div>`;
@@ -5563,6 +5612,43 @@ function renderView(){
     el.innerHTML=head(tx("deckT"))+`<p class="note${deckOk()?" coach":" warn"}">${esc(deckOk()?tx("deckOkT")+" · "+D.length+" / "+DECK_MAX:tx("deckShort",D.length))}</p><div class="cbox"><p class="px label">${esc(tx("curve"))}</p><div class="curve">${B.map((n,i)=>`<div><i style="height:${Math.round(n/mx*46)}px"></i><b>${n}</b><small>${esc(["1–3","4–6","7–9",tx("word")][i])}</small></div>`).join("")}</div></div><div class="collh"><p class="px label">${esc(tx("collN",Object.keys(own).length,CARDS.length))}</p><span class="inkb">${icon("ink",1.5)}${M.cards.ink}</span></div><div class="filt rar">${[[0,"mineC"],[1,"allC"]].map(([a,t])=>`<button data-act="fall" data-v="${a}" aria-pressed="${!!T.all===!!a}">${esc(tx(t))}</button>`).join("")}<i></i>${RARITY.map((r,i)=>`<button data-act="frar" data-v="${i}" aria-pressed="${T.frar===i}" aria-label="${esc(LANG==="ru"?r.ru:r.en)}"><span class="gemb" style="--g:${i}"></span></button>`).join("")}</div><div class="filt">${inS.map(i=>`<button data-act="filt" data-v="${i}" aria-pressed="${T.filt===i}" aria-label="${esc(schoolName(i))}">${emblem(i,2)}</button>`).join("")}</div><div class="grid">${ids.map(id=>{const n=D.filter(x=>x===id).length;if(!own[id]&&!M.cards.seen[id]&&CARD[id].rarity<3) return `<button class="gc unk" disabled aria-label="${esc(tx("unmet"))}"><i class="cback"></i><small>${esc(schoolName(CARD[id].school))}</small></button>`;
       return `<button class="gc${n?"":" out"}${own[id]?"":" miss"}" data-act="show" data-v="${id}">${cardHtml(id,1,2)}<small>${own[id]?n+" / "+own[id]:CARD[id].rarity===3&&!wordOpen(id)?esc(tx("notYet")):icon("ink")+INKCOST[CARD[id].rarity]}</small></button>`;}).join("")}</div>${T.all?`<p class="note">${esc(tx("unmetS"))}</p>`:""}${S.phase==="home"?`<button class="btn ghost" data-act="newstart">${esc(tx("newStart"))}</button><p class="note">${esc(tx("newStartS"))}</p>`:""}`;
   }
+}
+/* Folios (T.view "folio"). T.fol = {res, i, sum}: i -1 while the book opens, then the card being shown; sum = the list at the end. The cards are already
+   the player's when the book opens, so leaving early loses nothing. */
+const RGLOW=["#9fb4c9","#7ab8ff","#ffb65c","#d6b0ff"];
+const cardTags=r=>(r.neu?`<em>${esc(tx("isNew"))}</em>`:"")+(r.up?`<em class="up">${esc(tx("upTag",r.up))}</em>`:"")+(r.ink?`<em class="ink">${esc(tx("inkTag",r.ink))}</em>`:"");
+function renderFolio(el,head){
+  const C=M.cards,F=T.fol,book=(cls)=>`<div class="folst ${cls}"><i class="rays"></i><i class="ring"></i><i class="book"></i>${Array.from({length:14},(_,i)=>`<i class="mt" style="--a:${(i*137)%360}deg;--r:${90+(i*53)%80}px;--d:${-(i*.7)%6}s"></i>`).join("")}`;
+  const purse=`<div class="purse"><span>${icon("motes",1.5)}${M.motes}</span><span>${icon("ink",1.5)}${C.ink}</span></div>`,can=C.free>0||M.motes>=FOLIO;let h;
+  if(!F){
+    const w=wordsOpen();
+    h=head(tx("folT"))+purse+book("shop")+`</div><div class="foltx"><h3 class="pt">${esc(tx("folN"))}</h3><p>${esc(tx("folS"))}</p><i class="lb"><u style="width:${C.pity/PITY*100}%"></u></i><p class="lsub">${esc(tx(w?"folP":"folPw"))} · ${C.pity} / ${PITY}</p></div>`+
+      (C.mail.length?`<button class="btn" data-act="folmail">${esc(tx("folMail",Math.min(12,C.mail.length)))}</button>`:"")+`<button class="btn${C.mail.length?" ghost":""}" data-act="folopen" ${can?"":"disabled"}>${esc(C.free>0?tx("folFree"):can?tx("folB",FOLIO):tx("folShort",FOLIO-M.motes))}</button><p class="note">${esc(tx("folInk"))}</p>`;
+  }else if(F.sum){
+    const a=F.res.filter(r=>r.neu).length,k=F.res.filter(r=>r.up).length,ink=F.res.reduce((n,r)=>n+r.ink,0);
+    h=head(tx("folT"))+purse+`<p class="lede fsum">${esc(tx("folSum",a,k,ink).replace(/^./,x=>x.toUpperCase()))}</p><div class="fgrid">${F.res.map((r,i)=>`<button data-act="show" data-v="${r.id}" style="--rg:${RGLOW[CARD[r.id].rarity]};animation-delay:${i*70}ms">${cardHtml(r.id,1.4,2)}<span class="rt"><b>${cardTags(r)}</b></span></button>`).join("")}</div>`+
+      (C.mail.length?`<button class="btn ghost" data-act="folmail">${esc(tx("folMail",Math.min(12,C.mail.length)))}</button>`:"")+`<div class="row two"><button class="btn ghost" data-act="folopen" ${can?"":"disabled"}>${esc(C.free>0?tx("folAgainF"):tx("folAgain",FOLIO))}</button><button class="btn" data-act="vback">${esc(tx("folDone"))}</button></div>`;
+  }else{
+    const r=F.i>=0?F.res[F.i]:null,c=r&&CARD[r.id],n=F.res.length;
+    h=`<div class="folv" data-act="folnext" style="--rg:${c?RGLOW[c.rarity]:"#7de3d6"}">`+(r?book("open r"+c.rarity):book("opening"))+(r?`<div class="flip"><i class="cback"></i>${cardHtml(r.id,2.5,2,"big")}</div>`:"")+`</div>`+
+      `<div class="fsay">${r?`<h3 class="pt">${esc(cardName(r.id))}</h3><p class="rt"><b>${cardTags(r)}</b><span>${esc(schoolName(c.school)+" · "+(LANG==="ru"?RARITY[c.rarity].ru:RARITY[c.rarity].en))}</span></p>`:`<h3 class="pt">${esc(tx("folR")[0])}</h3>`}</div>`+
+      `<div class="fdots">${F.res.map((x,i)=>`<i class="${i<=F.i?"on":""}" style="--rg:${RGLOW[CARD[x.id].rarity]}"></i>`).join("")}</div><p class="lsub">${esc(tx("folC",Math.max(1,F.i+1),n))}</p></div><button class="btn" data-act="folnext">${esc(tx(F.i>=n-1?"folSee":"folNext"))}</button><button class="btn ghost" data-act="folall" ${F.i>=n-1?"disabled":""}>${esc(tx("folAll"))}</button>`;
+  }
+  if(T.folK!==h||!el.dataset.fol){T.folK=h;el.innerHTML=h;el.dataset.fol="1";}
+}
+function folioGo(res){
+  if(!res||!res.length) return;T.fol={res,i:-1,sum:0};saveMeta();window.scrollTo(0,0);renderStatic();
+  hiss(.9,.16,300,2600,.35);tone(98,196,1.2,"sine",.18,.1);[392,523,659].forEach((f,i)=>tone(f,f,1.1,"sine",.05,.75+i*.12));
+  const F=T.fol;setTimeout(()=>{if(T.view==="folio"&&T.fol===F&&F.i<0) folioTurn();},calm?300:1450);
+}
+function folioTurn(){
+  const F=T.fol;if(!F||F.sum) return;F.i++;
+  if(F.i>=F.res.length){F.sum=1;SFX.mend();window.scrollTo(0,0);renderView();return;}
+  const r=F.res[F.i],q=CARD[r.id].rarity;renderView();
+  hiss(.16,.14,3200,900);tone([330,392,494,196][q],[660,784,988,784][q],.5+q*.3,"triangle",.07,.1);
+  if(q>1)[523,659,784,1046,1318].slice(0,q+2).forEach((f,i)=>tone(f,f,1.2,"sine",.05,.3+i*.1));if(q===3){tone(65,49,2.2,"sine",.35,.1);tone(131,262,1.8,"sawtooth",.04,.2);}if(r.up) SFX.answer();
+  const st=document.querySelector("#cview .folst");if(!calm&&st&&st.animate) for(let i=0;i<10+q*12;i++){const e=document.createElement("i"),a=Math.random()*6.283,d=90+Math.random()*(90+q*40);e.className="fsp";st.appendChild(e);
+    e.animate([{transform:"translate(0,0) scale(1.4)",opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(0)}px,${(Math.sin(a)*d-30).toFixed(0)}px) scale(.2)`,opacity:0}],{duration:700+Math.random()*700,delay:220,easing:"cubic-bezier(.1,.7,.3,1)",fill:"both"}).onfinish=()=>e.remove();}
 }
 /* Every card-mode tap. Returns true when it handled the action. */
 function cardAct(act,v,live){
@@ -5585,11 +5671,16 @@ function cardAct(act,v,live){
   if(act==="skiplesson"&&S.lesson&&canAct()){M.taught=M.taught||1;T.view="";S=Object.assign(fresh(),{draftText:""});saveMeta();localSave();window.scrollTo(0,0);renderStatic();return true;}
   if(act==="again"&&S.phase==="dead"){killOff();const m=S.mode;S=Object.assign(fresh(),{draftText:""});M.mode=m==="cards"?"cards":"written";window.scrollTo(0,0);go();return true;}
   if(act==="opendeck"){T.view="deck";T.filt=null;T.frar=null;T.all=0;window.scrollTo(0,0);renderStatic();return true;}
-  if(act==="vback"){T.view="";T.pick=[];renderStatic();return true;}
+  if(act==="vback"){T.view="";T.pick=[];T.fol=null;renderStatic();return true;}
   if(act==="newstart"){T.view="starter";T.pick=[];window.scrollTo(0,0);renderStatic();return true;}
   if(act==="school"){const p=T.pick=T.pick||[],i=+v,k=p.indexOf(i);if(k>=0) p.splice(k,1);else{if(p.length===2) p.shift();p.push(i);}SFX.tick();renderView();return true;}
-  if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)){C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
+  if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)){C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}firstFolio(C);M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
   if(act==="filt"){T.filt=T.filt===+v?null:+v;renderView();return true;}
+  if(act==="folios"){if(T.fol&&T.view!=="folio") T.fol=null;T.view="folio";window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="folopen"){if(T.view==="folio") folioGo(openFolio());return true;}
+  if(act==="folmail"){if(T.view==="folio") folioGo(openMail());return true;}
+  if(act==="folnext"){folioTurn();return true;}
+  if(act==="folall"){if(T.fol){T.fol.i=T.fol.res.length-1;folioTurn();}return true;}
   if(act==="fall"){T.all=+v;T.filt=null;renderView();return true;}
   if(act==="frar"){T.frar=T.frar===+v?null:+v;renderView();return true;}
   if(act==="scribe"){const r=scribeCard(v);if(r){SFX.stitch();if(r.up) SFX.answer();saveMeta();toast(tx("scrDone",cardName(v),r.up));T.lift=Object.assign({},T.lift,{still:1,up:r.up||0});renderLift();if(T.view) renderView();}return true;}
