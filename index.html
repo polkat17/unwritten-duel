@@ -536,6 +536,11 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 #wfloor .cn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:linear-gradient(transparent,rgba(125,227,214,.16));border-bottom:1px solid #7de3d6;color:#eaf6f5}#wfloor .cn.th{border-color:#b28cff;background:linear-gradient(transparent,rgba(178,140,255,.18))}.ls4 #wfloor .cn{animation:rnG 1.4s ease-in-out infinite}.ls1 #wfloor,.ls2 #wfloor,.ls3 #wfloor{display:none!important}.written-on #field{display:none}
 .taught .btn{flex:none}.ls5 #cmsg,.ls6 #cmsg,.ls7 #cmsg{height:62px!important}.ls5 #cduel,.ls6 #cduel,.ls7 #cduel{gap:5px!important}
 .written-on #ideas button{min-height:40px;padding:8px 12px}
+.letter{display:flex;flex-direction:column;gap:14px}.letter label{display:flex;flex-direction:column;gap:7px;color:#a9bccb;font-size:14px}.letter input{min-width:0;flex:1 0 48px;height:48px;min-height:48px;box-sizing:border-box;background:#070b13;border:0;box-shadow:inset 0 0 0 1px rgba(159,180,201,.55);color:#f3fbff;font:400 18px/1 var(--body);padding:0 14px}.letter input:focus{outline:0;box-shadow:inset 0 0 0 1px #7de3d6,0 0 16px rgba(125,227,214,.3)}.letter ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.letter li{display:flex;gap:12px;align-items:flex-start}.letter li svg{width:26px;height:26px;flex:none;margin-top:1px}.letter li b{font:400 19px/1.15 var(--display);color:#eef7ff}.letter q{display:block;margin-top:2px;font-style:italic;font-size:14.5px;line-height:1.35;color:#a9bccb;overflow-wrap:anywhere}.letter label .row input{flex:1 1 0}.stage:has(.say) #telltx{opacity:0}.letter .label{margin:4px 0 -4px}
+.letter.open{align-items:stretch;text-align:center;padding-top:6px}.letter.open ul{text-align:left}.letter.open h2{font-size:31px;line-height:1.12;overflow-wrap:anywhere}.letter blockquote{margin:0;font:italic 400 20px/1.35 var(--body);color:#cfa8ff;overflow-wrap:anywhere}.letter .score{font:400 25px/1.1 var(--display);color:#7de3d6}
+.seal{align-self:center;width:190px;height:190px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:radial-gradient(circle at 50% 40%,rgba(178,140,255,.5),#0a0716 70%);box-shadow:inset 0 0 0 1px #cfa8ff,inset 0 0 0 7px #05070c,inset 0 0 0 8px rgba(207,168,255,.45),0 0 44px rgba(150,110,255,.45);animation:tellHover 4s ease-in-out infinite}.seal .port{filter:grayscale(1) sepia(.5) hue-rotate(215deg) saturate(2) brightness(1.15)}.seal.lost .port{filter:grayscale(1) brightness(.6)}
+#letterBtn{box-shadow:0 0 26px rgba(178,140,255,.5)}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}}
 </style>
 </head>
 <body>
@@ -588,6 +593,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     <div class="doors" id="doors"></div>
     <button class="btn" data-act="run" id="runBtn">Begin the climb</button>
     <button class="btn ghost" data-act="lesson" id="lessonBtn"></button>
+    <button class="btn" data-act="openletter" id="letterBtn" hidden></button>
+    <button class="btn ghost" data-act="sendview" id="sendBtn"></button>
     <div class="row"><button class="btn ghost wide" data-act="opendeck" id="deckBtn" hidden>Edit your deck</button><button class="btn ghost wide" data-act="daily" id="dailyBtn" data-t="dailyBegin">Today's climb</button></div>
     <div class="hstats" id="hstats"></div>
     <p class="note" id="dailyNote"></p>
@@ -667,6 +674,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      (INSPIRATION 1-5 multiplies a written spell's budget up to x2.5) and spells whose words should be fatal must be fatal
      (lethal cataclysms: slow, fragile to any break, kill if they land unless a ward saves the target). Never nerf these back
      into a numbers game; balance by giving rivals answers (breaks, wards), not by shrinking the player's magic.
+   - Shades (22 Dec): duels by letter, the way this game spreads and the way the owner and his father play each other; see the comment above SH_NAME.
+     No server and no request: the letter is the link. Treat every letter as hostile input. Bump v if its format changes, and keep reading v1.
    - Teaching (22 Dec): the first lesson (LESSON_FOE, lessonRound, renderLesson, M.taught), floor news (tx news), a softer slope for the first three
      climbs, S.wounds with lossLine, renderWound (cracks, pulse), woundFx and fellBox. Teach anything new in the same way: one line, when it first matters.
    - The living line (22 Dec): renderInk reads the words while they are typed (scribe + craftOf); the referee also returns "why", one line of advice.
@@ -877,6 +886,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"22 Dec 2026",t:"Write yourself into someone's tower. Send a letter, and whoever opens it duels your shade, which casts the spells you wrote, in your words. Then they can send theirs back, and the score between you is kept.",ru:"Впишите себя в чужую башню. Отправьте письмо — и тот, кто его откроет, сразится с вашей тенью: она колдует заклинаниями, которые написали вы, вашими словами. А потом пришлёт свою, и счёт между вами сохранится."},
   {d:"22 Dec 2026",t:"Your reflection now teaches the duel: seven short steps you cannot lose. Lost life hurts and explains itself, a defeat shows what brought you down and what to try next, and the written duel reads your words as you type: its stance, its rune, and what would make it stronger.",ru:"Теперь дуэли учит ваше отражение: семь коротких шагов, которые нельзя проиграть. Потеря жизни ощущается и объясняется, поражение показывает, что вас сразило и что попробовать, а дуэль слов читает ваши слова прямо во время письма: стойку, руну и то, что сделает их сильнее."},
   {d:"22 Dec 2026",t:"The duel is now a race to finish a sentence. Every spell writes a rune on your page, and three runes make a verse you can speak: 512 of them, each with its own name. Your rival is writing one too, so smudge their ink before they speak.",ru:"Дуэль теперь — гонка за последнюю строку. Каждое заклинание пишет руну на вашей странице, а три руны складываются в стих: их 512, и у каждого своё имя. Соперник тоже пишет — сотрите его чернила, пока он не заговорил."},
   {d:"22 Dec 2026",t:"Read your rival. Every mage now shows a stance before you choose: Strike beats Weave, Guard beats Strike, Weave beats Guard. Read them right and your magic is stronger. But some of them bluff, and they notice your habits.",ru:"Читайте соперника. Теперь каждый маг показывает стойку до вашего хода: Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. Угадали — ваша магия сильнее. Но некоторые блефуют и замечают ваши привычки."},
@@ -1017,7 +1027,7 @@ const RU={
   "So you carry a legend. I will unwrite it.":"Значит, у тебя есть легенда. Я её сотру.",
   "Whatever you plant, I harvest.":"Что посеешь — пожну я.","I saw you build this. I saw it fall on you.":"Я видела, как ты это строишь. И как это рушится на тебя.","Your words. My spell.":"Твои слова. Моё заклинание."
 };
-const L=s=>LANG==="ru"&&RU[s]?RU[s]:s;
+const L=s=>LANG==="ru"&&typeof RU[s]==="string"?RU[s]:s;
 const q=s=>LANG==="ru"?"«"+s+"»":s;
 const TX={
  en:{
@@ -1216,6 +1226,56 @@ const BOSS={id:"unwritten",name:"The Unwritten",epithet:"who signs no spell",blu
    6 smudge the rival's full page, 7 finish it. Nobody can lose it, and it costs no climb. M.taught = finished once. */
 const ECHO={id:"echo",art:"you",name:"Your Reflection",epithet:"who only knows what you know",blurb:"It steps out of the glass to teach you.",theme:"court",pal:{h:"#3a3560",H:"#201c3a",r:"#4a4478",R:"#2c2850",t:"#d8ccff",s:"#cfc8e6"},react:900,brk:0,wrd:0,mnd:0,big:0,
   book:[{name:"Still Water",el:"void",form:"field",power:2,heal:2},{name:"Glass Blade",el:"void",shape:"bolt",form:"attack",power:3,damage:15},{name:"Silver Pane",el:"void",form:"ward",power:3,absorb:16}]};
+/* ---------- Shades: a duel by letter ----------
+   A player writes themselves into someone else's tower. shadePack() turns their own best written spells (or deck) into a short text that lives in the
+   link after #d=, so there is no server, account or request: the browser never even sends it. shadeOpen() reads a letter back. EVERYTHING in a letter
+   is untrusted: it is length-capped, whitelisted, rebuilt through normalize(), and only ever shown through esc(). S.shade is the opened letter of the
+   duel being fought, M.letter the last letter received, M.nick the player's name, M.duels the running score against each name. */
+const SH_NAME=t=>str(String(t==null?"":t).replace(/[^\p{L}\p{N} '’.-]/gu,""),16),SH_TEXT=(t,n)=>str(String(t==null?"":t).replace(/[<>{}\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g," "),n);
+const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
+/* Which spells go: three strikes, a guard and a weave where there are any, the most inspired and best loved first. */
+function shadePick(){
+  const by={strike:[],guard:[],weave:[]};
+  if(M.mode==="cards"&&deckOk()){for(const id of new Set(M.cards.deck)) if(CARD[id]&&!CARD[id].pk.end) by[stanceOf(CARD[id].pk)].push({id,v:CARD[id].rarity*3+CARD[id].power});}
+  else for(const b of M.book||[]) if(b&&b.name&&!b.lethal) by[stanceOf(b)].push({b,v:(b.insp||2)*3+(b.sig||0)*2+(b.power||1)});
+  const out=[];for(const [k,n] of [["strike",3],["guard",1],["weave",1]]) out.push(...by[k].sort((x,y)=>y.v-x.v).slice(0,n));return out;
+}
+function shadePack(name,say){
+  const l=shadePick();if(!l.length) return "";const vs=Object.keys(M.verses||{}).sort((a,b)=>M.verses[b]-M.verses[a])[0]||"";
+  const o={v:1,n:SH_NAME(name),s:SH_TEXT(say,90),r:vs};
+  if(l[0].id) o.c=l.map(x=>x.id);
+  else o.b=l.map(({b})=>[str(b.name,40),b.el,b.form,b.motion,b.power,Math.min(4,b.insp||2),b.damage||0,b.absorb||0,b.heal||0,b.drain||0,b.breaks?1:0,(b.creates||[]).map(c=>c.tag+":"+str(c.name,24)),b.exploits||[],(b.lasting||[]).map(x=>[x.kind,x.n,x.rounds]),(b.palette||[]).join("").replace(/#/g,""),SH_TEXT(b.text,90)]);
+  return b64(JSON.stringify(o));
+}
+function shadeOpen(code){
+  try{
+    code=String(code||"").trim();const m=code.match(/#d=([A-Za-z0-9_-]+)/);if(m) code=m[1];if(!/^[A-Za-z0-9_-]{20,9000}$/.test(code)) return null;
+    const o=JSON.parse(unb64(code)),arr=x=>Array.isArray(x)?x:[];if(!o||o.v!==1) return null;
+    const book=[];
+    for(const id of arr(o.c).slice(0,5)) if(typeof id==="string"&&Object.prototype.hasOwnProperty.call(CARD,id)&&!CARD[id].pk.end){const c=CARD[id],pk=normalize(Object.assign({},c.pk,{name:c.en,power:c.power,el:SCHOOLS[c.school].el,palette:SCHOOLS[c.school].c}),false);pk.cid=id;book.push(pk);}
+    for(const q of arr(o.b).slice(0,5)){if(!Array.isArray(q)) continue;const nm=SH_TEXT(q[0],40);if(!nm||nm in Object.prototype) continue;
+      const pal=/^[0-9a-f]{18}$/i.test(String(q[14]))?String(q[14]).match(/.{6}/g).map(x=>"#"+x):null;
+      const pk=normalize({name:nm,el:q[1],form:q[2],motion:q[3],shape:q[3],power:Math.min(8,Number(q[4])||3),inspiration:Math.min(3,Number(q[5])||2),damage:q[6],absorb:q[7],heal:q[8],drain:q[9],breaks:!!q[10],
+        creates:arr(q[11]).slice(0,2).map(c=>{const t=String(c).split(":");return {tag:t[0],name:SH_TEXT(t.slice(1).join(":"),24)};}),exploits:arr(q[12]).slice(0,3),lasting:arr(q[13]).slice(0,2).map(x=>({kind:arr(x)[0],n:arr(x)[1],rounds:arr(x)[2]})),palette:pal,text:SH_TEXT(q[15],90)},true);
+      pk.written=false;pk.lethal=false;pk.impact="";book.push(pk);}
+    if(!book.length) return null;
+    return {n:SH_NAME(o.n)||"?",say:SH_TEXT(o.s,90),runes:/^[0-7]{3}$/.test(o.r)?o.r:"",book,code};
+  }catch(e){return null;}
+}
+/* The rival built from a letter. It always has a plain strike, a guard and a weave, borrowed from the reflection if the letter lacks one. */
+let SHR=null;
+function shadeRival(){
+  const h=S.shade;if(SHR&&SHR.h===h) return SHR;const basic=bookOf(ECHO),book=h.book.slice();
+  if(!book.some(x=>stanceOf(x)==="strike"&&!x.exploits.length&&!x.breaks&&x.power<=4)) book.push(basic[1]);if(!book.some(x=>stanceOf(x)==="guard")) book.push(basic[2]);if(!book.some(x=>stanceOf(x)==="weave")) book.push(basic[0]);
+  const id="shade:"+hashStr(h.code||h.n);BOOKS[id]=book;const rn=h.runes?[...h.runes].map(x=>({s:+x})):[{s:7},{s:3},{s:7}],vn=verseName(rn);
+  return SHR={h,id,art:"you",name:h.n,epithet:tx("shadeEp"),blurb:tx("shadeBl"),theme:"court",pal:ECHO.pal,react:900,brk:.3,wrd:.4,mnd:.2,big:.35,bluff:.25,hp:115,say:h.say,book,verse:{en:vn,ru:vn,s:rn[2].s,d:17,weaken:rn[2].s===7?1:0,burn:rn[2].s===0?4:0,drain:rn[2].s===1?14:0,heal:rn[2].s===4?14:0}};
+}
+function shadeEnd(){
+  if(S.you.hp<=0&&S.foe.hp<=0) S.you.hp=1;
+  if(S.you.hp>0&&S.foe.hp>0) return;
+  const w=S.foe.hp<=0,k="n:"+S.shade.n;S.swon=w?1:0;S.you.cast=null;S.foe.cast=null;S.phase="shaded";M.guide=(M.guide||0)+1;
+  M.duels=M.duels&&typeof M.duels==="object"?M.duels:{};const d=M.duels[k]||{w:0,l:0};d[w?"w":"l"]++;delete M.duels[k];M.duels[k]=d;const ks=Object.keys(M.duels);if(ks.length>30) delete M.duels[ks[0]];if(w) gain(15);
+}
 const LESSON_FOE=["weave","strike","guard","weave","weave","strike","weave"];
 const UPGRADES=[
   {id:"vit",name:"Vitality",text:"+10 maximum life",costs:[30,50,80,120,170]},
@@ -1230,7 +1290,7 @@ function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
     foe:{hp:60,maxHp:60,mana:60,maxMana:100,regen:4.5,cast:null,nextAt:1500},
-    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:"",gentle:false,lesson:0,lok:0,ltry:0,wounds:[],mode:"",hand:[],draw:[],disc:[],res:2,cardPick:[]};
+    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:"",gentle:false,lesson:0,shade:null,swon:0,lok:0,ltry:0,wounds:[],mode:"",hand:[],draw:[],disc:[],res:2,cardPick:[]};
 }
 let S=fresh(),M=newMeta();
 const has=id=>S.relics.includes(id);
@@ -1243,7 +1303,7 @@ function rivalAt(n){
   while(S.ladder.length<n) S.ladder=S.ladder.concat(shuffled(RIVALS.map(r=>r.id),rngFor("ladder"+S.ladder.length)));
   return RIVALS.find(r=>r.id===S.ladder[n-1])||RIVALS[0];
 }
-function rival(){return S.lesson?ECHO:rivalAt(S.floor);}
+function rival(){return S.lesson?ECHO:S.shade?shadeRival():rivalAt(S.floor);}
 function floorName(n){return n>FLOORS?tx("deepOf",n):tx("floorOf",n,FLOORS);}
 const ward=who=>S.effects.find(e=>e.owner===who&&e.absorb>0);
 function wardMult(wel,sel){if(EL[wel]&&EL[wel].beats===sel) return 2;if(EL[sel]&&EL[sel].beats===wel) return .5;return 1;}
@@ -1443,9 +1503,9 @@ function markDaily(cleared){
   if(!M.daily||M.daily.d!==S.daily) M.daily={d:S.daily,best:0};
   M.daily.best=Math.max(M.daily.best||0,cleared);
 }
-function startRun(daily,mode,lesson){
+function startRun(daily,mode,lesson,shade){
   const keep={draftText:S.draftText||""};
-  S=fresh();Object.assign(S,keep);S.daily=daily||"";S.mode=mode||"";S.lesson=lesson?1:0;
+  S=fresh();Object.assign(S,keep);S.daily=daily||"";S.mode=mode||"";S.lesson=lesson?1:0;S.shade=shade||null;
   let pool=shuffled(RIVALS.map(r=>r.id),rngFor("ladder0"));
   while(pool.length<FLOORS-1) pool=pool.concat(shuffled(RIVALS.map(r=>r.id),rngFor("ladder"+pool.length)));
   S.ladder=pool.slice(0,FLOORS-1);
@@ -1458,19 +1518,19 @@ function startDuel(){
   const R=rival();
   S.phase="duel";S.bossPhase=0;S.t=0;S.effects=[];S.field=[];S.ev=[];S.uses={};S.queued=null;S.st={you:[],foe:[]};S.silEnd={};S.tickRound=1;
   S.you.cast=null;S.you.focusUsed=false;S.you.mana=Math.min(S.you.maxMana,60+10*lvl("kindle"));S.omenBy="";S.made="";S.page={you:pageOf().you,foe:[]};S.speak=0;S.open=0;S.reel=0;S.clashR=0;S.hist=[];
-  const deep=Math.max(0,S.floor-FLOORS),hp=Math.round((R.boss?240:70+S.floor*14)*(1+.05*deep));
+  const deep=Math.max(0,S.floor-FLOORS),hp=R.hp||Math.round((R.boss?240:70+S.floor*14)*(1+.05*deep));
   S.foe={hp,maxHp:hp,mana:60,maxMana:100,regen:3.5+.25*S.floor,cast:null,nextAt:0,gather:false};
-  S.foeMul=(R.boss?1.3:.8+.065*S.floor)+.025*deep;
+  S.foeMul=(R.boss?1.3:R.hp?1:.8+.065*S.floor)+.025*deep;
   /* First duel (S.gentle): a newcomer's first rival is softer and rarely breaks their casting, so the first written spell gets to land. */
-  S.gentle=(M.guide||0)<1&&S.floor===1&&!S.daily&&!S.endless;
+  S.gentle=!S.shade&&(M.guide||0)<1&&S.floor===1&&!S.daily&&!S.endless;
   if(S.gentle){S.foe.hp=S.foe.maxHp=Math.round(hp*.7);S.foeMul*=.75;}
-  if(isCards()){dealCards();S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*CARD_HP);S.foeMul*=S.gentle?1:CARD_MUL;}
-  else S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*1.15);/* verses help the written duel too */
+  if(isCards()){dealCards();S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(S.shade?1.25:CARD_HP));S.foeMul*=S.gentle?1:S.shade?1.05:CARD_MUL;}
+  else{S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*1.15);if(S.shade) S.foeMul*=1.3;}/* verses help the written duel too */
   /* a gentler slope for the first three climbs: floors 1 to 3 hit a little softer */
-  if(!S.daily&&!S.endless&&!S.gentle&&(M.runs||0)<3&&S.floor<=3){S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(.8+.05*S.floor));S.foeMul*=.76+.06*S.floor;}
+  if(!S.shade&&!S.daily&&!S.endless&&!S.gentle&&(M.runs||0)<3&&S.floor<=3){S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(.8+.05*S.floor));S.foeMul*=.76+.06*S.floor;}
   if(has("gambit")) S.effects.push({owner:"you",name:"Opening Gambit",absorb:15,el:"void",until:6000});
   S.wounds=[];
-  S.log=[{t:0,title:S.lesson?tx("lessonNm"):floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
+  S.log=[{t:0,title:S.lesson?tx("lessonNm"):S.shade?tx("shadeNm"):floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
   if(om){S.field.push({tag:om,name:TAGS[om].name,by:"",born:-350,until:7000});S.log[0].text+=" "+tx("omenLog",L(TAGS[om].name));}
   const wx=weatherOf();if(wx.length) S.log[0].text+=" "+tx("weatherLog",wx.map(w=>L(TAGS[w.tag].name)).join(", "));
@@ -1520,7 +1580,7 @@ function startRound(){
 const BEATS={strike:"weave",guard:"strike",weave:"guard"},ANSWER={weave:"strike",strike:"guard",guard:"weave"};
 const BLUFF={varn:.12,brakk:.06,moth:.38,hemlock:.15,kesh:.1,vane:.32,unwritten:.28};
 const stanceOf=c=>!c?"weave":c.form==="ward"?"guard":c.form==="field"||c.form==="heal"?"weave":"strike";
-const bluffRate=()=>S.lesson||S.gentle||S.floor<2||has("eye")?0:BLUFF[rival().id]||0;
+const bluffRate=()=>S.shade?rival().bluff:S.lesson||S.gentle||S.floor<2||has("eye")?0:BLUFF[rival().id]||0;
 function setTell(){
   const f=S.foe,on=f.cast&&f.cast.start<S.t;f.stance=on?"weave":stanceOf(f.cast);f.bluff=0;f.tell=f.stance;
   if(!on&&Math.random()<bluffRate()){f.bluff=1;f.tell=["strike","guard","weave"].filter(x=>x!==f.stance)[Math.random()<.5?0:1];}
@@ -1603,7 +1663,7 @@ function openRound(){
     const k=S.open||0;S.open=k+1;
     if(k===0){S.foeFull=pg.foe.length>=3;if(S.speak&&pg.you.length>=3){const v=verseOf(pg.you),ru=pg.you;pg.you=[];S.speak=0;if(S.lesson===5) S.lok=1;sayVerse("you",v,ru);checkEnd();}S.speak=0;}
     if(k===1) clash();
-    if(k===2&&S.foeFull&&pg.foe.length>=3&&!S.foe.reel&&FOE_VERSE[rival().id]){const ru=pg.foe;pg.foe=[];sayVerse("foe",FOE_VERSE[rival().id],ru);checkEnd();}
+    if(k===2&&S.foeFull&&pg.foe.length>=3&&!S.foe.reel&&(rival().verse||FOE_VERSE[rival().id])){const ru=pg.foe;pg.foe=[];sayVerse("foe",rival().verse||FOE_VERSE[rival().id],ru);checkEnd();}
     if(S.ev.length>n0||S.phase!=="duel") break;
   }
   if(S.open>=3||S.phase!=="duel"){S.clashR=S.round;S.open=0;}
@@ -1778,6 +1838,7 @@ function gain(n){M.motes+=n;M.life+=n;S.earned+=n;}
 function checkEnd(){
   if(S.phase!=="duel") return;
   if(S.lesson) return lessonEnd();
+  if(S.shade) return shadeEnd();
   startPhase2();
   if(S.you.hp<=0&&S.foe.hp<=0){S.you.hp=1;pushLog(tx("doubleFall"),tx("doubleFallText"));}
   if(S.foe.hp<=0){
@@ -2147,6 +2208,11 @@ Object.assign(TX.en,{
   descr:(n,tier,p,cost,r,bits)=>n+": "+tier.toLowerCase()+" of power "+p+", "+cost+" mana, "+(r===1?"lands this round":"channels for "+r+" rounds")+". "+bits+".",
   bInsp:n=>"✦".repeat(n)+"·".repeat(5-n)+" "+["","flat","sound","vivid","inspired","astonishing"][n],bLethal:"a cataclysm: fatal if it lands",
   holdLethal:n=>"You are gathering "+n+". If it lands, it is fatal, but any breaking spell will shatter it. A ward on you keeps it safe.",
+  shadeNm:"A duel by letter",shadeEp:"a shade, written by hand",shadeBl:"Every spell it casts, someone wrote.",
+  sendBtn:"Write yourself into someone's tower",sendT:"Send your shade",sendS:"Someone you know opens your letter and duels your shade. It casts your own spells, in your own words. Then they can send theirs back.",sendNick:"Sign it",sendNickP:"Your name",sendMsg:"What your shade says as it steps out",sendMsgP:"I have been waiting for you.",sendList:"It will cast",sendGo:"Send the letter",sendNone:"Write a few spells first, or build a deck. Your shade needs something to cast.",sendText:n=>n+" has written themselves into your tower. Duel their shade:",sendCopied:"The letter is copied. Paste it to them.",
+  pasteT:"Got a letter?",pasteP:"Paste the link here",pasteGo:"Open",pasteBad:"That does not look like a letter.",
+  letT:n=>n+" has written themselves into your tower",letList:"Their shade casts",letGo:n=>"Face "+n,letLater:"Later",letNew:"New here? Let your reflection teach you first.",letHome:n=>"A letter from "+n,score:(n,w,l)=>"You "+w+" · "+l+" "+n,
+  shW:n=>"You unwrote "+n+"’s shade",shL:n=>n+"’s shade stands",shWs:"Now let them face yours.",shLs:"Every spell that beat you was written by hand. Answer with your own.",shBack:"Send your shade back",shAgain:"Duel again",shWm:"You are next.",shLm:"Your shade won. Mine is coming for it.",
   lessonNm:"The first lesson",lessonSkip:"Skip the lesson",lessonBtn:"Practise with your reflection",lessonNew:"Learn the duel in two minutes",
   lessonT:["Strike","Guard","Weave","The floor","Your verse","Their verse","Finish it"],
   lessonX:c=>[["Your reflection is weaving. A Strike beats a Weave.",c?"Tap a card with a lit sword and cast it, or press Spark.":"Describe an attack in your own words, or tap an idea."],["Now it will strike. A Guard beats a Strike.",c?"Press Shield, or cast a card with a lit shield.":"Write a shield or a barrier, or press Shield below."],["It hides behind a guard. Don't hit it: a Weave beats a Guard.",c?"Press Focus, or cast a card with a lit thread.":"Press Focus, or write magic that changes the floor."],["Magic lies on the floor. A spell that uses it hits half again as hard.",c?"Cast the glowing card. It says what it uses.":"Write a spell that uses it. The line under your words will say so."],["Every spell writes a rune, and your page is full.","Press Speak, then act as usual. Your verse goes first."],["Its page is full too: it is about to speak. Win this exchange to smudge it.","It shows a Strike, so answer with a Guard."],["It is almost gone. Finish it any way you like.",""]],
@@ -2257,6 +2323,11 @@ Object.assign(TX.ru,{
   descr:(n,tier,p,cost,r,bits)=>"«"+n+"»: "+tier.toLowerCase()+" силы "+p+", "+cost+" маны, "+(r===1?"срабатывает в этом раунде":"готовится "+r+(r<5?" раунда":" раундов"))+". "+bits+".",
   bInsp:n=>"✦".repeat(n)+"·".repeat(5-n)+" "+["","плоско","крепко","ярко","вдохновенно","поразительно"][n],bLethal:"катаклизм: смертелен, если дойдёт",
   holdLethal:n=>"Вы собираете «"+n+"». Если оно дойдёт, это смерть, но любое срывающее заклинание его разобьёт. Щит на вас его бережёт.",
+  shadeNm:"Дуэль по переписке",shadeEp:"тень, написанная от руки",shadeBl:"Каждое её заклинание кто-то написал.",
+  sendBtn:"Вписать себя в чужую башню",sendT:"Отправьте свою тень",sendS:"Близкий человек откроет ваше письмо и сразится с вашей тенью. Она колдует вашими заклинаниями, вашими словами. А потом сможет прислать свою.",sendNick:"Подпись",sendNickP:"Ваше имя",sendMsg:"Что скажет ваша тень, выходя на бой",sendMsgP:"Наконец-то ты здесь.",sendList:"Она будет колдовать",sendGo:"Отправить письмо",sendNone:"Сначала напишите несколько заклинаний или соберите колоду. Тени нужно чем-то колдовать.",sendText:n=>"Вам письмо. Подпись: "+n+". В вашей башне ждёт тень, и она колдует моими словами. Сразитесь с ней:",sendCopied:"Письмо скопировано. Вставьте его в сообщение.",
+  pasteT:"Вам пришло письмо?",pasteP:"Вставьте ссылку сюда",pasteGo:"Открыть",pasteBad:"Это не похоже на письмо.",
+  letT:n=>"В вашей башне — тень. Подпись: "+n,letList:"Тень колдует",letGo:n=>"Сразиться: "+n,letLater:"Позже",letNew:"Впервые здесь? Пусть сначала вас научит отражение.",letHome:n=>"Письмо. Подпись: "+n,score:(n,w,l)=>"Вы "+w+" · "+l+" "+n,
+  shW:n=>"Тень развеяна: "+n,shL:n=>"Тень устояла: "+n,shWs:"Теперь пусть сразятся с вашей.",shLs:"Каждое заклинание, что вас победило, кто-то написал сам. Ответьте своими.",shBack:"Отправить свою тень",shAgain:"Сразиться снова",shWm:"Твоя очередь.",shLm:"Твоя тень победила. Моя уже идёт.",
   lessonNm:"Первый урок",lessonSkip:"Пропустить урок",lessonBtn:"Упражняться с отражением",lessonNew:"Научиться дуэли за две минуты",
   lessonT:["Удар","Защита","Плетение","Поле","Ваш стих","Их стих","Завершите"],
   lessonX:c=>[["Ваше отражение плетёт чары. Удар побеждает Плетение.",c?"Коснитесь карты со светящимся мечом и колдуйте или нажмите «Искра».":"Опишите атаку своими словами или коснитесь подсказки."],["Теперь оно ударит. Защита побеждает Удар.",c?"Нажмите «Щит» или сыграйте карту со светящимся щитом.":"Напишите щит или преграду — или нажмите «Щит» ниже."],["Оно укрылось за щитом. Не бейте: Плетение побеждает Защиту.",c?"Нажмите «Фокус» или сыграйте карту со светящейся нитью.":"Нажмите «Фокус» или напишите чары, меняющие поле."],["На поле лежит магия. Заклинание, которое её использует, бьёт в полтора раза сильнее.",c?"Сыграйте светящуюся карту: на ней сказано, что она использует.":"Напишите заклинание, которое её использует. Строка под словами подскажет."],["Каждое заклинание пишет руну, и ваша страница заполнена.","Нажмите «Сказать», а потом действуйте как обычно. Стих прозвучит первым."],["Его страница тоже полна: сейчас оно заговорит. Выиграйте обмен, чтобы стереть руну.","Оно показывает Удар — ответьте Защитой."],["Оно почти исчезло. Завершите, как вам угодно.",""]],
@@ -3849,7 +3920,7 @@ function drawMage(who,now){
     if(!calm&&ent<.85){px(cx-wd/2,0,wd,FLOOR,col);px(cx-wd/4,0,Math.max(1,wd/2),FLOOR,"#ffffff");glow(cx,FLOOR-14,16,col,.07);}
     if(!calm&&Math.random()<.5) A.parts.push({x:cx-9+Math.random()*18,y:FLOOR-Math.random()*34,vx:0,vy:-.03,life:520,max:520,c:Math.random()<.5?col:"#ffffff"});
     px(cx-7,FLOOR+1,14,1,"rgba(0,0,0,"+(.5*q).toFixed(2)+")");
-    if(q>0) drawSprite(sprite(HAT_OF[R.id],false),Object.assign({e:"#1a1a1a",w:"#8a6a44",b:"#2a2320",g:"#cfd8d4",c:base.H},base),p.x,p.y,p.flip,q<.35?col:null,1-q,now);
+    if(q>0) drawSprite(sprite((HAT_OF[R.id]||"wide"),false),Object.assign({e:"#1a1a1a",w:"#8a6a44",b:"#2a2320",g:"#cfd8d4",c:base.H},base),p.x,p.y,p.flip,q<.35?col:null,1-q,now);
     return;
   }
   const hidden=who==="foe"&&c&&S.t-c.start<500;
@@ -3898,7 +3969,7 @@ function drawMage(who,now){
   if(low){g.save();g.beginPath();g.rect(0,0,W,FLOOR+1);g.clip();}
   if(im&&!calm&&!dead&&(hit||lk>=.5)){const back=(hit?push:lunge)*.45,st=hit?"hit":"release";for(let k=3;k>0;k--) drawArt(im,st,now,who,x-back*k,y,p.flip,false,1-.36/k,ink);}
   if(im){const st=dead?"fall":hit?"hit":pose.lunge>now||won?"release":c?"channel":"idle";drawArt(im,st,now,who,x,y,p.flip,hit&&pose.hit-now>160,A.fade[who],ink);}
-  else drawSprite(sprite(R?HAT_OF[R.id]:"point",!!(c||pose.lunge>now||won)),pal,x,y,p.flip,hit&&pose.hit-now>160?"#ffffff":null,A.fade[who],now);
+  else drawSprite(sprite(R?(HAT_OF[R.id]||"wide"):"point",!!(c||pose.lunge>now||won)),pal,x,y,p.flip,hit&&pose.hit-now>160?"#ffffff":null,A.fade[who],now);
   if(low) g.restore();
   if(c&&!dead){
     const q=gem(who,true),rad=2+Math.min(7,elapsed),n=4+Math.min(12,elapsed*3);
@@ -4414,11 +4485,11 @@ const DREAD={
   unwritten:"So you carry a legend. I will unwrite it."
 };
 function arrive(){
-  const R=rival(),dread=A.dread&&DREAD[R.id],line=L(dread||(SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
+  const R=rival(),dread=A.dread&&DREAD[R.id],line=R.say||L(dread||(SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
   A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.dread=false;A.focusYou=false;A.clash=null;A.clashOf=S.log[0];
   for(const o of document.querySelectorAll(".arrive,.say")) o.remove();
   const d=document.createElement("div");d.className="arrive";
-  d.innerHTML=`<small class="px">${esc((S.lesson?tx("lessonNm"):floorName(S.floor))+(S.daily?" · "+tx("dailyTag"):""))}</small><b>${esc(L(R.name))}</b><i>${esc(L(R.epithet))}</i>${dread?'<small class="px" style="color:#ffd27a">★ ★ ★ ★ ★</small>':""}`;
+  d.innerHTML=`<small class="px">${esc((S.lesson?tx("lessonNm"):S.shade?tx("shadeNm"):floorName(S.floor))+(S.daily?" · "+tx("dailyTag"):""))}</small><b>${esc(L(R.name))}</b><i>${esc(L(R.epithet))}</i>${dread?'<small class="px" style="color:#ffd27a">★ ★ ★ ★ ★</small>':""}`;
   $("floats").appendChild(d);SFX.arrive(R.boss);
   if(dread) [0,1,2,3,4].forEach(i=>tone(784*Math.pow(1.122,i),1568,.5,"triangle",.03,.35+i*.12));
   setTimeout(()=>{d.remove();if(A.entry===tok){A.entry=null;say(line);renderStatic();}},ENTRY_MS);
@@ -4580,7 +4651,7 @@ const FACE={you:[32,25],varn:[34,24],brakk:[32,24],hemlock:[34,24],kesh:[34,25],
 function portraitArt(mine,R){
   if(mine){loadArt("you");return ART.you?{im:ART.you,id:"you"}:null;}
   if(R.boss&&p2(R)){loadArt("unwritten2");loadArt("unwritten");if(ART.unwritten2) return {im:ART.unwritten2,id:"unwritten2"};if(ART.unwritten) return {im:ART.unwritten,id:"unwritten",ink:true};return null;}
-  loadArt(R.id);return ART[R.id]?{im:ART[R.id],id:R.id}:null;
+  loadArt(R.art||R.id);return ART[R.art||R.id]?{im:ART[R.art||R.id],id:R.art||R.id,ink:!!R.art}:null;
 }
 function portraitBox(a,fr){const fh=Math.floor(a.im.height/5),fw=Math.round(fh*ART_FW/ART_FH),s=fh/80,[fx,fy]=FACE[a.id]||[32,24],b=PORT_BOX*s;
   return {x:fr*fw+fx*s-b/2,y:(fy+3)*s-b/2,b};}
@@ -4624,7 +4695,7 @@ function drawClashCut(cut){
     const base=mine?YOU_PAL:p2(R)?R.phase2.pal:R.pal,pal=Object.assign({e:c[0],w:"#8a6a44",b:"#2a2320",g:c[0],c:base.H},base);
     const sx=mine?-SWk+enter*(SWk*.85+6)+p*18:RW-enter*(SWk*.85+6)-p*18,art=portraitArt(mine,R);
     if(art){const kk=7,sz=PORT_BOX*kk;drawPortrait(art,mine,mine?-sz+enter*(sz+24)+p*18:RW-enter*(sz+24)-p*18,(mine?bot:by+bh-sk)-sz+14,kk,c,p);}
-    else drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
+    else drawRows(sprite(mine?"point":(HAT_OF[R.id]||"wide"),true),pal,sx,sy,k,!mine);
     rg.restore();
   }
   rg.globalCompositeOperation="lighter";rg.globalAlpha=(1-leave)*.5;rg.strokeStyle="#fff6d8";
@@ -4659,7 +4730,7 @@ function drawCutIn(cut){
   rg.fillStyle="rgba(0,0,0,.35)";rg.fillRect(0,by+bh*.5,RW,2);
   const art=portraitArt(mine,R);
   if(art){const kk=8,sz=PORT_BOX*kk;drawPortrait(art,mine,mine?-sz+enter*(sz+50)+p*24:RW-enter*(sz+50)-p*24,(mine?by+bh+sk:by+bh-sk)-sz+18,kk,c,p);}
-  else{drawRows(sprite(mine?"point":HAT_OF[R.id],true),pal,sx,sy,k,!mine);
+  else{drawRows(sprite(mine?"point":(HAT_OF[R.id]||"wide"),true),pal,sx,sy,k,!mine);
   rg.globalCompositeOperation="lighter";rg.globalAlpha=(1-leave)*.35;rg.fillStyle=c[1];
   const gx=mine?sx+20*k:sx+3*k,gy=sy+2*k;rg.beginPath();rg.arc(gx,gy,26+12*Math.sin(A.vt/60),0,6.283);rg.fill();}
   rg.globalCompositeOperation="source-over";rg.globalAlpha=1-leave;
@@ -4742,6 +4813,7 @@ async function saveVideo(){
 /* ---------- flow ---------- */
 function duelOver(){
   A.slow=1;
+  if(S.phase==="shaded"){saveMeta();if(S.swon) SFX.win();else SFX.lose();setTimeout(shadeDone,1900);return;}
   if(S.phase==="taught"){SFX.win();setTimeout(lessonDone,1500);return;}
   if(S.phase==="dead"){SFX.lose();A.dread=false;}else{SFX.win();say(L((SAY[rival().id]||[])[2]));}
   T.composing=false;$("spell").blur();A.lastFloor=S.floor;
@@ -4835,7 +4907,7 @@ function lossLine(){
   return tx("lossL",w.reduce((a,x)=>a+x.n,0),b.k,L(b.name),b.k==="dot"?dn(b.name):"");
 }
 /* What is new on a floor, said once, the first time the player stands on it. */
-function floorNews(){return S.round===1&&!S.lesson&&!S.endless&&!S.daily&&(M.runs||0)<4?(tx("news")[S.floor]||""):"";}
+function floorNews(){return S.round===1&&!S.shade&&!S.lesson&&!S.endless&&!S.daily&&(M.runs||0)<4?(tx("news")[S.floor]||""):"";}
 /* The written duel's line above the words: what lies on the floor, and the mana. */
 function renderFloor(){
   const Y=S.you,R=rival();
@@ -4864,10 +4936,10 @@ function woundFx(n){
   const me=document.querySelector("#cbar .me");if(me){const f=document.createElement("em");f.className="lossn";f.textContent="−"+n;me.appendChild(f);setTimeout(()=>f.remove(),1300);}
 }
 /* The defeat screen says what happened: how far, what took the life (S.wounds by cause), and the one thing to try next. */
-function fellBox(){
+function fellBox(bare){
   const by={};let all=0;for(const w of S.wounds||[]){by[w.k]=(by[w.k]||0)+w.n;all+=w.n;}const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]),near=S.foe.hp<=S.foe.maxHp*.3;
   const best=Math.min(M.best||0,FLOORS);
-  return `<div class="climb" aria-hidden="true">${Array.from({length:FLOORS},(_,i)=>`<i class="${i+1<S.floor?"d":i+1===S.floor?"x":""}${i+1===best+1&&best+1!==S.floor?" b":""}">${i+1}</i>`).join("")}</div>`+
+  return (bare?"":`<div class="climb" aria-hidden="true">${Array.from({length:FLOORS},(_,i)=>`<i class="${i+1<S.floor?"d":i+1===S.floor?"x":""}${i+1===best+1&&best+1!==S.floor?" b":""}">${i+1}</i>`).join("")}</div>`)+
     (ks.length?`<div class="cbox fell"><p class="px label">${esc(tx("fellBy"))}</p>${ks.slice(0,3).map(k=>`<div class="fb"><span>${esc(tx("fellK")[k])}</span><b>−${by[k]}</b><i><u style="width:${Math.round(by[k]/all*100)}%"></u></i></div>`).join("")}<p class="tip"><b>${esc(tx("fellN"))}.</b> ${esc(tx("fellTip")[ks[0]])}${near?" "+esc(tx("fellNear",Math.ceil(S.foe.hp))):""}</p></div>`:"");
 }
 function coachLine(){
@@ -4884,7 +4956,7 @@ function coachLine(){
 function ideasFor(){
   const out=[],base=tx("ideas"),mu=tx("muse"),a=S.lesson?["strike","guard","weave","strike","strike","guard","strike"][S.lesson-1]:S.foe.tell?ANSWER[S.foe.tell]:"strike";
   for(const f of S.field.slice().reverse()){const h=tx("hints")[f.tag];if(h&&!out.includes(h)) out.push(h);if(out.length) break;}
-  const o=mu[a],k=S.round+S.floor;out.push(o[k%o.length]+"…");if(out.length<2) out.push(o[(k+1)%o.length]+"…");
+  const o=mu[a],k=S.round+S.floor;out.push(o[k%o.length].replace(/,$/,"")+"…");if(out.length<2) out.push(o[(k+1)%o.length].replace(/,$/,"")+"…");
   if((guided()||S.lesson)&&a==="strike") out[out.length-1]=base[[1,2,5][k%3]];if((guided()||S.lesson)&&a==="guard") out[out.length-1]=base[3];
   return out.slice(0,2);
 }
@@ -5182,6 +5254,7 @@ function renderDoors(){
   setHtml("hstats",[["motes",M.motes,"sMotes"],["deck",own+"/"+CARDS.length,"sCards"],["crown",(M.ach||[]).length+"/"+ACH.length,"sAch"],["redraw",cx+"%","sCodex"]].map(([i,v,t])=>`<div>${icon(i,2)}<b>${esc(v)}</b><small>${esc(tx(t))}</small></div>`).join(""));
   const fan=ds.length===2?SCHOOLS[ds[0]].start.slice(3).concat(SCHOOLS[ds[1]].start[3],D.find(x=>CARD[x]&&CARD[x].rarity>=2)||SCHOOLS[ds[0]].start[0]):["fireball","wrath","tidal"];
   setHtml("doors",`<button class="door${myMode()==="written"?" on":""}" data-act="door" data-v="written"><span class="dscene"><i class="port" style="--f:1;--s:1.15"></i></span><b class="pt">${esc(tx("doorW"))}</b><span>${esc(tx("doorWs"))}</span><small>${esc(tx("doorBest",M.best?Math.min(M.best,FLOORS):0))}</small></button><button class="door${myMode()==="cards"?" on":""}" data-act="door" data-v="cards"><span class="dscene fan">${fan.map(id=>cardHtml(id,1,2)).join("")}</span><b class="pt">${esc(tx("doorC"))}</b><span>${esc(tx("doorCs"))}</span><small>${ds.length?ds.map(i=>emblem(i)).join(""):""}${esc(D.length?tx("doorDeck",ds.map(schoolName).join(" + "),D.length):tx("doorNew"))}</small></button>`);
+  {const lt=M.letter?shadeOpen(M.letter):null;$("letterBtn").hidden=!lt;if(lt) $("letterBtn").textContent=tx("letHome",lt.n);$("sendBtn").hidden=newcomer();$("sendBtn").textContent=tx("sendBtn");}
   $("lessonBtn").textContent=tx(M.taught?"lessonBtn":"lessonNew");$("lessonBtn").hidden=newcomer();
   $("runBtn").textContent=myMode()==="written"?tx("goW"):D.length?tx("goC2"):tx("goC");
   $("dailyBtn").textContent=tx("dailyBegin")+" · "+tx("doorW").toLowerCase();
@@ -5190,6 +5263,19 @@ function renderDoors(){
 function renderView(){
   const v=T.view,el=$("cview");el.hidden=!v;if(!v) return;
   const head=t=>`<div class="vh"><button class="btn ghost" data-act="vback" aria-label="${esc(tx("back"))}">←</button><h2 class="pt">${esc(t)}</h2></div>`;
+  const spell=x=>{const nm=x.id?cardName(x.id):x.cid?cardName(x.cid):x.b?x.b.name:x.name,t=x.b?x.b.text:x.text;return `<li>${stanceSvg(stanceOf(x.id?CARD[x.id].pk:x.b||x))}<span><b>${esc(nm)}</b>${t?`<q>${esc(t)}</q>`:""}</span></li>`;};
+  if(v==="send"){
+    const l=shadePick(),k=M.nick||"";
+    el.innerHTML=head(tx("sendT"))+`<div class="letter"><p class="lede">${esc(tx("sendS"))}</p>${l.length?`<label>${esc(tx("sendNick"))}<input id="shNick" maxlength="16" autocomplete="off" placeholder="${esc(tx("sendNickP"))}" value="${esc(k)}"></label><label>${esc(tx("sendMsg"))}<input id="shSay" maxlength="90" autocomplete="off" placeholder="${esc(tx("sendMsgP"))}" value="${esc(T.reply?tx(T.reply>0?"shWm":"shLm"):"")}"></label><p class="px label">${esc(tx("sendList"))}</p><ul>${l.map(spell).join("")}</ul><button class="btn" data-act="sendgo">${esc(tx("sendGo"))}</button>`:`<p class="note warn">${esc(tx("sendNone"))}</p>`}<label>${esc(tx("pasteT"))}<span class="row"><input id="pasteIn" autocomplete="off" placeholder="${esc(tx("pasteP"))}"><button class="btn ghost" data-act="paste">${esc(tx("pasteGo"))}</button></span></label></div>`;return;
+  }
+  if(v==="letter"&&T.letter){
+    const h=T.letter,d=(M.duels||{})["n:"+h.n];
+    el.innerHTML=`<div class="letter open"><div class="seal"><i class="port" style="--f:1;--s:1.5"></i></div><h2 class="pt">${esc(tx("letT",h.n))}</h2>${h.say?`<blockquote>“${esc(h.say)}”</blockquote>`:""}${d?`<p class="score">${esc(tx("score",h.n,d.w,d.l))}</p>`:""}<p class="px label">${esc(tx("letList"))}</p><ul>${h.book.map(spell).join("")}</ul><button class="btn" data-act="faceshade">${esc(tx("letGo",h.n))}</button>${newcomer()&&!M.taught?`<p class="note">${esc(tx("letNew"))}</p><button class="btn ghost" data-act="lesson">${esc(tx("lessonNew"))}</button>`:""}<button class="btn ghost" data-act="vback">${esc(tx("letLater"))}</button></div>`;return;
+  }
+  if(v==="shaded"&&T.after){
+    const a=T.after;
+    el.innerHTML=`<div class="letter open"><div class="seal ${a.w?"":"lost"}"><i class="port" style="--f:${a.w?3:2};--s:1.5"></i></div><h2 class="pt">${esc(tx(a.w?"shW":"shL",a.n))}</h2><p class="score">${esc(tx("score",a.n,a.d.w,a.d.l))}</p>${a.w?"":a.fell}<p class="lede">${esc(tx(a.w?"shWs":"shLs"))}</p><button class="btn" data-act="shback">${esc(tx("shBack"))}</button><button class="btn ghost" data-act="openletter">${esc(tx("shAgain"))}</button><button class="btn ghost" data-act="vback">${esc(tx("toSanctum"))}</button></div>`;return;
+  }
   if(v==="taught"){
     el.innerHTML=`<div class="taught"><i class="port" style="--f:3;--s:1.6"></i><h2 class="pt">${esc(tx("taughtT"))}</h2><p class="lede">${esc(tx("taughtS"))}</p><ul>${tx("taughtL").map(([k,t])=>`<li>${stanceSvg(k)}<span>${esc(t)}</span></li>`).join("")}</ul>${T.firstTaught?`<p class="note coach">${esc(tx("taughtM",40))}</p>`:""}<button class="btn wide" data-act="run">${esc(tx("taughtGo"))}</button><button class="btn ghost" data-act="vback">${esc(tx("toSanctum"))}</button></div>`;return;
   }
@@ -5214,6 +5300,12 @@ function cardAct(act,v,live){
   if(act==="redraw"){if(live&&redraw()){SFX.tick();localSave();renderLive(true);}return true;}
   if(act==="door"){M.mode=v==="cards"?"cards":"written";saveMeta();go();return true;}
   if(act==="run"&&(S.phase==="home")){T.view="";go();return true;}
+  if(act==="sendview"&&S.phase==="home"){T.view="send";T.reply=0;window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="openletter"&&S.phase==="home"){openLetter(M.letter);return true;}
+  if(act==="paste"){const c=$("pasteIn").value;if(!openLetter(c)) toast(tx("pasteBad"));return true;}
+  if(act==="faceshade"&&S.phase==="home"&&T.letter){const h=T.letter;T.view="";startRun("",myMode()==="cards"&&deckOk()?"cards":"",false,h);beginDuelView();return true;}
+  if(act==="shback"){T.view="send";T.reply=T.after&&T.after.w?1:-1;window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="sendgo"){sendLetter();return true;}
   if(act==="lesson"&&S.phase==="home"){T.view="";startLesson();return true;}
   if(act==="skiplesson"&&S.lesson&&canAct()){M.taught=M.taught||1;T.view="";S=Object.assign(fresh(),{draftText:""});saveMeta();localSave();window.scrollTo(0,0);renderStatic();return true;}
   if(act==="again"&&S.phase==="dead"){killOff();const m=S.mode;S=Object.assign(fresh(),{draftText:""});M.mode=m==="cards"?"cards":"written";window.scrollTo(0,0);go();return true;}
@@ -5235,6 +5327,23 @@ function flyCard(){
   el.classList.add("flycard");document.body.appendChild(el);const t=(dx,dy,s,r)=>`translate(${dx}px,${dy}px) scale(${s}) rotate(${r}deg)`,X=x-a.width/2,Y2=y-a.height/2;
   el.animate([{transform:t(a.left,a.top,1,0),filter:"brightness(1)"},{transform:t(a.left+(X-a.left)*.35,a.top-18,.8,-8),filter:"brightness(1.5)",offset:.3},{transform:t(X,Y2,.06,200),filter:"brightness(4)"}],{duration:420,easing:"cubic-bezier(.5,0,.8,.6)"}).onfinish=()=>{el.remove();const p=gem("you",true);spark(p.x,p.y,["#ffffff","#ffd36a","#ff8a3d"],34,.12,600,true);A.flash=A.vt+60;};
 }
+/* Letters on the page: open one (from the link, the home button or pasted text), send one, and what follows the duel. */
+function openLetter(code){const h=shadeOpen(code);if(!h||S.phase!=="home") return false;T.letter=h;M.letter=h.code;saveMeta();T.view="letter";window.scrollTo(0,0);renderStatic();return true;}
+async function sendLetter(){
+  const nick=SH_NAME($("shNick").value),say_=SH_TEXT($("shSay").value||tx("sendMsgP"),90);if(!nick){$("shNick").focus();return;}
+  M.nick=nick;saveMeta();const code=shadePack(nick,say_);if(!code) return;const url=SHARE_URL.replace(/[#?].*$/,"")+"#d="+code,text=tx("sendText",nick);
+  try{if(navigator.share){await navigator.share({title:tx("title"),text,url});return;}}catch(e){if(e&&e.name==="AbortError") return;}
+  try{await navigator.clipboard.writeText(text+" "+url);toast(tx("sendCopied"));}catch(e){const i=$("pasteIn");i.value=url;i.focus();i.select();}
+}
+function shadeDone(){
+  const n=S.shade.n;T.after={w:S.swon,n,d:(M.duels||{})["n:"+n]||{w:0,l:0},fell:S.swon?"":fellBox(true)};T.letter=S.shade;T.view="shaded";
+  S=Object.assign(fresh(),{draftText:""});saveMeta();localSave();window.scrollTo(0,0);renderStatic();
+}
+function letterFromLink(){
+  const m=/#d=[A-Za-z0-9_-]+/.exec(location.hash||"");if(!m) return;try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  const h=shadeOpen(m[0]);if(!h){toast(tx("pasteBad"));return;}M.letter=h.code;saveMeta();if(S.phase==="home") openLetter(h.code);else renderStatic();
+}
+window.addEventListener("hashchange",letterFromLink);
 function startLesson(){const m=myMode()==="cards"&&deckOk()?"cards":"";startRun("",m,true);beginDuelView();}
 /* The lesson panel under the arena. body.ls1..ls7 keeps what is not taught yet off the screen. */
 function renderLesson(){
@@ -5311,6 +5420,7 @@ function start(data){
   try{renderStatic();}catch(e){runLost=true;S=fresh();T.resolving=false;renderStatic();}
   if(restored){localSave();setTimeout(()=>toast(tx("restored")),900);}else if(runLost){localSave();setTimeout(()=>toast(tx("runLost")),900);}
   requestAnimationFrame(frame);
+  letterFromLink();
   preloadArt();
   if(window.claude&&window.claude.use){
     Promise.resolve(window.claude.use("sample")).catch(()=>null).then(s=>{T.sample=s||null;T.ready=true;renderStatic();});
