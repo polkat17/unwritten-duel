@@ -1,7 +1,7 @@
 const fs=require('fs');
 /* Balance check for The Unwritten Duel. Usage: node tools/sim.js [index.html] [climbs per school pair, default 40]
    Plays card-mode climbs with every starter pair, fuzzes random decks, then 200 written-style climbs. Throws on any exception, NaN or endless loop.
-   Expected (22 Dec 2026, with the stairs and lanterns): cards AVG floor ~5.5 (READ=0: ~4.1), ~7.5 rounds a duel, written avg ~7.1, ~19 player verses per 100 rounds. Last column: exchanges won per duel. */
+   Expected (22 Dec 2026, with the stairs, lanterns and card ranks): cards AVG floor ~5.5 (READ=0: ~4.1), ~7.5 rounds a duel, written avg ~7.1, ~19 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));
 const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
@@ -12,7 +12,7 @@ function score(id){const S=E.S,c=E.CARD[id],pk=E.cardPk(id),on=S.field.map(x=>x.
  if(pk.creates.length&&!on.includes(pk.creates[0].tag))v+=S.hand.some(h=>h!==id&&(E.CARD[h].pk.exploits||[]).includes(pk.creates[0].tag))?14:4;
  if(READ&&S.foe.tell&&E.BEATS[E.stanceOf(pk)]===S.foe.tell)v=v*1.3+6;if(READ&&S.foe.tell&&E.BEATS[S.foe.tell]===E.stanceOf(pk))v*=.85;
  if(E.S.lastCard===id)v*=.8;return v/(c.power<=3?1:c.power<=6?1.6:2.2)+R()*3;}
-function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slice(),rx:{},picks:0};for(const d of deck)E.M.cards.own[d]=(E.M.cards.own[d]||0)+1;E.M.up={};
+function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slice(),rx:{},picks:0,got:{},ink:0,seen:{},gifts:[]};for(const d of deck)E.M.cards.got[d]=E.M.cards.own[d]=(E.M.cards.own[d]||0)+1;E.M.up={};
  E.startRun("","cards");let g=0,rounds=0,duels=1;
  while(g++<2500){const S=E.S;if(S.phase==="duel"){rounds++;if(E.pageOf().you.length>2&&(!READ||!E.ward("foe"))){E.speakVerse(true);V.you++;}V.r++;if(!S.you.cast){let b=-1,bs=-1;S.hand.forEach((h,i)=>{if(!E.cardBlock(h)){const v=score(h);if(v>bs){bs=v;b=i}}});
    if(b>=0&&(bs>9||S.you.mana>70)){if(!E.castCard(b))throw Error("cast "+S.hand[b]);}else{if(S.you.mana>40&&!E.hasSt("you","silence")){E.beginCast("you",E.normalize(E.SIGILS[S.foe.cast?1:0],false),false)}else{E.focus("you");E.drawCards(1);}}}step();}

@@ -552,6 +552,17 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .lore{display:flex;flex-direction:column;margin-bottom:14px}.pg{border-bottom:1px solid rgba(159,180,201,.22)}.pg summary{cursor:pointer;padding:12px 0;font:400 19px/1.1 var(--display);color:#eaf2f8}.pg p{margin:0 0 14px;line-height:1.5;color:#c2d0dc}.pg.lock summary,.pg.lock p{color:#6f8496}
 .quest-on .stage::after{background:linear-gradient(rgba(2,4,9,.35),transparent 40%,#04060b)}
 @media (prefers-reduced-motion:reduce){#lans i,.think,.die{animation:none!important}}
+/* the collection: ranks, ink, the full card, a rival's gift */
+.rkm{position:absolute;left:50%;bottom:calc(-3px*var(--k));translate:-50% 0;min-width:calc(17px*var(--k));border-radius:9px;padding:0 4px;font:400 max(11px,calc(6px*var(--k)))/1.25 var(--display);color:#e9fffb;background:#0b262c;box-shadow:0 0 0 1px #7de3d6;text-shadow:0 0 6px #7de3d6;letter-spacing:.06em}.rkm.r3{background:#2a1748;box-shadow:0 0 0 1px #b28cff;text-shadow:0 0 6px #cfa8ff}
+#lift{align-items:safe center}.lbox.det{width:min(330px,100%);gap:11px;padding:46px 0 14px}.lbox.still{animation:none}.lx{position:fixed!important;top:10px;right:10px;width:46px;height:46px;min-height:0!important;padding:0!important;z-index:3}.det .cbox{width:100%;box-sizing:border-box;--cs:20px;padding:18px 20px}.filt:not(.rar){display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.filt:not(.rar) button{padding:6px 0;min-height:44px}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);width:100%;position:relative}.ranks::before{content:"";position:absolute;left:16%;right:16%;top:20px;height:1px;background:linear-gradient(90deg,#7de3d6,#b28cff);opacity:.55}.ranks div{position:relative;text-align:center;padding:0 5px;color:#7f8fa3}.ranks b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;font:400 19px/1 var(--display);background:#070b13;box-shadow:inset 0 0 0 1px rgba(159,180,201,.45)}.ranks small{display:block;font-size:12.5px;line-height:1.25}
+.ranks .on{color:#d9e8f2}.ranks .on b{color:#04110f;background:radial-gradient(circle at 34% 30%,#fff,#a9efe4 45%,#2f8f8c);box-shadow:0 0 16px rgba(125,227,214,.55)}.ranks .on:nth-child(3) b{background:radial-gradient(circle at 34% 30%,#fff,#d9bcff 45%,#6a3fc0);box-shadow:0 0 18px rgba(178,140,255,.7)}.ranks .new b{animation:rkUp 1s cubic-bezier(.2,1.5,.4,1)}@keyframes rkUp{0%{transform:scale(2.6);filter:brightness(4)}}
+.r3{font-size:14px;line-height:1.35;text-align:center;color:#8b9bb0}.r3 b{font:400 15px/1 var(--display);color:#b28cff}.r3.on{color:#e8ddff}.scr{display:flex;align-items:center;justify-content:center;gap:9px}
+.cd.locked>.scene{filter:grayscale(1) brightness(.35)}.lockb{position:absolute;left:0;right:0;top:calc(20px*var(--k));font:400 21px/1.1 var(--display);color:#d9c6ff;text-shadow:0 0 12px #7a3bd0,0 2px 2px #000}.det .lb{width:100%}
+.rw.gift{--glass:linear-gradient(160deg,rgba(52,30,88,.92),rgba(9,8,20,.96));animation:giftIn .7s cubic-bezier(.2,1.2,.4,1)}.rw.gift small{color:#cfa8ff;font:italic 500 14px/1.2 var(--body)}.rt .dim{color:#93a2b8}.rt em.up{background:#2a1748;color:#e8d8ff;box-shadow:inset 0 0 0 1px #b28cff}.rt em.ink{background:#0d1a2a;color:#b9d3ee;box-shadow:inset 0 0 0 1px #5f7d9f}@keyframes giftIn{0%{opacity:0;transform:translateY(-14px) scale(.96);filter:brightness(2.4)}}
+.collh{display:flex;justify-content:space-between;align-items:center}.inkb{display:flex;gap:6px;align-items:center;font-weight:600;color:#cfe0f0}.filt.rar{align-items:center}.filt.rar button{min-width:44px;min-height:40px;line-height:1;padding:0 12px;color:#cfe0f0;font:500 14px/1 var(--body);display:grid;place-items:center}.filt.rar>i{flex:1}.gemb{width:16px;height:16px;background:url(art/cards/gems.png) calc(-16px*var(--g)) 0/64px 16px;image-rendering:pixelated}
+.gc small .ic{margin-right:3px}.gc.miss .cd{filter:brightness(.42) saturate(.35)}.gc.unk{cursor:default}.cback{display:block;width:72px;height:104px;background:url(art/cards/back.png) 0 0/72px 104px;image-rendering:pixelated;filter:saturate(.4) brightness(.55)}
+@media (prefers-reduced-motion:reduce){.rw.gift,.ranks .new b{animation:none}}
 </style>
 </head>
 <body>
@@ -871,7 +882,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
      60% of the mana, unlike the 19 Dec one (2.5).
-   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since the stairs and lanterns: CARD_HP 1.68, CARD_MUL 1.58, written rivals +32% life. Knobs: CARD_HP, CARD_MUL,
+   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since the stairs and lanterns: CARD_HP 1.82, CARD_MUL 1.66 (raised 22 Dec, because ranks lift starter commons by 15%), written rivals +32% life. Knobs: CARD_HP, CARD_MUL,
      softM (Resonance lifts wards, healing and drains by 45% of what it lifts damage). Without them bots won half of all climbs.
    - Spellbook duel (S.mode "cards", CARDS, cardPk, castCard, cardPre/cardUse/cardPost, reactFx, strike, cardOffers; page: renderCards, renderLift,
      renderDoors, renderView, cardAct; markup #cbar #cduel #lift #cview; body.cards-on). A card is data in cardSet(); a twist is its fx id. Texts mark
@@ -889,6 +900,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      art/dark/ holds repainted mages, portraits and card frames (darkArt falls back to the owner's originals, which must never be changed).
      Not yet repainted: card scenes and creatures (CSS/graded only). No gold gradients, no flat panels, no bright cheerful colours.
    - Drawn effects (drawSheet, RXART): art/fx_react_<id>.png replaces the code-drawn reaction when loaded; art/fx_end_<id>.png plays for a Word.
+   - The collection (22 Dec): own, got, seen, ink, gifts in M.cards; addCopy, rankOf, scribeCard, mark3, GIFT, RANK3 in the engine; renderDetail (the full
+     card), giftRow and the deck screen's All view on the page. got decides the rank, own what a deck may hold. cardText/cardPk already include the rank.
    - Portraits (portraitOf, drawClose): add an id to its list when art/portraits/<id>.png arrives.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
@@ -905,6 +918,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"22 Dec 2026",t:"Your cards now grow. Two copies raise a card to Rank II, four to Rank III, where it learns the mark of its school. Spare copies become ink, and ink scribes any card you have met. The first time a rival falls in a Spellbook duel, they leave you a card of their own.",ru:"Теперь ваши карты растут. Две копии дают карте ранг II, четыре — ранг III, и она получает знак своей школы. Лишние копии становятся чернилами, а чернилами можно переписать любую встреченную карту. Побеждённый впервые в дуэли книги соперник оставит вам свою карту."},
   {d:"22 Dec 2026",t:"The tower has a story. On the stairs between duels something is always waiting: say what you do in your own words and a game master answers, or choose a road with your cards, and a twenty-sided die decides. Learn the truth of all six mages and the book can be finished. In the duels, three lanterns now swing between you and your rival, and the halls breathe magic of their own.",ru:"У башни появилась история. На лестнице между дуэлями всегда кто-то ждёт: скажите своими словами, что делаете, и мастер игры ответит — или выберите путь с картами, а решит двадцатигранная кость. Узнайте правду обо всех шести магах, и книгу можно будет дописать. А в дуэлях между вами и соперником теперь качаются три фонаря, и залы дышат собственной магией."},
   {d:"22 Dec 2026",t:"Write yourself into someone's tower. Send a letter, and whoever opens it duels your shade, which casts the spells you wrote, in your words. Then they can send theirs back, and the score between you is kept.",ru:"Впишите себя в чужую башню. Отправьте письмо — и тот, кто его откроет, сразится с вашей тенью: она колдует заклинаниями, которые написали вы, вашими словами. А потом пришлёт свою, и счёт между вами сохранится."},
   {d:"22 Dec 2026",t:"Your reflection now teaches the duel: seven short steps you cannot lose. Lost life hurts and explains itself, a defeat shows what brought you down and what to try next, and the written duel reads your words as you type: its stance, its rune, and what would make it stronger.",ru:"Теперь дуэли учит ваше отражение: семь коротких шагов, которые нельзя проиграть. Потеря жизни ощущается и объясняется, поражение показывает, что вас сразило и что попробовать, а дуэль слов читает ваши слова прямо во время письма: стойку, руну и то, что сделает их сильнее."},
@@ -1931,7 +1945,7 @@ function land(who){
   }
   if(cm){
     reactFx(rx,who,c,ev,"after",0);
-    if(c.card) cardPost(c,who,ev);
+    if(c.card){cardPost(c,who,ev);if(mine&&c.rank>2) mark3(c,who,ev);}
     S.landed[who]=S.round;
     if(mine&&c.card&&used.length){resonate(rx?2:1,rx?"react":"combo");}
     if(mine&&rx){const q=M.cards.rx=M.cards.rx||{};q[rx.name]=(q[rx.name]||0)+1;}
@@ -2013,7 +2027,8 @@ function checkEnd(){
     if(S.endless) M.deep=Math.max(M.deep||0,S.floor);
     markDaily(S.floor);
     if(S.made){S.weather=(S.weather||[]).filter(w=>S.floor-w.f<2);S.weather.push({tag:S.made,f:S.floor});}
-    M.guide=(M.guide||0)+1;
+    M.guide=(M.guide||0)+1;S.gift=null;
+    if(isCards()){const id=rival().id,g=GIFT[id];if(g&&!M.cards.gifts.includes(id)){M.cards.gifts.push(id);S.gift=addCopy(g);}}
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);if(isCards()) S.cardPick=cardOffers();S.phase="reward";}
   }else if(S.you.hp<=0){
@@ -2164,15 +2179,44 @@ const isCards=()=>S.mode==="cards";
 const cardName=id=>LANG==="ru"?CARD[id].ru:CARD[id].en;
 const schoolName=i=>LANG==="ru"?SCHOOLS[i].ru:SCHOOLS[i].en;
 const fill=(t,m,m2)=>t.replace(/\{(\d+)\}/g,(_,n)=>String(Math.round(n*m))).replace(/\[(\d+)\]/g,(_,n)=>String(Math.round(n*m2)));
-const cardText=(id,r)=>fill(LANG==="ru"?CARD[id].tru:CARD[id].ten,INSP_MULT[r||2],softM(r));
-const cardShort=(id,r)=>fill(LANG==="ru"?CARD[id].sru:CARD[id].sen,INSP_MULT[r||2],softM(r));
-const cardMana=id=>CARD[id].pk.mana!=null?CARD[id].pk.mana:6*CARD[id].power;
+const cardText=(id,r,k)=>fill(LANG==="ru"?CARD[id].tru:CARD[id].ten,INSP_MULT[r||2]*rankMul(id,k),softM(r)*rankMul(id,k));
+const cardShort=(id,r)=>fill(LANG==="ru"?CARD[id].sru:CARD[id].sen,INSP_MULT[r||2]*rankMul(id),softM(r)*rankMul(id));
+const cardMana=(id,k)=>(CARD[id].pk.mana!=null?CARD[id].pk.mana:6*CARD[id].power)-(CARD[id].rarity===3&&rankMul(id,k)>1?10:0);
 /* Card-mode balance: Resonance lifts damage in full but wards, healing and drains by half as much; rivals are tougher and hit harder than in the written duel. */
-const CARD_HP=1.68,CARD_MUL=1.58;
+const CARD_HP=1.82,CARD_MUL=1.66;
 const softM=r=>1+(INSP_MULT[r||2]-1)*.45;
 const DECK_MIN=12,DECK_MAX=15,HAND_MAX=6;
 /* Shared progress for card mode: own = copies of each card, deck = the ids in it, rx = reactions caused in card mode (three open a Word). */
-function newCards(){return {own:{},deck:[],rx:{},picks:0};}
+function newCards(){return {own:{},deck:[],rx:{},picks:0,got:{},ink:0,seen:{},gifts:[]};}
+/* The collection: own = copies a deck may use (never more than RARITY.max), got = copies ever received, which is what ranks a card: two make
+   Rank II (every number +15%, a Word costs 10 mana less), four Rank III (its school's mark, RANK3). A copy past what a deck allows still counts
+   towards the rank and also leaves SPARE ink; ink scribes a copy of any card already met (seen) for INKCOST. GIFT: what each rival leaves the first time it falls. */
+const SPARE=[5,15,40,120],INKCOST=[30,90,240,700];
+const GIFT={varn:"undertow",brakk:"fireball",moth:"devour",hemlock:"briar",kesh:"star",vane:"flash",unwritten:"unmaking"};
+const RANK3=[["Also burns 3 a round for 2 rounds.","Ещё и поджигает: 3 за раунд, 2 раунда."],["Also gives you 8 mana.","Ещё и даёт вам 8 маны."],["Also slows your rival 1 round.","Ещё и замедляет соперника на 1 раунд."],["Also hastens your next spell.","Ещё и ускоряет ваше следующее заклинание."],["Also mends 4 a round for 2 rounds.","Ещё и лечит: 4 за раунд, 2 раунда."],["You also draw a card.","Вы ещё и берёте карту."],["Also raises a ward of 8.","Ещё и ставит щит 8."],["Also steals 8 mana.","Ещё и крадёт 8 маны."]];
+const copiesMax=id=>RARITY[CARD[id].rarity].max;
+function rankOf(id){const n=(M.cards.got||{})[id]||0;return n>=4?3:n>=2?2:n?1:0;}
+const rankMul=(id,k)=>(k==null?rankOf(id):k)>=2?1.15:1;
+function addCopy(id,noInk){
+  const C=M.cards,was=rankOf(id),neu=!C.got[id];let ink=0;C.got[id]=(C.got[id]||0)+1;C.seen[id]=1;
+  if((C.own[id]||0)<copiesMax(id)) C.own[id]=(C.own[id]||0)+1;else if(!noInk){ink=SPARE[CARD[id].rarity];C.ink+=ink;}
+  const k=rankOf(id);return {id,neu,ink,up:!neu&&k>was?k:0};
+}
+/* Null when the card can be scribed now, else why not. */
+function scribeBlock(id){const C=M.cards;if(!C.seen[id]&&!C.own[id]) return "unseen";if(CARD[id].rarity===3&&!C.own[id]&&!wordOpen(id)) return "word";if(rankOf(id)===3&&C.own[id]>=copiesMax(id)) return "full";if(C.ink<INKCOST[CARD[id].rarity]) return "ink";return null;}
+function scribeCard(id){if(scribeBlock(id)) return null;M.cards.ink-=INKCOST[CARD[id].rarity];return addCopy(id,true);}
+/* Rank III, as the card lands: one small thing from its school. */
+function mark3(c,who,ev){
+  const o=other(who),sc=CARD[c.card].school;if(S[o].hp<=0) return;
+  if(sc===0) addStatus(o,st("burn",2,3),who,ev);
+  else if(sc===1) S[who].mana=clamp(S[who].mana+8,0,S[who].maxMana);
+  else if(sc===2) addStatus(o,st("slow",1),who,ev);
+  else if(sc===3) addStatus(who,st("haste",1),who,ev);
+  else if(sc===4) addStatus(who,st("regen",2,4),who,ev);
+  else if(sc===5) drawCards(1);
+  else if(sc===6){const w=ward(who);if(w) w.absorb+=8;else S.effects.push({owner:who,name:c.name,absorb:8,el:"void",until:S.t+5000});ev.push({t:"ward",who,n:8});}
+  else if(sc===7){const d=Math.min(8,Math.floor(S[o].mana));if(d){S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);ev.push({t:"drain",who:o,n:d});}}
+}
 function starterDeck(a,b){const out=[],n=[[3,2,2,1],[2,2,2,1]];[a,b].forEach((s,k)=>SCHOOLS[s].start.forEach((id,i)=>{for(let j=0;j<n[k][i];j++) out.push(id);}));return out;}
 function deckOk(){const d=(M.cards&&M.cards.deck)||[];return d.length>=DECK_MIN&&d.length<=DECK_MAX;}
 function drawCards(n){for(let i=0;i<n;i++){if(S.hand.length>=HAND_MAX) return;if(!S.draw.length){if(!S.disc.length) return;S.draw=shuffled(S.disc);S.disc=[];}S.hand.push(S.draw.pop());}}
@@ -2188,10 +2232,10 @@ function cardBlock(id){
   return null;
 }
 function cardPk(id){
-  const c=CARD[id],p=c.pk,m=INSP_MULT[S.res||2],m2=softM(S.res),sc=v=>Math.round((v||0)*m),so=v=>Math.round((v||0)*m2),sch=SCHOOLS[c.school];
+  const c=CARD[id],p=c.pk,rk=rankMul(id),m=INSP_MULT[S.res||2]*rk,m2=softM(S.res)*rk,sc=v=>Math.round((v||0)*m),so=v=>Math.round((v||0)*m2),sch=SCHOOLS[c.school];
   return {card:id,name:cardName(id),el:sch.el,shape:"bolt",form:p.form||"attack",power:c.power,damage:sc(p.damage),absorb:so(p.absorb),heal:so(p.heal),drain:so(p.drain),breaks:!!p.breaks,
     creates:(p.creates||[]).map(tag=>({tag,name:TAGS[tag].name})),exploits:(p.exploits||[]).slice(),impact:"",text:"",written:false,palette:sch.c.slice(),count:0,insp:2,lethal:!!p.lethal,
-    lasting:(p.lasting||[]).map(l=>({kind:l.kind,rounds:l.rounds,n:l.kind==="regen"?so(l.n):sc(l.n)})),motion:p.motion,mana:p.mana,life:p.life||0,hits:p.hits||1,first:!!p.first,fx:p.fx||"",fin:p.end||"",m,m2,res:S.res};
+    lasting:(p.lasting||[]).map(l=>({kind:l.kind,rounds:l.rounds,n:l.kind==="regen"?so(l.n):sc(l.n)})),motion:p.motion,mana:c.rarity===3?cardMana(id):p.mana,rank:rankOf(id),life:p.life||0,hits:p.hits||1,first:!!p.first,fx:p.fx||"",fin:p.end||"",m,m2,res:S.res};
 }
 /* Cast the card at hand position i. Resonance moves after the cast, so the numbers shown on the card are the ones it lands with. */
 function castCard(i){
@@ -2313,18 +2357,22 @@ function reactionPair(t){return REACTIONS[t.slice().sort().join("+")]||null;}
 function wordOpen(id){return ((M.cards.rx||{})[wordRx(id)]||0)>=3;}
 function cardOffers(){
   const own=M.cards.own,has2=i=>CARDS.some(c=>c.school===i&&own[c.id]),out=[];
-  const ok=c=>(own[c.id]||0)<RARITY[c.rarity].max&&!out.includes(c.id)&&(c.rarity<3||wordOpen(c.id));
-  const pick=f=>{const l=CARDS.filter(c=>ok(c)&&f(c));let t=l.reduce((a,c)=>a+RARITY[c.rarity].w*(own[c.id]?.5:1),0)*Math.random();for(const c of l){t-=RARITY[c.rarity].w*(own[c.id]?.5:1);if(t<=0) return c.id;}return l.length?l[0].id:null;};
+  const spare=c=>(own[c.id]||0)>=copiesMax(c.id),w=c=>RARITY[c.rarity].w*(spare(c)?.3:own[c.id]?.5:1);
+  const ok=c=>(!spare(c)||rankOf(c.id)<3)&&!out.includes(c.id)&&(c.rarity<3||wordOpen(c.id));
+  const pick=f=>{const l=CARDS.filter(c=>ok(c)&&f(c));let t=l.reduce((a,c)=>a+w(c),0)*Math.random();for(const c of l){t-=w(c);if(t<=0) return c.id;}return l.length?l[0].id:null;};
   const a=pick(c=>has2(c.school)&&c.rarity>0)||pick(c=>has2(c.school));if(a) out.push(a);
   const b=pick(c=>has2(c.school));if(b) out.push(b);
   const n=pick(c=>!has2(c.school)&&c.rarity<2)||pick(()=>true);if(n) out.push(n);
+  for(const id of out) M.cards.seen[id]=1;
   return out;
 }
-/* Take a card: it joins the collection, and the deck too; a full deck gives up a copy of its most repeated common (returned, so the page can say so). */
+/* Take a card: it joins the collection, and the deck too while the deck may hold another copy; a full deck gives up a copy of its most repeated
+   common (returned, so the page can say so). S.took remembers what the copy did. */
 function takeCard(id){
-  let out="";const C=M.cards;C.own[id]=(C.own[id]||0)+1;C.picks=(C.picks||0)+1;
-  if(C.deck.length>=DECK_MAX){const n=x=>C.deck.filter(y=>y===x).length;out=C.deck.slice().sort((a,b)=>(CARD[a].rarity-CARD[b].rarity)||(n(b)-n(a)))[0];C.deck.splice(C.deck.indexOf(out),1);}
-  C.deck.push(id);S.cardPick=[];return out;
+  let out="";const C=M.cards,n=x=>C.deck.filter(y=>y===x).length;S.took=addCopy(id);C.picks=(C.picks||0)+1;S.took.dk=0;S.cardPick=[];
+  if(n(id)>=copiesMax(id)||(CARD[id].rarity===3&&C.deck.filter(x=>CARD[x].rarity===3).length>=2)) return out;
+  if(C.deck.length>=DECK_MAX){out=C.deck.slice().sort((a,b)=>(CARD[a].rarity-CARD[b].rarity)||(n(b)-n(a)))[0];C.deck.splice(C.deck.indexOf(out),1);}
+  C.deck.push(id);S.took.dk=1;return out;
 }
 /*ENGINE-END*/
 
@@ -2639,7 +2687,7 @@ function fixMeta(m){
   if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
   const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
   if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];
-  {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
+  {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);const C=o.cards;if(!(C.ink>=0)) C.ink=0;for(const id in C.own){if(!CARD[id]||!(C.own[id]>0)){delete C.own[id];continue;}C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
   return o;
 }
 function saneRun(s){
@@ -5231,7 +5279,7 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${isCards()?`<div class="row"><button class="btn ghost wide" data-act="opendeck">${esc(tx("deckEdit"))}</button></div>`:finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=6&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=6&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
       <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(isCards()?tx("earnedC",S.earned):tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ghost wide" data-act="home">${esc(tx("toSanctum"))}</button><button class="btn ghost" data-act="share">${esc(tx("shareBtn"))}</button></div>`;
   }
 }
@@ -5339,7 +5387,13 @@ Object.assign(TX.en,{
   vic:"Victory",takeOne:"Take one card. One of the three is from a school you do not own yet, while there is one.",newSchool:"New school",takeB:n=>"Take "+n,chooseB:"Choose a card",took:(n,o)=>n+" joins your deck"+(o?". "+o+" steps out to make room.":"."),relicNext:"Now take one relic",manaL:m=>m+" mana",
   deckT:"Your deck",deckEdit:"Edit your deck",deckOkT:"Ready to climb",deckShort:(n)=>"A deck needs at least "+DECK_MIN+" cards. You have "+n+".",curve:"Mana curve by power",coll:"Your collection · tap a card",addB:"Add to the deck",remB:"Take out of the deck",inDeck:(a,b)=>a+" of "+b+" in the deck",deckFull:"The deck is full (15). Take a card out first.",limitB:n=>"At most "+n+" of this card",legLimit:"At most two Words of Ending in a deck",word:"Word",newStart:"Choose two other schools",newStartS:"This starts a new deck. Your collection is kept.",
   noteF:k=>({missed:"Missed!",phoenix:"Reborn!",cleared:"Swept away",stole:"Stolen!"})[k]||"",cardsSum:(n,c,k)=>n+" card"+(n===1?"":"s")+" played · "+c+" combination"+(c===1?"":"s")+(k?" · "+k+" cataclysm"+(k===1?"":"s"):""),keptC:"Your cards are yours to keep.",
-  earnedC:n=>"This climb earned "+n+" motes. They are yours to keep, and so are your cards."
+  earnedC:n=>"This climb earned "+n+" motes. They are yours to keep, and so are your cards.",
+  inkT:"Ink",rankN:k=>"Rank "+["","I","II","III"][k],rk1:"1 copy",rk2:w=>w?"2 copies · 10 mana less":"2 copies · all numbers +15%",rk3:"4 copies",copies:(n,k)=>k===3?"Nothing left to learn":n+" of "+(k===2?4:2)+" copies to the next rank",
+  scrT:"Scribe a copy",scrB:n=>"Scribe a copy · "+n+" ink",scrNo:(n,h)=>"Costs "+n+" ink. You have "+h+".",scrDone:(n,k)=>k?n+" rises to Rank "+["","I","II","III"][k]:n+" is copied into your collection",scrFull:"Mastered. You have every copy it can use.",
+  notYet:"Not yet earned",howEarn:"How to earn it",earnL:(n,k)=>"Cause "+n+" in Spellbook duels · "+Math.min(3,k)+" of 3",earnA:n=>"Then it can appear among rewards, and can be scribed for "+n+" ink.",
+  allC:"All",mineC:"Yours",unmet:"Not met yet",unmetS:"Rewards and rivals carry the cards you have not met.",collN:(a,b)=>"Collection · "+a+" of "+b,addedT:(n,k)=>"+1 "+n+" · "+k+" / 15",remT:(n,k)=>"−1 "+n+" · "+k+" / 15",
+  giftT:n=>n+" leaves you a card",giftS:"Yours for beating them the first time. It waits in your collection.",upTag:k=>"Rank "+["","I","II","III"][k],inkTag:n=>"+"+n+" ink",
+  tookUp:(n,k)=>n+" rises to Rank "+["","I","II","III"][k]+".",tookOwn:n=>n+" joins your collection."
 });
 Object.assign(TX.ru,{
   chooseFight:"Как вы сразитесь сегодня?",doorW:"Дуэль слов",doorWs:"Напишите любое заклинание. Судья оценит ваши слова.",doorC:"Дуэль книги",doorCs:"Играйте картами. Собирайте комбинации на поле.",
@@ -5358,7 +5412,13 @@ Object.assign(TX.ru,{
   vic:"Победа",takeOne:"Возьмите одну карту. Одна из трёх — из школы, которой у вас ещё нет, пока такие есть.",newSchool:"Новая школа",takeB:n=>"Взять «"+n+"»",chooseB:"Выберите карту",took:(n,o)=>"«"+n+"» теперь в колоде"+(o?". «"+o+"» уступает место.":"."),relicNext:"Теперь возьмите реликвию",manaL:m=>m+" маны",
   deckT:"Ваша колода",deckEdit:"Изменить колоду",deckOkT:"Готова к восхождению",deckShort:n=>"В колоде нужно не меньше "+DECK_MIN+" карт. У вас "+n+".",curve:"Карты по силе",coll:"Ваше собрание · коснитесь карты",addB:"Добавить в колоду",remB:"Убрать из колоды",inDeck:(a,b)=>"В колоде: "+a+" из "+b,deckFull:"Колода полна (15). Сначала уберите карту.",limitB:n=>"Не больше "+n+" таких карт",legLimit:"Не больше двух Слов Конца в колоде",word:"Слово",newStart:"Выбрать другие две школы",newStartS:"Начнёт новую колоду. Собрание сохранится.",
   noteF:k=>({missed:"Мимо!",phoenix:"Возрождение!",cleared:"Развеяно",stole:"Украдено!"})[k]||"",cardsSum:(n,c,k)=>"Сыграно карт: "+n+" · комбинаций: "+c+(k?" · катаклизмов: "+k:""),keptC:"Ваши карты остаются с вами.",
-  earnedC:n=>"Это восхождение принесло искр: "+n+". Они остаются с вами, как и ваши карты."
+  earnedC:n=>"Это восхождение принесло искр: "+n+". Они остаются с вами, как и ваши карты.",
+  inkT:"Чернила",rankN:k=>"Ранг "+["","I","II","III"][k],rk1:"1 копия",rk2:w=>w?"2 копии · на 10 маны дешевле":"2 копии · все числа +15%",rk3:"4 копии",copies:(n,k)=>k===3?"Больше учить нечего":"До следующего ранга: "+n+" из "+(k===2?4:2),
+  scrT:"Переписать копию",scrB:n=>"Переписать · "+n+" чернил",scrNo:(n,h)=>"Стоит "+n+" чернил. У вас "+h+".",scrDone:(n,k)=>k?"«"+n+"»: теперь ранг "+["","I","II","III"][k]:"«"+n+"»: копия в собрании",scrFull:"Освоена. У вас есть все копии.",
+  notYet:"Ещё не заслужено",howEarn:"Как заслужить",earnL:(n,k)=>"Вызовите реакцию «"+n+"» в дуэлях книги · "+Math.min(3,k)+" из 3",earnA:n=>"Тогда карта появится среди наград, и её можно будет переписать за "+n+" чернил.",
+  allC:"Все",mineC:"Ваши",unmet:"Ещё не встречалась",unmetS:"Новые карты приходят в наградах и от соперников.",collN:(a,b)=>"Собрание · "+a+" из "+b,addedT:(n,k)=>"+1 «"+n+"» · "+k+" / 15",remT:(n,k)=>"−1 «"+n+"» · "+k+" / 15",
+  giftT:n=>n+" оставляет вам карту",giftS:"Ваша за первую победу над этим соперником. Она ждёт в собрании.",upTag:k=>"Ранг "+["","I","II","III"][k],inkTag:n=>"+"+n+" чернил",
+  tookUp:(n,k)=>"«"+n+"»: теперь ранг "+["","I","II","III"][k]+".",tookOwn:n=>"«"+n+"» теперь в собрании."
 });
 const ICON={motes:0,ink:1,deck:2,disc:3,draw:4,redraw:5,res:6,crown:7,folio:8,relic:10,spark:11,shield:12,snap:13,focus:14,fire:15,water:16,ice:17,storm:18,wind:19,roots:20,light:21,shadow:22};
 const icon=(k,s)=>`<i class="ic" style="--s:${s||1};--x:${ICON[k]%8};--y:${Math.floor(ICON[k]/8)}"></i>`;
@@ -5366,9 +5426,25 @@ const emblem=(i,s)=>`<i class="em" style="--s:${s||1};--x:${i}"></i>`;
 /* One card, drawn from the owner's sheets: scene, frame, rarity overlay, gem and mana badge; k = 1 in the hand, 2 or 3 when lifted. */
 function cardHtml(id,k,res,cls,extra){
   const c=CARD[id],ov=c.rarity===3?"url(art/cards/legend.png) 0 0/calc(72px*var(--k)) calc(104px*var(--k)) no-repeat,":c.rarity?`url(art/cards/rarity.png) calc(${-72*(c.rarity-1)}px*var(--k)) 0/calc(144px*var(--k)) calc(104px*var(--k)) no-repeat,`:"";
-  return `<span class="cd ${cls||""}" style="--k:${k};background:${ov}url(art/dark/frames.png) calc(${-72*c.school}px*var(--k)) 0/calc(936px*var(--k)) calc(104px*var(--k)) no-repeat"><span class="scene" style="background:url(art/cards/${SCHOOLS[c.school].id}.png) calc(${-64*(c.art%4)}px*var(--k)) calc(${-48*Math.floor(c.art/4)}px*var(--k))/calc(256px*var(--k)) calc(144px*var(--k)) no-repeat"></span><span class="gem" style="background-position:calc(${-8*c.rarity}px*var(--k)) 0"></span><span class="cost">${cardMana(id)}</span><span class="nm" style="--n:${clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)};font-size:${k<2?clamp(62*k/(cardName(id).length*(LANG==="ru"?.63:.57)),6,8.6*k).toFixed(1):clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)}px">${esc(cardName(id))}</span><span class="rl">${esc(k>=2?cardText(id,res):cardShort(id,res))}</span>${extra||""}</span>`;
+  return `<span class="cd ${cls||""}" style="--k:${k};background:${ov}url(art/dark/frames.png) calc(${-72*c.school}px*var(--k)) 0/calc(936px*var(--k)) calc(104px*var(--k)) no-repeat"><span class="scene" style="background:url(art/cards/${SCHOOLS[c.school].id}.png) calc(${-64*(c.art%4)}px*var(--k)) calc(${-48*Math.floor(c.art/4)}px*var(--k))/calc(256px*var(--k)) calc(144px*var(--k)) no-repeat"></span><span class="gem" style="background-position:calc(${-8*c.rarity}px*var(--k)) 0"></span><span class="cost">${cardMana(id)}</span><span class="nm" style="--n:${clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)};font-size:${k<2?clamp(62*k/(cardName(id).length*(LANG==="ru"?.63:.57)),6,8.6*k).toFixed(1):clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)}px">${esc(cardName(id))}</span><span class="rl">${esc(k>=2?cardText(id,res):cardShort(id,res))}</span>${rankOf(id)>1?`<span class="rkm r${rankOf(id)}">${rankOf(id)>2?"III":"II"}</span>`:""}${extra||""}</span>`;
 }
 const tagName=t=>L(TAGS[t].name);
+/* The full card (T.lift {id, deck}): rank tiles, scribing with ink, and the deck buttons. A Word not yet earned shows how to earn it. */
+function renderDetail(el,l){
+  const id=l.id,c=CARD[id],C=M.cards,D=C.deck,ru=LANG==="ru",n=D.filter(x=>x===id).length,own=C.own[id]||0,got=C.got[id]||0,k=rankOf(id),w3=c.rarity===3,lim=copiesMax(id),cost=INKCOST[c.rarity];
+  const locked=w3&&!own&&!wordOpen(id),leg=w3&&D.filter(x=>CARD[x].rarity===3).length>=2;
+  let h=`<p class="ltag">${emblem(c.school)}${esc([schoolName(c.school),ru?RARITY[c.rarity].ru:RARITY[c.rarity].en,tx("powerL",c.power,tx("manaL",cardMana(id)))].join(" · "))}</p>${cardHtml(id,3,2,"big"+(locked?" locked":""),locked?`<span class="lockb">${esc(tx("notYet"))}</span>`:"")}`;
+  if(locked){const x=(C.rx||{})[wordRx(id)]||0;h+=`<div class="cbox"><p class="px label">${esc(tx("howEarn"))}</p><p>${esc(tx("earnL",L(wordRx(id)),x))}</p><i class="lb"><u style="width:${Math.min(100,x/3*100).toFixed(0)}%"></u></i><p class="lsub">${esc(tx("earnA",cost))}</p></div>`;}
+  else if(own||C.seen[id]){
+    h+=`<div class="ranks">${[1,2,3].map(r=>`<div class="${k>=r?"on":""}${l.up===r?" new":""}"><b>${["","I","II","III"][r]}</b><small>${esc(r===1?tx("rk1"):r===2?tx("rk2",w3):tx("rk3"))}</small></div>`).join("")}</div><p class="r3${k>2?" on":""}"><b>${esc(tx("rankN",3))}</b> ${esc(RANK3[c.school][ru?1:0])}</p>`;
+    const b=scribeBlock(id);
+    h+=b==="full"?`<p class="lsub">${esc(tx("scrFull"))}</p>`:`<button class="btn ghost scr" data-act="scribe" data-v="${id}" ${b?"disabled":""}>${icon("ink",1.5)}${esc(tx("scrB",cost))}</button><p class="lsub">${esc(b==="ink"?tx("scrNo",cost,C.ink):tx("inkT")+": "+C.ink+" · "+tx("copies",got,k))}</p>`;
+  }
+  if(l.deck&&own){const no=D.length>=DECK_MAX?tx("deckFull"):n>=lim?tx("limitB",lim):leg?tx("legLimit"):n>=own?tx("inDeck",n,own):"";
+    h+=`<div class="row two"><button class="btn ghost" data-act="deckrem" data-v="${id}" ${n?"":"disabled"}>${esc(tx("remB"))}</button><button class="btn" data-act="deckadd" data-v="${id}" ${no?"disabled":""}>${esc(tx("addB"))}</button></div><p class="lsub">${esc(no||tx("inDeck",n,own))}</p>`;}
+  const html=`<button class="btn ghost lx" data-act="unlift" aria-label="${esc(tx("back"))}">✕</button><div class="lbox det${l.still?" still":""}" style="--cc:${SCHOOLS[c.school].c[1]}">${h}</div>`;
+  if(T.liftKey!==html||el.hidden){T.liftKey=html;el.innerHTML=html;el.hidden=false;}
+}
 /* What the card would use on the floor right now, in the words the lifted card shows. */
 function comboLine(id){
   const c=CARD[id],used=[];for(const t of c.pk.exploits||[]){const f=S.field.find(x=>!used.includes(x)&&(t==="*"||x.tag===t));if(f) used.push(f);}
@@ -5387,11 +5463,9 @@ function renderLift(){
     sub=b&&b.why==="mana"?tx("needMana",cost,Math.floor(S.you.mana),Math.round(S.you.regen*ROUND/1000)):sub||tx("powerL",pk.power,tx("lands",r));
     btn=`<button class="btn" data-act="playcard" data-v="${l.i}" ${b?"disabled":""}>${esc(b?(b.why==="word"?tx("lockB",tagName(b.need[0])):b.why==="silence"?tx("silB"):b.why==="life"?tx("lifeB"):tx("needStamp",cost)):CARD[id].rarity===3?tx("speak",cost):tx("castC",cardName(id),cost,pk.life))}</button>`;
   }else{
-    id=l.id;const D=M.cards.deck,n=D.filter(x=>x===id).length,own=M.cards.own[id]||0,lim=RARITY[CARD[id].rarity].max,leg=CARD[id].rarity===3&&D.filter(x=>CARD[x].rarity===3).length>=2;
-    if(l.deck){const no=D.length>=DECK_MAX?tx("deckFull"):n>=lim?tx("limitB",lim):leg?tx("legLimit"):n>=own?tx("inDeck",n,own):"";sub=no||tx("inDeck",n,own);
-      btn=`<div class="row two"><button class="btn ghost" data-act="deckrem" data-v="${id}" ${n?"":"disabled"}>${esc(tx("remB"))}</button><button class="btn" data-act="deckadd" data-v="${id}" ${no?"disabled":""}>${esc(tx("addB"))}</button></div>`;}
-    h=`<p class="ltag">${emblem(CARD[id].school)}${esc(schoolName(CARD[id].school)+" · "+(LANG==="ru"?RARITY[CARD[id].rarity].ru:RARITY[CARD[id].rarity].en))}</p>`;
+    renderDetail(el,l);return;
   }
+  if(rankOf(id)>2) sub+=" · "+tx("rankN",3)+": "+RANK3[CARD[id].school][LANG==="ru"?1:0];
   const html=`<div class="lbox" style="--cc:${SCHOOLS[CARD[id].school].c[1]}">${h}${cardHtml(id,3,l.i!=null?S.res:2,"big")}${btn}<p class="lsub">${esc(sub)}</p></div>`;
   if(T.liftKey!==html||el.hidden){T.liftKey=html;el.innerHTML=html;el.hidden=false;}
 }
@@ -5432,10 +5506,16 @@ function renderCards(){
 }
 Object.assign(TX.en,{sgSpark:"Spark 7",sgShield:"Shield 14",sgSnap:"Snap",sgFocus:n=>"Focus +"+n});
 Object.assign(TX.ru,{sgSpark:"Искра 7",sgShield:"Щит 14",sgSnap:"Срыв",sgFocus:n=>"Фокус +"+n});
+/* The card a rival leaves the first time it falls (S.gift). */
+function giftRow(){
+  const g=S.gift;if(!g||!CARD[g.id]) return "";const c=CARD[g.id];
+  return `<button class="rw gift" data-act="show" data-v="${g.id}">${cardHtml(g.id,1,2)}<span class="rt"><small>${esc(tx("giftT",L(rival().name)))}</small><b>${emblem(c.school)}${esc(cardName(g.id))}${g.up?`<em class="up">${esc(tx("upTag",g.up))}</em>`:""}${g.ink?`<em class="ink">${esc(tx("inkTag",g.ink))}</em>`:""}</b><span>${esc(cardText(g.id,2))}</span><span class="dim">${esc(tx("giftS"))}</span></span></button>`;
+}
 function cardReward(){
   const R=rival(),sel=T.pickCard,own=i=>CARDS.some(c=>c.school===i&&M.cards.own[c.id]);
-  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}<p class="note">${esc(tx("takeOne"))}</p><div class="cards">${S.cardPick.map(id=>{const c=CARD[id],s=SCHOOLS[c.school];
-    return `<button class="rw${sel===id?" sel":""}" data-act="pickcard" data-v="${id}" aria-pressed="${sel===id}">${cardHtml(id,1,2)}<span class="rt"><b>${emblem(c.school)}${esc(cardName(id))}${own(c.school)?"":`<em>${esc(tx("newSchool"))}</em>`}</b><span style="color:${s.c[1]}">${esc(schoolName(c.school)+" · "+(LANG==="ru"?RARITY[c.rarity].ru:RARITY[c.rarity].en)+" · "+tx("manaL",cardMana(id)))}</span><span>${esc(cardText(id,2))}</span></span></button>`;}).join("")}</div><button class="btn" data-act="takecard" ${sel?"":"disabled"}>${esc(sel?tx("takeB",cardName(sel)):tx("chooseB"))}</button>`;
+  const tag=id=>{const C=M.cards,g=(C.got[id]||0)+1;return (g===2||g===4?`<em class="up">${esc(tx("upTag",g===4?3:2))}</em>`:"")+((C.own[id]||0)>=copiesMax(id)?`<em class="ink">${esc(tx("inkTag",SPARE[CARD[id].rarity]))}</em>`:"");};
+  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}${giftRow()}<p class="note">${esc(tx("takeOne"))}</p><div class="cards">${S.cardPick.map(id=>{const c=CARD[id],s=SCHOOLS[c.school];
+    return `<button class="rw${sel===id?" sel":""}" data-act="pickcard" data-v="${id}" aria-pressed="${sel===id}">${cardHtml(id,1,2)}<span class="rt"><b>${emblem(c.school)}${esc(cardName(id))}${own(c.school)?"":`<em>${esc(tx("newSchool"))}</em>`}${tag(id)}</b><span style="color:${s.c[1]}">${esc(schoolName(c.school)+" · "+(LANG==="ru"?RARITY[c.rarity].ru:RARITY[c.rarity].en)+" · "+tx("manaL",cardMana(id)))}</span><span>${esc(cardText(id,2))}</span></span></button>`;}).join("")}</div><button class="btn" data-act="takecard" ${sel?"":"disabled"}>${esc(sel?tx("takeB",cardName(sel)):tx("chooseB"))}</button>`;
 }
 /* Home: two doors, the shared numbers and one gold button that follows the last mode played. */
 function myMode(){return M.mode==="cards"?"cards":"written";}
@@ -5477,10 +5557,11 @@ function renderView(){
       h+=`<div class="cbox"><p class="px label">${esc(tx("firstCombo"))}</p><b class="pt">${rx?icon(SCHOOLS[a].tag)+icon(SCHOOLS[b].tag)+esc(L(rx.name)):esc(schoolName(a)+" + "+schoolName(b))}</b><p>${esc(rx?rxText(rx.name)+(wd?" "+tx("wordAt",cardName(wd.id)):""):tx("noRx",schoolName(a),schoolName(b)))}</p></div><div class="grid">${[...new Set(d)].map(id=>`<button class="gc" data-act="show" data-v="${id}">${cardHtml(id,1,2)}<small>x${d.filter(x=>x===id).length}</small></button>`).join("")}</div>`;}
     el.innerHTML=h+`<button class="btn stick" data-act="startdeck" ${two?"":"disabled"}>${esc(two?tx("beginDeck"):p.length?tx("pickMore"):tx("pickOne"))}</button>`;
   }else{
-    const D=M.cards.deck,own=M.cards.own,ids=CARDS.filter(c=>own[c.id]&&(T.filt==null||c.school===T.filt)).map(c=>c.id),B=[0,0,0,0];
+    const D=M.cards.deck,own=M.cards.own,ids=CARDS.filter(c=>(T.all||own[c.id])&&(T.filt==null||c.school===T.filt)&&(T.frar==null||c.rarity===T.frar)).map(c=>c.id),B=[0,0,0,0];
     for(const id of D){const c=CARD[id];if(c) B[c.rarity===3?3:c.power<=3?0:c.power<=6?1:2]++;}
-    const inS=[...new Set(CARDS.filter(c=>own[c.id]).map(c=>c.school))],mx=Math.max(6,...B);
-    el.innerHTML=head(tx("deckT"))+`<p class="note${deckOk()?" coach":" warn"}">${esc(deckOk()?tx("deckOkT")+" · "+D.length+" / "+DECK_MAX:tx("deckShort",D.length))}</p><div class="cbox"><p class="px label">${esc(tx("curve"))}</p><div class="curve">${B.map((n,i)=>`<div><i style="height:${Math.round(n/mx*46)}px"></i><b>${n}</b><small>${esc(["1–3","4–6","7–9",tx("word")][i])}</small></div>`).join("")}</div></div><p class="px label">${esc(tx("coll"))}</p><div class="filt">${inS.map(i=>`<button data-act="filt" data-v="${i}" aria-pressed="${T.filt===i}" aria-label="${esc(schoolName(i))}">${emblem(i,2)}</button>`).join("")}</div><div class="grid">${ids.map(id=>{const n=D.filter(x=>x===id).length;return `<button class="gc${n?"":" out"}" data-act="show" data-v="${id}">${cardHtml(id,1,2)}<small>${n} / ${own[id]}</small></button>`;}).join("")}</div>${S.phase==="home"?`<button class="btn ghost" data-act="newstart">${esc(tx("newStart"))}</button><p class="note">${esc(tx("newStartS"))}</p>`:""}`;
+    const inS=T.all?SCHOOLS.map((_,i)=>i):[...new Set(CARDS.filter(c=>own[c.id]).map(c=>c.school))],mx=Math.max(6,...B);
+    el.innerHTML=head(tx("deckT"))+`<p class="note${deckOk()?" coach":" warn"}">${esc(deckOk()?tx("deckOkT")+" · "+D.length+" / "+DECK_MAX:tx("deckShort",D.length))}</p><div class="cbox"><p class="px label">${esc(tx("curve"))}</p><div class="curve">${B.map((n,i)=>`<div><i style="height:${Math.round(n/mx*46)}px"></i><b>${n}</b><small>${esc(["1–3","4–6","7–9",tx("word")][i])}</small></div>`).join("")}</div></div><div class="collh"><p class="px label">${esc(tx("collN",Object.keys(own).length,CARDS.length))}</p><span class="inkb">${icon("ink",1.5)}${M.cards.ink}</span></div><div class="filt rar">${[[0,"mineC"],[1,"allC"]].map(([a,t])=>`<button data-act="fall" data-v="${a}" aria-pressed="${!!T.all===!!a}">${esc(tx(t))}</button>`).join("")}<i></i>${RARITY.map((r,i)=>`<button data-act="frar" data-v="${i}" aria-pressed="${T.frar===i}" aria-label="${esc(LANG==="ru"?r.ru:r.en)}"><span class="gemb" style="--g:${i}"></span></button>`).join("")}</div><div class="filt">${inS.map(i=>`<button data-act="filt" data-v="${i}" aria-pressed="${T.filt===i}" aria-label="${esc(schoolName(i))}">${emblem(i,2)}</button>`).join("")}</div><div class="grid">${ids.map(id=>{const n=D.filter(x=>x===id).length;if(!own[id]&&!M.cards.seen[id]&&CARD[id].rarity<3) return `<button class="gc unk" disabled aria-label="${esc(tx("unmet"))}"><i class="cback"></i><small>${esc(schoolName(CARD[id].school))}</small></button>`;
+      return `<button class="gc${n?"":" out"}${own[id]?"":" miss"}" data-act="show" data-v="${id}">${cardHtml(id,1,2)}<small>${own[id]?n+" / "+own[id]:CARD[id].rarity===3&&!wordOpen(id)?esc(tx("notYet")):icon("ink")+INKCOST[CARD[id].rarity]}</small></button>`;}).join("")}</div>${T.all?`<p class="note">${esc(tx("unmetS"))}</p>`:""}${S.phase==="home"?`<button class="btn ghost" data-act="newstart">${esc(tx("newStart"))}</button><p class="note">${esc(tx("newStartS"))}</p>`:""}`;
   }
 }
 /* Every card-mode tap. Returns true when it handled the action. */
@@ -5503,16 +5584,19 @@ function cardAct(act,v,live){
   if(act==="lesson"&&S.phase==="home"){T.view="";startLesson();return true;}
   if(act==="skiplesson"&&S.lesson&&canAct()){M.taught=M.taught||1;T.view="";S=Object.assign(fresh(),{draftText:""});saveMeta();localSave();window.scrollTo(0,0);renderStatic();return true;}
   if(act==="again"&&S.phase==="dead"){killOff();const m=S.mode;S=Object.assign(fresh(),{draftText:""});M.mode=m==="cards"?"cards":"written";window.scrollTo(0,0);go();return true;}
-  if(act==="opendeck"){T.view="deck";T.filt=null;window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="opendeck"){T.view="deck";T.filt=null;T.frar=null;T.all=0;window.scrollTo(0,0);renderStatic();return true;}
   if(act==="vback"){T.view="";T.pick=[];renderStatic();return true;}
   if(act==="newstart"){T.view="starter";T.pick=[];window.scrollTo(0,0);renderStatic();return true;}
   if(act==="school"){const p=T.pick=T.pick||[],i=+v,k=p.indexOf(i);if(k>=0) p.splice(k,1);else{if(p.length===2) p.shift();p.push(i);}SFX.tick();renderView();return true;}
-  if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)) C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
+  if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)){C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
   if(act==="filt"){T.filt=T.filt===+v?null:+v;renderView();return true;}
-  if(act==="show"){T.lift={id:v,deck:T.view==="deck"};renderLift();return true;}
-  if(act==="deckadd"||act==="deckrem"){const D=M.cards.deck,k=D.indexOf(v);if(act==="deckadd") D.push(v);else if(k>=0) D.splice(k,1);SFX.tick();saveMeta();T.lift=null;renderLift();renderView();return true;}
+  if(act==="fall"){T.all=+v;T.filt=null;renderView();return true;}
+  if(act==="frar"){T.frar=T.frar===+v?null:+v;renderView();return true;}
+  if(act==="scribe"){const r=scribeCard(v);if(r){SFX.stitch();if(r.up) SFX.answer();saveMeta();toast(tx("scrDone",cardName(v),r.up));T.lift=Object.assign({},T.lift,{still:1,up:r.up||0});renderLift();if(T.view) renderView();}return true;}
+  if(act==="show"){SFX.tick();T.lift={id:v,deck:T.view==="deck"};renderLift();return true;}
+  if(act==="deckadd"||act==="deckrem"){const D=M.cards.deck,k=D.indexOf(v);if(act==="deckadd") D.push(v);else if(k>=0) D.splice(k,1);SFX.tick();toast(tx(act==="deckadd"?"addedT":"remT",cardName(v),D.length));saveMeta();T.lift=null;renderLift();renderView();return true;}
   if(act==="pickcard"){T.pickCard=v;SFX.tick();renderEnd();return true;}
-  if(act==="takecard"){const id=T.pickCard;if(S.phase==="reward"&&id&&S.cardPick.includes(id)){const o=takeCard(id);T.pickCard="";saveMeta();SFX.mend();toast(tx("took",cardName(id),o?cardName(o):""));window.scrollTo(0,0);renderStatic();}return true;}
+  if(act==="takecard"){const id=T.pickCard;if(S.phase==="reward"&&id&&S.cardPick.includes(id)){const o=takeCard(id),k=S.took;T.pickCard="";saveMeta();SFX.mend();if(k.up) SFX.answer();toast((k.up?tx("tookUp",cardName(id),k.up)+" ":"")+(k.dk?tx("took",cardName(id),o?cardName(o):""):k.up?"":tx("tookOwn",cardName(id)))+(k.ink?" "+tx("inkTag",k.ink):""));window.scrollTo(0,0);renderStatic();}return true;}
   return false;
 }
 /* The played card leaves the hand, spins into the mage's staff and bursts there. */
