@@ -1,10 +1,10 @@
 const fs=require('fs');
 /* Balance check for The Unwritten Duel. Usage: node tools/sim.js [index.html] [climbs per school pair, default 40]
    Plays card-mode climbs with every starter pair, fuzzes random decks, then 200 written-style climbs. Throws on any exception, NaN or endless loop.
-   Expected (22 Dec 2026, with verses): cards AVG floor ~5.3 (READ=0: ~4.7), ~7.6 rounds a duel, written avg ~7.0, ~18 player verses per 100 rounds. Last column: exchanges won per duel. */
+   Expected (22 Dec 2026, with the stairs and lanterns): cards AVG floor ~5.5 (READ=0: ~4.1), ~7.5 rounds a duel, written avg ~7.1, ~19 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));
-const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,drawCards,has,newMeta,ROUND,scribe,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
+const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
 const V={you:0,r:0};const E=f();let READ=process.env.READ!=='0';/* READ=0: bots ignore the rival's stance */const R=Math.random;
 function step(){let n=0;const r=E.S.round;const end=E.S.t+E.ROUND;while(E.S.phase==="duel"&&E.S.t<end&&n++<120){E.S.ev.length=0;E.update(50);}if(E.S.phase==="duel")E.endRound();}
 function score(id){const S=E.S,c=E.CARD[id],pk=E.cardPk(id),on=S.field.map(x=>x.tag);let v=pk.damage+pk.absorb*(E.ward("you")?.1:S.foe.cast?.8:.5)+pk.heal*(S.you.hp<S.you.maxHp-20?1:.2)+pk.drain*.7+(pk.breaks&&S.foe.cast&&S.foe.cast.power>4?16:0);
@@ -17,7 +17,7 @@ function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slic
  while(g++<2500){const S=E.S;if(S.phase==="duel"){rounds++;if(E.pageOf().you.length>2&&(!READ||!E.ward("foe"))){E.speakVerse(true);V.you++;}V.r++;if(!S.you.cast){let b=-1,bs=-1;S.hand.forEach((h,i)=>{if(!E.cardBlock(h)){const v=score(h);if(v>bs){bs=v;b=i}}});
    if(b>=0&&(bs>9||S.you.mana>70)){if(!E.castCard(b))throw Error("cast "+S.hand[b]);}else{if(S.you.mana>40&&!E.hasSt("you","silence")){E.beginCast("you",E.normalize(E.SIGILS[S.foe.cast?1:0],false),false)}else{E.focus("you");E.drawCards(1);}}}step();}
   else if(S.phase==="reward"){if(S.cardPick.length){const o=S.cardPick;E.takeCard(o.slice().sort((a,b)=>E.CARD[b].rarity-E.CARD[a].rarity)[0]);}duels++;E.takeRelic(S.choices[0]);}
-  else if(S.phase==="rest")E.takeRest("heal");else break;}
+  else if(S.phase==="rest")E.takeRest("heal");else if(S.phase==="quest"){if(!E.questSettle(E.questRoad(Math.floor(R()*3))))throw Error("quest");E.questNext();}else break;}
  if(g>=2500)throw Error("loop");for(const w of["you","foe"])if(!isFinite(E.S[w].hp)||!isFinite(E.S[w].mana))throw Error("nan");
  return {f:E.S.phase==="won"?9:E.S.floor,won:E.S.phase==="won",rounds:rounds/duels,won2:(E.S.won||0)/duels,rx:Object.values(E.M.cards.rx).reduce((a,b)=>a+b,0)/duels};}
 const N=+process.argv[3]||40;let all=[];
@@ -28,7 +28,7 @@ console.log("AVG",[1,2,3,4,5].map(i=>(all.reduce((a,r)=>a+r[i],0)/all.length).to
 for(let i=0;i<400;i++){const d=[];while(d.length<15)d.push(E.CARDS[Math.floor(R()*E.CARDS.length)].id);play(d,i%2);}console.log("fuzz ok");
 // written harness
 let w=0;const rn=(a,b)=>a+Math.floor(R()*(b-a+1)),T=Object.keys(E.REACTIONS).join("+").split("+");
-for(let i=0;i<200;i++){E.M.guide=3;E.startRun();let g=0;while(g++<3000){const S=E.S;if(S.phase==="duel"){if(E.pageOf().you.length>2)E.speakVerse(true);if(!S.you.cast){if(S.you.mana>=60*.6&&!E.hasSt("you","silence")){const p=rn(2,6),q=R();const raw={name:"s"+g,power:p,damage:200,inspiration:rn(2,3),el:["ember","tide","thorn","void"][rn(0,3)]};if(q<.25)raw.creates=[{tag:T[rn(0,T.length-1)],name:"x"}];else if(S.field.length)raw.exploits=S.field.map(x=>x.tag);E.beginCast("you",E.normalize(raw,true),false);}else E.focus("you");}step();}else if(S.phase==="reward")E.takeRelic(S.choices[0]);else if(S.phase==="rest")E.takeRest("heal");else break;}w+=E.S.phase==="won"?8:E.S.floor;}
+for(let i=0;i<200;i++){E.M.guide=3;E.startRun();let g=0;while(g++<3000){const S=E.S;if(S.phase==="duel"){if(E.pageOf().you.length>2)E.speakVerse(true);if(!S.you.cast){if(S.you.mana>=60*.6&&!E.hasSt("you","silence")){const p=rn(2,6),q=R();const raw={name:"s"+g,power:p,damage:200,inspiration:rn(2,3),el:["ember","tide","thorn","void"][rn(0,3)]};if(q<.25)raw.creates=[{tag:T[rn(0,T.length-1)],name:"x"}];else if(S.field.length)raw.exploits=S.field.map(x=>x.tag);E.beginCast("you",E.normalize(raw,true),false);}else E.focus("you");}step();}else if(S.phase==="reward")E.takeRelic(S.choices[0]);else if(S.phase==="rest")E.takeRest("heal");else if(S.phase==="quest"){if(!E.questSettle(E.questRoad(Math.floor(R()*3))))throw Error("quest");E.questNext();}else break;}w+=E.S.phase==="won"?8:E.S.floor;}
 console.log("written avg",(w/200).toFixed(2));
 
 console.log("player verses per 100 card rounds",(100*V.you/V.r).toFixed(1));
