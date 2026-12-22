@@ -1,15 +1,16 @@
 const fs=require('fs');
 /* Balance check for The Unwritten Duel. Usage: node tools/sim.js [index.html] [climbs per school pair, default 40]
    Plays card-mode climbs with every starter pair, fuzzes random decks, then 200 written-style climbs. Throws on any exception, NaN or endless loop.
-   Expected (22 Dec 2026, with the stairs, lanterns and card ranks): cards AVG floor ~5.5 (READ=0: ~4.1), ~7.5 rounds a duel, written avg ~7.1, ~19 player verses per 100 rounds. Last column: exchanges won per duel. */
+   Expected (22 Dec 2026, lay and answer; only school pairs that react are played): cards AVG floor ~5.8 (READ=0 PLAN=0: ~4.4), ~7 rounds and ~3 reactions
+   a duel (column 4: if it falls well below 3, combinations have stopped mattering), written avg ~7.7, ~20 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));
-const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,openFolio,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
-const V={you:0,r:0};const E=f();let READ=process.env.READ!=='0';/* READ=0: bots ignore the rival's stance */const R=Math.random;
+const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,openFolio,meet,planOf,pairOf,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
+const V={you:0,r:0};const E=f();let READ=process.env.READ!=='0';const PLAN=process.env.PLAN!=='0';/* PLAN=0: bots that never plan a reaction *//* READ=0: bots ignore the rival's stance */const R=Math.random;
 function step(){let n=0;const r=E.S.round;const end=E.S.t+E.ROUND;while(E.S.phase==="duel"&&E.S.t<end&&n++<120){E.S.ev.length=0;E.update(50);}if(E.S.phase==="duel")E.endRound();}
 function score(id){const S=E.S,c=E.CARD[id],pk=E.cardPk(id),on=S.field.map(x=>x.tag);let v=pk.damage+pk.absorb*(E.ward("you")?.1:S.foe.cast?.8:.5)+pk.heal*(S.you.hp<S.you.maxHp-20?1:.2)+pk.drain*.7+(pk.breaks&&S.foe.cast&&S.foe.cast.power>4?16:0);
- for(const l of pk.lasting)v+=l.n?l.n*l.rounds*.8:7;let k=0;for(const t of pk.exploits)if(t==="*"?on.length>k:on.includes(t))k++;if(c.pk.fx==="cyclone")k*=2;v*=1+.5*Math.min(3,k);if(pk.lethal)v=E.ward("you")?150:80;
- if(pk.creates.length&&!on.includes(pk.creates[0].tag))v+=S.hand.some(h=>h!==id&&(E.CARD[h].pk.exploits||[]).includes(pk.creates[0].tag))?14:4;
+ for(const l of pk.lasting)v+=l.n?l.n*l.rounds*.8:7;const mt=E.meet(pk,"you");let k=mt.used.length;if(c.pk.fx==="cyclone")k*=2;v*=1+.5*Math.min(3,k);if(pk.lethal)v=E.ward("you")?150:80;
+ if(PLAN){if(mt.rx)v=v*1.25+16;if(mt.lays){const p=E.planOf(id);v+=p&&!on.includes(pk.creates[0].tag)?16:2;}}
  if(READ&&S.foe.tell&&E.BEATS[E.stanceOf(pk)]===S.foe.tell)v=v*1.3+6;if(READ&&S.foe.tell&&E.BEATS[S.foe.tell]===E.stanceOf(pk))v*=.85;
  if(E.S.lastCard===id)v*=.8;return v/(c.power<=3?1:c.power<=6?1.6:2.2)+R()*3;}
 function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slice(),rx:{},picks:0,got:{},ink:0,seen:{},gifts:[],fol:0,free:0,pity:0,mail:[]};for(const d of deck)E.M.cards.got[d]=E.M.cards.own[d]=(E.M.cards.own[d]||0)+1;E.M.up={};
@@ -21,7 +22,7 @@ function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slic
  if(g>=2500)throw Error("loop");for(const w of["you","foe"])if(!isFinite(E.S[w].hp)||!isFinite(E.S[w].mana))throw Error("nan");
  return {f:E.S.phase==="won"?9:E.S.floor,won:E.S.phase==="won",rounds:rounds/duels,won2:(E.S.won||0)/duels,rx:Object.values(E.M.cards.rx).reduce((a,b)=>a+b,0)/duels};}
 const N=+process.argv[3]||40;let all=[];
-const SN=E.SCHOOLS.length;for(let a=0;a<SN;a++)for(let b=a+1;b<SN;b++){let t=[];for(let i=0;i<N;i++)t.push(play(E.starterDeck(a,b)));const m=k=>t.reduce((x,y)=>x+ +y[k],0)/N;all.push([E.SCHOOLS[a].en+"+"+E.SCHOOLS[b].en,m("f"),m("won"),m("rounds"),m("rx"),m("won2")]);}
+const SN=E.SCHOOLS.length;for(let a=0;a<SN;a++)for(let b=a+1;b<SN;b++){if(!E.pairOf(E.SCHOOLS[a].tag,E.SCHOOLS[b].tag))continue;let t=[];for(let i=0;i<N;i++)t.push(play(E.starterDeck(a,b)));const m=k=>t.reduce((x,y)=>x+ +y[k],0)/N;all.push([E.SCHOOLS[a].en+"+"+E.SCHOOLS[b].en,m("f"),m("won"),m("rounds"),m("rx"),m("won2")]);}
 all.sort((x,y)=>y[1]-x[1]);for(const r of all)console.log(r[0].padEnd(18),r.slice(1).map(x=>x.toFixed(2)).join("  "));
 console.log("AVG",[1,2,3,4,5].map(i=>(all.reduce((a,r)=>a+r[i],0)/all.length).toFixed(2)).join(" "));
 // every card once, random fuzz

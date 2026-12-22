@@ -586,6 +586,13 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .vgrid{display:grid;grid-template-columns:22px repeat(8,1fr);gap:3px;align-items:center;justify-items:center}.vgrid button{width:100%;height:40px;border:0;padding:0;cursor:pointer;background:radial-gradient(circle,#1b2433 0 2px,#0a0e17 2.500px);box-shadow:inset 0 0 0 1px rgba(159,180,201,.16)}.vgrid .cho{box-shadow:inset 0 0 0 1px #cfa8ff}.cd.tiny .rl,.cd.tiny .rkm{display:none}.vgrid .on{background:radial-gradient(circle at 50% 50%,#fff 0 3px,transparent 4px),linear-gradient(135deg,var(--ca) 0 46%,#05070c 46% 54%,var(--cb) 54%);filter:saturate(.62) brightness(.8);box-shadow:inset 0 0 0 2px #05070c,0 0 9px color-mix(in srgb,var(--ca) 60%,transparent)}.vgrid .sel{outline:2px solid #f3fbff;z-index:1}
 .roseb{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:#b6c5d7;font:400 15px/1.4 var(--body);text-align:left;cursor:pointer}.roseb .rose{width:120px;height:120px;flex:none}button.cx{font:inherit;color:inherit;text-align:left;cursor:pointer;background:none}
 @media (prefers-reduced-motion:reduce){.pet.on .glass{animation:none}}
+.cpage{grid-template-rows:33px auto}
+/* lay and answer: ribbons, linked runes, lines of a verse */
+.rib{position:absolute;left:-3px;right:-3px;top:calc(43px*var(--k));padding:2px 1px;font:600 10.500px/1.15 var(--body);letter-spacing:-.01em;color:#a9bccb;background:rgba(5,8,14,.93);box-shadow:inset 0 0 0 1px rgba(159,180,201,.4);z-index:2;text-align:center}.rib.on{color:#04110f;background:linear-gradient(90deg,#7de3d6,#dffcf7,#7de3d6);background-size:200% 100%;box-shadow:0 0 12px #7de3d6;animation:ribS 2.400s linear infinite}@keyframes ribS{to{background-position:-200% 0}}html[lang=ru] .rib{font-size:9.800px}
+.rn{position:relative}.rn.lk::before{content:"";position:absolute;right:calc(100% - 3px);top:50%;width:11px;height:3px;margin-top:-1.500px;background:#eafffb;box-shadow:0 0 9px 2px #7de3d6;z-index:2}.vsub q,.vdet q{quotes:none;font-style:italic;color:#d6e6ee}.vdet q{display:block;margin:2px 0}
+.lv1 .rxl{color:#04110f!important;text-shadow:none;background:#a9efe4;padding:1px 8px;box-shadow:0 0 12px rgba(125,227,214,.6)}.sch.far{opacity:.36;filter:saturate(.3)}.vgrid .two:not(.on){background:radial-gradient(circle,#7de3d6 0 2px,#0c1a20 3px);box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.vgrid .two.on{filter:saturate(.8) brightness(1)}
+.vdet{min-height:156px}.versefx p{max-width:92%;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.rib.on{animation:none}}
 </style>
 </head>
 <body>
@@ -660,7 +667,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     <details><summary class="px" data-t="howTo">How a duel works</summary><div class="body" id="helpBody">
       <p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
       <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
-      <p><b>Your page.</b> A duel is a race to finish a sentence. Every card or written spell writes a rune on your page, and three runes make a verse you can speak for free, alongside your next spell. Order matters: the last rune counts twice. Three alike make a Chorus. Your rival is writing too, and speaks when their page is full. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished line follows you into the next duel. There are 512 verses to find.</p>
+      <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
       <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all six and the book can be finished.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
@@ -668,7 +675,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
       <p><b>Lasting magic.</b> Spells can leave something behind: burning and poison that hurt every round (and ignore wards), silence that stops your rival casting anything new, frost that slows their casting, curses that weaken their magic. On yourself: mending, haste and swelling power. Effects show under each mage's life bar with the rounds they have left. Your rivals use them too.</p>
       <p><b>Gather focus.</b> Skip your turn and recover extra mana.</p>
-      <p><b>The battlefield remembers.</b> A flood, a ring of fire, storm clouds, grasping roots: spells that create conditions leave them on the floor for a few seconds. A spell that uses one becomes a combination and hits half again as hard. Use two or more and it is a grand combination: it tears through wards and shatters whatever your rival is channelling. Your rival can use your conditions too. Some pairs react: lightning through a flood becomes Chain Lightning, a gale through fire becomes a Firestorm, shadow over light an Eclipse.</p>
+      <p><b>Lay and answer.</b> This is how combinations are built. Some spells lay an element on the floor: water, fire, ice, storm, roots, wind, light or shadow. Strike with another element that reacts with it and it becomes something worse: storm answers water with Chain Lightning, wind answers fire with a Firestorm, shadow answers light with an Eclipse. The spell that answers leaves its own element behind, so the next one can answer that. Water, storm, wind, light: a chain can run for a whole duel. A spell that takes up two elements at once tears through wards. Your rival can use what you leave on the floor, so do not leave it long.</p>
       <p><b>Reading your rival.</b> Once your rival has been channelling for a round you see the colour of the magic they gather. A long channel means something big. Break it, ward against it, or burn away the conditions it needs.</p>
       <p><b>Your grimoire.</b> Every spell you write is kept. Recast it with one tap; each recast in the same duel costs a little more mana, so new ideas stay stronger than old ones.</p>
       <p><b>Quick sigils.</b> Spark, Shield and Snap cost nothing to think up and are deliberately weak. Use them while you learn, or when you are stuck.</p>
@@ -905,7 +912,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
      60% of the mana, unlike the 19 Dec one (2.5).
-   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since the stairs and lanterns: CARD_HP 1.82, CARD_MUL 1.66 (raised 22 Dec, because ranks lift starter commons by 15%), written rivals +32% life. Knobs: CARD_HP, CARD_MUL,
+   CARD BALANCE (22 Dec): bots playing starter decks of all 28 school pairs average floor ~4.2 (2.9 to 5.5), ~8 rounds a duel. Since the stairs and lanterns: CARD_HP 2.25, CARD_MUL 2.05 (raised twice on 22 Dec: for ranks, then for lay and answer), written rivals +42% life. Knobs: CARD_HP, CARD_MUL,
      softM (Resonance lifts wards, healing and drains by 45% of what it lifts damage). Without them bots won half of all climbs.
    - Spellbook duel (S.mode "cards", CARDS, cardPk, castCard, cardPre/cardUse/cardPost, reactFx, strike, cardOffers; page: renderCards, renderLift,
      renderDoors, renderView, cardAct; markup #cbar #cduel #lift #cview; body.cards-on). A card is data in cardSet(); a twist is its fx id. Texts mark
@@ -930,6 +937,12 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    - The verse book (22 Dec): renderVerses, roseSvg (T.view "verses"); a first-time verse pays VERSE_PAY motes, the CHAPTER-th verse of a chapter gives chapterCard
      (M.vgift). Milestones (ACH, now 24) each carry a card c, given through M.cards.mail (achCard, M.achc); metaAch lists those read from the save.
      M.beat counts wins per rival. cardOfDay: the daily climb runs in the mode last played and its first win gives that card (M.cards.day).
+   - LAY AND ANSWER (22 Dec), how combinations are built, asked for by the owner ("the magic still feels random rather than you building combinations"):
+     see the comment above tagOf. meet() decides, planOf and ribbon foretell. Before it 2% of cards caused a reaction, now about 64%. Keep it readable:
+     never add an exception a player could not guess from the two elements. A new element needs at least three partners in REACTIONS.
+   - VOICE (22 Dec), asked for by the owner ("texts are really bad, not connected, weak style"): every line a player reads in a duel follows LORE and TALES: short,
+     concrete, eerie, humane, no fantasy clichés, no taunts. Rivals speak only from their own story (SAY, DREAD). RXLINE, BLOW, LAID, FORML, VL hold the rest;
+     Russian is written as Russian, not translated word for word. Verses are three authored lines (VL), never assembled from word lists.
    - Portraits (portraitOf, drawClose): add an id to its list when art/portraits/<id>.png arrives.
    BACKLOG (take from the top, remove when done, add new ideas at the end):
      1. Echoes of the deep: beyond the tower, each rival returns carrying one spell from the player's own grimoire (rewritten in their element), so the deeper floors answer the player's favourite combinations with their own.
@@ -946,6 +959,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"22 Dec 2026",t:"Combinations are now something you build. Lay an element, answer it with one that reacts, and your spell leaves its own element for the next: water, storm, wind, light. Every pair of schools you can start with reacts, each card tells you what it would cause, and three new reactions join the codex.",ru:"Теперь комбинации вы строите сами. Положите стихию, ответьте на неё той, что с ней реагирует, и ваше заклинание оставит свою для следующего: вода, гроза, ветер, свет. Любая пара начальных школ даёт реакцию, каждая карта говорит, что она вызовет, а в кодексе три новые реакции."},
+  {d:"22 Dec 2026",t:"The duel has found its voice. The mages speak from their own stories, every reaction has its line in the chronicle, and a verse is now three lines that belong together.",ru:"У дуэли появился голос. Маги говорят из своих историй, у каждой реакции есть строка в летописи, а стих теперь — три строки, которые держатся вместе."},
   {d:"22 Dec 2026",t:"The verse book: a rose window that fills with light as you speak verses. All 512 are inside, each new one earns 2 motes, and eight with the same ending win you a strong card.",ru:"Книга стихов: окно-роза, которое наполняется светом, когда вы произносите стихи. Внутри все 512, каждый новый приносит 2 искры, а восемь с одной концовкой дарят сильную карту."},
   {d:"22 Dec 2026",t:"24 milestones, and each one now gives you a card as well as motes. Today's climb can be played with your deck, and its first win gives everyone the same card of the day.",ru:"Теперь достижений 24, и каждое даёт не только искры, но и карту. Восхождение дня можно пройти со своей колодой, а первая победа в нём дарит карту дня, одну на всех."},
   {d:"22 Dec 2026",t:"Folios: five cards behind a wax seal, turned one at a time, the rarest last. Your first folio is a gift; after that each costs 60 motes, and by the tenth a Word of Ending is certain once you have woken one.",ru:"Фолианты: пять карт под сургучной печатью, открываются по одной, самая редкая — последней. Первый фолиант — подарок, дальше каждый стоит 60 искр, а к десятому Слово Конца выпадет наверняка, если вы уже разбудили хотя бы одно."},
@@ -1034,6 +1049,52 @@ const CHANGELOG=[
    tx(key, ...args) gives a sentence in the current language. Whenever you add English text the player sees, add its Russian here too. */
 let LANG="en";
 const RU={
+  "Keep your voice down. I am listening for a door.":"Говорите тише. Я слушаю, не откроют ли дверь.",
+  "A whole city held its breath longer than that.":"Целый город задержал дыхание дольше.",
+  "On the stairs… did you pass anyone on the stairs?":"На лестнице… вы никого не встретили на лестнице?",
+  "You should not have brought me water.":"Не стоило приносить мне воду.",
+  "Mind the anvil. I'm still working.":"Не заденьте наковальню. Я ещё работаю.",
+  "He never asked what it was for, either.":"Он тоже не спросил, для чего это.",
+  "Let it cool now. Let it cool.":"Пусть остынет. Пусть теперь остынет.",
+  "Fire is fire. I don't ask who lit it.":"Огонь есть огонь. Кто зажёг, я не спрашиваю.",
+  "Hush. They have only just fallen asleep.":"Тише. Они только что уснули.",
+  "There. One less thing for you to look at.":"Вот так. Одним страшным меньше.",
+  "Will it be dark? Somebody asked me that once.":"А там будет темно? Меня однажды об этом спросили.",
+  "You left this lying about. I'll carry it for you.":"Вы это обронили. Давайте я понесу.",
+  "Be quick. I can't hold the wall and you as well.":"Поживее. Держать и стену, и тебя я не могу.",
+  "Careful. That went through you and into the wall.":"Осторожно. Это прошло сквозь тебя прямо в стену.",
+  "Did it move? Tell me it didn't move.":"Она шевельнулась? Скажи, что нет.",
+  "Thank you. I was short of something to lean on.":"Спасибо. Мне как раз не на что было опереться.",
+  "Don't look down. I never do.":"Не смотрите вниз. Я никогда не смотрю.",
+  "That was the wind. I only asked it.":"Это ветер. Я только попросил.",
+  "Ah. It has noticed.":"А. Он заметил.",
+  "You let go of it. The wind doesn't ask twice.":"Вы это отпустили. Ветер дважды не спрашивает.",
+  "I have watched you climb these stairs for years.":"Я много лет смотрю, как ты поднимаешься по этой лестнице.",
+  "In the vision you cry out sooner.":"В видении ты кричишь раньше.",
+  "So it was you. I am glad I didn't say.":"Значит, это был ты. Хорошо, что я не сказала.",
+  "You built it so carefully. I remember.":"Ты так старательно это строил. Я помню.",
+  "You came in by the margin. You can leave by it.":"Ты вошёл с полей. Туда и выйдешь.",
+  "I can take that word back. I can take them all back.":"Я могу забрать это слово. Я могу забрать все.",
+  "Finish it, then. No one ever has.":"Тогда допиши. Никто ещё не дописывал.",
+  "You wrote it. I decide what it means.":"Написал ты. А что это значит, решаю я.",
+  "I gave away my own name to write this. What did you give?":"Я отдал своё имя, чтобы это написать. А что отдал ты?",
+  "I heard your name through the water. That takes some doing.":"Я услышала ваше имя сквозь воду. Это мало кому удаётся.",
+  "They say you never miss. Neither did he.":"Говорят, вы не промахиваетесь. Он тоже не промахнулся.",
+  "The sleepers whisper about you. You woke two of them.":"Спящие шепчутся о вас. Двоих вы разбудили.",
+  "The roots said you were coming. The wall did not like it.":"Корни сказали, что ты идёшь. Стене это не понравилось.",
+  "The wind talks about you now. I would be careful of that.":"Ветер теперь говорит о вас. Я бы остерегался.",
+  "You are famous in the embers. I'm sorry.":"В углях ты знаменит. Мне жаль.",
+  "I never wrote a word about you. Where are they coming from?":"Я не писал о тебе ни слова. Откуда они берутся?",
+  "She drowned a city to save it. First comes the water, then the ice.":"Она утопила город, чтобы спасти его. Сначала вода, потом лёд.",
+  "He forges the same sword, over and over. What he lights, he strikes.":"Он куёт один и тот же меч, снова и снова. Что зажёг, по тому и бьёт.",
+  "She ate the shadows of the dying. Whatever you leave on the floor, she takes.":"Она съедала тени умирающих. Всё, что вы оставите на полу, она заберёт.",
+  "He has held the tower up for four hundred winters. He can wait for you, too.":"Он держит башню четыреста зим. Подождать вас ему нетрудно.",
+  "She has seen the end and tied a cloth over it. Her fire is slow and vast: break it.":"Она видела конец и завязала себе глаза. Её пламя медленное и огромное: сорвите его.",
+  "The wind caught him once and has not let go. He blinds you, then comes through the glare.":"Ветер однажды поймал его и не отпускает. Он ослепит вас и ударит сквозь сияние.",
+  "It wrote every mage in this tower. It knows all their spells.":"Он написал каждого мага этой башни. И помнит все их заклинания.",
+  "Prism":"Призма",
+  "Blight":"Гниль",
+  "Black Tide":"Чёрный прилив",
   "Ysolde Varn":"Изольда Варн","the Tidebinder":"укротительница приливов","Floods the floor, then freezes you in it.":"Затапливает пол, а потом вмораживает вас в лёд.",
   "Brakk Emberhand":"Бракк Углерук","the Forge-Duellist":"кузнечный дуэлянт","Sets the floor alight and never stops hitting.":"Поджигает пол и бьёт без передышки.",
   "Sister Moth":"Сестра Мотылёк","of the Hollow Lantern":"из Пустого Фонаря","Turns whatever you leave on the floor against you.":"Обращает против вас всё, что вы оставили на поле.",
@@ -1097,7 +1158,7 @@ const q=s=>LANG==="ru"?"«"+s+"»":s;
 const TX={
  en:{
   title:"The Unwritten Duel",
-  surgeLog:k=>({overcharge:"Wild magic surges and the spell overcharges",echo:"Wild magic surges and the battlefield echoes it",refund:"Wild magic surges and half the mana flows back",backlash:"Wild magic lashes back at you"})[k],
+  surgeLog:k=>({overcharge:"the words mean more than you intended",echo:"the hall repeats it, slightly wrong",refund:"half of what you paid comes back",backlash:"the words turn round and look at you"})[k],
   fatalLog:"It is fatal.",lethalSaved:"a ward saves them by a thread",
   stLog:(k,you,n,r)=>({burn:(you?"you are":"they are")+" set burning ("+n+" a round, "+r+(r>1?" rounds)":" round)"),poison:"poison seeps into "+(you?"you":"them")+" ("+n+" a round, "+r+" rounds)",silence:(you?"you are":"they are")+" silenced for "+r+(r>1?" rounds":" round"),slow:(you?"your":"their")+" casting slows for "+r+(r>1?" rounds":" round"),weaken:(you?"your":"their")+" magic weakens for "+r+(r>1?" rounds":" round"),regen:(you?"you":"they")+" begin to mend ("+n+" a round)",haste:(you?"your":"their")+" casting quickens for "+r+(r>1?" rounds":" round"),empower:(you?"your":"their")+" power swells for "+r+(r>1?" rounds":" round")})[k],
   floorOf:(n,m)=>"Floor "+n+" of "+m,deepOf:n=>"Beyond the tower · floor "+n,
@@ -1110,7 +1171,7 @@ const TX={
   missLog:"it misses",
   shatter:(mine,r,s)=>mine?r+"'s "+s+" shatters":"your "+s+" shatters",stagger:mine=>mine?"their casting staggers":"your casting staggers",
   spreads:names=>names.join(" and ")+(names.length>1?" spread":" spreads")+" across the floor",
-  combo:g=>g?"Grand combination":"Combination",castBy:(mine,r,s)=>mine?"Your "+s:r+"'s "+s,weakened:" (weakened)",
+  takesUp:(n,g)=>g?"It gathers up "+n.toLowerCase()+", and no ward will hold it.":"It takes up the "+n.toLowerCase()+" and comes down harder.",combo:g=>g?"Grand combination":"Combination",castBy:(mine,r,s)=>mine?"Your "+s:r+"'s "+s,weakened:" (weakened)",
   flavour:(mine,r,s,el,tr,dmg)=>(mine?"Your ":r+"'s ")+s+" "+(dmg?(VERB[el]||VERB.void)[tr]+" "+(mine?r:"you"):"takes shape")+".",
   stitchT:"The page is mended",stitchK:n=>`The tear left by ${n} is stitched in gold`,stitchLog:n=>`Your first written spell stitches the page torn by ${n} with a thread of gold. The ink holds.`,tornNote:"The page is torn. Your next written spell that lands will stitch it.",
   doubleFall:"A double fall",doubleFallText:"Both of you go down. You are the one who gets back up.",
@@ -1120,7 +1181,7 @@ const TX={
  },
  ru:{
   title:"Ненаписанная дуэль",
-  surgeLog:k=>({overcharge:"дикая магия вскипает, и заклинание перегружается",echo:"дикая магия вскипает, и поле боя отзывается эхом",refund:"дикая магия вскипает, и половина маны возвращается",backlash:"дикая магия бьёт по вам самим"})[k],
+  surgeLog:k=>({overcharge:"слова значат больше, чем вы хотели",echo:"зал повторяет сказанное, чуть-чуть неверно",refund:"половина уплаченного возвращается",backlash:"слова оборачиваются и смотрят на вас"})[k],
   fatalLog:"Это смертельно.",lethalSaved:"щит спасает их на волосок от гибели",
   stLog:(k,you,n,r)=>({burn:(you?"вы горите":"соперник горит")+" ("+n+" за раунд, раундов: "+r+")",poison:"яд проникает в "+(you?"вас":"соперника")+" ("+n+" за раунд, раундов: "+r+")",silence:(you?"вы немеете":"соперник немеет")+" (раундов: "+r+")",slow:(you?"ваше":"его")+" колдовство замедляется (раундов: "+r+")",weaken:(you?"ваша":"его")+" магия слабеет (раундов: "+r+")",regen:(you?"вы начинаете":"соперник начинает")+" восстанавливаться ("+n+" за раунд)",haste:(you?"ваше":"его")+" колдовство ускоряется (раундов: "+r+")",empower:(you?"ваша":"его")+" сила растёт (раундов: "+r+")"})[k],
   floorOf:(n,m)=>"Этаж "+n+" из "+m,deepOf:n=>"За башней · этаж "+n,
@@ -1133,7 +1194,7 @@ const TX={
   missLog:"мимо",
   shatter:(mine,r,s)=>mine?"«"+s+"» соперника рассыпается":"ваше «"+s+"» рассыпается",stagger:mine=>mine?"колдовство соперника сбивается":"ваше колдовство сбивается",
   spreads:names=>names.map(n=>"«"+n+"»").join(" и ")+(names.length>1?" растекаются":" растекается")+" по полю",
-  combo:g=>g?"Великая комбинация":"Комбинация",castBy:(mine,r,s)=>mine?"Вы: «"+s+"»":r+": «"+s+"»",weakened:" (ослаблено)",
+  takesUp:(n,g)=>g?"Заклинание вбирает: "+n+", и ни один щит его не удержит.":"Заклинание вбирает: "+n+", и бьёт сильнее.",combo:g=>g?"Великая комбинация":"Комбинация",castBy:(mine,r,s)=>mine?"Вы: «"+s+"»":r+": «"+s+"»",weakened:" (ослаблено)",
   flavour:(mine,r,s,el,tr,dmg)=>"«"+s+"» "+(dmg?["задевает","бьёт","сокрушает","испепеляет"][tr]+" "+(mine?"противника":"вас"):"обретает форму")+".",
   stitchT:"Страница зашита",stitchK:n=>`Разрыв, оставленный соперником (${n}), зашит золотом`,stitchLog:n=>`Ваше первое написанное заклинание зашивает золотой нитью страницу, разорванную в прошлом бою (${n}). Чернила держатся.`,tornNote:"Страница порвана. Первое написанное заклинание, которое достигнет цели, зашьёт её.",
   doubleFall:"Двойное падение",doubleFallText:"Вы оба падаете. Встаёте — вы.",
@@ -1176,8 +1237,45 @@ const REACTIONS={
   "fire+ice":{name:"Steam Burst",fx:"converge",lead:"fire"},
   "fire+water":{name:"Scalding Steam",fx:"converge",lead:"water"},
   "ice+storm":{name:"Hailstorm",fx:"arc",lead:"ice"},
-  "light+wind":{name:"Solar Gale",fx:"twister",lead:"light"}
+  "light+wind":{name:"Solar Gale",fx:"twister",lead:"light"},
+  "ice+light":{name:"Prism",fx:"converge",lead:"light"},
+  "roots+shadow":{name:"Blight",fx:"wildfire",lead:"shadow"},
+  "shadow+water":{name:"Black Tide",fx:"eclipse",lead:"shadow"}
 };
+const pairOf=(a,b)=>REACTIONS[[a,b].sort().join("+")]||null;
+/* ---------- Lay and answer: how combinations are built (22 Dec, the owner: "the magic still feels random rather than you building combinations") ----------
+   Every spell belongs to one element (tagOf). A spell that lays a condition only lays it. Any other spell of the player ANSWERS a condition its element
+   reacts with: the reaction happens, that condition is used up, and the spell's own element is left on the floor for the next answer, so the player can
+   chain Water > Storm > Wind > Light. meet() is the one place that decides this: land() uses it, and so does everything on the page that foretells a
+   reaction. In card mode each reaction raises Resonance, laying holds it, a card that meets nothing lowers it. Rivals only use what their spells name. */
+function tagOf(c){
+  if(c.card&&CARD[c.card]) return SCHOOLS[CARD[c.card].school].tag;
+  if(c.creates&&c.creates[0]) return c.creates[0].tag;
+  const m=c.motion,n=String(c.name||"").toLowerCase();
+  if(c.el==="ember") return "fire";if(c.el==="thorn") return "roots";
+  if(c.el==="tide") return m==="spikes"||/ic(e|y)|frost|froz|glac|snow|hail|л[её]д|мороз|иней|стуж|снег/.test(n)?"ice":"water";
+  if(m==="lightning"||/lightning|thunder|storm|молни|гроз|гром/.test(n)) return "storm";
+  if(m==="vortex"||m==="volley"||/wind|gale|air|ветер|ветр|вихр/.test(n)) return "wind";
+  if(m==="beam"||m==="pillar"||/light|sun|dawn|star|свет|солн|рассвет|звезд/.test(n)) return "light";
+  return "shadow";
+}
+function meet(c,who){
+  const used=[];for(const tg of c.exploits||[]){const f=S.field.find(x=>!used.includes(x)&&(tg==="*"||x.tag===tg));if(f) used.push(f);}
+  const tags=()=>used.map(f=>f.tag);let ts=tags();if(isCards()&&c.fx==="blizzard"&&ts.length) ts.push("ice");
+  let rx=reactionOf(ts);
+  const lays=c.card&&CARD[c.card]?(CARD[c.card].pk.creates||[]).length>0:c.form==="field";
+  if(who==="you"&&(c.card||c.written)&&!c.lethal&&!lays){
+    const t=tagOf(c),l=S.field.filter(f=>pairOf(t,f.tag)).sort((a,b)=>(used.includes(b)?1:0)-(used.includes(a)?1:0)||(b.by==="you"?1:0)-(a.by==="you"?1:0)||b.born-a.born);
+    if(l.length){if(!used.includes(l[0])) used.push(l[0]);rx=reactionOf(tags().concat(t));}
+  }
+  return {used,rx,lays};
+}
+/* The best answer in hand to a condition the card would lay: {id, rx} or null. */
+function planOf(id){
+  const c=CARD[id],t=((c.pk.creates||[])[0]);if(!t) return null;
+  const l=S.hand.filter(h=>h!==id&&CARD[h].rarity<3&&!(CARD[h].pk.creates||[]).length&&pairOf(t,SCHOOLS[CARD[h].school].tag)).sort((a,b)=>CARD[b].power-CARD[a].power);
+  return l.length?{id:l[0],rx:pairOf(t,SCHOOLS[CARD[l[0]].school].tag)}:null;
+}
 function reactionOf(tags){
   const t=[...new Set(tags)];
   if(S.mode==="cards"&&t.length>=3) return {name:"Convergence",fx:"converge",lead:t[0],other:t[1]};
@@ -1216,7 +1314,7 @@ const RELICS=[
 ];
 /* Rival books are normalized like any spell (budget 6 x power). react = ms between spells; brk/wrd = how readily they break or ward a long channel; mnd = heal when low; big = appetite for their biggest spell. */
 const RIVALS=[
-  {id:"varn",name:"Ysolde Varn",epithet:"the Tidebinder",blurb:"Floods the floor, then freezes you in it.",theme:"drowned",pal:{h:"#2d5f9e",H:"#1d3f70",r:"#3b79b8",R:"#285a8f",t:"#c9ecff",s:"#e8c9a8"},react:1150,brk:.2,wrd:.55,mnd:.2,big:.3,
+  {id:"varn",name:"Ysolde Varn",epithet:"the Tidebinder",blurb:"She drowned a city to save it. First comes the water, then the ice.",theme:"drowned",pal:{h:"#2d5f9e",H:"#1d3f70",r:"#3b79b8",R:"#285a8f",t:"#c9ecff",s:"#e8c9a8"},react:1150,brk:.2,wrd:.55,mnd:.2,big:.3,
    book:[
     {name:"Rising Tide",el:"tide",shape:"wave",form:"field",power:3,damage:8,creates:[{tag:"water",name:"Flooded floor"}]},
     {name:"Frost Lock",el:"tide",shape:"bolt",form:"attack",power:4,damage:8,lasting:[{kind:"slow",rounds:1}],breaks:true,exploits:["water"],creates:[{tag:"ice",name:"Ice sheet"}]},
@@ -1224,7 +1322,7 @@ const RIVALS=[
     {name:"Tide Ward",el:"tide",form:"ward",power:4,absorb:26},
     {name:"Drowning Moon",el:"tide",shape:"wave",form:"attack",power:7,damage:38},
     {name:"Undertow",el:"tide",form:"break",power:2,damage:6,breaks:true}]},
-  {id:"brakk",name:"Brakk Emberhand",epithet:"the Forge-Duellist",blurb:"Sets the floor alight and never stops hitting.",theme:"forge",pal:{h:"#a33a2a",H:"#6e2219",r:"#c2553a",R:"#8c3626",t:"#ffd27a",s:"#c98f6a"},react:650,brk:.55,wrd:.1,mnd:.05,big:.2,
+  {id:"brakk",name:"Brakk Emberhand",epithet:"the Forge-Duellist",blurb:"He forges the same sword, over and over. What he lights, he strikes.",theme:"forge",pal:{h:"#a33a2a",H:"#6e2219",r:"#c2553a",R:"#8c3626",t:"#ffd27a",s:"#c98f6a"},react:650,brk:.55,wrd:.1,mnd:.05,big:.2,
    book:[
     {name:"Cinder Rain",el:"ember",shape:"rain",form:"attack",power:3,damage:6,lasting:[{kind:"burn",n:3,rounds:2}],creates:[{tag:"fire",name:"Burning ground"}]},
     {name:"Forge Breath",el:"ember",shape:"beam",form:"attack",power:4,damage:20,exploits:["fire"]},
@@ -1232,7 +1330,7 @@ const RIVALS=[
     {name:"Firestorm",el:"ember",shape:"burst",form:"attack",power:6,damage:24,exploits:["fire","wind"]},
     {name:"Hammerfall",el:"ember",shape:"burst",form:"attack",power:5,damage:28},
     {name:"Spark Snap",el:"ember",form:"break",power:1,damage:3,breaks:true}]},
-  {id:"moth",name:"Sister Moth",epithet:"of the Hollow Lantern",blurb:"Turns whatever you leave on the floor against you.",theme:"court",pal:{h:"#6a4fa3",H:"#463270",r:"#8468bd",R:"#5c4590",t:"#f2e6ff",s:"#f0dccb"},react:900,brk:.3,wrd:.3,mnd:.15,big:.3,
+  {id:"moth",name:"Sister Moth",epithet:"of the Hollow Lantern",blurb:"She ate the shadows of the dying. Whatever you leave on the floor, she takes.",theme:"court",pal:{h:"#6a4fa3",H:"#463270",r:"#8468bd",R:"#5c4590",t:"#f2e6ff",s:"#f0dccb"},react:900,brk:.3,wrd:.3,mnd:.15,big:.3,
    book:[
     {name:"Lantern Gloom",el:"void",shape:"curse",form:"field",power:2,damage:4,creates:[{tag:"shadow",name:"Lantern gloom"}]},
     {name:"Turnabout",el:"void",shape:"curse",form:"attack",power:4,damage:14,drain:6,exploits:["*"]},
@@ -1240,7 +1338,7 @@ const RIVALS=[
     {name:"Steal Wick",el:"void",shape:"curse",form:"attack",power:3,damage:5,drain:8},
     {name:"Pale Lance",el:"void",shape:"beam",form:"attack",power:5,damage:28},
     {name:"Hush",el:"void",form:"break",power:3,damage:2,breaks:true,lasting:[{kind:"silence",rounds:1}]}]},
-  {id:"hemlock",name:"Old Hemlock",epithet:"the Rootwarden",blurb:"Roots you in place, mends, and waits for the kill.",theme:"thornwood",pal:{h:"#3f6b34",H:"#294a22",r:"#5a8a44",R:"#3d6430",t:"#e6ff9a",s:"#b89a78"},react:1300,brk:.15,wrd:.35,mnd:.6,big:.45,
+  {id:"hemlock",name:"Old Hemlock",epithet:"the Rootwarden",blurb:"He has held the tower up for four hundred winters. He can wait for you, too.",theme:"thornwood",pal:{h:"#3f6b34",H:"#294a22",r:"#5a8a44",R:"#3d6430",t:"#e6ff9a",s:"#b89a78"},react:1300,brk:.15,wrd:.35,mnd:.6,big:.45,
    book:[
     {name:"Deep Roots",el:"thorn",shape:"rain",form:"field",power:3,heal:5,creates:[{tag:"roots",name:"Grasping roots"}]},
     {name:"Strangleroot",el:"thorn",shape:"bolt",form:"attack",power:4,damage:14,breaks:true,exploits:["roots"]},
@@ -1248,7 +1346,7 @@ const RIVALS=[
     {name:"Old Sap",el:"thorn",form:"heal",power:4,heal:6,lasting:[{kind:"regen",n:4,rounds:3}]},
     {name:"Briar Volley",el:"thorn",shape:"rain",form:"attack",power:3,damage:10,lasting:[{kind:"poison",n:3,rounds:3}]},
     {name:"Wildwood Maw",el:"thorn",shape:"beam",form:"attack",power:8,damage:46}]},
-  {id:"kesh",name:"Pyra Kesh",epithet:"the Ash Oracle",blurb:"Channels enormous fire. Break it or burn.",theme:"forge",pal:{h:"#2a2426",H:"#171314",r:"#4a3a3a",R:"#2e2424",t:"#ff8a3d",s:"#d9b08c"},react:1000,brk:.1,wrd:.25,mnd:.1,big:.6,
+  {id:"kesh",name:"Pyra Kesh",epithet:"the Ash Oracle",blurb:"She has seen the end and tied a cloth over it. Her fire is slow and vast: break it.",theme:"forge",pal:{h:"#2a2426",H:"#171314",r:"#4a3a3a",R:"#2e2424",t:"#ff8a3d",s:"#d9b08c"},react:1000,brk:.1,wrd:.25,mnd:.1,big:.6,
    book:[
     {name:"Heat Haze",el:"ember",shape:"wave",form:"field",power:2,damage:5,creates:[{tag:"wind",name:"Heat haze"}]},
     {name:"Ash Fall",el:"ember",shape:"rain",form:"attack",power:3,damage:9,creates:[{tag:"fire",name:"Smouldering ash"}]},
@@ -1257,7 +1355,7 @@ const RIVALS=[
     {name:"Cinder Dart",el:"ember",shape:"bolt",form:"attack",power:2,damage:11},
     {name:"Oracle Pyre",el:"ember",shape:"beam",form:"attack",power:9,damage:52}]},
   /* Aurel Vane: quick and slippery. Lays down dawn light and a sky current, then threads them into a Solar Gale; blinds (weakens) to break you. */
-  {id:"vane",name:"Aurel Vane",epithet:"the Gale Saint",blurb:"Blinds you with dawn, then rides the wind through the glare.",theme:"sky",pal:{h:"#e0b24a",H:"#9a7424",r:"#f2ead2",R:"#bdb294",t:"#ffe9a8",s:"#e6c3a0"},react:700,brk:.45,wrd:.2,mnd:.1,big:.25,
+  {id:"vane",name:"Aurel Vane",epithet:"the Gale Saint",blurb:"The wind caught him once and has not let go. He blinds you, then comes through the glare.",theme:"sky",pal:{h:"#e0b24a",H:"#9a7424",r:"#f2ead2",R:"#bdb294",t:"#ffe9a8",s:"#e6c3a0"},react:700,brk:.45,wrd:.2,mnd:.1,big:.25,
    book:[
     {name:"Dawn Shutters",el:"void",shape:"wave",form:"field",power:2,damage:4,creates:[{tag:"light",name:"Blinding dawn"}],palette:["#ffffff","#ffe9a8","#e0b24a"]},
     {name:"Crosswind",el:"void",shape:"wave",form:"field",power:3,damage:6,lasting:[{kind:"haste",rounds:1}],creates:[{tag:"wind",name:"Sky current"}],palette:["#ffffff","#cfe0e6","#7fa6c0"]},
@@ -1267,7 +1365,7 @@ const RIVALS=[
     {name:"Glare",el:"void",form:"break",power:2,damage:4,breaks:true,lasting:[{kind:"weaken",rounds:1}],palette:["#ffffff","#fff8d8","#e0b24a"]},
     {name:"Zenith Fall",el:"void",shape:"burst",form:"attack",power:8,damage:44,palette:["#ffffff","#ffd27a","#7fd0ff"]}]}
 ];
-const BOSS={id:"unwritten",name:"The Unwritten",epithet:"who signs no spell",blurb:"Every element. Every trick that got you here.",theme:"void",boss:true,pal:{h:"#e9e4d6",H:"#a9a290",r:"#f6f2e6",R:"#bdb6a2",t:"#c9a2ff",s:"#8f86a8"},react:750,brk:.4,wrd:.4,mnd:.2,big:.4,
+const BOSS={id:"unwritten",name:"The Unwritten",epithet:"who signs no spell",blurb:"It wrote every mage in this tower. It knows all their spells.",theme:"void",boss:true,pal:{h:"#e9e4d6",H:"#a9a290",r:"#f6f2e6",R:"#bdb6a2",t:"#c9a2ff",s:"#8f86a8"},react:750,brk:.4,wrd:.4,mnd:.2,big:.4,
   book:[
     {name:"Gathering Storm",el:"void",shape:"rain",form:"field",power:3,damage:8,creates:[{tag:"storm",name:"Storm clouds"}]},
     {name:"Black Rain",el:"tide",shape:"rain",form:"field",power:3,damage:8,creates:[{tag:"water",name:"Black water"}]},
@@ -1620,9 +1718,11 @@ function scribe(text){
   const main=exploits[0]||creates[0]||tags[0],lasting=[];
   if(R_.poison.test(t)) lasting.push({kind:"poison",n:4,rounds:3});else if(main==="fire"&&form==="attack") lasting.push({kind:"burn",n:3,rounds:2});
   if(R_.silence.test(t)) lasting.push({kind:"silence",rounds:1});else if(main==="ice"&&form==="attack") lasting.push({kind:"slow",rounds:1});
-  const skip=/^(the|and|with|from|into|onto|that|this|then|their|them|his|her|its|my|your|his|над|под|его|её|она|они|оно|это|как|что|для|все|всё|мой|моя|мою|моих|моей|моим|свои|свой|своих|себя|себе|меня|ему|всех|через)$/;
-  const name=String(text).trim().split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}'-]/gu,"")).filter(w=>w.length>2&&!skip.test(w.toLowerCase())).slice(0,3)
-    .map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+  /* The spell is named with the player's own words, in their own order: the opening phrase, cut where it still reads as one. */
+  const tail=/^(the|and|with|from|into|onto|that|this|then|their|his|her|its|your|over|under|for|over|across|out|или|над|под|его|её|их|это|как|что|для|все|мой|моя|мою|моих|моей|моим|мне|при|без|про|из-под|через|между|перед|пока|когда)$/i;
+  const nw=[];let cut=false;for(const w of String(text).trim().split(/[,.;:!?\n]|\s[—–-]\s/)[0].replace(/^(i|я)\s+/i,"").split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}'’-]/gu,"")).filter(Boolean)){if(nw.concat(w).join(" ").length>27){cut=true;break;}nw.push(w);}
+  while(nw.length>1&&(nw[nw.length-1].length<3||tail.test(nw[nw.length-1])||(cut&&/(ым|им|ой|ый|ий|ая|яя|ую|юю|ых|их|ыми|ими|ое|ее|ого|его)$/i.test(nw[nw.length-1])))) nw.pop();
+  const name=cap(nw.join(" ")).slice(0,28);
   const motion=mo||(form==="ward"?"dome":form==="heal"?"aura":form==="break"?"lightning":main==="water"?"wave":main==="roots"?"spikes":main==="storm"?"lightning":main==="wind"?"vortex":"bolt");
   return {valid:true,why:tx("craftTip",craftOf(text)),name:name||"Wild Working",power,inspiration:insp,lethal,element:R_.el[main]||"void",form,shape:SHAPES.includes(motion)?motion:"bolt",motion,
     palette:(TAGS[main]||EL.void).c.slice(),damage:form==="attack"||form==="break"||lethal?999:0,absorb:form==="ward"?999:0,heal:form==="heal"?999:0,breaks:form==="break",
@@ -1730,7 +1830,7 @@ function startDuel(){
   S.gentle=!S.shade&&(M.guide||0)<1&&S.floor===1&&!S.daily&&!S.endless;
   if(S.gentle){S.foe.hp=S.foe.maxHp=Math.round(hp*.7);S.foeMul*=.75;}
   if(isCards()){dealCards();S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(S.shade?1.25:CARD_HP));S.foeMul*=S.gentle?1:S.shade?1.05:CARD_MUL;}
-  else{S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(S.shade?1.15:1.32));if(S.shade) S.foeMul*=1.3;}/* verses help the written duel too */
+  else{S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(S.shade?1.15:1.42));if(S.shade) S.foeMul*=1.3;}/* verses help the written duel too */
   /* a gentler slope for the first three climbs: floors 1 to 3 hit a little softer */
   if(!S.shade&&!S.daily&&!S.endless&&!S.gentle&&(M.runs||0)<3&&S.floor<=3){S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(.8+.05*S.floor));S.foeMul*=.76+.06*S.floor;}
   /* what the stairs gave: see TALES. The Unwritten weakens with every truth the player has learnt. */
@@ -1826,7 +1926,7 @@ function clash(){
    (verseName) and remembered in M.verses. Three alike is a Chorus (a quarter stronger). Three silver runes make the rival reel for a round. */
 const RUNE_FX=[{d:7,burn:3},{d:4,drain:10},{d:5,ab:6,slow:1},{d:11,pierce:1},{d:3,heal:9},{d:6,draw:1},{d:3,ab:12},{d:5,weaken:1}];
 const RUNE_MO=["orb","wave","spikes","lightning","chains","vortex","beam","curse"],SCHOOL_EL=["ember","tide","tide","void","thorn","void","void","void"];
-const VERSE_MUL=1;
+const VERSE_MUL=.85;
 const FOE_VERSE={
   echo:{en:"The Echo Answers",ru:"Эхо отвечает",s:7,d:18},
   varn:{en:"The Long Drowning",ru:"Долгое утопление",s:1,d:15,drain:20},brakk:{en:"Anvil Song",ru:"Песнь наковальни",s:0,d:13,burn:4},moth:{en:"The Lantern Takes Its Due",ru:"Фонарь берёт своё",s:7,d:12,erase:1,heal:10},
@@ -1835,15 +1935,14 @@ const FOE_VERSE={
 function pageOf(){if(!S.page||!S.page.you||!S.page.foe) S.page={you:[],foe:[]};return S.page;}
 function runeOf(c){
   if(c.card&&CARD[c.card]) return CARD[c.card].school;
-  const t=c.exploits.find(x=>x!=="*")||(c.creates[0]&&c.creates[0].tag),i=SCHOOLS.findIndex(x=>x.tag===t);
-  return i>=0?i:{ember:0,tide:1,thorn:4,void:7}[c.el]||0;
+  return SCHOOLS.findIndex(x=>x.tag===tagOf(c));
 }
 /* What a page of three runes does when spoken. */
 function verseOf(pg){
-  const v={d:0,burn:0,drain:0,ab:0,heal:0,draw:0,slow:0,weaken:0,pierce:0},cho=pg.every(x=>x.s===pg[0].s),k=(cho?1.25:1)*VERSE_MUL*(1+.06*(S.floor-1));
+  const v={d:0,burn:0,drain:0,ab:0,heal:0,draw:0,slow:0,weaken:0,pierce:0},cho=pg.every(x=>x.s===pg[0].s),links=linksOf(pg).filter(Boolean).length,k=(cho?1.25:1)*(1+.4*links)*VERSE_MUL*(1+.06*(S.floor-1));
   pg.forEach((x,i)=>{const f=RUNE_FX[x.s],m=i===2?2:1;for(const q in f) v[q]+=f[q]*m;});
   for(const q of ["d","burn","drain","ab","heal"]) v[q]=Math.round(v[q]*k);
-  v.burn=Math.min(8,v.burn);v.ab=Math.min(45,v.ab);v.heal=Math.min(40,v.heal);v.drain=Math.min(40,v.drain);v.draw=Math.min(3,v.draw);v.slow=Math.min(2,v.slow);v.weaken=Math.min(3,v.weaken);v.chorus=cho;v.perfect=pg.every(x=>x.v);v.name=verseName(pg);v.key=pg.map(x=>x.s).join("");return v;
+  v.burn=Math.min(8,v.burn);v.ab=Math.min(45,v.ab);v.heal=Math.min(40,v.heal);v.drain=Math.min(40,v.drain);v.draw=Math.min(3,v.draw);v.slow=Math.min(2,v.slow);v.weaken=Math.min(3,v.weaken);v.chorus=cho;v.links=links;v.perfect=pg.every(x=>x.v);v.name=verseName(pg);v.key=pg.map(x=>x.s).join("");return v;
 }
 function speakVerse(on){if(S.phase!=="duel"||pageOf().you.length<3) return false;S.speak=on?1:0;return true;}
 /* A verse spoken for the first time pays VERSE_PAY motes. The verse book has eight chapters, one per closing rune; the CHAPTER-th different verse of a
@@ -1886,12 +1985,21 @@ function openRound(){
   if(S.open>=3||S.phase!=="duel"){S.clashR=S.round;S.open=0;}
   return S.ev.length>n0;
 }
-const VN={en:[["Burning","Drowned","Frozen","Thundering","Rooted","Howling","Radiant","Hollow"],["Ember","Tide","Winter","Storm","Thorn","Gale","Dawn","Shadow"],["Devours","Drowns","Stills","Splits","Mends","Scatters","Shelters","Forgets"]],
-  ru:[["Пламя","Прилив","Стужа","Гроза","Чаща","Вихрь","Рассвет","Мрак"],["пламени","прилива","стужи","грозы","чащи","вихря","рассвета","мрака"],["пожирает","топит","сковывает","раскалывает","исцеляет","развеивает","хранит","стирает"]]};
+/* A verse is three lines, one per rune, written for its place: the first opens, the second tightens, the third ends it. Neighbouring runes whose elements
+   react are LINKED (linksOf) and make the verse 40% stronger each, so a chain of answers writes the strongest verses. Its name says what is in it. */
+const VL={en:[["A coal wakes under the ash.","Black water climbs the stairs.","Every breath in the hall turns white.","The sky lowers its head.","Something old stirs below the stones.","All the candles lean the same way.","A window opens where there was a wall.","One shadow too many stands up."],
+   ["It finds the rafters.","It fills your footprints as you make them.","It closes over everything that moves.","It says your name, and thunder says it back.","It has you by the ankles.","It lifts the dust, and then the doors.","It shows you exactly as you are.","It tries on your face."],
+   ["By morning there is only smoke.","The deep keeps what it is given.","Nothing in this room will thaw.","A white stroke, and silence.","In spring, flowers will mark the place.","No one remembers who stood here.","Kneel. The dawn is not asking.","Turn the page. You are not on it."]],
+  ru:[["Под золой просыпается уголь.","Чёрная вода идёт вверх по ступеням.","Дыхание в зале становится белым.","Небо склоняет голову.","Под камнями шевелится что-то древнее.","Все свечи клонятся в одну сторону.","Там, где была стена, открывается окно.","Встаёт тень, у которой нет хозяина."],
+   ["Уже занялись стропила.","Следы твои полны до краёв.","Всё, что движется, схвачено.","Гром повторяет твоё имя.","Тебя уже держат за щиколотки.","Сначала взлетает пыль, потом двери.","Теперь ты виден весь, как есть.","Кто-то примеряет твоё лицо."],
+   ["К утру останется только дым.","Глубина не возвращает взятого.","В этой комнате ничто не оттает.","Белый росчерк — и тишина.","Весной здесь взойдут цветы.","Никто не вспомнит, кто здесь стоял.","На колени. Рассвет не просит.","Переверни страницу. Тебя там нет."]]};
+const verseLine=(pg,i)=>VL[LANG==="ru"?"ru":"en"][i][pg[i].s];
+const linksOf=pg=>pg.map((x,i)=>i?pairOf(SCHOOLS[pg[i-1].s].tag,SCHOOLS[x.s].tag):null);
 function verseName(pg){
-  const [a,b,c]=pg.map(x=>x.s),ru=LANG==="ru",N=VN[ru?"ru":"en"];
-  if(pg.length===3&&a===b&&b===c) return ru?"Хор "+N[1][a]:"Chorus of "+N[1][a];
-  return ru?N[0][a]+(b!=null?" "+N[1][b]:"")+(c!=null?", что "+N[2][c]:""):N[0][a]+(b!=null?" "+N[1][b]:"")+(c!=null?" that "+N[2][c]:"");
+  const ru=LANG==="ru",l=linksOf(pg).filter(Boolean).map(r=>L(r.name));
+  if(pg.length===3&&pg.every(x=>x.s===pg[0].s)) return (ru?"Хор: ":"Chorus of ")+schoolName(pg[0].s);
+  if(l.length===2) return l[0]===l[1]?(ru?l[0]+", дважды":l[0]+", Twice"):l[0]+(ru?" и ":" and ")+l[1];
+  return l.length?(ru?"Стих: ":"Verse of ")+l[0]:ru?"Несвязный стих":"A Loose Verse";
 }
 /* Ink wounds: in its second phase the Unwritten spends a gathering round crossing out the newest condition the player wrote,
    unless the player is channelling an inspired (4+) written spell: inspired words hold. Event "ink" plays inkFx and drawInk. */
@@ -1929,13 +2037,12 @@ function land(who){
   const c=S[who].cast,o=other(who),mine=who==="you",R=rival(),ev=[];
   S[who].cast=null;
   const cm=isCards(),w0=cm?ward(o):null;if(cm) cardPre(c,who);
-  const used=[];
-  for(const tg of c.exploits){const f=S.field.find(x=>!used.includes(x)&&(tg==="*"||x.tag===tg));if(f) used.push(f);}
+  const mt=meet(c,who),used=mt.used,rx=mt.rx;
   let k=used.length;if(cm&&c.fx==="cyclone") k*=2;if(cm&&c.fx==="blizzard"&&k) k++;if(cm&&S.hex[who]&&k){k--;S.hex[who]=0;}if(k&&mine&&has("prism")) k++;k=Math.min(3,k);
   const grand=k>=2,mult=1+.5*k;
   if(S.lesson===4&&mine&&used.length) S.lok=1;
   if(used.length) S.field=S.field.filter(f=>!used.includes(f)||f.keep);
-  const utags=used.map(f=>f.tag);if(cm&&c.fx==="blizzard"&&utags.length) utags.push("ice");const rx=reactionOf(utags);
+  const utags=used.map(f=>f.tag);if(rx&&utags.length<2) utags.push(tagOf(c));
   ev.push({t:"cast",who,insp:mine&&c.written?c.insp:0,lethal:!!c.lethal,form:c.form,shape:c.shape,motion:c.motion,palette:c.palette,count:c.count,el:c.el,power:c.power,name:c.name,combo:k,card:c.card||"",res:c.res||0,end:c.fin||"",tags:utags,react:rx,stolen:used.some(f=>f.by&&f.by!==who),omen:used.some(f=>!f.by&&S.daily&&f.tag===omenOf(S.daily))&&!S.omenBy?omenOf(S.daily):""});
   /* Stolen Sky: a grand combination that uses one condition of each mage's own tears the split sky toward the other side. */
   {const mf=used.find(f=>f.by===who),tf=used.find(f=>f.by&&f.by!==who);if(grand&&mf&&tf) ev[0].sky={w:mf.tag,l:tf.tag};}
@@ -1949,7 +2056,7 @@ function land(who){
   if(cm&&c.missed){ev.push({t:"note",who,k:"missed"});bits.push(tx("missLog"));}
   if(cm&&c.card) cardUse(c,who,used,ev);
   const surge=mine&&c.written?rollSurge(c):null,sm=surge==="overcharge"?1.6:1;
-  if(surge){ev.push({t:"surge",who,kind:surge});bits.push(tx("surgeLog",surge));}
+  if(surge){ev.push({t:"surge",who,kind:surge});bits.surge=tx("surgeLog",surge);}
   if(c.absorb>0){
     const a=Math.round(c.absorb*mult*sm*(mine&&has("tideglass")?1.5:1)*(cm&&S.field.some(f=>f.tag==="ice"&&f.by===who)?1.25:1));
     S.effects=S.effects.filter(e=>!(e.owner===who&&e.absorb>0));
@@ -1986,13 +2093,15 @@ function land(who){
     reactFx(rx,who,c,ev,"after",0);
     if(c.card){cardPost(c,who,ev);if(mine&&c.rank>2) mark3(c,who,ev);}
     S.landed[who]=S.round;
-    if(mine&&c.card&&used.length){resonate(rx?2:1,rx?"react":"combo");}
+    if(mine&&c.card){if(rx) resonate(1,"react");else if(!used.length&&!mt.lays&&!c.lethal&&S.res>2) resonate(-1,"plain");}
     if(mine&&rx){const q=M.cards.rx=M.cards.rx||{};q[rx.name]=(q[rx.name]||0)+1;}
     if(!mine&&w0&&c.damage>0){
       if(w0.mirror){const t=c.creates[0]?c.creates[0].tag:{tide:"water",ember:"fire",thorn:"roots",void:"shadow"}[c.el];addField(t,TAGS[t].name,"you");ev.push({t:"field",tag:t,name:TAGS[t].name});S.made=t;}
       if(w0.hoar) addStatus("foe",st("slow",1),"you",ev);
     }
   }
+  else if(mine&&rx) reactFx(rx,who,c,ev,"after",0);
+  if(mine&&rx&&!c.lethal){const t=tagOf(c);if(!c.creates.some(x=>x.tag===t)){addField(t,TAGS[t].name,"you");S.made=t;ev.push({t:"field",tag:t,name:TAGS[t].name});}}
   for(const cr of c.creates){if(mine) S.made=cr.tag;addField(cr.tag,cr.name,who);ev.push({t:"field",tag:cr.tag,name:cr.name||TAGS[cr.tag].name});}
   if(surge==="echo"){
     for(const f of S.field) f.until+=6000;
@@ -2001,17 +2110,38 @@ function land(who){
   }
   if(surge==="refund"&&c.cost){const g=Math.round(c.cost/2);S[who].mana=clamp(S[who].mana+g,0,S[who].maxMana);}
   if(surge==="backlash"){const b=Math.max(4,Math.round((dealt||c.power*3)*.12));S.you.hp=Math.max(1,S.you.hp-b);ev.push({t:"hit",who:"you",n:b,soaked:0});}
-  if(c.creates.length) bits.push(tx("spreads",c.creates.map(x=>L(x.name||TAGS[x.tag].name))));
   /* the reaction codex (M.codex) remembers every reaction the player has caused */
   if(mine&&rx){if(!Array.isArray(M.codex)) M.codex=[];if(!M.codex.includes(rx.name)){M.codex.push(rx.name);ev.push({t:"discover",name:rx.name});}}
-  const head=k?tx("combo",grand)+(rx?", "+L(rx.name):"")+": "+used.map(f=>L(f.name)).join(" + ")+". ":"";
+const head=rx?L(rx.name)+". ":k?tx("takesUp",used.map(f=>L(TAGS[f.tag].name)).join(" + "),grand)+" ":"";
   const sn=mine&&c.written?c.name:L(c.name);
-  const flavour=(mine&&c.impact?c.impact:tx("flavour",mine,L(R.name),sn,c.el,tier(c.power),c.damage>0))+(S[o].hp<=0?" "+tx("fatalLog"):"");
+  const flavour=(mine&&c.impact?(rx?voice(c,rx)+" ":"")+c.impact:voice(c,rx))+(S[o].hp<=0?" "+tx("fatalLog"):"");
   /* torn chronicle: grand combinations and fatal blows are illuminated in the spell's own palette and motion */
   const ill=(grand||S[o].hp<=0)?{m:c.motion||"orb",p:Array.isArray(c.palette)?c.palette.slice(0,3):null,el:c.el,g:grand?1:0,r:mine?0:1}:null;
-  pushLog(tx("castBy",mine,L(R.name),sn)+(c.weak?tx("weakened"):""),head+flavour+(bits.length?" "+cap(bits.join(", "))+".":""),ill);
+  pushLog(tx("castBy",mine,L(R.name),sn)+(c.weak?tx("weakened"):""),head+flavour+(bits.surge?" "+cap(bits.surge)+".":"")+(bits.length?" "+cap(bits.join(", "))+".":""),ill);
   S.ev.push(ev);if(S.ev.length>12) S.ev.shift();
   if(!mine) S.foe.nextAt=S.t+(p2(R)?R.phase2.react:R.react)*(.5+Math.random()*.8);
+}
+/* The duel's voice: what a reaction, a blow, a ward, a mended wound or a laid element looks like. Same plain, eerie voice as LORE and TALES. Two lines per blow, taken in turn. */
+const RXLINE={"Chain Lightning":["The lightning finds the water, and the water takes it everywhere.","Молния находит воду, а вода разносит её повсюду."],"Freezing Wave":["The wave rises, and stays risen.","Волна встаёт — и застывает."],
+  "Firestorm":["The wind only wanted to pass. Now it is on fire.","Ветер хотел лишь пройти мимо. Теперь он горит."],"Tempest":["The clouds slip their moorings, and the hall turns with them.","Тучи срываются с места, и зал кружится вместе с ними."],
+  "Wildfire":["Dry roots remember summer all at once.","Сухие корни разом вспоминают лето."],"Overgrowth":["The roots drink, and the hall becomes a forest.","Корни пьют, и зал становится лесом."],
+  "Eclipse":["Light and dark want the same place, and neither steps aside.","Свет и тьма хотят одного места, и никто не уступает."],"Steam Burst":["Ice meets fire. There is no time to melt.","Лёд встречает огонь. Растаять он не успевает."],
+  "Scalding Steam":["The water screams itself into steam.","Вода с криком обращается в пар."],"Hailstorm":["The sky breaks into pieces, and the pieces are sharp.","Небо раскалывается, и осколки у него острые."],
+  "Solar Gale":["The light takes the wind by the hand and runs.","Свет берёт ветер за руку и бежит."],"Prism":["Light goes into the ice as one and comes out as many.","В лёд свет входит один, а выходит множеством."],
+  "Blight":["The dark goes down into the roots, and they carry it up.","Тьма уходит в корни, и они несут её наверх."],"Black Tide":["The water goes dark. Something in it is drinking.","Вода темнеет. Что-то в ней пьёт."],
+  "Convergence":["Three elements want the same place. For a moment, all of them have it.","Три стихии хотят одного места. На миг оно достаётся всем."]};
+const BLOW={fire:[["The heat arrives before the light does.","It burns the way paper burns: from the edges in."],["Жар приходит раньше света.","Горит, как бумага: с краёв."]],water:[["It lands like a door made of water.","The cold gets in under the ribs."],["Бьёт, как дверь из воды.","Холод забирается под рёбра."]],
+  ice:[["Frost runs up the sleeve and keeps going.","It is very quiet, and then it is very sharp."],["Иней бежит по рукаву и не останавливается.","Сначала очень тихо, потом очень остро."]],storm:[["White, and only then the sound.","The hall is a drawing of itself for a moment."],["Белизна, и лишь потом звук.","На миг зал становится рисунком самого себя."]],
+  roots:[["The floor opens just enough.","Thorns are patient until they are not."],["Пол расступается ровно настолько, насколько нужно.","Шипы терпеливы, пока не надоест."]],wind:[["The cut is there before the wind is.","It passes, and something is missing."],["Порез появляется раньше ветра.","Он проносится, и чего-то уже нет."]],
+  light:[["For a moment there is nowhere to stand but in the light.","It does not burn. It insists."],["На миг, кроме света, стоять негде.","Он не жжёт. Он настаивает."]],shadow:[["Something is taken that will be missed later.","The dark leans in and says it quietly."],["Взято что-то, чего потом не хватит.","Тьма наклоняется и говорит это тихо."]]};
+const LAID={water:["Black water slides across the stones.","Чёрная вода растекается по камням."],fire:["A line of fire crosses the floor and stays.","Полоса огня пересекает пол и остаётся."],ice:["The floor goes white and quiet.","Пол белеет и затихает."],storm:["Clouds gather under the ceiling.","Под потолком собираются тучи."],
+  roots:["Roots come up between the flagstones.","Между плитами поднимаются корни."],wind:["Every door in the hall begins to bang.","В зале хлопают все двери."],light:["Light pools on the floor and does not drain away.","Свет собирается на полу и не уходит."],shadow:["The dark settles down and makes itself at home.","Тьма укладывается, как дома."]};
+const FORML={ward:["The air hardens.","Воздух твердеет."],heal:["The wound forgets itself.","Рана забывает себя."],break:["Somebody's sentence is cut short.","Чья-то фраза обрывается."],field:["The hall changes its mind.","Зал передумывает."]};
+function voice(c,rx){
+  const i=LANG==="ru"?1:0;if(rx&&RXLINE[rx.name]) return RXLINE[rx.name][i];
+  if(c.creates[0]&&LAID[c.creates[0].tag]&&c.form!=="ward") return LAID[c.creates[0].tag][i];
+  if(c.breaks&&c.form==="break") return FORML.break[i];if(c.damage>0) return BLOW[tagOf(c)][i][(S.round+(c.power||0))%2];
+  return (FORML[c.form]||FORML.field)[i];
 }
 /* Wild magic: the more inspired (and the fresher) a written spell, the likelier it surges. */
 function rollSurge(c){
@@ -2121,14 +2251,14 @@ function takeRest(kind){
    effects (reactFx). Row: [id, art cell in art/cards/<school>.png, rarity 0-3, power, English, Russian, package fields, rules EN, rules RU, hand line EN, hand line RU].
    {n} in a text is a number that Resonance multiplies in full, [n] one it lifts by half (wards, healing, drains). */
 const SCHOOLS=[
-  {id:"flame",tag:"fire",el:"ember",en:"Flame",ru:"Пламя",c:["#fff1b8","#ff8a3d","#c7372f"],role:["Pressure and burning","Натиск и горение"],plan:["Set the floor alight, then feed it to Fireball. Pairs with Gale for a Firestorm.","Подожгите поле и скормите огонь «Огненному шару». В паре с Вихрем — Огненная буря."],start:["cinder","ring","swarm","fireball"]},
-  {id:"tide",tag:"water",el:"tide",en:"Tide",ru:"Прилив",c:["#e0fbff","#62c8ee","#2f6fd0"],role:["Control and mana","Контроль и мана"],plan:["Flood the hall, steal mana, then ride the water in. Pairs with Storm for Chain Lightning.","Затопите зал, крадите ману и бейте волной. В паре с Грозой — Цепная молния."],start:["riptide","flood","mercy","tidal"]},
-  {id:"frost",tag:"ice",el:"tide",en:"Frost",ru:"Стужа",c:["#ffffff","#bfefff","#7ab8d8"],role:["Slowing and locking","Замедление и оковы"],plan:["Slow your rival, stand behind ice, then Shatter for every curse they carry.","Замедляйте соперника, стойте за льдом, а потом — «Раскол» за каждое проклятие на нём."],start:["needle","rime","hoar","shatter"]},
-  {id:"storm",tag:"storm",el:"void",en:"Storm",ru:"Гроза",c:["#ffffff","#b9c4ff","#3a3f72"],role:["Bursts and chains","Разряды и цепи"],plan:["Gather clouds, chip with Arc, then throw the Lance through them. Pairs with Tide.","Соберите тучи, жальте «Дугой», а затем метните «Копьё». В паре с Приливом."],start:["arc","clouds","static","lance"]},
-  {id:"wildwood",tag:"roots",el:"thorn",en:"Wildwood",ru:"Чаща",c:["#d8ff9a","#7fcf4a","#5a3d24"],role:["Poison, roots, healing","Яд, корни, лечение"],plan:["Poison them, mend yourself and outlast. Water makes the roots overgrow.","Травите, лечитесь и берите измором. Вода заставит корни разрастись."],start:["whip","grasp","ironb","briar"]},
-  {id:"gale",tag:"wind",el:"void",en:"Gale",ru:"Вихрь",c:["#ffffff","#cfe0e6","#8fa6ad"],role:["Speed and theft","Скорость и кража"],plan:["Strike first, steal the field, end it with Cyclone, which counts every condition twice.","Бейте первым, крадите поле и завершайте «Смерчем»: он считает каждое условие дважды."],start:["cutting","tailwind","updraft","cyclone"]},
-  {id:"dawn",tag:"light",el:"void",en:"Dawn",ru:"Рассвет",c:["#ffffff","#ffe9a8","#e0b24a"],role:["Wards and blinding","Щиты и ослепление"],plan:["Ward, heal and blind. Shadow on the floor makes your bolts burn brighter.","Щиты, лечение, ослепление. Тень на поле делает ваши лучи ярче."],start:["radiant","sunrise","halo","flash"]},
-  {id:"umbra",tag:"shadow",el:"void",en:"Umbra",ru:"Мрак",c:["#c9a2ff","#8a5fc0","#3a2458"],role:["Curses and theft","Проклятия и кража"],plan:["Drain them, hide what you channel, eat what they leave on the floor.","Высасывайте ману, прячьте свои чары, пожирайте то, что соперник оставил на поле."],start:["shadowb","nightfall","hexc","devour"]}
+  {id:"flame",tag:"fire",el:"ember",en:"Flame",ru:"Пламя",c:["#fff1b8","#ff8a3d","#c7372f"],role:["Pressure and burning","Натиск и горение"],plan:["Fire does not last. Give it wind, roots, ice or water before it dies.","Огонь недолог. Дайте ему ветер, корни, лёд или воду, пока он жив."],start:["cinder","ring","swarm","fireball"]},
+  {id:"tide",tag:"water",el:"tide",en:"Tide",ru:"Прилив",c:["#e0fbff","#62c8ee","#2f6fd0"],role:["Control and mana","Контроль и мана"],plan:["Water goes everywhere and remembers the way. Almost anything can answer it.","Вода проходит всюду и помнит дорогу. Ответить ей может почти всё."],start:["riptide","flood","mercy","tidal"]},
+  {id:"frost",tag:"ice",el:"tide",en:"Frost",ru:"Стужа",c:["#ffffff","#bfefff","#7ab8d8"],role:["Slowing and locking","Замедление и оковы"],plan:["Ice is patience. Hold them still, then break what you were holding.","Лёд — это терпение. Удержите соперника, а потом разбейте то, что держали."],start:["needle","rime","hoar","shatter"]},
+  {id:"storm",tag:"storm",el:"void",en:"Storm",ru:"Гроза",c:["#ffffff","#b9c4ff","#3a3f72"],role:["Bursts and chains","Разряды и цепи"],plan:["Lightning wants somewhere to go. Give it water, wind or ice.","Молнии нужно куда-то уйти. Дайте ей воду, ветер или лёд."],start:["arc","clouds","static","lance"]},
+  {id:"wildwood",tag:"roots",el:"thorn",en:"Wildwood",ru:"Чаща",c:["#d8ff9a","#7fcf4a","#5a3d24"],role:["Poison, roots, healing","Яд, корни, лечение"],plan:["Roots win slowly. Water feeds them, fire frees them, shadow spoils them.","Корни побеждают медленно. Вода их кормит, огонь освобождает, тень портит."],start:["whip","grasp","ironb","briar"]},
+  {id:"gale",tag:"wind",el:"void",en:"Gale",ru:"Вихрь",c:["#ffffff","#cfe0e6","#8fa6ad"],role:["Speed and theft","Скорость и кража"],plan:["Wind owns nothing and carries everything. Bring it fire, storm or light.","У ветра ничего нет, но он уносит всё. Дайте ему огонь, грозу или свет."],start:["cutting","tailwind","updraft","cyclone"]},
+  {id:"dawn",tag:"light",el:"void",en:"Dawn",ru:"Рассвет",c:["#ffffff","#ffe9a8","#e0b24a"],role:["Wards and blinding","Щиты и ослепление"],plan:["Light insists. Send it through ice, on the wind, or straight into the dark.","Свет настаивает. Пустите его сквозь лёд, по ветру или прямо во тьму."],start:["radiant","sunrise","halo","flash"]},
+  {id:"umbra",tag:"shadow",el:"void",en:"Umbra",ru:"Мрак",c:["#c9a2ff","#8a5fc0","#3a2458"],role:["Curses and theft","Проклятия и кража"],plan:["Shadow takes. It is at its worst in deep water, old roots and bright light.","Тень забирает. Страшнее всего она в глубокой воде, старых корнях и ярком свете."],start:["shadowb","nightfall","hexc","devour"]}
 ];
 const RARITY=[{en:"Common",ru:"Обычная",max:3,w:5},{en:"Uncommon",ru:"Необычная",max:2,w:4},{en:"Rare",ru:"Редкая",max:1,w:2},{en:"Legendary",ru:"Легендарная",max:1,w:3}];
 const st=(kind,rounds,n)=>({kind,rounds,n:n||0});
@@ -2223,7 +2353,7 @@ const cardText=(id,r,k)=>fill(LANG==="ru"?CARD[id].tru:CARD[id].ten,INSP_MULT[r|
 const cardShort=(id,r)=>fill(LANG==="ru"?CARD[id].sru:CARD[id].sen,INSP_MULT[r||2]*rankMul(id),softM(r)*rankMul(id));
 const cardMana=(id,k)=>(CARD[id].pk.mana!=null?CARD[id].pk.mana:6*CARD[id].power)-(CARD[id].rarity===3&&rankMul(id,k)>1?10:0);
 /* Card-mode balance: Resonance lifts damage in full but wards, healing and drains by half as much; rivals are tougher and hit harder than in the written duel. */
-const CARD_HP=1.82,CARD_MUL=1.66;
+const CARD_HP=2.25,CARD_MUL=2.05;
 const softM=r=>1+(INSP_MULT[r||2]-1)*.45;
 const DECK_MIN=12,DECK_MAX=15,HAND_MAX=6;
 /* Shared progress for card mode: own = copies of each card, deck = the ids in it, rx = reactions caused in card mode (three open a Word). */
@@ -2280,8 +2410,10 @@ function mark3(c,who,ev){
 function starterDeck(a,b){const out=[],n=[[3,2,2,1],[2,2,2,1]];[a,b].forEach((s,k)=>SCHOOLS[s].start.forEach((id,i)=>{for(let j=0;j<n[k][i];j++) out.push(id);}));return out;}
 function deckOk(){const d=(M.cards&&M.cards.deck)||[];return d.length>=DECK_MIN&&d.length<=DECK_MAX;}
 function drawCards(n){for(let i=0;i<n;i++){if(S.hand.length>=HAND_MAX) return;if(!S.draw.length){if(!S.disc.length) return;S.draw=shuffled(S.disc);S.disc=[];}S.hand.push(S.draw.pop());}}
-function dealCards(){S.draw=shuffled(M.cards.deck.filter(id=>CARD[id]));S.disc=[];S.hand=[];drawCards(4);S.mull=true;S.res=2;S.resUp=0;S.plays=[];S.lastCard="";S.phx=0;S.brand=0;S.hex={};S.pend=[];S.veil=0;S.haze=0;S.up=0;S.lastFoe=null;S.landed={};S.woke={};}
-function redraw(){if(!S.mull) return false;S.draw=shuffled(S.draw.concat(S.hand));S.hand=[];S.mull=false;drawCards(4);return true;}
+function dealCards(){S.draw=shuffled(M.cards.deck.filter(id=>CARD[id]));S.disc=[];S.hand=[];openHand();S.mull=true;S.res=2;S.resUp=0;S.plays=[];S.lastCard="";S.phx=0;S.brand=0;S.hex={};S.pend=[];S.veil=0;S.haze=0;S.up=0;S.lastFoe=null;S.landed={};S.woke={};}
+function redraw(){if(!S.mull) return false;S.draw=shuffled(S.draw.concat(S.hand));S.hand=[];S.mull=false;openHand();return true;}
+/* An opening hand always holds something to lay and something that answers it, if the deck has such a pair. */
+function openHand(){drawCards(4);for(let i=0;i<40&&!S.hand.some(id=>planOf(id));i++){S.draw=shuffled(S.draw.concat(S.hand));S.hand=[];drawCards(4);}}
 /* What stops a card being cast right now: null, or {why, need: missing condition tags}. */
 function cardBlock(id){
   const c=CARD[id];if(!c) return {why:"none"};
@@ -2306,8 +2438,7 @@ function castCard(i){
   if(c.life) S.you.hp-=c.life;
   if(S.veil&&c.power>3){c.veiled=true;S.veil=0;}
   S.hand.splice(i,1);S.disc.push(id);S.mull=false;S.uses[id]=(S.uses[id]||0)+1;
-  const sc=CARD[id].school,fresh2=!S.plays.some(p=>p.s===sc&&S.round-p.r<=2);let d=(fresh2?1:0)-(S.lastCard===id?1:0);
-  S.plays.push({r:S.round,s:sc});S.lastCard=id;S.resWhy="";resonate(d,fresh2?"school":"repeat");
+  S.plays.push({r:S.round,s:CARD[id].school});S.lastCard=id;S.resWhy="";
   return c;
 }
 function resonate(d,why){const b=S.res;S.res=clamp(S.res+d,1,5);if(S.res!==b){S.resUp=S.res-b;S.resWhy=why;S.resAt=S.round;}}
@@ -2369,17 +2500,20 @@ function cardPost(c,who,ev){
 }
 /* In card mode a reaction does something, for whoever causes it. before = the part that changes the blow; after = everything else. */
 const RX={
-  "Chain Lightning":["A second strike at half strength that ignores wards.","Второй удар в половину силы, сквозь щиты."],
+  "Chain Lightning":["Strikes twice; the second blow ignores wards. Slows 1 round.","Бьёт дважды, второй удар — сквозь щиты. Замедляет на 1 раунд."],
   "Freezing Wave":["Slows 2 rounds and silences 1.","Замедляет на 2 раунда, немота на 1."],
   "Hailstorm":["The blow splits into four, and any of them breaks casting.","Удар делится на четыре, и любой срывает колдовство."],
-  "Tempest":["Breaks casting and blows away the other mage's conditions.","Срывает колдовство и сдувает чужие условия."],
+  "Tempest":["12 more damage, breaks casting and sweeps their magic off the floor.","Ещё 12 урона, срывает колдовство и сметает с пола чужую магию."],
   "Solar Gale":["Haste and power for your next 2 rounds.","Ускорение и усиление на 2 раунда."],
-  "Eclipse":["Silences 2 rounds and steals 20 mana.","Немота на 2 раунда, крадёт 20 маны."],
+  "Eclipse":["Silences 1 round and steals 14 mana.","Немота на 1 раунд, крадёт 14 маны."],
   "Firestorm":["Burns 6 a round for 3 rounds and leaves fresh Fire.","Поджигает: 6 за раунд, 3 раунда. Оставляет новый Огонь."],
   "Wildfire":["10 more damage, and burns 5 a round for 3 rounds.","Ещё 10 урона, и поджигает: 5 за раунд, 3 раунда."],
   "Overgrowth":["Heals 20 and mends 5 a round for 3 rounds.","Лечит 20 и ещё 5 за раунд, 3 раунда."],
   "Steam Burst":["Half again the damage, and weakens 2 rounds.","Урон в полтора раза больше, слабость на 2 раунда."],
   "Scalding Steam":["Burns 6 a round for 3 rounds, straight through wards.","Обжигает: 6 за раунд, 3 раунда, сквозь щиты."],
+  "Prism":["8 more damage, and weakens 2 rounds.","Ещё 8 урона и слабость на 2 раунда."],
+  "Blight":["Poisons 6 a round for 3 rounds.","Яд: 6 за раунд, 3 раунда."],
+  "Black Tide":["Steals 12 mana and heals you 12.","Крадёт 12 маны и лечит вас на 12."],
   "Convergence":["Three conditions at once: double damage that no ward can stop.","Три условия сразу: двойной урон, который не остановит щит."]
 };
 const rxText=n=>RX[n]?RX[n][LANG==="ru"?1:0]:"";
@@ -2387,17 +2521,21 @@ function reactFx(rx,who,c,ev,phase,dmg){
   if(!rx) return dmg;const o=other(who),n=rx.name,stt=(w,k,r,v)=>{if(S[w].hp>0) addStatus(w,st(k,r,v),who,ev);};
   if(phase==="before"){
     if(n==="Hailstorm") c.hits=Math.max(4,c.hits||1);
-    if(n==="Wildfire") dmg+=10;
+    if(n==="Wildfire") dmg+=10;if(n==="Prism") dmg+=8;if(n==="Tempest") dmg+=12;if(n==="Tempest"||n==="Hailstorm") c.breaks=true;
     if(n==="Steam Burst") dmg=Math.round(dmg*1.5);
     if(n==="Convergence"){dmg*=2;c.pierceAll=true;}
     return dmg;
   }
-  if(n==="Freezing Wave"){stt(o,"slow",2);stt(o,"silence",1);}
+  if(n==="Chain Lightning") stt(o,"slow",1);
+  else if(n==="Freezing Wave"){stt(o,"slow",2);stt(o,"silence",1);}
   else if(n==="Tempest") S.field=S.field.filter(f=>f.by!==o||f.keep);
   else if(n==="Solar Gale"){stt(who,"haste",2);stt(who,"empower",2);}
-  else if(n==="Eclipse"){stt(o,"silence",2);const d=Math.min(20,Math.floor(S[o].mana));S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);if(d) ev.push({t:"drain",who:o,n:d});}
+  else if(n==="Eclipse"){stt(o,"silence",1);const d=Math.min(14,Math.floor(S[o].mana));S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);if(d) ev.push({t:"drain",who:o,n:d});}
   else if(n==="Firestorm"){stt(o,"burn",3,6);addField("fire","Fire",who);ev.push({t:"field",tag:"fire",name:"Fire"});}
   else if(n==="Wildfire") stt(o,"burn",3,5);
+  else if(n==="Prism") stt(o,"weaken",2);
+  else if(n==="Blight") stt(o,"poison",3,6);
+  else if(n==="Black Tide"){const d=Math.min(12,Math.floor(S[o].mana)),b=S[who].hp;S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);S[who].hp=clamp(b+12,0,S[who].maxHp);if(d) ev.push({t:"drain",who:o,n:d});if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
   else if(n==="Overgrowth"){const b=S[who].hp;S[who].hp=clamp(b+20,0,S[who].maxHp);ev.push({t:"heal",who,n:S[who].hp-b});stt(who,"regen",3,5);}
   else if(n==="Steam Burst") stt(o,"weaken",2);
   else if(n==="Scalding Steam") stt(o,"burn",3,6);
@@ -2408,7 +2546,7 @@ function strike(o,dmg,c,pierce,ev,rx){
   const n=Math.max(1,c.hits||1);let dealt=0,soaked=0;const hit=(d,p)=>{if(d<=0||S[o].hp<=0) return;const r=hurt(o,d,c.el,p,ev);dealt+=r.dealt;soaked+=r.soaked;};
   if(c.half&&!c.pierceAll){hit(Math.floor(dmg/2),"all");hit(Math.ceil(dmg/2),pierce);}
   else for(let i=0;i<n;i++) hit(Math.floor(dmg/n)+(i<dmg%n?1:0),c.pierceAll?"all":pierce);
-  if(rx&&rx.name==="Chain Lightning") hit(Math.round(dmg/2),"all");
+  if(rx&&rx.name==="Chain Lightning") hit(Math.round(dmg*.85),"all");
   return {dealt,soaked};
 }
 /* After a won duel: three cards the player may still use. One is always from a school they do not own yet; Words of Ending join once their reaction has been caused three times. */
@@ -2446,7 +2584,7 @@ Object.assign(TX.en,{
   scribeFallback:" The tower's scribe read your spell instead.",
   coachFirst:"Describe any spell in your own words, as wild as you like, and press Cast. Or tap an idea to start from it.",
   coachThreat:n=>n+" is gathering something big. Break it, ward yourself, or strike while they are busy.",
-  coachCombo:n=>n+" is still on the floor. Write a spell that uses it: that makes a combination, and it hits much harder.",
+  coachCombo:n=>n+" is still on the floor. Write something that answers it: lightning for water, wind for fire, shadow for light.",
   coachFocus:"Low on mana. Tap Focus to recover it.",
   ideasLbl:"Ideas",
   ideas:["I flood the hall with a roaring black tide","A meteor of green fire falls on my rival's head","Thorny vines burst from the floor and bind their arms","I wrap myself in a shield of singing glass","Storm clouds boil over the arena","A swarm of burning moths pours from my sleeves"],
@@ -2455,7 +2593,7 @@ Object.assign(TX.en,{
   begin:"Begin the climb",sanctum:"Sanctum · spend motes on lasting power",howTo:"How a duel works",whatsNew:"What's new",language:"Language",
   help:`<p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
       <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
-      <p><b>Your page.</b> A duel is a race to finish a sentence. Every card or written spell writes a rune on your page, and three runes make a verse you can speak for free, alongside your next spell. Order matters: the last rune counts twice. Three alike make a Chorus. Your rival is writing too, and speaks when their page is full. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished line follows you into the next duel. There are 512 verses to find.</p>
+      <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
       <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all six and the book can be finished.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
@@ -2463,13 +2601,13 @@ Object.assign(TX.en,{
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
       <p><b>Lasting magic.</b> Spells can leave something behind: burning and poison that hurt every round (and ignore wards), silence that stops your rival casting anything new, frost that slows their casting, curses that weaken their magic. On yourself: mending, haste and swelling power. Effects show under each mage's life bar with the rounds they have left. Your rivals use them too.</p>
       <p><b>Gather focus.</b> Skip your turn and recover extra mana.</p>
-      <p><b>The battlefield remembers.</b> A flood, a ring of fire, storm clouds, grasping roots: spells that create conditions leave them on the floor for a few seconds. A spell that uses one becomes a combination and hits half again as hard. Use two or more and it is a grand combination: it tears through wards and shatters whatever your rival is channelling. Your rival can use your conditions too. Some pairs react: lightning through a flood becomes Chain Lightning, a gale through fire becomes a Firestorm, shadow over light an Eclipse.</p>
+      <p><b>Lay and answer.</b> This is how combinations are built. Some spells lay an element on the floor: water, fire, ice, storm, roots, wind, light or shadow. Strike with another element that reacts with it and it becomes something worse: storm answers water with Chain Lightning, wind answers fire with a Firestorm, shadow answers light with an Eclipse. The spell that answers leaves its own element behind, so the next one can answer that. Water, storm, wind, light: a chain can run for a whole duel. A spell that takes up two elements at once tears through wards. Your rival can use what you leave on the floor, so do not leave it long.</p>
       <p><b>Reading your rival.</b> Once your rival has been channelling for a round you see the colour of the magic they gather. A long channel means something big. Break it, ward against it, or burn away the conditions it needs.</p>
       <p><b>Your grimoire.</b> Every spell you write is kept. Recast it with one tap; each recast in the same duel costs a little more mana, so new ideas stay stronger than old ones.</p>
       <p><b>Quick sigils.</b> Spark, Shield and Snap cost nothing to think up and are deliberately weak. Use them while you learn, or when you are stuck.</p>
       <p><b>The finale.</b> When a duel ends, its last moves play again as a short film you can save and share.</p>
       <p><b>Today's climb.</b> Once a day the tower is the same for everyone: the same rivals, the same relics on offer, and one omen, a condition already on the floor when each duel begins. Use it before your rival does.</p>
-      <p><b>The Spellbook duel.</b> The second door: no writing, a deck of 12 to 15 cards. You open with four, draw one each round, and one more when you gather focus. Resonance, one to five stars, multiplies your cards: a school you have not used for two rounds, a combination or a reaction raises it, and playing the same card twice lowers it. After every win you choose a new card.</p>
+      <p><b>The Spellbook duel.</b> The second door: no writing, a deck of 12 to 15 cards. You open with four, draw one each round, and one more when you gather focus. Resonance, one to five stars, multiplies your cards. Every reaction raises it, laying an element holds it, and a card that answers nothing lowers it. The ribbon on a card names the reaction it would cause, or the one it prepares. After every win you choose a new card.</p>
       <p><b>Words of Ending.</b> Each school has one legendary card, a cataclysm you can cast only while its two conditions lie on the floor. Cause that reaction three times with cards and its Word can appear among your rewards.</p>
       <p><b>Usage.</b> Each new spell you write asks Claude once. Recasts, sigils, cards and your rivals cost nothing.</p>`,
   grimoire:"Your grimoire · tap to recast",sigilsLabel:"Quick sigils · free and weak, for when you're stuck",chronicle:"Chronicle of this duel",
@@ -2515,7 +2653,7 @@ Object.assign(TX.en,{
   tellTip:(n,k,a)=>n+" shows "+k+". "+a+" beats it.",tellReel:n=>n+" is reeling and will do nothing this round. Use it.",
   clashT:y=>y?"You read them":"They read you",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Strike",guard:"Guard",weave:"Weave"};return y?(bl?"You saw through the bluff: your ":"Your ")+N[a]+" beats "+N[b]+", "+({strike:"a quarter harder",guard:"a stronger ward",weave:cm?"15 mana and a card":"15 mana"})[a]+".":n+"'s "+N[b]+" beats your "+N[a]+(bl?". It was a bluff.":".");},
   verseLog:(y,v,n,d)=>(y?"You speak “"+v+"”":n+" speaks “"+v+"”")+(d?": "+d+" damage.":": the ward drinks all of it."),speakB:"Speak",speakOn:"Speaking…",pageT:"Your page",foePage:"Their page",foeReady:"Will speak!",smudged:"Smudged!",
-  pageHint0:"Every spell writes a rune. Three make a verse.",verseNew:"never spoken before · +2 motes",verseCho:"a Chorus",versePer:"written in silver",versesL:(n,m)=>"Verses spoken · "+n+" of "+m,versesNone:"Write three runes in a duel and speak them. Order matters, and the last rune counts twice.",
+  pageHint0:"Every spell writes a line. Three make a verse.",verseNew:"never spoken before · +2 motes",verseCho:"a Chorus",versePer:"written in silver",versesL:(n,m)=>"Verses spoken · "+n+" of "+m,versesNone:"Write three runes in a duel and speak them. Order matters, and the last rune counts twice.",
   foeWarn:n=>n+"’s page is full. Win this exchange to smudge it.",
   vfx:v=>[v.d+" damage"+(v.pierce?" through half a ward":""),v.ab&&"ward "+v.ab,v.heal&&"heal "+v.heal,v.burn&&"burn "+v.burn,v.drain&&"drain "+v.drain,v.draw&&(isCards()?"draw "+v.draw:"+"+8*v.draw+" mana"),v.slow&&"slow",v.weaken&&"weaken",v.perfect&&"your rival reels"].filter(Boolean).join(", "),
   reelT:n=>n+" reels",reelS:"One free round. Make it count.",readF:"Read!",readBluff:"Bluffed!",
@@ -2536,13 +2674,13 @@ Object.assign(TX.en,{
   focusBtn:n=>"Focus +"+n,watchRound:"Watch the round play out.",holdOn:n=>"You are channelling "+n+". Hold on, or a hard hit may break it.",chosen:"Your rival has already chosen. Both spells begin together.",
   chipPower:(p,m)=>"Power "+p+" · "+m+" mana",chipSig:n=>" · ended "+n+(n===1?" duel":" duels"),sigT:"Signature spell",sigSub:n=>"Its "+n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" finishing blow",chipUses:s=>" · uses "+s,cracked:"Your page cracks!",crackT:"Broken three times: rewrite this spell to mend it",mendT:"Mended with gold",legendChip:"Stitched legend: this spell has mended three torn pages",legendT:"A stitched legend",legendK:n=>`${n} has mended three torn pages`,chipMakes:s=>" · makes "+s,
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
-  restTitle:"Halfway up the tower, a moonlit altar. The next rival can wait.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
+  restTitle:"Halfway up, an altar, and moonlight with no window to come from. Nobody is hurrying you.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
   restMotesText:n=>"Carry "+n+" motes home to the sanctum.",restNone:"The altar is empty: you already hold every relic.",restNext:(f,n)=>"Beyond it, on floor "+f+", "+n+" waits.",restVision:t=>"In the flame's smoke you glimpse their magic: "+t+".",restAnswer:t=>"Your grimoire already holds the answer: "+t+".",altarEcho:t=>"The altar remembers · "+t,altarLog:t=>"The altar's smoke foretold: "+t,emberNote:(n,t)=>"A cold ember glows: "+n+" fulfilled the altar's vision of "+t+".",
-  yields:n=>n+" yields.",rewardNote:(m,f,n)=>"+"+m+" motes. You catch your breath and recover 30 life. Take one relic up to floor "+f+", where "+n+" waits.",
+  yields:n=>n+" steps aside.",rewardNote:(m,f,n)=>"You sit down on the stair until your hands stop shaking: +30 life, +"+m+" motes. Something was left in the hall for you. Take one thing up to floor "+f+". "+n+" is there.",
   endlessGo:"Climb beyond the tower",endlessNote:"The tower is yours, but the stair goes on into the dark. Rivals return stronger, the Unwritten waits on every eighth floor, and your deepest floor is remembered.",
   deepRec:n=>"Deepest floor beyond the tower: "+n+". ",deepChip:f=>"Beyond <b>"+f+"</b>",climbOn:"Climb on",noRelics:"No relic is left to take. The stair goes on.",
-  wonText:"The Unwritten falls silent. The tower is yours.",lostText:(f,n)=>"You fall on floor "+f+". "+n+" keeps the circle.",
+  wonText:"The pen drops. For the first time the page is waiting for you.",lostText:(f,n)=>"Floor "+f+". "+n+" goes back to what they were doing, and your line stops here.",
   earned:n=>"This climb earned "+n+" motes. They are yours to keep, and so is your grimoire.",toSanctum:"Return to the sanctum",
   best:(b,n)=>"Best climb: floor "+b+" of "+n+". ",towers:w=>"Towers taken: "+w+". ",holds:n=>"Your grimoire holds "+n+" spell"+(n>1?"s":"")+". ",
   savedCloud:"Progress is saved to your Claude account.",savedDevice:"Progress is saved on this device.",done:"Done",motes:n=>n+" motes",relics:"Relics: ",
@@ -2571,7 +2709,7 @@ Object.assign(TX.ru,{
   scribeFallback:" Заклинание прочитал писец башни.",
   coachFirst:"Опишите любое заклинание своими словами, чем безумнее, тем лучше, и нажмите «Колдовать». Или коснитесь идеи, чтобы начать с неё.",
   coachThreat:n=>n+" копит что-то большое. Сорвите это, закройтесь щитом или бейте, пока соперник занят.",
-  coachCombo:n=>"«"+n+"» всё ещё на поле. Напишите заклинание, которое это использует: получится комбинация, и она ударит гораздо сильнее.",
+  coachCombo:n=>"«"+n+"» всё ещё на полу. Напишите то, что ответит: молнию — воде, ветер — огню, тень — свету.",
   coachFocus:"Мало маны. Нажмите «Фокус», чтобы восстановить её.",
   ideasLbl:"Идеи",
   ideas:["Я затопляю зал ревущим чёрным приливом","Метеор зелёного огня падает на голову соперника","Колючие лозы вырываются из пола и связывают ему руки","Я окутываю себя щитом из поющего стекла","Над ареной вскипают грозовые тучи","Из моих рукавов вырывается рой горящих мотыльков"],
@@ -2580,7 +2718,7 @@ Object.assign(TX.ru,{
   begin:"Начать восхождение",sanctum:"Святилище · тратьте искры на постоянную силу",howTo:"Как идёт дуэль",whatsNew:"Что нового (на английском)",language:"Язык",
   help:`<p><b>Раунды.</b> Каждый раунд вы и соперник действуете одновременно. Соперник выбирает раньше вас и показывает стойку. Думайте сколько угодно.</p>
       <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Некоторые соперники блефуют, а позже они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать.</p>
-      <p><b>Ваша страница.</b> Дуэль — это гонка: кто первым допишет фразу. Каждая карта или написанное заклинание оставляет руну, а три руны складываются в стих, который можно произнести бесплатно вместе со следующим заклинанием. Порядок важен: последняя руна считается дважды. Три одинаковые — это Хор. Соперник тоже пишет и заговорит, когда его страница заполнится. Выиграйте обмен — и сотрёте его последнюю руну; проиграете — ваша новая руна не ляжет на страницу. Руна, написанная при победе в обмене, становится серебряной, а стих из одного серебра оглушает соперника на раунд. Незаконченная строка переходит с вами в следующую дуэль. Всего стихов 512.</p>
+      <p><b>Ваша страница.</b> Каждая карта или написанное заклинание оставляет руну, и каждая руна — это строка. Три складываются в стих, который можно произнести бесплатно вместе со следующим заклинанием. Руны, чьи стихии реагируют с соседними, связаны, и каждая связь делает стих сильнее на 40%: хорошая цепь ответов пишет хороший стих. Последняя руна считается дважды. Три одинаковые — это Хор. Соперник тоже пишет. Выиграйте обмен — и сотрёте его последнюю руну; проиграете — ваша новая не ляжет. Руна, написанная при победе, становится серебряной, а стих из одного серебра оглушает соперника на раунд. Незаконченный стих переходит с вами в следующую дуэль.</p>
       <p><b>Три фонаря.</b> Над каждой дуэлью висят три фонаря, по одному на стойку. Стойка, которую вы выбрали, притягивает свой фонарь к вам, а при выигранном обмене — быстрее; соперник тянет свой. Фонарь Удара — ваши удары сильнее, Защиты — чужие слабее, Плетения — к вам течёт мана. Удержите все три — и зал склонится: соперник оглушён. Иногда фонарь важнее обмена.</p>
       <p><b>Лестница.</b> Между дуэлями башня рассказывает свою историю. В дуэли слов вы своими словами говорите, что делаете, а судья становится мастером игры; в дуэли книги вы выбираете путь, и колода помогает на тех, что ей подходят. Решает двадцатигранная кость. На некоторых путях открывается правда о сопернике. Узнайте все шесть — и книгу можно будет дописать.</p>
       <p><b>Пишите и колдуйте.</b> Опишите заклинание и нажмите «Колдовать». Claude прочтёт его и оценит силу. Сила 1–3 срабатывает в этом раунде, 4–6 — в следующем, 7–9 — ещё через раунд, а 10 готовится четыре раунда. Пока вы готовите заклинание, другое сотворить нельзя, а сильный удар может сбить или сорвать его. Внутри раунда слабые заклинания срабатывают первыми.</p>
@@ -2588,14 +2726,14 @@ Object.assign(TX.ru,{
       <p><b>Катаклизмы.</b> Опишите магию, которая явно уничтожила бы мага, и она станет катаклизмом: медленным, дорогим и смертельным, если дойдёт. Пока он собирается, любое срывающее заклинание его разобьёт, поэтому сначала прикройтесь щитом или бейте, пока соперник занят. Соперник почувствует, что он надвигается.</p>
       <p><b>Долгая магия.</b> Заклинания могут оставлять след: горение и яд ранят каждый раунд (и не замечают щитов), немота не даёт сопернику начать новое заклинание, мороз замедляет его колдовство, проклятия ослабляют магию. На себя: лечение, ускорение и растущая сила. Эффекты видны под полосой жизни мага вместе с оставшимися раундами. Соперники пользуются ими тоже.</p>
       <p><b>Сосредоточение.</b> Пропустите ход и восстановите больше маны.</p>
-      <p><b>Поле боя помнит.</b> Потоп, кольцо огня, грозовые тучи, цепкие корни: заклинания, создающие условия, оставляют их на поле на несколько секунд. Заклинание, которое использует условие, становится комбинацией и бьёт в полтора раза сильнее. Используйте два и больше — это великая комбинация: она пробивает щиты и срывает то, что готовит соперник. Соперник тоже может использовать ваши условия. Некоторые пары реагируют: молния по воде становится цепной молнией, ветер с огнём — огненной бурей, тень и свет — затмением.</p>
+      <p><b>Положить и ответить.</b> Так строятся комбинации. Одни заклинания кладут на пол стихию: воду, огонь, лёд, грозу, корни, ветер, свет или тень. Ударьте другой стихией, которая с ней реагирует, и выйдет нечто похуже: гроза отвечает воде Цепной молнией, ветер огню — Огненной бурей, тень свету — Затмением. Ответившее заклинание оставляет на полу свою стихию, и следующее может ответить уже ей. Вода, гроза, ветер, свет: цепь может тянуться всю дуэль. Заклинание, вобравшее сразу две стихии, рвёт щиты. Соперник тоже может взять то, что вы оставили, так что не оставляйте надолго.</p>
       <p><b>Читайте соперника.</b> Когда соперник готовит заклинание дольше раунда, видно цвет его магии. Долгая подготовка — значит, будет что-то большое. Сорвите его, закройтесь щитом или уничтожьте нужные ему условия.</p>
       <p><b>Ваш гримуар.</b> Каждое написанное заклинание сохраняется. Повторите его одним касанием; каждый повтор в той же дуэли стоит чуть больше маны, поэтому новые идеи сильнее старых.</p>
       <p><b>Быстрые знаки.</b> Искорку, Щит и Срыв не нужно придумывать, и они нарочно слабые. Пользуйтесь ими, пока учитесь, или когда не знаете, что написать.</p>
       <p><b>Финал.</b> Когда дуэль заканчивается, её последние ходы проигрываются как короткий фильм, который можно сохранить и отправить.</p>
       <p><b>Восхождение дня.</b> Раз в день башня одна на всех: те же соперники, те же реликвии в награду и одно знамение — условие, которое уже лежит на поле в начале каждой дуэли. Используйте его раньше соперника.</p>
       <p><b>Расход.</b> Каждое новое написанное заклинание — один запрос к Claude. Повторы, знаки и соперники ничего не стоят.</p>
-      <p><b>Дуэль книги.</b> Вторая дверь: писать не нужно, у вас колода из 12–15 карт. Вы начинаете с четырёх, берёте по одной каждый раунд и ещё одну, когда копите фокус. Резонанс, от одной до пяти звёзд, умножает силу карт: он растёт от школы, которую вы не трогали два раунда, от комбинаций и реакций и падает, если повторить ту же карту. После каждой победы вы выбираете новую карту.</p>
+      <p><b>Дуэль книги.</b> Вторая дверь: писать не нужно, у вас колода из 12–15 карт. Вы начинаете с четырёх, берёте по одной каждый раунд и ещё одну, когда копите фокус. Резонанс, от одной до пяти звёзд, умножает силу карт. Каждая реакция поднимает его, новая стихия на полу удерживает, а карта, которая ничему не ответила, снижает. Лента на карте называет реакцию, которую она вызовет или подготовит. После каждой победы вы выбираете новую карту.</p>
       <p><b>Слова Конца.</b> У каждой школы есть легендарная карта — катаклизм, который можно произнести, только пока на поле лежат оба его условия. Вызовите эту реакцию картами трижды, и Слово сможет появиться среди наград.</p>`,
   grimoire:"Ваш гримуар · коснитесь, чтобы повторить",sigilsLabel:"Быстрые знаки · бесплатные и слабые, на случай если вы в тупике",chronicle:"Летопись этой дуэли",
   soundOn:"Звук вкл",soundOff:"Звук выкл",floorChip:(f,n)=>"Этаж <b>"+f+"/"+n+"</b>",roundChip:r=>" · Раунд <b>"+r+"</b>",motesChip:m=>"Искры <b>"+m+"</b>",
@@ -2640,7 +2778,7 @@ Object.assign(TX.ru,{
   tellTip:(n,k,a)=>"Стойка соперника ("+n+"): "+k+". Лучший ответ: "+a+".",tellReel:n=>"Соперник ("+n+") оглушён и пропустит этот раунд. Не упустите момент.",
   clashT:y=>y?"Вы прочли соперника":"Соперник прочёл вас",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Удар",guard:"Защита",weave:"Плетение"},K={strike:"Удар",guard:"Защиту",weave:"Плетение"};return y?(bl?"Вы разгадали блеф. ":"")+N[a]+" побеждает "+K[b]+": "+({strike:"урон на четверть больше",guard:"щит крепче",weave:cm?"15 маны и карта":"15 маны"})[a]+".":n+": "+N[b]+" побеждает "+K[a]+(bl?". Это был блеф.":".");},
   verseLog:(y,v,n,d)=>(y?"Вы произносите: «"+v+"»":n+" произносит: «"+v+"»")+(d?". Урон: "+d+".":". Щит поглотил всё."),speakB:"Сказать",speakOn:"Звучит…",pageT:"Ваша страница",foePage:"Их страница",foeReady:"Заговорит!",smudged:"Стёрто!",
-  pageHint0:"Каждое заклинание пишет руну. Три руны — стих.",verseNew:"прежде не звучал · +2 искры",verseCho:"Хор",versePer:"написан серебром",versesL:(n,m)=>"Прозвучало стихов · "+n+" из "+m,versesNone:"Напишите в дуэли три руны и произнесите их. Порядок важен, а последняя руна считается дважды.",
+  pageHint0:"Каждое заклинание пишет строку. Три строки — стих.",verseNew:"прежде не звучал · +2 искры",verseCho:"Хор",versePer:"написан серебром",versesL:(n,m)=>"Прозвучало стихов · "+n+" из "+m,versesNone:"Напишите в дуэли три руны и произнесите их. Порядок важен, а последняя руна считается дважды.",
   foeWarn:n=>"Страница соперника ("+n+") заполнена. Выиграйте обмен, чтобы стереть руну.",
   vfx:v=>["урон "+v.d+(v.pierce?" сквозь половину щита":""),v.ab&&"щит "+v.ab,v.heal&&"лечение "+v.heal,v.burn&&"огонь "+v.burn,v.drain&&"кража маны "+v.drain,v.draw&&(isCards()?"карт: "+v.draw:"+"+8*v.draw+" маны"),v.slow&&"замедление",v.weaken&&"слабость",v.perfect&&"соперник оглушён"].filter(Boolean).join(", "),
   reelT:n=>n+": оглушение",reelS:"Свободный раунд. Используйте его.",readF:"Прочитано!",readBluff:"Блеф!",
@@ -2661,13 +2799,13 @@ Object.assign(TX.ru,{
   focusBtn:n=>"Фокус +"+n,watchRound:"Смотрите, как разыгрывается раунд.",holdOn:n=>"Вы готовите «"+n+"». Держитесь — сильный удар может сорвать его.",chosen:"Соперник уже сделал выбор. Оба заклинания начнутся вместе.",
   chipPower:(p,m)=>"Сила "+p+" · "+m+" маны",chipSig:n=>" · добиваний: "+n,sigT:"Коронное заклинание",sigSub:n=>"Добивающий удар № "+n,chipUses:s=>" · использует "+s,cracked:"Страница треснула!",crackT:"Сорвано трижды: перепишите заклинание, чтобы залатать его",mendT:"Залатано золотом",legendChip:"Сшитая легенда: это заклинание зашило три порванные страницы",legendT:"Сшитая легенда",legendK:n=>`«${n}» зашило уже три порванные страницы`,chipMakes:s=>" · создаёт "+s,
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
-  restTitle:"На полпути вверх по башне — алтарь под луной. Следующий соперник подождёт.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
+  restTitle:"На полпути — алтарь и лунный свет, хотя окон здесь нет. Вас никто не торопит.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
   restMotesText:n=>"Унести домой "+n+" искр для святилища.",restNone:"Алтарь пуст: у вас уже есть все реликвии.",restNext:(f,n)=>"Дальше, на этаже "+f+", ждёт "+n+".",restVision:t=>"В дыму пламени видна их магия: "+t+".",altarEcho:t=>"Алтарь помнит · "+t,altarLog:t=>"Дым алтаря предсказал: "+t,emberNote:(n,t)=>"Тлеет холодный уголёк: «"+n+"» исполнило видение алтаря — "+t+".",restAnswer:t=>"В вашем гримуаре уже есть ответ: "+t+".",
-  yields:n=>n+" сдаётся.",rewardNote:(m,f,n)=>"+"+m+" искр. Вы переводите дух и восстанавливаете 30 жизни. Возьмите одну реликвию на этаж "+f+", где ждёт "+n+".",
+  yields:n=>n+" даёт вам пройти.",rewardNote:(m,f,n)=>"Вы сидите на ступени, пока не уймётся дрожь в руках: +30 жизни, +"+m+" искр. В зале для вас кое-что оставили. Возьмите одну вещь на этаж "+f+". Там "+n+".",
   endlessGo:"Подняться за пределы башни",endlessNote:"Башня ваша, но лестница уходит дальше во тьму. Соперники возвращаются сильнее, Ненаписанный ждёт на каждом восьмом этаже, а самый дальний этаж запоминается.",
   deepRec:n=>"Самый дальний этаж за башней: "+n+". ",deepChip:f=>"За башней <b>"+f+"</b>",climbOn:"Дальше вверх",noRelics:"Реликвий больше не осталось. Лестница ведёт дальше.",
-  wonText:"Ненаписанный умолкает. Башня ваша.",lostText:(f,n)=>"Вы падаете на этаже "+f+". Круг остаётся за: "+n+".",
+  wonText:"Перо падает. Впервые страница ждёт вас.",lostText:(f,n)=>"Этаж "+f+". "+n+" снова за своим делом, а ваша строка обрывается здесь.",
   earned:n=>"Это восхождение принесло "+n+" искр. Они ваши навсегда, как и гримуар.",toSanctum:"Вернуться в святилище",
   best:(b,n)=>"Лучшее восхождение: этаж "+b+" из "+n+". ",towers:w=>"Взято башен: "+w+". ",holds:n=>"В гримуаре заклинаний: "+n+". ",
   savedCloud:"Прогресс сохраняется в вашем аккаунте Claude.",savedDevice:"Прогресс сохраняется на этом устройстве.",done:"Готово",motes:n=>n+" искр",relics:"Реликвии: ",
@@ -3457,7 +3595,7 @@ function launch(e){
       A.fx.push({type:"react",k:rk,fx:rx.fx,t0:now,dur:span,hit:estFor(e)/span,a:gem(e.who,true),b:chest(o),dir:e.who==="you"?1:-1,c:TAGS[rx.lead].c,d:TAGS[rx.other].c,seed:Math.random()*1000});
       SFX.react(rx.fx);
     }else titleCard(tx("combo",e.combo>=2),"combo",names+(e.stolen?" · "+tx("stolenSub",e.who==="you"):""));
-    if(e.stolen&&e.who==="foe"&&!A.fin) setTimeout(()=>say(L((SAY[rival().id]||[])[3])),CHARGE);
+    if(e.stolen&&e.who==="foe"&&!A.fin) setTimeout(()=>say(L((SAY[rival().id]||[])[3])),CHARGE+1700);
     if(e.stolen&&e.who==="you") MUS.answer();
     SFX.combo(e.combo);A.flash=now+(e.combo>=2?240:120);
     for(const t of e.tags) if(TAGS[t]) for(let x=8;x<W;x+=12) spark(x,FLOOR+2,TAGS[t].c,2,.06,500);
@@ -3510,7 +3648,7 @@ function impact(e,c){
   else if(e.t==="delayed"){floatText(e.who,tx("staggered"),"info");}
   else if(e.t==="status"){const d=STATUS[e.kind],q=chest(e.who);spark(q.x,q.y,d.c,30,.1,800,e.kind==="regen");floatText(e.who,tx("stChip",e.kind,e.n,e.rounds),"info");}
   else if(e.t==="surge"){const q=gem(e.who,true);spark(q.x,q.y,["#ffffff","#ffd27a","#c08cff","#7ff0d0"],60,.16,900);A.flash=now+200;titleCard(tx("surgeT"),"combo",tx("surgeK",e.kind));SFX.combo(2);}
-  else if(e.t==="discover"){floatAt(72,FLOOR-44,tx("newReaction"),"heal");tone(784,1568,.6,"triangle",.08,.1);}
+  else if(e.t==="discover"){floatAt(72,FLOOR-20,tx("newReaction"),"heal");tone(784,1568,.6,"triangle",.08,.1);}
   else if(e.t==="wardbreak"){spark(p.x,p.y,["#ffffff","#cfe9ff"],26,.12,560);floatText(e.who,tx("wardDown"),"info");SFX.wardDown();}
 }
 /* Spell scars: a lethal cataclysm or grand combination leaves a mark on the arena floor for the rest of the duel (A.scars, drawScars):
@@ -3790,7 +3928,7 @@ const ACH=[
   {id:"six",c:"shatter",m:30,en:["Six Names","Defeat each of the six mages at least once."],ru:["Шесть имён","Победите каждого из шести магов хотя бы раз."]},
   {id:"clean",c:"updraft",m:25,en:["Untouched","Win a duel with at least 90% of your life."],ru:["Ни царапины","Выиграйте дуэль, сохранив хотя бы 90% жизни."]},
   {id:"alch",c:"blizzard",m:20,en:["Alchemist","Discover 6 reactions."],ru:["Алхимик","Откройте 6 реакций."]},
-  {id:"rxall",c:"boiling",m:40,en:["Every Reaction","Discover all 12 reactions."],ru:["Все реакции","Откройте все 12 реакций."]},
+  {id:"rxall",c:"boiling",m:40,en:["Every Reaction","Discover every reaction."],ru:["Все реакции","Откройте все реакции до одной."]},
   {id:"wake",c:"lance",m:20,en:["A Word Stirs","Cause the same reaction three times in Spellbook duels."],ru:["Слово шевельнулось","Трижды вызовите одну и ту же реакцию в дуэлях книги."]},
   {id:"coll",c:"glacier",m:20,en:["Collector","Own 32 different cards."],ru:["Собиратель","Соберите 32 разные карты."]},
   {id:"rank3",c:"scatter",m:25,en:["Mark of the School","Raise a card to Rank III."],ru:["Знак школы","Поднимите карту до ранга III."]},
@@ -3880,10 +4018,10 @@ function renderTell(){
 }
 /* The two pages: three slots each, the player's verse and its Speak button between them. Always one height. */
 function renderPage(){
-  const pg=pageOf(),live=canAct(),row=(l,w)=>`<div class="runes ${w}${l.length>2?" full":""}">${[0,1,2].map(i=>l[i]?`<i class="rn${l[i].v?" sv":""}" style="--rc:${SCHOOLS[l[i].s].c[1]}">${emblem(l[i].s,1.25)}</i>`:`<i class="rn no"></i>`).join("")}</div>`;
+  const pg=pageOf(),live=canAct(),lk=linksOf(pg.you),row=(l,w)=>`<div class="runes ${w}${l.length>2?" full":""}">${[0,1,2].map(i=>l[i]?`<i class="rn${l[i].v?" sv":""}${w==="y"&&lk[i]?" lk":""}" style="--rc:${SCHOOLS[l[i].s].c[1]}">${emblem(l[i].s,1.25)}</i>`:`<i class="rn no"></i>`).join("")}</div>`;
   const y=pg.you,f=pg.foe,v=y.length>2?verseOf(y):null;
-  const mid=v?`<button class="speak${S.speak?" on":""}" data-act="speak" ${live?"":"disabled"}><b>${esc(tx(S.speak?"speakOn":"speakB"))}</b></button>`:`<span class="vs">${f.length>2?`<em>${esc(tx("foeReady"))}</em>`:esc(y.length?verseName(y)+"…":tx("pageT"))}</span>`;
-  const sub=v?`<b>${esc(v.name)}</b> ${esc(tx("vfx",v))}`:f.length>2?esc(tx("foeWarn",L(rival().name))):esc(y.length||(M.verses&&Object.keys(M.verses).length>3)?"":tx("pageHint0"));
+  const mid=v?`<button class="speak${S.speak?" on":""}" data-act="speak" ${live?"":"disabled"}><b>${esc(tx(S.speak?"speakOn":"speakB"))}</b></button>`:`<span class="vs">${f.length>2?`<em>${esc(tx("foeReady"))}</em>`:esc(lk.some(Boolean)?L(lk.filter(Boolean).pop().name):tx("pageT"))}</span>`;
+  const sub=v?`<b>${esc(v.name)}</b> ${esc(tx("vfx",v))}`:f.length<3&&y.length?`<q>${esc(verseLine(y,y.length-1))}</q>`:f.length>2?esc(tx("foeWarn",L(rival().name))):esc(y.length||(M.verses&&Object.keys(M.verses).length>3)?"":tx("pageHint0"));
   setHtml("cpage",row(y,"y")+mid+row(f.slice().reverse().length?f:[], "f")+`<p class="vsub${f.length>2&&!v?" warn":""}">${sub}</p>`);
 }
 /* A verse writes itself across the hall in the ink of its last rune before it strikes. */
@@ -3891,11 +4029,11 @@ function verseIn(e){
   const v=e.verse,c=palOf(e),d=document.createElement("div");d.className="versefx "+e.who;d.style.cssText=`--a:${c[2]};--b:${c[1]};--c:${c[0]}`;let k=0;
   if(v.gift) setTimeout(()=>toast(tx("verseGift",cardName(v.gift))),2200);
   const notes=[v.first&&tx("verseNew"),v.chorus&&tx("verseCho"),v.perfect&&tx("versePer")].filter(Boolean).join(" · ");
-  d.innerHTML=`<div class="vr">${v.runes.map((s,i)=>`<i style="animation-delay:${i*110}ms;--rc:${SCHOOLS[s].c[1]}">${emblem(s,2)}</i>`).join("")}</div><p>${esc(e.name).split(" ").map(w=>`<span>${w.replace(/&[a-z#0-9]+;|./gu,x=>`<u style="animation-delay:${260+(k++)*24}ms">${x}</u>`)}</span>`).join(" ")}</p>${notes?`<small>${esc(notes)}</small>`:""}`;
-  cv.parentNode.appendChild(d);setTimeout(()=>d.remove(),1900);
+  d.innerHTML=`<div class="vr">${v.runes.map((s,i)=>`<i style="animation-delay:${i*110}ms;--rc:${SCHOOLS[s].c[1]}">${emblem(s,2)}</i>`).join("")}</div><p>${esc(e.who==="you"?verseLine(v.runes.map(x=>({s:x})),2):e.name).split(" ").map(w=>`<span>${w.replace(/&[a-z#0-9]+;|./gu,x=>`<u style="animation-delay:${260+(k++)*24}ms">${x}</u>`)}</span>`).join(" ")}</p><small>${esc([e.who==="you"?e.name:"",notes].filter(Boolean).join(" · "))}</small>`;
+  cv.parentNode.appendChild(d);setTimeout(()=>d.remove(),e.who==="you"?2300:1900);
   const base=e.who==="you"?392:196;[0,1,2].forEach(i=>tone(base*[1,1.25,1.5][i],base*[1,1.25,1.5][i],.5,"triangle",.05,i*.11));hiss(.9,.05,900,2600);
   if(v.reel) setTimeout(()=>{if(!A.fin) titleCard(tx("reelT",L(rival().name)),"combo",tx("reelS"));},2700);
-  return calm?900:1250;
+  return calm?900:e.who==="you"?1650:1250;
 }
 function clashFx(e){
   if(A.fin) return 0;
@@ -4787,20 +4925,23 @@ function frame(now){
   try{frameBody(now);}catch(e){try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over";PXQ=1;}catch(x){}reportErr(e);}
 }
 const SAY={
-  varn:["The tide is patient. Are you?","You cast like someone in a hurry.","The water recedes.","Thank you for the water."],
-  brakk:["Hit first. Think later.","Too slow, scribbler!","Hah. Good fire.","Your fire burns for me now!"],
-  moth:["Leave me something to play with.","Was that the spell you meant?","The lantern goes dark.","You left this for me. How kind."],
-  hemlock:["Sit. Grow roots. Lose slowly.","Saplings break in the wind.","Even old trees fall.","Whatever you plant, I harvest."],
-  vane:["The wind has already chosen a side.","You blink. I am elsewhere.","Even the sun sets.","Your light, my lance."],
-  kesh:["I have seen how you burn.","Ash remembers everything.","This was not in the embers.","I saw you build this. I saw it fall on you."],
-  unwritten:["You wrote your way here. Now be erased.","Every word of yours, unwritten.","Then write the ending yourself.","Your words. My spell.","Enough. I will write you out myself."]
+  varn:["Keep your voice down. I am listening for a door.","A whole city held its breath longer than that.","On the stairs… did you pass anyone on the stairs?","You should not have brought me water."],
+  brakk:["Mind the anvil. I'm still working.","He never asked what it was for, either.","Let it cool now. Let it cool.","Fire is fire. I don't ask who lit it."],
+  moth:["Hush. They have only just fallen asleep.","There. One less thing for you to look at.","Will it be dark? Somebody asked me that once.","You left this lying about. I'll carry it for you."],
+  hemlock:["Be quick. I can't hold the wall and you as well.","Careful. That went through you and into the wall.","Did it move? Tell me it didn't move.","Thank you. I was short of something to lean on."],
+  vane:["Don't look down. I never do.","That was the wind. I only asked it.","Ah. It has noticed.","You let go of it. The wind doesn't ask twice."],
+  kesh:["I have watched you climb these stairs for years.","In the vision you cry out sooner.","So it was you. I am glad I didn't say.","You built it so carefully. I remember."],
+  unwritten:["You came in by the margin. You can leave by it.","I can take that word back. I can take them all back.","Finish it, then. No one ever has.","You wrote it. I decide what it means.","I gave away my own name to write this. What did you give?"]
 };
 /* Rival dread: once five gold stars have hung over the player in a duel they won, the next rival opens with DREAD instead. */
 const DREAD={
-  varn:"They say your spells have become legends. The tide has heard.",brakk:"Five stars over your head? I'll knock them off.",
-  moth:"Your famous spell... I would love to borrow it.",hemlock:"The roots whisper your name. Old trees fear little, but they listen.",
-  vane:"The wind carried your legend up here before you.",kesh:"I saw your legend in the embers. I did not like how it ended.",
-  unwritten:"So you carry a legend. I will unwrite it."
+  varn:"I heard your name through the water. That takes some doing.",
+  brakk:"They say you never miss. Neither did he.",
+  moth:"The sleepers whisper about you. You woke two of them.",
+  hemlock:"The roots said you were coming. The wall did not like it.",
+  vane:"The wind talks about you now. I would be careful of that.",
+  kesh:"You are famous in the embers. I'm sorry.",
+  unwritten:"I never wrote a word about you. Where are they coming from?"
 };
 function arrive(){
   const R=rival(),dread=A.dread&&DREAD[R.id],line=R.say||L(dread||(SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
@@ -5236,8 +5377,8 @@ function renderInk(){
   if(isCards()||S.phase!=="duel") return;const t=box.value.trim();
   if(t.length<3){setHtml("living",`<p class="lv0">${esc(tx("craftH"))}</p>`);return;}
   let k;try{k=scribe(t);}catch(e){return;}
-  const stn=stanceOf({form:k.form}),ru=runeOf({creates:k.creates,exploits:k.exploits,el:k.element}),c=craftOf(t),on=[c.image,c.motion,c.touch];
-  setHtml("living",`<p class="lv1"><span class="${beatsTell(stn)?"win":""}">${stanceSvg(stn)}${esc(tx("stance",stn))}</span><span>${emblem(ru,1)} ${esc(tx("writesR",schoolName(ru)))}</span>${k.exploits.length?`<span class="use">${esc(tx("usesF",k.exploits.map(x=>L(TAGS[x].name)).join(" + ")))}</span>`:""}</p><p class="lv2">${tx("craft").map((x,i)=>`<span class="${on[i]?"on":""}">${on[i]?"◆":"◇"} ${esc(x)}</span>`).join("")}</p>`);
+  const stn=stanceOf({form:k.form}),wk={creates:(k.creates||[]).map(x=>x.tag?x:{tag:x}),exploits:k.exploits||[],el:k.element,motion:k.motion,name:t,form:k.form,written:true,lethal:k.lethal},ru=runeOf(wk),mt=meet(wk,"you"),c=craftOf(t),on=[c.image,c.motion,c.touch];
+  setHtml("living",`<p class="lv1"><span class="${beatsTell(stn)?"win":""}">${stanceSvg(stn)}${esc(tx("stance",stn))}</span><span>${emblem(ru,1)} ${esc(tx("writesR",schoolName(ru)))}</span>${mt.rx?`<span class="use rxl">${esc(L(mt.rx.name))}</span>`:k.exploits.length?`<span class="use">${esc(tx("usesF",k.exploits.map(x=>L(TAGS[x].name)).join(" + ")))}</span>`:""}</p><p class="lv2">${tx("craft").map((x,i)=>`<span class="${on[i]?"on":""}">${on[i]?"◆":"◇"} ${esc(x)}</span>`).join("")}</p>`);
 }
 /* The wound on the glass: the arena cracks and darkens as the player's life runs out (two stages), and flares red with every blow (woundFx). */
 const CRACKS=(()=>{let o=["",""];const R=n=>{let x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x);};
@@ -5453,20 +5594,20 @@ function renderLog(){
    Layout and look follow the owner's screen designs (21 Dec 2026). The hand sits in one row under the arena; tapping a card lifts it (#lift) with its Cast button.
    T.view: "" home, "starter" (choose two schools), "deck" (deck builder). T.lift: {i} a hand card, or {id} a card from the deck screen. */
 Object.assign(TX.en,{
-  chooseFight:"Choose how you fight tonight",doorW:"Written duel",doorWs:"Write any spell. The referee judges your words.",doorC:"Spellbook duel",doorCs:"Play cards. Build combinations on the floor.",
+  chooseFight:"Choose how you fight tonight",doorW:"Written duel",doorWs:"Write any spell. The referee judges your words.",doorC:"Spellbook duel",doorCs:"Lay an element. Answer it. Keep the chain alive.",
   doorNew:"Pick two schools to start",doorDeck:(a,n)=>a+" · "+n+" cards",doorBest:b=>b?"Best climb: floor "+b:"Nothing to learn, just write",goW:"Begin the written climb",goC:"Enter the Spellbook",goC2:"Begin the climb with your deck",orDoor:"Or tap a door to walk through it.",menu:"Sanctum, codex and milestones",
   sMotes:"Motes",sCards:"Cards",sAch:"Milestones",sCodex:"Codex",shared:"Shared by both modes",
-  back:"Back",startT:"Choose your first two schools",startS:"You get 15 of their cards: the common ones and one strong card each. Every school stays one choice away later.",pickOne:"Pick two schools",pickMore:"Pick one more school",firstCombo:"Your first combination",
+  back:"Back",startT:"Choose your first two schools",startS:"Choose two that answer each other: one lays its element on the floor, the other turns it into something worse. You get 15 of their cards.",pickOne:"Pick two schools",pickMore:"Pick one more school",firstCombo:"Together they make",
   noRx:(a,b)=>a+" and "+b+" do not react with each other, but each strong card still hits half again as hard through its own condition. A third school will complete the pair.",wordAt:n=>"Cause it three times and "+n+", a Word of Ending, can appear among your rewards.",beginDeck:"Begin with these 15 cards",
   hand:n=>"Your hand · "+n,sideways:"scrolls sideways",deckN:"Deck",discN:"Discard",sigReady:"Quick sigils · always ready",resT:"Resonance",manaT:"Mana",floorT:"On the floor",nothingYet:"nothing yet",yours:"yours",omenOwn:"nobody's",
   mullT:"Your opening hand. You may redraw all four cards once.",mullGo:"Redraw",
   castC:(n,m,l)=>"Cast · "+m+" mana"+(l?" + "+l+" life":""),speak:m=>"Speak the Word · "+m+" mana",lands:r=>r<=1?"lands this round":r===2?"lands next round":"lands in "+r+" rounds",powerL:(p,l)=>"Power "+p+" · "+l,
   needMana:(c,h,g)=>"Costs "+c+" mana. You have "+h+", and regain about "+g+" next round.",needStamp:n=>"need "+n,lockB:t=>"Locked · lay "+t+" first",silB:"You are silenced this round",lifeB:"Not enough life to pay",makes:n=>n+" in your hand makes it.",
-  comboL:(n,t)=>"Uses "+n+": "+t,comboHalf:"hits half again as hard",comboGrand:"grand combination, tears through wards",wakeS:"A Word of Ending wakes",
-  whySchool:"new school",whyCombo:"combination",whyReact:"reaction",whyRepeat:"same card twice",resUp:(d,w)=>"Resonance "+(d>0?"+":"")+d+" · "+w,resHow:"Vary your schools and combine to raise it. It multiplies your next card.",
-  coachC1:"Tap a card to lift it, then cast. Cards with a lit sigil win the exchange.",coachC2:n=>n+" is on the floor. A card that uses it makes a combination.",coachC3:"No card fits? Focus restores mana and draws a card.",
+  answerL:(a,b,n,t)=>b+" answers "+a+": "+n+". "+t+" Leaves "+b+".",planL:(t,c,n)=>"Lay "+t+", then "+c+" answers it: "+n+".",planNo:(t,l)=>"Lays "+t+". It is answered by "+l+".",ribL:n=>"→ "+n,whyPlain:"answered nothing",comboL:(n,t)=>"Takes up "+n+": "+t,comboHalf:"hits half again as hard",comboGrand:"grand combination, tears through wards",wakeS:"A Word of Ending wakes",
+  whySchool:"new school",whyCombo:"combination",whyReact:"reaction",whyRepeat:"same card twice",resUp:(d,w)=>"Resonance "+(d>0?"+":"")+d+" · "+w,resHow:"Every reaction raises it. Laying an element holds it. A card that answers nothing lowers it. It multiplies your next card.",
+  coachC1:"Tap a card to lift it, then cast. Cards with a lit sigil win the exchange.",coachC2:n=>"Your "+n+" is waiting. Answer it with a card whose ribbon is lit.",coachC3:"No card fits? Focus restores mana and draws a card.",
   lastR:n=>"Round "+n,chanBtn:(n,l)=>"Keep channelling "+n+" · "+(l<=1?"lands this round":l+" rounds"),
-  vic:"Victory",takeOne:"Take one card. One of the three is from a school you do not own yet, while there is one.",newSchool:"New school",takeB:n=>"Take "+n,chooseB:"Choose a card",took:(n,o)=>n+" joins your deck"+(o?". "+o+" steps out to make room.":"."),relicNext:"Now take one relic",manaL:m=>m+" mana",
+  vic:"Victory",takeOne:"Three pages have come loose. Take one. One of them is from a school you have never used, while there is one.",newSchool:"New school",takeB:n=>"Take "+n,chooseB:"Choose a card",took:(n,o)=>n+" joins your deck"+(o?". "+o+" steps out to make room.":"."),relicNext:"Now take one relic",manaL:m=>m+" mana",
   deckT:"Your deck",deckEdit:"Edit your deck",deckOkT:"Ready to climb",deckShort:(n)=>"A deck needs at least "+DECK_MIN+" cards. You have "+n+".",curve:"Mana curve by power",coll:"Your collection · tap a card",addB:"Add to the deck",remB:"Take out of the deck",inDeck:(a,b)=>a+" of "+b+" in the deck",deckFull:"The deck is full (15). Take a card out first.",limitB:n=>"At most "+n+" of this card",legLimit:"At most two Words of Ending in a deck",word:"Word",newStart:"Choose two other schools",newStartS:"This starts a new deck. Your collection is kept.",
   noteF:k=>({missed:"Missed!",phoenix:"Reborn!",cleared:"Swept away",stole:"Stolen!"})[k]||"",cardsSum:(n,c,k)=>n+" card"+(n===1?"":"s")+" played · "+c+" combination"+(c===1?"":"s")+(k?" · "+k+" cataclysm"+(k===1?"":"s"):""),keptC:"Your cards are yours to keep.",
   earnedC:n=>"This climb earned "+n+" motes. They are yours to keep, and so are your cards.",
@@ -5480,24 +5621,24 @@ Object.assign(TX.en,{
   folB:n=>"Open a folio · "+n+" motes",folFree:"Open your free folio",folMail:n=>"Open your gifts · "+n+(n===1?" card":" cards"),folShort:n=>n+" more motes to the next folio",folHome:"Folios",folNew:"Open a folio",
   folC:(i,n)=>"Card "+i+" of "+n+(i<n?" · the rarest turns last":""),folNext:"Turn the next card",folAll:"Show all",folSee:"See what you have",folDone:"Done",folAgain:n=>"Another · "+n,folAgainF:"Another, free",isNew:"New",
   folSum:(a,k,i)=>[a?a+" new card"+(a===1?"":"s"):"",k?k+" rank"+(k===1?"":"s")+" gained":"",i?"+"+i+" ink":""].filter(Boolean).join(" · ")||"Copies kept for your ranks",folR:["The seal breaks","Something rarer","Rare magic","A Word of Ending"],
-  vbT:"The verse book",vbBtn:n=>"Verse book"+(n?" · "+n:""),vbS:"Every verse you can speak: three runes, eight endings. The first time you speak one, it earns 2 motes.",vbCh:c=>"Verses that end in "+SCHOOLS[c].en,vbN:(n)=>n+" of 64",vbG:(n,k)=>"Speak "+CHAPTER+" with this ending and "+n+" is yours · "+k+" / "+CHAPTER,vbGot:n=>n+" was your gift for this chapter",vbUn:"Not yet spoken",vbPick:"Tap a cell. The left rune is written first, the top one second.",vbTimes:n=>"spoken "+n+(n===1?" time":" times"),verseGift:n=>"A chapter fills: "+n+" waits in your folios",
+  vbT:"The verse book",vbBtn:n=>"Verse book"+(n?" · "+n:""),vbS:"Three runes, three lines, eight endings. Runes that react with their neighbour are linked, and each link makes the verse 40% stronger. Bright cells are linked twice. A verse spoken for the first time earns 2 motes.",vbCh:c=>"Verses that end in "+SCHOOLS[c].en,vbN:(n)=>n+" of 64",vbG:(n,k)=>"Speak "+CHAPTER+" with this ending and "+n+" is yours · "+k+" / "+CHAPTER,vbGot:n=>n+" was your gift for this chapter",vbUn:"Not yet spoken",vbPick:"Tap a cell. The left rune is written first, the top one second.",vbTimes:n=>"spoken "+n+(n===1?" time":" times"),verseGift:n=>"A chapter fills: "+n+" waits in your folios",
   dayCard:n=>"Win a duel in it today and "+n+" is yours, the same card for everyone.",dayDone:n=>"Today's card, "+n+", is yours.",dayGot:n=>"The card of the day, "+n+", waits in your folios"
 });
 Object.assign(TX.ru,{
-  chooseFight:"Как вы сразитесь сегодня?",doorW:"Дуэль слов",doorWs:"Напишите любое заклинание. Судья оценит ваши слова.",doorC:"Дуэль книги",doorCs:"Играйте картами. Собирайте комбинации на поле.",
+  chooseFight:"Как вы сразитесь сегодня?",doorW:"Дуэль слов",doorWs:"Напишите любое заклинание. Судья оценит ваши слова.",doorC:"Дуэль книги",doorCs:"Положите стихию. Ответьте на неё. Не рвите цепь.",
   doorNew:"Выберите две школы",doorDeck:(a,n)=>a+" · карт: "+n,doorBest:b=>b?"Лучшее: этаж "+b:"Учить нечего, просто пишите",goW:"Начать дуэль слов",goC:"Открыть книгу заклинаний",goC2:"Начать восхождение с колодой",orDoor:"Или коснитесь двери, чтобы войти.",menu:"Святилище, кодекс и достижения",
   sMotes:"Искры",sCards:"Карты",sAch:"Достижения",sCodex:"Кодекс",shared:"Общие для обоих режимов",
-  back:"Назад",startT:"Выберите первые две школы",startS:"Вы получите 15 карт: обычные и по одной сильной от каждой школы. Остальные школы откроются позже.",pickOne:"Выберите две школы",pickMore:"Выберите ещё одну школу",firstCombo:"Ваша первая комбинация",
+  back:"Назад",startT:"Выберите первые две школы",startS:"Выберите две школы, которые отвечают друг другу: одна кладёт стихию на пол, другая превращает её в нечто похуже. Вы получите 15 их карт.",pickOne:"Выберите две школы",pickMore:"Выберите ещё одну школу",firstCombo:"Вместе они дают",
   noRx:(a,b)=>"«"+a+"» и «"+b+"» не вступают в реакцию, но сильная карта каждой школы всё равно бьёт в полтора раза сильнее через своё условие. Пару завершит третья школа.",wordAt:n=>"Вызовите её трижды, и среди наград сможет появиться Слово Конца — «"+n+"».",beginDeck:"Начать с этими 15 картами",
   hand:n=>"Ваша рука · "+n,sideways:"листается вбок",deckN:"Колода",discN:"Сброс",sigReady:"Быстрые знаки · всегда готовы",resT:"Резонанс",manaT:"Мана",floorT:"На поле",nothingYet:"пока ничего",yours:"ваше",omenOwn:"ничьё",
   mullT:"Ваша первая рука. Один раз можно заменить все четыре карты.",mullGo:"Заменить",
   castC:(n,m,l)=>"Колдовать · "+m+" маны"+(l?" + "+l+" жизни":""),speak:m=>"Произнести Слово · "+m+" маны",lands:r=>r<=1?"в этом раунде":r===2?"в следующем раунде":"через "+r+" раунда",powerL:(p,l)=>"Сила "+p+" · "+l,
   needMana:(c,h,g)=>"Стоит "+c+" маны. У вас "+h+", за раунд вернётся около "+g+".",needStamp:n=>"нужно "+n,lockB:t=>"Закрыто · сначала: "+t,silB:"В этом раунде вы немы",lifeB:"Не хватает жизни",makes:n=>"Это создаёт «"+n+"» в вашей руке.",
-  comboL:(n,t)=>"Использует: "+n+" — "+t,comboHalf:"удар в полтора раза сильнее",comboGrand:"великая комбинация, рвёт щиты",wakeS:"Слово Конца пробуждается",
-  whySchool:"новая школа",whyCombo:"комбинация",whyReact:"реакция",whyRepeat:"та же карта",resUp:(d,w)=>"Резонанс "+(d>0?"+":"")+d+" · "+w,resHow:"Меняйте школы и собирайте комбинации, чтобы он рос. Он умножает силу следующей карты.",
-  coachC1:"Коснитесь карты, чтобы поднять её, и колдуйте. Карты со светящимся знаком выигрывают обмен.",coachC2:n=>"На поле — «"+n+"». Карта, которая это использует, даст комбинацию.",coachC3:"Ничего не подходит? Фокус вернёт ману и даст карту.",
+  answerL:(a,b,n,t)=>a+" + "+b+" = "+n+". "+t+" После останется: "+b+".",planL:(t,c,n)=>"Сначала "+t+", потом «"+c+"»: будет "+n+".",planNo:(t,l)=>"Оставляет: "+t+". Отвечают школы: "+l+".",ribL:n=>"→ "+n,whyPlain:"карта ничему не ответила",comboL:(n,t)=>"Вбирает: "+n+" — "+t,comboHalf:"удар в полтора раза сильнее",comboGrand:"великая комбинация, рвёт щиты",wakeS:"Слово Конца пробуждается",
+  whySchool:"новая школа",whyCombo:"комбинация",whyReact:"реакция",whyRepeat:"та же карта",resUp:(d,w)=>"Резонанс "+(d>0?"+":"")+d+" · "+w,resHow:"Каждая реакция поднимает его. Новая стихия на полу удерживает. Карта, которая ничему не ответила, снижает. Он умножает силу следующей карты.",
+  coachC1:"Коснитесь карты, чтобы поднять её, и колдуйте. Карты со светящимся знаком выигрывают обмен.",coachC2:n=>"На полу ждёт «"+n+"». Ответьте картой, на которой горит лента.",coachC3:"Ничего не подходит? Фокус вернёт ману и даст карту.",
   lastR:n=>"Раунд "+n,chanBtn:(n,l)=>"Продолжать «"+n+"» · "+(l<=1?"этот раунд":"раундов: "+l),
-  vic:"Победа",takeOne:"Возьмите одну карту. Одна из трёх — из школы, которой у вас ещё нет, пока такие есть.",newSchool:"Новая школа",takeB:n=>"Взять «"+n+"»",chooseB:"Выберите карту",took:(n,o)=>"«"+n+"» теперь в колоде"+(o?". «"+o+"» уступает место.":"."),relicNext:"Теперь возьмите реликвию",manaL:m=>m+" маны",
+  vic:"Победа",takeOne:"Из книги выпали три страницы. Возьмите одну. Среди них есть школа, которой у вас ещё нет, пока такие остались.",newSchool:"Новая школа",takeB:n=>"Взять «"+n+"»",chooseB:"Выберите карту",took:(n,o)=>"«"+n+"» теперь в колоде"+(o?". «"+o+"» уступает место.":"."),relicNext:"Теперь возьмите реликвию",manaL:m=>m+" маны",
   deckT:"Ваша колода",deckEdit:"Изменить колоду",deckOkT:"Готова к восхождению",deckShort:n=>"В колоде нужно не меньше "+DECK_MIN+" карт. У вас "+n+".",curve:"Карты по силе",coll:"Ваше собрание · коснитесь карты",addB:"Добавить в колоду",remB:"Убрать из колоды",inDeck:(a,b)=>"В колоде: "+a+" из "+b,deckFull:"Колода полна (15). Сначала уберите карту.",limitB:n=>"Не больше "+n+" таких карт",legLimit:"Не больше двух Слов Конца в колоде",word:"Слово",newStart:"Выбрать другие две школы",newStartS:"Начнёт новую колоду. Собрание сохранится.",
   noteF:k=>({missed:"Мимо!",phoenix:"Возрождение!",cleared:"Развеяно",stole:"Украдено!"})[k]||"",cardsSum:(n,c,k)=>"Сыграно карт: "+n+" · комбинаций: "+c+(k?" · катаклизмов: "+k:""),keptC:"Ваши карты остаются с вами.",
   earnedC:n=>"Это восхождение принесло искр: "+n+". Они остаются с вами, как и ваши карты.",
@@ -5511,7 +5652,7 @@ Object.assign(TX.ru,{
   folB:n=>"Открыть · "+n+" искр",folFree:"Открыть бесплатный фолиант",folMail:n=>"Открыть подарки · карт: "+n,folShort:n=>"До следующего фолианта искр: "+n,folHome:"Фолианты",folNew:"Открыть фолиант",
   folC:(i,n)=>"Карта "+i+" из "+n+(i<n?" · самая редкая — последней":""),folNext:"Открыть следующую",folAll:"Показать все",folSee:"Посмотреть всё",folDone:"Готово",folAgain:n=>"Ещё один · "+n,folAgainF:"Ещё один, даром",isNew:"Новая",
   folSum:(a,k,i)=>[a?"новых карт: "+a:"",k?"новых рангов: "+k:"",i?"+"+i+" чернил":""].filter(Boolean).join(" · ")||"Копии пойдут на ранги",folR:["Печать сломана","Кое-что пореже","Редкая магия","Слово Конца"],
-  vbT:"Книга стихов",vbBtn:n=>"Книга стихов"+(n?" · "+n:""),vbS:"Все стихи, что можно произнести: три руны, восемь окончаний. Каждый новый стих приносит 2 искры.",vbCh:c=>"Последняя руна: "+SCHOOLS[c].ru,vbN:(n)=>n+" из 64",vbG:(n,k)=>"Произнесите "+CHAPTER+" с этой концовкой — получите карту «"+n+"» · "+k+" / "+CHAPTER,vbGot:n=>"Карта «"+n+"» — ваш подарок за эту главу",vbUn:"Ещё не звучал",vbPick:"Коснитесь клетки. Руна слева пишется первой, сверху — второй.",vbTimes:n=>"звучал раз: "+n,verseGift:n=>"Глава наполняется: в фолиантах ждёт «"+n+"»",
+  vbT:"Книга стихов",vbBtn:n=>"Книга стихов"+(n?" · "+n:""),vbS:"Три руны, три строки, восемь окончаний. Руны, которые реагируют с соседними, связаны, и каждая связь делает стих сильнее на 40%. Яркие клетки связаны дважды. Новый стих приносит 2 искры.",vbCh:c=>"Последняя руна: "+SCHOOLS[c].ru,vbN:(n)=>n+" из 64",vbG:(n,k)=>"Произнесите "+CHAPTER+" с этой концовкой — получите карту «"+n+"» · "+k+" / "+CHAPTER,vbGot:n=>"Карта «"+n+"» — ваш подарок за эту главу",vbUn:"Ещё не звучал",vbPick:"Коснитесь клетки. Руна слева пишется первой, сверху — второй.",vbTimes:n=>"звучал раз: "+n,verseGift:n=>"Глава наполняется: в фолиантах ждёт «"+n+"»",
   dayCard:n=>"Выиграйте в нём сегодня дуэль и получите карту «"+n+"», одну на всех.",dayDone:n=>"Карта дня «"+n+"» — ваша.",dayGot:n=>"Карта дня «"+n+"» ждёт в фолиантах"
 });
 const ICON={motes:0,ink:1,deck:2,disc:3,draw:4,redraw:5,res:6,crown:7,folio:8,relic:10,spark:11,shield:12,snap:13,focus:14,fire:15,water:16,ice:17,storm:18,wind:19,roots:20,light:21,shadow:22};
@@ -5539,11 +5680,16 @@ function renderDetail(el,l){
   const html=`<button class="btn ghost lx" data-act="unlift" aria-label="${esc(tx("back"))}">✕</button><div class="lbox det${l.still?" still":""}" style="--cc:${SCHOOLS[c.school].c[1]}">${h}</div>`;
   if(T.liftKey!==html||el.hidden){T.liftKey=html;el.innerHTML=html;el.hidden=false;}
 }
+const partnersOf=t=>SCHOOLS.map((x,i)=>pairOf(t,x.tag)?schoolName(i):"").filter(Boolean).join(", ");
+/* The ribbon on a card in hand: the reaction it would cause now, or (dim) the one it prepares for another card in hand. */
+function ribbon(id){
+  if(CARD[id].rarity===3) return "";const m=meet(cardPk(id),"you");if(m.rx) return `<span class="rib on">${esc(L(m.rx.name))}</span>`;
+  const p=m.lays&&!S.field.some(f=>f.by==="you"&&f.tag===CARD[id].pk.creates[0])?planOf(id):null;return p?`<span class="rib">${esc(tx("ribL",L(p.rx.name)))}</span>`:"";
+}
 /* What the card would use on the floor right now, in the words the lifted card shows. */
 function comboLine(id){
-  const c=CARD[id],used=[];for(const t of c.pk.exploits||[]){const f=S.field.find(x=>!used.includes(x)&&(t==="*"||x.tag===t));if(f) used.push(f);}
-  if(!used.length) return "";const rx=reactionOf(used.map(f=>f.tag)),n=used.length*(c.pk.fx==="cyclone"?2:1);
-  return tx("comboL",used.map(f=>tagName(f.tag)).join(" + "),rx?L(rx.name)+". "+rxText(rx.name):n>=2?tx("comboGrand"):tx("comboHalf"));
+  const m=meet(cardPk(id),"you");if(!m.used.length) return "";const n=m.used.length*(CARD[id].pk.fx==="cyclone"?2:1),un=m.used.map(f=>tagName(f.tag)).join(" + ");
+  return m.rx?tx("answerL",un,tagName(SCHOOLS[CARD[id].school].tag),L(m.rx.name),rxText(m.rx.name)):tx("comboL",un,n>=2?tx("comboGrand"):tx("comboHalf"));
 }
 function renderLift(){
   const el=$("lift"),l=T.lift;if(!l){if(!el.hidden){el.hidden=true;el.innerHTML="";}return;}
@@ -5552,6 +5698,7 @@ function renderLift(){
     id=S.hand[l.i];if(!id||S.phase!=="duel"||!canAct()||S.you.cast){T.lift=null;return renderLift();}
     const b=cardBlock(id),pk=cardPk(id),cost=manaFor(pk,"you"),combo=comboLine(id);
     if(b&&b.why==="word"){h=`<p class="ltag lock">${CARD[id].pk.needs.map(t=>`<span class="${b.need.includes(t)?"no":"ok"}">${icon(t)}${esc(tagName(t))}${b.need.includes(t)?"":" ✓"}</span>`).join("")}</p>`;const mk=S.hand.find(x=>(CARD[x].pk.creates||[]).includes(b.need[0]));sub=mk?tx("makes",cardName(mk)):"";}
+    else if(CARD[id].pk.creates){const p=planOf(id);h=`<p class="ltag">${esc(p?tx("planL",tagName(CARD[id].pk.creates[0]),cardName(p.id),L(p.rx.name)):tx("planNo",tagName(CARD[id].pk.creates[0]),partnersOf(CARD[id].pk.creates[0])))}</p>`;}
     else if(combo) h=`<p class="ltag">${esc(combo)}</p>`;
     const r=Math.max(1,(pk.first?1:roundsFor(pk.power,"you"))+(hasSt("you","slow")?1:0)-(hasSt("you","haste")?1:0));
     sub=b&&b.why==="mana"?tx("needMana",cost,Math.floor(S.you.mana),Math.round(S.you.regen*ROUND/1000)):sub||tx("powerL",pk.power,tx("lands",r));
@@ -5575,11 +5722,11 @@ function renderBar(){
 function renderCards(){
   const R=rival(),live=canAct()&&!S.you.cast,Y=S.you;
   for(const id of S.hand) if(CARD[id].pk.end) loadFx("end_"+CARD[id].pk.end);
-  const why={school:"whySchool",combo:"whyCombo",react:"whyReact",repeat:"whyRepeat"}[S.resWhy],pop=S.resAt===S.round&&S.resUp&&why;
+  const why={react:"whyReact",plain:"whyPlain"}[S.resWhy],pop=S.resAt===S.round&&S.resUp&&why;
   setHtml("cres",`<div class="cp${pop&&S.resUp>0?" up":""}" title="${esc(tx("resHow"))}"><p><span>${esc(tx("resT"))}</span><b>x${INSP_MULT[S.res]}</b></p><div class="stars">${[1,2,3,4,5].map(i=>`<i class="${i<=S.res?"on":""}"></i>`).join("")}</div></div><div class="cp mana"><p><span>${esc(tx("manaT"))}</span><b>${Math.floor(Y.mana)} / ${Y.maxMana}</b></p><i class="lb"><u style="width:${clamp(Y.mana/Y.maxMana*100,0,100).toFixed(0)}%"></u></i></div>`);
   setHtml("cfloor",`<span class="fl">${esc(tx("floorT"))}</span>`+(S.field.length?S.field.map(f=>`<span class="cn ${f.by==="you"?"me":f.by?"th":""}">${icon(f.tag)}${esc(tagName(f.tag))} · ${esc(f.by==="you"?tx("yours"):f.by?L(R.name).split(" ").pop():tx("omenOwn"))} · ${f.keep?"∞":Math.max(1,Math.ceil((f.until-S.t)/ROUND))}</span>`).join(""):`<span class="fl">${esc(tx("nothingYet"))}</span>`));
   /* message area: one fixed height, whatever it says */
-  let m="";const chan=Y.cast,rnd=T.resolving?S.round:S.round-1,lines=S.log.filter(e=>e.r===rnd).slice(0,3).reverse();
+  let m="";const chan=Y.cast,rnd=T.resolving?S.round:S.round-1,rl=S.log.filter(e=>e.r===rnd),said=rl.filter(e=>e.title!==tx("clashT",true)&&e.title!==tx("clashT",false)),lines=(said.length?said:rl).slice(0,2).reverse();
   if(chan&&!T.resolving) m=`<button class="btn" data-act="cont" ${canAct()?"":"disabled"}>${esc(tx("chanBtn",L(chan.name),Math.max(1,Math.ceil((chan.end-S.t)/ROUND))))}</button>`;
   else if(S.mull&&S.round===1&&!T.resolving) m=`<div class="mull"><p>${esc(floorNews()||(guided()?tellLine()+" "+tx("coachC1"):tx("mullT")))}</p><button class="btn ghost" data-act="redraw" ${live?"":"disabled"}>${icon("redraw")}${esc(tx("mullGo"))}</button></div>`;
   else{
@@ -5590,7 +5737,7 @@ function renderCards(){
   setHtml("cmsg",m);
   const grew=S.hand.length>(T.handN||0);const newFrom=grew?(T.handN||0):99;if(grew){T.newFrom=newFrom;clearTimeout(T.newT);T.newT=setTimeout(()=>{T.newFrom=99;},900);}T.handN=S.hand.length;
   setHtml("chand",S.hand.map((id,i)=>{const b=cardBlock(id),combo=!b&&comboLine(id),word3=CARD[id].rarity===3;
-    return `<button style="animation-delay:${i>=T.newFrom?(i-T.newFrom)*70:0}ms" class="hc${i>=T.newFrom?" new":""}${T.lift&&T.lift.i===i?" gone":""}${b&&b.why!=="silence"?" dim":""}${combo||(word3&&!b)?" ready":""}" data-act="lift" data-v="${i}" ${live?"":"disabled"} aria-label="${esc(cardName(id)+". "+cardText(id,S.res))}">${cardHtml(id,1.25,S.res,"",b&&b.why==="mana"?`<span class="stamp">${esc(tx("needStamp",manaFor(cardPk(id),"you")))}</span>`:stanceChip(stanceOf(CARD[id].pk)))}</button>`;}).join(""));
+    return `<button style="animation-delay:${i>=T.newFrom?(i-T.newFrom)*70:0}ms" class="hc${i>=T.newFrom?" new":""}${T.lift&&T.lift.i===i?" gone":""}${b&&b.why!=="silence"?" dim":""}${combo||(word3&&!b)?" ready":""}" data-act="lift" data-v="${i}" ${live?"":"disabled"} aria-label="${esc(cardName(id)+". "+cardText(id,S.res))}">${cardHtml(id,1.25,S.res,"",b&&b.why==="mana"?`<span class="stamp">${esc(tx("needStamp",manaFor(cardPk(id),"you")))}</span>`:stanceChip(stanceOf(CARD[id].pk))+ribbon(id))}</button>`;}).join(""));
   setHtml("chandT",`<span>${esc(tx("hand",S.hand.length))}</span><span>${esc(S.hand.length>4?tx("sideways"):"")}</span>`);
   const sg=[["spark","spark",tx("sgSpark")],["shield","shield",tx("sgShield")],["snap","snap",tx("sgSnap")]];
   setHtml("csig",`<div class="pile">${icon("deck",2)}${S.draw.length}</div>`+sg.map(([id,ic,n])=>{const q=SIGILS.find(x=>x.id===id);return `<button class="${beatsTell(id==="shield"?"guard":"strike")?"win":""}" data-act="sigil" data-v="${id}" ${live&&q.power*6*.35<=Y.mana&&!hasSt("you","silence")?"":"disabled"}>${icon(ic,2)}<span>${esc(n)}</span></button>`;}).join("")+`<button class="${beatsTell("weave")?"win":""}" data-act="focus" ${live?"":"disabled"}>${icon("focus",2)}<span>${esc(tx("sgFocus",has("quill")?25:12))}</span></button><div class="pile">${icon("disc",2)}${S.disc.length}</div>`);
@@ -5649,7 +5796,7 @@ function renderView(){
   if(v==="folio"){renderFolio(el,head);return;}el.dataset.fol="";
   if(v==="starter"){
     const p=T.pick=T.pick||[],two=p.length===2;
-    let h=head(tx("startT"))+`<p class="note">${esc(tx("startS"))}</p><div class="schools">${SCHOOLS.map((s,i)=>`<button class="sch${p.includes(i)?" sel":""}" data-act="school" data-v="${i}" aria-pressed="${p.includes(i)}" style="--sc:${s.c[1]}">${emblem(i,2)}<b>${esc(schoolName(i))}</b><em>${esc(s.role[LANG==="ru"?1:0])}</em><small>${esc(s.plan[LANG==="ru"?1:0])}</small></button>`).join("")}</div>`;
+    let h=head(tx("startT"))+`<p class="note">${esc(tx("startS"))}</p><div class="schools">${SCHOOLS.map((s,i)=>`<button class="sch${p.includes(i)?" sel":p.length===1&&!pairOf(SCHOOLS[p[0]].tag,s.tag)?" far":""}" data-act="school" data-v="${i}" aria-pressed="${p.includes(i)}" style="--sc:${s.c[1]}">${emblem(i,2)}<b>${esc(schoolName(i))}</b><em>${esc(s.role[LANG==="ru"?1:0])}</em><small>${esc(s.plan[LANG==="ru"?1:0])}</small></button>`).join("")}</div>`;
     if(two){const [a,b]=p,rx=reactionPair([SCHOOLS[a].tag,SCHOOLS[b].tag]),wd=rx&&CARDS.find(c=>c.rarity===3&&reactionPair(c.pk.needs)===rx),d=starterDeck(a,b);
       h+=`<div class="cbox"><p class="px label">${esc(tx("firstCombo"))}</p><b class="pt">${rx?icon(SCHOOLS[a].tag)+icon(SCHOOLS[b].tag)+esc(L(rx.name)):esc(schoolName(a)+" + "+schoolName(b))}</b><p>${esc(rx?rxText(rx.name)+(wd?" "+tx("wordAt",cardName(wd.id)):""):tx("noRx",schoolName(a),schoolName(b)))}</p></div><div class="grid">${[...new Set(d)].map(id=>`<button class="gc" data-act="show" data-v="${id}">${cardHtml(id,1,2)}<small>x${d.filter(x=>x===id).length}</small></button>`).join("")}</div>`;}
     el.innerHTML=h+`<button class="btn stick" data-act="startdeck" ${two?"":"disabled"}>${esc(two?tx("beginDeck"):p.length?tx("pickMore"):tx("pickOne"))}</button>`;
@@ -5675,8 +5822,8 @@ function renderVerses(el,head){
   const pg=k?[...k].map(x=>({s:+x})):null,v=pg&&verseOf(pg),R7=[0,1,2,3,4,5,6,7];
   el.innerHTML=head(tx("vbT"))+`<p class="note">${esc(tx("vbS"))}</p><div class="rosew">${roseSvg(c)}${R7.map(i=>`<i class="re" style="--a:${i*45}deg">${emblem(i,1.5)}</i>`).join("")}<b>${tot}<small>/ 512</small></b></div>
     <div class="vbh"><h3 class="pt">${esc(tx("vbCh",c))}</h3><span>${esc(tx("vbN",n))}</span></div>
-    <div class="vdet" style="--pc:${SCHOOLS[c].c[1]}">${v?`<div class="runes">${pg.map(x=>`<span class="rn" style="--rc:${SCHOOLS[x.s].c[1]}">${emblem(x.s,1)}</span>`).join("")}</div><div><b>${esc(V[k]?v.name:tx("vbUn"))}</b><span>${esc(tx("vfx",v))}${V[k]?" · "+esc(tx("vbTimes",V[k])):""}</span></div>`:`<p>${esc(tx("vbPick"))}</p>`}</div>
-    <div class="vgrid"><i></i>${R7.map(b=>`<i>${emblem(b,1)}</i>`).join("")}${R7.map(a=>`<i>${emblem(a,1)}</i>`+R7.map(b=>{const q=""+a+b+c,on=V[q];return `<button class="${on?"on":""}${a===b&&b===c?" cho":""}${q===k?" sel":""}" data-act="vcell" data-v="${q}" style="--ca:${SCHOOLS[a].c[1]};--cb:${SCHOOLS[b].c[1]}" aria-label="${esc(on?verseName([a,b,c].map(x=>({s:x}))):tx("vbUn"))}"></button>`;}).join("")).join("")}</div>
+    <div class="vdet" style="--pc:${SCHOOLS[c].c[1]}">${v?`<div class="runes">${pg.map((x,i)=>`<span class="rn${linksOf(pg)[i]?" lk":""}" style="--rc:${SCHOOLS[x.s].c[1]}">${emblem(x.s,1)}</span>`).join("")}</div><div><b>${esc(v.name)}</b><span>${V[k]?`<q>${[0,1,2].map(i=>esc(verseLine(pg,i))).join(" ")}</q> `:""}${esc(tx("vfx",v))} · ${esc(V[k]?tx("vbTimes",V[k]):tx("vbUn"))}</span></div>`:`<p>${esc(tx("vbPick"))}</p>`}</div>
+    <div class="vgrid"><i></i>${R7.map(b=>`<i>${emblem(b,1)}</i>`).join("")}${R7.map(a=>`<i>${emblem(a,1)}</i>`+R7.map(b=>{const q=""+a+b+c,on=V[q];return `<button class="${on?"on":""}${a===b&&b===c?" cho":""}${pairOf(SCHOOLS[a].tag,SCHOOLS[b].tag)&&pairOf(SCHOOLS[b].tag,SCHOOLS[c].tag)?" two":""}${q===k?" sel":""}" data-act="vcell" data-v="${q}" style="--ca:${SCHOOLS[a].c[1]};--cb:${SCHOOLS[b].c[1]}" aria-label="${esc(on?verseName([a,b,c].map(x=>({s:x}))):tx("vbUn"))}"></button>`;}).join("")).join("")}</div>
     <button class="rw" data-act="show" data-v="${gid}">${cardHtml(gid,.8,2,"tiny")}<span class="rt"><span>${esc((M.vgift||[]).includes(c)?tx("vbGot",cardName(gid)):tx("vbG",cardName(gid),Math.min(CHAPTER,n)))}</span><i class="lb"><u style="width:${Math.min(100,n/CHAPTER*100)}%"></u></i></span></button>`;
 }
 /* Folios (T.view "folio"). T.fol = {res, i, sum}: i -1 while the book opens, then the card being shown; sum = the list at the end. The cards are already
@@ -5739,7 +5886,7 @@ function cardAct(act,v,live){
   if(act==="opendeck"){T.view="deck";T.filt=null;T.frar=null;T.all=0;window.scrollTo(0,0);renderStatic();return true;}
   if(act==="vback"){T.view="";T.pick=[];T.fol=null;renderStatic();return true;}
   if(act==="newstart"){T.view="starter";T.pick=[];window.scrollTo(0,0);renderStatic();return true;}
-  if(act==="school"){const p=T.pick=T.pick||[],i=+v,k=p.indexOf(i);if(k>=0) p.splice(k,1);else{if(p.length===2) p.shift();p.push(i);}SFX.tick();renderView();return true;}
+  if(act==="school"){const p=T.pick=T.pick||[],i=+v,k=p.indexOf(i);if(k>=0) p.splice(k,1);else{if(p.length===2||(p.length===1&&!pairOf(SCHOOLS[p[0]].tag,SCHOOLS[i].tag))) p.length=0;p.push(i);}SFX.tick();renderView();return true;}
   if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)){C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}firstFolio(C);M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
   if(act==="filt"){T.filt=T.filt===+v?null:+v;renderView();return true;}
   if(act==="versebook"){T.view="verses";T.vch=null;T.vk="";window.scrollTo(0,0);renderStatic();return true;}
