@@ -24,17 +24,17 @@ border, no frame."
 
 ## Stage 1: halls and mages
 - [x] halls drowned (seed 11), forge (12), court (13)
-- [ ] thornwood (14): haunted thornwood swallowing a ruined gothic chapel, gigantic twisted black trees, thorn vines round broken arches, hanging
+- [x] thornwood (14): haunted thornwood swallowing a ruined gothic chapel, gigantic twisted black trees, thorn vines round broken arches, hanging
       cages, sickly green mist, huge pale moon behind branches; black, dark moss green, cold silver
-- [ ] sky (15): ruined cathedral terrace high above a sea of moonlit clouds, slender spires, colossal white moon, broken stone angels, torn
+- [x] sky (15): ruined cathedral terrace high above a sea of moonlit clouds, slender spires, colossal white moon, broken stone angels, torn
       banners; black, midnight blue, silver, faint gold light
-- [ ] void (16): tower top in a black void under a total eclipse with a thin violet corona, floating arches and obsidian shards, stars, violet dust
-- [ ] page (17): a world of old torn parchment, a ghostly cathedral in dripping black ink, huge black ink sun; ash grey, bone, black
+- [x] void (16): tower top in a black void under a total eclipse with a thin violet corona, floating arches and obsidian shards, stars, violet dust
+- [x] page (17): a world of old torn parchment, a ghostly cathedral in dripping black ink, huge black ink sun; ash grey, bone, black
 - [x] mages you (21), hemlock (22)
-- [ ] varn (23): cold sea-witch in a deep blue hooded gown like falling water, silver fish-bone crown, raised pale hand, blue light
-- [ ] brakk (24): huge scarred forge-duellist, blackened iron and crimson leather, glowing cracked gauntlet, ember light
-- [ ] moth (25): gaunt nun in violet and black, tattered moth-wing cloak, wide veil, a hollow iron lantern with pale flame
-- [ ] kesh (26): ash oracle in charcoal rags, blindfolded, hair of smoke, ember eyes behind the cloth, burning orange hands
+- [x] varn (23): cold sea-witch in a deep blue hooded gown like falling water, silver fish-bone crown, raised pale hand, blue light
+- [x] brakk (24): huge scarred forge-duellist, blackened iron and crimson leather, glowing cracked gauntlet, ember light
+- [x] moth (25): gaunt nun in violet and black, tattered moth-wing cloak, wide veil, a hollow iron lantern with pale flame
+- [x] kesh (26): ash oracle in charcoal rags, blindfolded, hair of smoke, ember eyes behind the cloth, burning orange hands
 - [ ] vane (27): tarnished silver saint, feathered wings of torn white cloth, broken halo, wind-blown pale robes, slender lance
 - [ ] unwritten (28): faceless tall figure in bone-white robes of blank torn pages, empty hood; unwritten2 (29): the same figure soaked in
       dripping black ink, white void for a face
