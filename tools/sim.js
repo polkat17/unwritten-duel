@@ -5,11 +5,11 @@ const fs=require('fs');
    a duel (column 4: if it falls well below 3, combinations have stopped mattering), written avg ~7.7, ~20 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));
-const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,openFolio,meet,planOf,pairOf,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
+const f=new Function(src+`;return {get S(){return S},get M(){return M},set M(v){M=v},startRun,endRound,update,focus,beginCast,normalize,takeRelic,takeRest,castCard,cardBlock,cardPk,CARD,CARDS,SCHOOLS,starterDeck,takeCard,openFolio,CREAT,crs,meet,planOf,pairOf,drawCards,has,newMeta,ROUND,scribe,questRoad,questSettle,questNext,speakVerse,pageOf,BEATS,stanceOf,REACTIONS,hasSt,ward,manaFor,SIGILS,fresh,setS(v){S=v}}`);
 const V={you:0,r:0};const E=f();let READ=process.env.READ!=='0';const PLAN=process.env.PLAN!=='0';/* PLAN=0: bots that never plan a reaction *//* READ=0: bots ignore the rival's stance */const R=Math.random;
 function step(){let n=0;const r=E.S.round;const end=E.S.t+E.ROUND;while(E.S.phase==="duel"&&E.S.t<end&&n++<120){E.S.ev.length=0;E.update(50);}if(E.S.phase==="duel")E.endRound();}
 function score(id){const S=E.S,c=E.CARD[id],pk=E.cardPk(id),on=S.field.map(x=>x.tag);let v=pk.damage+pk.absorb*(E.ward("you")?.1:S.foe.cast?.8:.5)+pk.heal*(S.you.hp<S.you.maxHp-20?1:.2)+pk.drain*.7+(pk.breaks&&S.foe.cast&&S.foe.cast.power>4?16:0);
- for(const l of pk.lasting)v+=l.n?l.n*l.rounds*.8:7;const mt=E.meet(pk,"you");let k=mt.used.length;if(c.pk.fx==="cyclone")k*=2;v*=1+.5*Math.min(3,k);if(pk.lethal)v=E.ward("you")?150:80;
+ if(pk.summon){const d=E.CREAT[pk.summon.k];v+=E.crs("you").length>2?2:pk.summon.m*pk.summon.n*(d.hp*(d.guard?.8:.35)+(d.atk+(d.heal||0)*1.5+(d.drain||0))*3.2)+(d.hatch?14:0);}for(const l of pk.lasting)v+=l.kind==="doom"?26:l.n?l.n*l.rounds*.8:7;const mt=E.meet(pk,"you");let k=mt.used.length;if(c.pk.fx==="cyclone")k*=2;v*=1+.5*Math.min(3,k);if(pk.lethal)v=E.ward("you")?150:80;
  if(PLAN){if(mt.rx)v=v*1.25+16;if(mt.lays){const p=E.planOf(id);v+=p&&!on.includes(pk.creates[0].tag)?16:2;}}
  if(READ&&S.foe.tell&&E.BEATS[E.stanceOf(pk)]===S.foe.tell)v=v*1.3+6;if(READ&&S.foe.tell&&E.BEATS[S.foe.tell]===E.stanceOf(pk))v*=.85;
  if(E.S.lastCard===id)v*=.8;return v/(c.power<=3?1:c.power<=6?1.6:2.2)+R()*3;}
