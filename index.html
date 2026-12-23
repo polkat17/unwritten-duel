@@ -583,7 +583,7 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .rosew{position:relative;width:min(340px,100%);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}.rose{width:100%;height:100%;overflow:visible}.rose .hoop{fill:#05070c;stroke:#9fb4c9;stroke-width:1.500}.rose .hoop2{fill:none;stroke:rgba(159,180,201,.35)}.rose .glass{fill:color-mix(in srgb,var(--pc) 13%,#070a12)}.rose .lit{fill:color-mix(in srgb,var(--pc) 82%,#fff);opacity:.72;filter:drop-shadow(0 0 7px var(--pc))}.rose .lead{fill:none;stroke:#05070c;stroke-width:2}.rose .rim{fill:none;stroke:#8496ab;stroke-width:1.600}.rose .stud{fill:#0a0f18;stroke:#9fb4c9}.rose .eye{fill:#070b13;stroke:#cfe0f0;stroke-width:1.500}.pet{cursor:pointer}.pet.on .rim{stroke:#f3fbff;stroke-width:2.800;filter:drop-shadow(0 0 6px var(--pc))}.pet.on .glass{fill:color-mix(in srgb,var(--pc) 34%,#070a12);animation:petal 2.800s ease-in-out infinite}@keyframes petal{50%{fill:color-mix(in srgb,var(--pc) 48%,#070a12)}}
 .rosew b{position:absolute;text-align:center;font:400 19px/1 var(--display);color:#eafffb;pointer-events:none}.rosew b small{display:block;font:500 9.500px/1.2 var(--body);color:#a9bccb}.re{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;transform:rotate(var(--a)) translateY(calc(-1*min(110px,32.500vw))) rotate(calc(-1*var(--a)));pointer-events:none;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000)}
 .vbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.vbh h3{font-size:24px;line-height:1.1;margin:0}.vbh span{color:#a9bccb;white-space:nowrap}.vdet{min-height:62px;display:flex;gap:12px;align-items:center;border-left:2px solid var(--pc);padding:4px 0 4px 12px;font-size:14px;line-height:1.35}.vdet p{color:#a9bccb}.vdet b{display:block;font:400 18px/1.15 var(--display);color:#eefaff}.vdet .runes{flex:none}
-.vgrid{display:grid;grid-template-columns:22px repeat(var(--n,8),1fr);gap:2px;align-items:center;justify-items:center}.vgrid button{width:100%;height:40px;border:0;padding:0;cursor:pointer;background:radial-gradient(circle,#1b2433 0 2px,#0a0e17 2.500px);box-shadow:inset 0 0 0 1px rgba(159,180,201,.16)}.vgrid .cho{box-shadow:inset 0 0 0 1px #cfa8ff}.cd.tiny .rl,.cd.tiny .rkm{display:none}.vgrid .on{background:radial-gradient(circle at 50% 50%,#fff 0 3px,transparent 4px),linear-gradient(135deg,var(--ca) 0 46%,#05070c 46% 54%,var(--cb) 54%);filter:saturate(.62) brightness(.8);box-shadow:inset 0 0 0 2px #05070c,0 0 9px color-mix(in srgb,var(--ca) 60%,transparent)}.vgrid .sel{outline:2px solid #f3fbff;z-index:1}
+.vgrid{display:grid;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;grid-template-columns:22px repeat(var(--n,8),minmax(29px,1fr));gap:2px;align-items:center;justify-items:center}.vgrid button{width:100%;height:40px;border:0;padding:0;cursor:pointer;background:radial-gradient(circle,#1b2433 0 2px,#0a0e17 2.500px);box-shadow:inset 0 0 0 1px rgba(159,180,201,.16)}.vgrid .cho{box-shadow:inset 0 0 0 1px #cfa8ff}.cd.tiny .rl,.cd.tiny .rkm{display:none}.vgrid .on{background:radial-gradient(circle at 50% 50%,#fff 0 3px,transparent 4px),linear-gradient(135deg,var(--ca) 0 46%,#05070c 46% 54%,var(--cb) 54%);filter:saturate(.62) brightness(.8);box-shadow:inset 0 0 0 2px #05070c,0 0 9px color-mix(in srgb,var(--ca) 60%,transparent)}.vgrid .sel{outline:2px solid #f3fbff;z-index:1}
 .roseb{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:#b6c5d7;font:400 15px/1.4 var(--body);text-align:left;cursor:pointer}.roseb .rose{width:120px;height:120px;flex:none}button.cx{font:inherit;color:inherit;text-align:left;cursor:pointer;background:none}
 @media (prefers-reduced-motion:reduce){.pet.on .glass{animation:none}}
 .cpage{grid-template-rows:33px auto}
@@ -761,7 +761,9 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      CSLOT on the page. Fields: S.cr, S.beastR, S.pend (now both modes), S.still, S.paid. A summoning lays a creature, so it never answers the floor.
    - Adding a school (23 Dec): push it at the END of SCHOOLS (fr = its cell in the owner's art), then RUNE_FX, RUNE_MO, SCHOOL_EL, three lines each in VL (en, ru), RANK3 +
      mark3, and its cardSet with that index. The starter page, verse book, rose window, deck filters and counts follow SCHOOLS and CARDS by themselves.
-     Balance: Blood pairs reach floor ~4-6, Summoning pairs ~3.3-5 (with Flame the weakest); look at them again in C6.
+     Balance: Blood pairs reach floor ~4-6, Summoning pairs ~3.3-5 (with Flame the weakest), Dimension ~3.7, Divinity ~4-7, Time ~6-7 (the strongest
+     new one, 40-60% of bot climbs won with Storm, Tide or Umbra); Summoning + Divinity is weakest (~2.7). Level these in C6.
+   - Divinity (23 Dec): the design's Devotion became the runes on the player's page (no new meter: the owner's rule). Prayers, Smite and Vow of Silence use it.
    - Blood, Rift, Hallow (23 Dec): TAGS, nine REACTIONS, bleed, doom (DOOM, broke) and stasis (S.still) in STATUS; twelve new MOTIONS (loaded after the first paint).
      omenOf keeps to the first eight tags.
    - Everything between ENGINE-START and ENGINE-END must stay free of DOM
@@ -910,9 +912,9 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
              choice, the duel screen, lifted cards, a first deck screen and the pick of 1 card in 3 after a win; the drawn reaction sheets (both
              modes), Words of Ending sheets and the two portraits in close-ups are in. Remaining: the three-column desktop duel.
          [x] C2 (22 Dec): a rival's signature card, folios, ink, ranks, full card detail, cards from milestones and the daily climb, 24 milestones, the verse book.
-         [~] C3 (23 Dec): done: creatures, Blood, Rift, Hallow and their nine reactions, bleed, doom, stasis, twelve motions, in both modes, and the
-             eight missing elemental cards; the schools Blood and Summoning with their two Words. Remaining: Divinity, Dimension, Time (36 cards).
-         [ ] C4: rival decks, the three new rivals, milestone cards; the other 5 Words.
+         [x] C3 (23 Dec): creatures, Blood, Rift, Hallow and their nine reactions, bleed, doom, stasis, twelve motions, in both modes; all 13 schools and
+             132 cards, 13 runes, all 13 Words of Ending (so C4 needs only the rivals).
+         [ ] C4: rival decks, the three new rivals, milestone cards.
          [~] C5: the navy-and-gold look covers the whole game since 22 Dec; remaining: the written duel's panels in the design's layout.
          [ ] C6: balance and polish (see CARD BALANCE below).
      [x] G1. The first five minutes. 19 Dec: scribe, gentle first rival, coaching lines, Ideas row, simpler first home. 20 Dec: title card
@@ -981,6 +983,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"23 Dec 2026",t:"Three more schools complete the library: 13 schools, 132 cards, 13 Words of Ending. Divinity's prayers grow with every rune on your page, Dimension steps out of the way of spells and sends them back, and Time delays, repeats and unmakes them.",ru:"Библиотека полна: 13 школ, 132 карты, 13 Слов Конца. Молитвы Святости крепнут с каждой руной на вашей странице, Измерения уходят из-под чар и возвращают их назад, а Время их откладывает, повторяет и распускает."},
   {d:"23 Dec 2026",t:"Two new schools of cards. Blood asks for your life as well as your mana, and hits like it. Summoning calls hounds, skeletons, a kraken, an egg that hatches into a drake, and sends them in together.",ru:"Две новые школы карт. Кровь берёт не только ману, но и вашу жизнь, и бьёт соответственно. Призыв зовёт псов, скелетов, кракена, яйцо, из которого вылупится дракон, и бросает их в бой разом."},
   {d:"23 Dec 2026",t:"Verses have two new runes, Blood and Summoning: a verse can now make the rival bleed, or call a beast to your side. The verse book has grown to a thousand.",ru:"В стихах две новые руны, Кровь и Призыв: стих может вызвать кровотечение или позвать зверя на вашу сторону. Книга стихов выросла до тысячи."},
   {d:"23 Dec 2026",t:"Creatures fight beside their mages, up to three on a side. Write a wolf of ash or a dragon out of the fire and it will come; the rivals have their own. Every round they strike, guard or heal, and whatever dies leaves Blood on the floor.",ru:"Рядом с магами сражаются существа, до трёх с каждой стороны. Напишите волка из пепла или дракона из огня, и он придёт; у соперников есть свои. Каждый раунд они бьют, защищают или лечат, а павшие оставляют на полу Кровь."},
@@ -2136,7 +2139,7 @@ function startRound(){
 const BEATS={strike:"weave",guard:"strike",weave:"guard"},ANSWER={weave:"strike",strike:"guard",guard:"weave"};
 const BLUFF={varn:.12,brakk:.06,moth:.38,hemlock:.15,kesh:.1,vane:.32,unwritten:.28};
 const stanceOf=c=>!c?"weave":c.form==="ward"?"guard":c.form==="field"||c.form==="heal"?"weave":"strike";
-const bluffRate=()=>S.shade?rival().bluff:S.lesson||S.gentle||(S.floor<3&&!vet())||has("eye")||truthOf(rival().id)?0:BLUFF[rival().id]||0;
+const bluffRate=()=>S.shade?rival().bluff:S.lesson||S.gentle||(S.floor<3&&!vet())||S.sure>=S.round||has("eye")||truthOf(rival().id)?0:BLUFF[rival().id]||0;
 function setTell(){
   const f=S.foe,on=f.cast&&f.cast.start<S.t;f.stance=on?"weave":stanceOf(f.cast);f.bluff=0;f.tell=f.stance;
   if(!on&&Math.random()<bluffRate()){f.bluff=1;f.tell=["strike","guard","weave"].filter(x=>x!==f.stance)[Math.random()<.5?0:1];}
@@ -2172,8 +2175,8 @@ function clash(){
    first thing in the round); the rival speaks its own verse (FOE_VERSE) at the start of the round after its page fills, unless that round's exchange
    smudges it. A player's verse is the sum of its three runes (RUNE_FX), the last one doubled, so order matters: 512 verses, each with its own name
    (verseName) and remembered in M.verses. Three alike is a Chorus (a quarter stronger). Three silver runes make the rival reel for a round. */
-const RUNE_FX=[{d:7,burn:3},{d:4,drain:10},{d:5,ab:6,slow:1},{d:11,pierce:1},{d:3,heal:9},{d:6,draw:1},{d:3,ab:12},{d:5,weaken:1},{d:4,bleed:3},{d:3,call:1}];
-const RUNE_MO=["orb","wave","spikes","lightning","chains","vortex","beam","curse","drain","swarm"],SCHOOL_EL=["ember","tide","tide","void","thorn","void","void","void","void","void"];
+const RUNE_FX=[{d:7,burn:3},{d:4,drain:10},{d:5,ab:6,slow:1},{d:11,pierce:1},{d:3,heal:9},{d:6,draw:1},{d:3,ab:12},{d:5,weaken:1},{d:4,bleed:3},{d:3,call:1},{d:4,heal:4,empower:1},{d:6,echo:1},{d:4,slow:1,haste:1}];
+const RUNE_MO=["orb","wave","spikes","lightning","chains","vortex","beam","curse","drain","swarm","smite","singularity","clock"],SCHOOL_EL=["ember","tide","tide","void","thorn","void","void","void","void","void","void","void","void"];
 const CALLS=["","wisp","ember_hound","storm_roc","drake"];/* what a verse with 1 to 4 Summoning runes calls (the last rune counts twice) */
 const VERSE_MUL=.85;
 const FOE_VERSE={
@@ -2188,10 +2191,10 @@ function runeOf(c){
 }
 /* What a page of three runes does when spoken. */
 function verseOf(pg){
-  const v={d:0,burn:0,drain:0,ab:0,heal:0,draw:0,slow:0,weaken:0,pierce:0,bleed:0,call:0},cho=pg.every(x=>x.s===pg[0].s),links=linksOf(pg).filter(Boolean).length,k=(cho?1.25:1)*(1+.4*links)*VERSE_MUL*(1+.06*(S.floor-1));
+  const v={d:0,burn:0,drain:0,ab:0,heal:0,draw:0,slow:0,weaken:0,pierce:0,bleed:0,call:0,empower:0,echo:0,haste:0},cho=pg.every(x=>x.s===pg[0].s),links=linksOf(pg).filter(Boolean).length,k=(cho?1.25:1)*(1+.4*links)*VERSE_MUL*(1+.06*(S.floor-1));
   pg.forEach((x,i)=>{const f=RUNE_FX[x.s],m=i===2?2:1;for(const q in f) v[q]+=f[q]*m;});
   for(const q of ["d","burn","bleed","drain","ab","heal"]) v[q]=Math.round(v[q]*k);
-  v.burn=Math.min(8,v.burn);v.bleed=Math.min(8,v.bleed);v.call=Math.min(4,v.call);v.ab=Math.min(45,v.ab);v.heal=Math.min(40,v.heal);v.drain=Math.min(40,v.drain);v.draw=Math.min(3,v.draw);v.slow=Math.min(2,v.slow);v.weaken=Math.min(3,v.weaken);v.chorus=cho;v.links=links;v.perfect=pg.every(x=>x.v);v.name=verseName(pg);v.key=pg.map(x=>x.s.toString(36)).join("");return v;
+  v.burn=Math.min(8,v.burn);v.bleed=Math.min(8,v.bleed);v.call=Math.min(4,v.call);v.empower=Math.min(3,v.empower);v.haste=Math.min(3,v.haste);v.echo=v.echo?Math.round(v.d*.25*v.echo):0;v.ab=Math.min(45,v.ab);v.heal=Math.min(40,v.heal);v.drain=Math.min(40,v.drain);v.draw=Math.min(3,v.draw);v.slow=Math.min(2,v.slow);v.weaken=Math.min(3,v.weaken);v.chorus=cho;v.links=links;v.perfect=pg.every(x=>x.v);v.name=verseName(pg);v.key=pg.map(x=>x.s.toString(36)).join("");return v;
 }
 function speakVerse(on){if(S.phase!=="duel"||pageOf().you.length<3) return false;S.speak=on?1:0;return true;}
 /* A verse spoken for the first time pays VERSE_PAY motes. The verse book has eight chapters, one per closing rune; the CHAPTER-th different verse of a
@@ -2216,6 +2219,7 @@ function sayVerse(who,v,runes){
     if(v.erase) S.page.you=[];
     if(v.perfect){S.reel=1;ev[0].verse.reel=1;if(S.foe.cast&&S.foe.cast.start<S.t){ev.push({t:"broken",who:"foe",name:S.foe.cast.name});S.foe.cast=null;}}
   }
+  if(v.empower) addStatus(who,st("empower",v.empower),who,ev);if(v.haste) addStatus(who,st("haste",v.haste),who,ev);if(v.echo) (S.pend=S.pend||[]).push({r:S.round+1,k:"hit",who:o,n:v.echo,el:"void",name});
   if(v.call) summon(who,{k:CALLS[v.call],m:.9+.05*S.floor},ev);
   if(mine){if(v.draw&&isCards()) drawCards(v.draw);else if(v.draw) S.you.mana=clamp(S.you.mana+8*v.draw,0,S.you.maxMana);M.verses=M.verses||{};M.verses[v.key]=(M.verses[v.key]||0)+1;if(first){gain(VERSE_PAY);const id=chapterGift(sc);if(id) ev[0].verse.gift=id;}}
   pushLog(name,tx("verseLog",mine,name,L(rival().name),dealt),{m:RUNE_MO[sc],p:SCHOOLS[sc].c.slice(0,3),el:SCHOOL_EL[sc],g:1,r:mine?0:1});
@@ -2237,12 +2241,12 @@ function openRound(){
 }
 /* A verse is three lines, one per rune, written for its place: the first opens, the second tightens, the third ends it. Neighbouring runes whose elements
    react are LINKED (linksOf) and make the verse 40% stronger each, so a chain of answers writes the strongest verses. Its name says what is in it. */
-const VL={en:[["A coal wakes under the ash.","Black water climbs the stairs.","Every breath in the hall turns white.","The sky lowers its head.","Something old stirs below the stones.","All the candles lean the same way.","A window opens where there was a wall.","One shadow too many stands up.","Something warm runs between the stones.","Something scratches at the inside of the door."],
-   ["It finds the rafters.","It fills your footprints as you make them.","It closes over everything that moves.","It says your name, and thunder says it back.","It has you by the ankles.","It lifts the dust, and then the doors.","It shows you exactly as you are.","It tries on your face.","It is looking for the rest of itself.","It has brought the others."],
-   ["By morning there is only smoke.","The deep keeps what it is given.","Nothing in this room will thaw.","A white stroke, and silence.","In spring, flowers will mark the place.","No one remembers who stood here.","Kneel. The dawn is not asking.","Turn the page. You are not on it.","What was yours is poured out.","They will lie down by the place, and wait."]],
-  ru:[["Под золой просыпается уголь.","Чёрная вода идёт вверх по ступеням.","Дыхание в зале становится белым.","Небо склоняет голову.","Под камнями шевелится что-то древнее.","Все свечи клонятся в одну сторону.","Там, где была стена, открывается окно.","Встаёт тень, у которой нет хозяина.","Между камнями бежит что-то тёплое.","Кто-то скребётся с той стороны двери."],
-   ["Уже занялись стропила.","Следы твои полны до краёв.","Всё, что движется, схвачено.","Гром повторяет твоё имя.","Тебя уже держат за щиколотки.","Сначала взлетает пыль, потом двери.","Теперь ты виден весь, как есть.","Кто-то примеряет твоё лицо.","Оно ищет, откуда вытекло.","Остальные пришли следом."],
-   ["К утру останется только дым.","Глубина не возвращает взятого.","В этой комнате ничто не оттает.","Белый росчерк — и тишина.","Весной здесь взойдут цветы.","Никто не вспомнит, кто здесь стоял.","На колени. Рассвет не просит.","Переверни страницу. Тебя там нет.","Всё, что было твоим, пролито.","Они лягут рядом и будут ждать."]]};
+const VL={en:[["A coal wakes under the ash.","Black water climbs the stairs.","Every breath in the hall turns white.","The sky lowers its head.","Something old stirs below the stones.","All the candles lean the same way.","A window opens where there was a wall.","One shadow too many stands up.","Something warm runs between the stones.","Something scratches at the inside of the door.","Somebody is praying, and it is working.","There is a door in the air, and it is ajar.","The clock strikes an hour it does not have."],
+   ["It finds the rafters.","It fills your footprints as you make them.","It closes over everything that moves.","It says your name, and thunder says it back.","It has you by the ankles.","It lifts the dust, and then the doors.","It shows you exactly as you are.","It tries on your face.","It is looking for the rest of itself.","It has brought the others.","It asks for nothing, and is given it.","The far wall is suddenly near.","Your hands are older than you left them."],
+   ["By morning there is only smoke.","The deep keeps what it is given.","Nothing in this room will thaw.","A white stroke, and silence.","In spring, flowers will mark the place.","No one remembers who stood here.","Kneel. The dawn is not asking.","Turn the page. You are not on it.","What was yours is poured out.","They will lie down by the place, and wait.","Lower your eyes. It has seen you.","You are still here. Here is not.","This has already happened to you."]],
+  ru:[["Под золой просыпается уголь.","Чёрная вода идёт вверх по ступеням.","Дыхание в зале становится белым.","Небо склоняет голову.","Под камнями шевелится что-то древнее.","Все свечи клонятся в одну сторону.","Там, где была стена, открывается окно.","Встаёт тень, у которой нет хозяина.","Между камнями бежит что-то тёплое.","Кто-то скребётся с той стороны двери.","Кто-то молится, и его слышат.","В воздухе дверь, и она приоткрыта.","Часы бьют час, которого на них нет."],
+   ["Уже занялись стропила.","Следы твои полны до краёв.","Всё, что движется, схвачено.","Гром повторяет твоё имя.","Тебя уже держат за щиколотки.","Сначала взлетает пыль, потом двери.","Теперь ты виден весь, как есть.","Кто-то примеряет твоё лицо.","Оно ищет, откуда вытекло.","Остальные пришли следом.","Слова проходят сквозь крышу.","Дальняя стена вдруг совсем рядом.","Твои руки старше, чем были минуту назад."],
+   ["К утру останется только дым.","Глубина не возвращает взятого.","В этой комнате ничто не оттает.","Белый росчерк — и тишина.","Весной здесь взойдут цветы.","Никто не вспомнит, кто здесь стоял.","На колени. Рассвет не просит.","Переверни страницу. Тебя там нет.","Всё, что было твоим, пролито.","Они лягут рядом и будут ждать.","Опусти глаза. Тебя уже увидели.","Ты всё ещё здесь. Самого «здесь» уже нет.","С тобой это уже случилось."]]};
 const verseLine=(pg,i)=>VL[LANG==="ru"?"ru":"en"][i][pg[i].s];
 const linksOf=pg=>pg.map((x,i)=>i?pairOf(SCHOOLS[pg[i-1].s].tag,SCHOOLS[x.s].tag):null);
 function verseName(pg){
@@ -2350,12 +2354,13 @@ function land(who){
   if(c.summon&&S[who].hp>0){summon(who,c.summon,ev);const x=crs(who).slice(-1)[0];bits.push(tx("crLog",crName(x),c.summon.n||1,x.hp,x.atk));}
   if(cm){
     reactFx(rx,who,c,ev,"after",0);
-    if(c.card){cardPost(c,who,ev);if(mine&&c.rank>2) mark3(c,who,ev);}
+    if(c.card){if(c.dealt) S.lastD=c.dealt;cardPost(c,who,ev);if(mine&&c.rank>2) mark3(c,who,ev);}
     S.landed[who]=S.round;
     if(mine&&c.card){if(rx) resonate(1,"react");else if(!used.length&&!mt.lays&&!c.lethal&&S.res>2) resonate(-1,"plain");}
     if(mine&&rx){const q=M.cards.rx=M.cards.rx||{};q[rx.name]=(q[rx.name]||0)+1;}
     if(!mine&&w0&&c.damage>0){
       if(w0.mirror){const t=c.creates[0]?c.creates[0].tag:{tide:"water",ember:"fire",thorn:"roots",void:"shadow"}[c.el];addField(t,TAGS[t].name,"you");ev.push({t:"field",tag:t,name:TAGS[t].name});S.made=t;}
+      if(w0.refl&&S.foe.hp>0) hurt("foe",Math.round(c.damage*S.foeMul*.5),c.el,false,ev);
       if(w0.hoar) addStatus("foe",st("slow",1),"you",ev);
     }
   }
@@ -2532,7 +2537,10 @@ const SCHOOLS=[
   {id:"dawn",tag:"light",el:"void",en:"Dawn",ru:"Рассвет",c:["#ffffff","#ffe9a8","#e0b24a"],role:["Wards and blinding","Щиты и ослепление"],plan:["Light insists. Send it through ice, on the wind, or straight into the dark.","Свет настаивает. Пустите его сквозь лёд, по ветру или прямо во тьму."],start:["radiant","sunrise","halo","flash"]},
   {id:"umbra",tag:"shadow",el:"void",en:"Umbra",ru:"Мрак",c:["#c9a2ff","#8a5fc0","#3a2458"],role:["Curses and theft","Проклятия и кража"],plan:["Shadow takes. It is at its worst in deep water, old roots and bright light.","Тень забирает. Страшнее всего она в глубокой воде, старых корнях и ярком свете."],start:["shadowb","nightfall","hexc","devour"]},
   {id:"blood",fr:11,tag:"blood",el:"void",en:"Blood",ru:"Кровь",c:["#ffc2b8","#d8323c","#5a0c18"],role:["Power paid in life","Сила ценой жизни"],plan:["You pay with yourself, and it hits like it. Fire, roots and shadow all know what to do with blood.","Вы платите собой, и бьёт она соответственно. Огонь, корни и тень знают, что делать с кровью."],start:["hemorr","cpact","leech","clance"]},
-  {id:"summoning",fr:8,tag:"blood",el:"void",en:"Summoning",ru:"Призыв",c:["#fff0d0","#d8a066","#6a4020"],role:["Creatures that fight beside you","Существа, что бьются рядом"],plan:["Call three, keep them alive, send them in together. What falls leaves Blood for the next spell.","Зовите троих, берегите их и бросайте в бой разом. Павшие оставят Кровь для следующих чар."],start:["hound","dryad","pack","legion"]}
+  {id:"summoning",fr:8,tag:"blood",el:"void",en:"Summoning",ru:"Призыв",c:["#fff0d0","#d8a066","#6a4020"],role:["Creatures that fight beside you","Существа, что бьются рядом"],plan:["Call three, keep them alive, send them in together. What falls leaves Blood for the next spell.","Зовите троих, берегите их и бросайте в бой разом. Павшие оставят Кровь для следующих чар."],start:["hound","dryad","pack","legion"]},
+  {id:"divinity",fr:12,tag:"hallowed",el:"void",en:"Divinity",ru:"Святость",c:["#fffdf0","#ffe08a","#8a6424"],role:["Prayers that grow with your page","Молитвы, что растут со страницей"],plan:["Every line on your page is a voice in the choir. Keep the verse back, and the prayers grow.","Каждая строка на вашей странице — голос в хоре. Придержите стих, и молитвы окрепнут."],start:["smite","consec","prayer","judge"]},
+  {id:"dimension",fr:10,tag:"rift",el:"void",en:"Dimension",ru:"Измерения",c:["#f4e8ff","#a066ff","#2a1048"],role:["Moving magic between places","Магия, что меняет места"],plan:["Walls and wards are only opinions. Tear the air, then send water, storm or shadow through.","Стены и щиты — лишь мнение. Порвите воздух и пустите в разрыв воду, грозу или тень."],start:["rbolt","openr","fold","banish"]},
+  {id:"time",fr:9,tag:"rift",el:"void",en:"Time",ru:"Время",c:["#fff6d8","#d8b25c","#5a4420"],role:["Rounds as a weapon","Раунды как оружие"],plan:["Make their spells late and yours early. A cracked hour is a Rift like any other.","Пусть их чары опаздывают, а ваши спешат. Треснувший час — такой же Разлом."],start:["hbolt","quick","delay","echo"]}
 ];
 /* fr: the school's place in the owner's art (frames.png, emblems.png); order here is the order schools were added and must never change: runes, verses
    (M.verses keys, one base-36 digit a rune) and chapters are stored by it. Summoning shares Blood's element: what its creatures leave behind. */
@@ -2659,6 +2667,50 @@ cardSet(9,[
   ["huntp",10,2,3,"Pact of the Hunt","Охотничий договор",{damage:12,motion:"wave",fx:"hunt"},"{12} damage. For 3 rounds your creatures strike half again as hard and heal you a quarter of it.","{12} урона. 3 раунда ваши существа бьют в полтора раза сильнее и лечат вас на четверть урона.","{12} dmg · creatures rage","{12} урона · ярость стаи"],
   ["colossus",11,3,10,"The Last Colossus","Последний колосс",Object.assign(word("","",["blood","roots"],"colossus"),{summon:{k:"colossus"}}),"Word of Ending: a cataclysm, fatal if it lands. Needs Blood and Roots. If your rival lives, the Colossus stays and fights.","Слово Конца: катаклизм, смертельный, если дойдёт. Нужны Кровь и Корни. Если соперник выживет, Колосс останется в бою.","Needs Blood + Roots","Нужны Кровь + Корни"]
 ]);
+/* Divinity has no counter of its own: its prayers count the runes standing on the player's page, so holding a verse back is a real choice.
+   Dimension and Time both tear a Rift. S.less = mana off the next card, S.blink, S.rez, S.sure (rounds they last to). */
+cardSet(10,[
+  ["prayer",0,0,1,"Prayer","Молитва",{form:"heal",heal:6,motion:"halo",fx:"prayer"},"Heals [6], and [3] more for each rune on your page.","Лечит [6] и ещё [3] за каждую руну на вашей странице.","Heals [6] · +[3] a rune","Лечит [6] · +[3] за руну"],
+  ["smite",1,0,2,"Smite","Кара",{damage:12,motion:"smite",fx:"smite"},"{12} damage, and {3} more for each rune on your page.","{12} урона и ещё {3} за каждую руну на вашей странице.","{12} dmg · +{3} a rune","{12} урона · +{3} за руну"],
+  ["purify",2,0,2,"Purify","Очищение",{form:"heal",damage:8,heal:4,motion:"aura",fx:"purify"},"{8} damage, heals [4]. Washes every curse off you, and Shadow and Blood off the floor.","{8} урона, лечит [4]. Смывает с вас все проклятия, а с пола — Тень и Кровь.","{8} dmg · lifts curses","{8} урона · снимает проклятия"],
+  ["consec",3,0,3,"Consecrate","Освятить",{form:"field",damage:9,heal:4,creates:["hallowed"],motion:"halo"},"{9} damage, heals [4]. Leaves Hallow.","{9} урона, лечит [4]. Оставляет Святыню.","{9} dmg · makes Hallow","{9} урона · создаёт Святыню"],
+  ["blessing",4,0,3,"Blessing","Благословение",{form:"heal",damage:6,lasting:[st("empower",2),st("regen",2,3)],motion:"aura"},"{6} damage. Power for 2 rounds, and mends [3] a round.","{6} урона. Усиление на 2 раунда и лечение [3] за раунд.","Power 2 · mends [3]","Усиление 2 · лечит [3]"],
+  ["vow",5,1,1,"Vow of Silence","Обет молчания",{form:"field",mana:0,motion:"halo",fx:"vow"},"Writes two more Divinity runes on your page. Next round you cannot cast.","Пишет на вашей странице ещё две руны Святости. В следующем раунде вы не колдуете.","2 runes · then silence","2 руны · затем немота"],
+  ["dshield",6,1,4,"Divine Shield","Божественный щит",{form:"ward",absorb:30,exploits:["hallowed"],motion:"dome",fx:"dshield"},"Ward [30]. Through Hallow it rises again at the start of the next round.","Щит [30]. Со Святыней он поднимется снова в начале следующего раунда.","Ward [30] · uses Hallow","Щит [30] · Святыня"],
+  ["hfire",7,1,4,"Holy Fire","Священный огонь",{damage:12,lasting:[st("burn",3,5)],exploits:["hallowed"],motion:"pillar",fx:"hfire"},"{12} damage, burns {5} a round for 3 rounds. Through Hallow it mends you [5] a round too.","{12} урона, поджигает: {5} за раунд, 3 раунда. Со Святыней ещё и лечит вас: [5] за раунд.","{12} dmg · burns {5}","{12} урона · поджигает {5}"],
+  ["judge",8,1,5,"Judgement","Приговор",{damage:24,exploits:["hallowed","light"],motion:"smite",fx:"judge"},"{24} damage, and {8} more for each lasting effect on your rival. Uses Hallow and Light.","{24} урона и ещё {8} за каждый длящийся эффект на сопернике. Использует Святыню и Свет.","{24} dmg · Hallow, Light","{24} урона · Святыня, Свет"],
+  ["rez",9,2,6,"Resurrection","Воскрешение",{form:"heal",heal:16,motion:"halo",fx:"rez"},"Heals [16]. Once per duel: if you fall in the next 3 rounds, you rise with half your life.","Лечит [16]. Раз за дуэль: если падёте в ближайшие 3 раунда, встанете с половиной жизни.","Heals [16] · rise again","Лечит [16] · возвращает"],
+  ["seraphc",10,2,8,"Seraph","Серафим",{form:"field",heal:8,summon:{k:"seraph"},motion:"summon"},"Heals [8]. Calls a seraph: [34] life, strikes for [10] a round over any guard.","Лечит [8]. Зовёт серафима: [34] жизни, бьёт на [10] за раунд поверх стражей.","Seraph [34] life · [10] a round","Серафим: [34] жизни, [10] за раунд"],
+  ["heavens",11,3,10,"The Heavens Open","Отверзаются небеса",word("","",["hallowed","light"],"heavens"),"Word of Ending: a cataclysm, fatal if it lands. Needs Hallow and Light.","Слово Конца: катаклизм, смертельный, если дойдёт. Нужны Святыня и Свет.","Needs Hallow + Light","Нужны Святыня + Свет"]
+]);
+cardSet(11,[
+  ["rbolt",0,0,2,"Rift Bolt","Стрела разлома",{damage:14,motion:"rift",fx:"lance"},"{14} damage, half of it ignores wards.","{14} урона, половина — сквозь щиты.","{14} dmg · half past wards","{14} урона · сквозь щит"],
+  ["openr",1,0,3,"Open a Rift","Открыть разлом",{form:"field",damage:11,creates:["rift"],motion:"rift"},"{11} damage. Leaves a Rift.","{11} урона. Оставляет Разлом.","{11} dmg · makes Rift","{11} урона · создаёт Разлом"],
+  ["blink",2,0,2,"Blink","Мерцание",{form:"ward",motion:"blink",fx:"blink"},"You step out of the round: any spell that lands on you after it misses.","Вы выходите из раунда: любое заклинание после этого пройдёт мимо.","Their spell misses","Чары мимо"],
+  ["fold",3,0,3,"Fold Space","Сложить пространство",{damage:15,lasting:[st("haste",1)],motion:"singularity"},"{15} damage. Your next spell lands a round sooner.","{15} урона. Следующее заклинание сработает на раунд раньше.","{15} dmg · haste","{15} урона · ускорение"],
+  ["image",4,0,3,"Mirror Image","Зеркальный двойник",{form:"field",damage:9,motion:"blink",fx:"pollen"},"{9} damage. Your rival's next attack has an even chance to strike your image instead.","{9} урона. Следующая атака соперника с вероятностью в половину попадёт в двойника.","{9} dmg · a decoy","{9} урона · двойник"],
+  ["portalw",5,1,4,"Portal Ward","Врата-оберег",{form:"ward",absorb:24,motion:"portal",fx:"refl"},"Ward [24]. The spell that strikes it also comes out behind its caster at half strength.","Щит [24]. Ударившее в него заклинание вполсилы выйдет за спиной того, кто его послал.","Ward [24] · sends back","Щит [24] · возвращает"],
+  ["banish",6,1,4,"Banish","Изгнание",{damage:24,motion:"banish",fx:"banish"},"{24} damage. First sends away your rival's ward, or their strongest creature.","{24} урона. Сначала убирает щит соперника или его сильнейшее существо.","{24} dmg · no ward, no beast","{24} урона · щит или зверь"],
+  ["pocket",7,1,3,"Pocket Dimension","Карманное измерение",{form:"field",damage:8,motion:"portal",fx:"pocket"},"{8} damage. Draw 2 cards, and your next card costs 15 less mana.","{8} урона. Возьмите 2 карты, следующая стоит на 15 маны меньше.","{8} dmg · draw 2","{8} урона · 2 карты"],
+  ["swapf",8,1,4,"Swap Fates","Обмен судьбами",{damage:16,motion:"curse",fx:"swapf"},"{16} damage. Every curse on you moves to your rival; if there is none, it weakens them 2 rounds.","{16} урона. Все проклятия с вас переходят на соперника; если их нет, ослабляет его на 2 раунда.","{16} dmg · trade curses","{16} урона · обмен проклятий"],
+  ["gwell",9,2,5,"Gravity Well","Гравитационный колодец",{form:"field",damage:24,drain:8,motion:"singularity",fx:"gwell"},"{24} damage, drains [8] mana. Everything on the floor becomes yours, and fresh.","{24} урона, крадёт [8] маны. Всё, что лежит на полу, становится вашим и свежим.","{24} dmg · the floor is yours","{24} урона · пол ваш"],
+  ["pshift",10,2,6,"Plane Shift","Сдвиг плана",{form:"field",damage:28,creates:["rift"],motion:"banish",fx:"pshift"},"{28} damage. Leaves a Rift, and beside it Storm, Water or Shadow from another hall.","{28} урона. Оставляет Разлом, а рядом — Грозу, Воду или Тень из другого зала.","{28} dmg · Rift and more","{28} урона · Разлом и ещё"],
+  ["collapse",11,3,10,"The Collapse","Коллапс",word("","",["rift","shadow"],"collapse"),"Word of Ending: a cataclysm, fatal if it lands. Needs a Rift and Shadow.","Слово Конца: катаклизм, смертельный, если дойдёт. Нужны Разлом и Тень.","Needs Rift + Shadow","Нужны Разлом + Тень"]
+]);
+cardSet(12,[
+  ["second",0,0,1,"Second Hand","Секундная стрелка",{damage:7,motion:"clock",fx:"second"},"{7} damage. Your next card costs 6 less mana.","{7} урона. Следующая карта стоит на 6 маны меньше.","{7} dmg · next costs less","{7} урона · дешевле следующая"],
+  ["hbolt",1,0,2,"Hourglass Bolt","Стрела песочных часов",{damage:11,motion:"bolt",fx:"hbolt"},"{11} damage, and {5} more if your rival is channelling. Slows them 1 round.","{11} урона и ещё {5}, если соперник копит чары. Замедляет на 1 раунд.","{11} dmg · slows","{11} урона · замедляет"],
+  ["quick",2,0,3,"Quickening","Ускорение",{form:"field",damage:7,lasting:[st("haste",2)],creates:["rift"],motion:"clock"},"{7} damage, haste for 2 rounds. The hour cracks: leaves a Rift.","{7} урона, ускорение на 2 раунда. Час даёт трещину: остаётся Разлом.","Haste 2 · makes Rift","Ускорение · создаёт Разлом"],
+  ["delay",3,0,3,"Delay","Отсрочка",{form:"break",damage:11,motion:"clock",fx:"delay"},"{11} damage. Their channel takes a round longer; if there is none, their next spell will.","{11} урона. Чары соперника копятся на раунд дольше, а если их нет — следующие.","{11} dmg · they wait","{11} урона · ждут"],
+  ["rewind",4,0,4,"Rewind","Вспять",{form:"heal",heal:10,motion:"rewind",fx:"rewind"},"Heals [10], and gives back all the life you lost this round and last, up to 40.","Лечит [10] и возвращает всю жизнь, потерянную в этом и прошлом раунде, до 40.","Undoes your wounds","Отменяет раны"],
+  ["foresee",5,1,3,"Foresight","Прозрение",{damage:14,motion:"halo",fx:"foresee"},"{14} damage. For 3 rounds your rival cannot bluff you. Draw a card.","{14} урона. 3 раунда соперник не может блефовать. Возьмите карту.","{14} dmg · no bluffs","{14} урона · без блефа"],
+  ["echo",6,1,3,"Echo","Эхо",{damage:9,motion:"rewind",fx:"echo"},"{9} damage. Your last blow returns next round at half strength, up to 40.","{9} урона. Ваш прошлый удар вернётся в следующем раунде вполсилы, до 40.","{9} dmg · last blow again","{9} урона · повтор удара"],
+  ["rust",7,1,4,"Age of Rust","Век ржавчины",{damage:18,motion:"clock",fx:"rust"},"{18} damage. First their ward and blessings rust away; your curses on them last 2 rounds longer.","{18} урона. Сначала ржавеют их щит и благословения; ваши проклятия длятся на 2 раунда дольше.","{18} dmg · rusts wards","{18} урона · ржавит щит"],
+  ["borrow",8,1,2,"Borrowed Hour","Час взаймы",{form:"field",mana:0,motion:"clock",fx:"borrow"},"Gives you 24 mana and 2 cards. Next round you cannot cast.","Даёт 24 маны и 2 карты. В следующем раунде вы не колдуете.","+24 mana, 2 cards · then wait","+24 маны, 2 карты · пауза"],
+  ["unwind",9,2,3,"Unwind","Распустить",{form:"break",damage:12,motion:"rewind",fx:"unwind"},"{12} damage. Unmakes the spell your rival is casting, however great, and gives you half its mana.","{12} урона. Распускает заклинание соперника, каким бы великим оно ни было, и отдаёт вам половину его маны.","{12} dmg · unmakes a spell","{12} урона · распускает чары"],
+  ["stasisc",10,2,5,"Stasis Field","Поле стазиса",{damage:30,lasting:[st("stasis",1)],motion:"clock"},"{30} damage. Next round your rival is outside time: they cannot act, and cannot be hurt.","{30} урона. В следующем раунде соперник вне времени: не действует, но и неуязвим.","{30} dmg · they lose a round","{30} урона · пропуск раунда"],
+  ["hour",11,3,10,"The Final Hour","Последний час",word("","",["rift","storm"],"finalhour"),"Word of Ending: a cataclysm, fatal if it lands. Needs a Rift and Storm. From round 8 on it takes only two rounds.","Слово Конца: катаклизм, смертельный, если дойдёт. Нужны Разлом и Гроза. С 8-го раунда готовится лишь два раунда.","Needs Rift + Storm","Нужны Разлом + Гроза"]
+]);
 const isCards=()=>S.mode==="cards";
 const cardName=id=>LANG==="ru"?CARD[id].ru:CARD[id].en;
 const schoolName=i=>LANG==="ru"?SCHOOLS[i].ru:SCHOOLS[i].en;
@@ -2677,7 +2729,7 @@ function newCards(){return {own:{},deck:[],rx:{},picks:0,got:{},ink:0,seen:{},gi
    towards the rank and also leaves SPARE ink; ink scribes a copy of any card already met (seen) for INKCOST. GIFT: what each rival leaves the first time it falls. */
 const SPARE=[5,15,40,120],INKCOST=[30,90,240,700];
 const GIFT={varn:"undertow",brakk:"fireball",moth:"devour",hemlock:"briar",kesh:"star",vane:"flash",unwritten:"unmaking"},GIFTED=Object.values(GIFT);
-const RANK3=[["Also burns 3 a round for 2 rounds.","Ещё и поджигает: 3 за раунд, 2 раунда."],["Also gives you 8 mana.","Ещё и даёт вам 8 маны."],["Also slows your rival 1 round.","Ещё и замедляет соперника на 1 раунд."],["Also hastens your next spell.","Ещё и ускоряет ваше следующее заклинание."],["Also mends 4 a round for 2 rounds.","Ещё и лечит: 4 за раунд, 2 раунда."],["You also draw a card.","Вы ещё и берёте карту."],["Also raises a ward of 8.","Ещё и ставит щит 8."],["Also steals 8 mana.","Ещё и крадёт 8 маны."],["Also bleeds 3 a round for 2 rounds.","Ещё и кровотечение: 3 за раунд, 2 раунда."],["Also mends your creatures by 5.","Ещё и лечит ваших существ на 5."]];
+const RANK3=[["Also burns 3 a round for 2 rounds.","Ещё и поджигает: 3 за раунд, 2 раунда."],["Also gives you 8 mana.","Ещё и даёт вам 8 маны."],["Also slows your rival 1 round.","Ещё и замедляет соперника на 1 раунд."],["Also hastens your next spell.","Ещё и ускоряет ваше следующее заклинание."],["Also mends 4 a round for 2 rounds.","Ещё и лечит: 4 за раунд, 2 раунда."],["You also draw a card.","Вы ещё и берёте карту."],["Also raises a ward of 8.","Ещё и ставит щит 8."],["Also steals 8 mana.","Ещё и крадёт 8 маны."],["Also bleeds 3 a round for 2 rounds.","Ещё и кровотечение: 3 за раунд, 2 раунда."],["Also mends your creatures by 5.","Ещё и лечит ваших существ на 5."],["Also mends you 5.","Ещё и лечит вас на 5."],["Also slips 5 damage past any ward.","Ещё и наносит 5 урона сквозь любой щит."],["Also gives back 6 mana.","Ещё и возвращает 6 маны."]];
 const copiesMax=id=>RARITY[CARD[id].rarity].max;
 function rankOf(id){const n=(M.cards.got||{})[id]||0;return n>=4?3:n>=2?2:n?1:0;}
 const rankMul=(id,k)=>(k==null?rankOf(id):k)>=2?1.15:1;
@@ -2720,13 +2772,16 @@ function mark3(c,who,ev){
   else if(sc===5) drawCards(1);
   else if(sc===6){const w=ward(who);if(w) w.absorb+=8;else S.effects.push({owner:who,name:c.name,absorb:8,el:"void",until:S.t+5000});ev.push({t:"ward",who,n:8});}
   else if(sc===8) addStatus(o,st("bleed",2,3),who,ev);
+  else if(sc===10){const b=S[who].hp;S[who].hp=clamp(b+5,0,S[who].maxHp);if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
+  else if(sc===11) hurt(o,5,"void","all",ev);
+  else if(sc===12) S[who].mana=clamp(S[who].mana+6,0,S[who].maxMana);
   else if(sc===9) for(const x of crs(who)) x.hp=Math.min(x.max,x.hp+5);
   else if(sc===7){const d=Math.min(8,Math.floor(S[o].mana));if(d){S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);ev.push({t:"drain",who:o,n:d});}}
 }
 function starterDeck(a,b){const out=[],n=[[3,2,2,1],[2,2,2,1]];[a,b].forEach((s,k)=>SCHOOLS[s].start.forEach((id,i)=>{for(let j=0;j<n[k][i];j++) out.push(id);}));return out;}
 function deckOk(){const d=(M.cards&&M.cards.deck)||[];return d.length>=DECK_MIN&&d.length<=DECK_MAX;}
 function drawCards(n){for(let i=0;i<n;i++){if(S.hand.length>=HAND_MAX) return;if(!S.draw.length){if(!S.disc.length) return;S.draw=shuffled(S.disc);S.disc=[];}S.hand.push(S.draw.pop());}}
-function dealCards(){S.draw=shuffled(M.cards.deck.filter(id=>CARD[id]));S.disc=[];S.hand=[];openHand();S.mull=true;S.res=2;S.resUp=0;S.plays=[];S.lastCard="";S.phx=0;S.brand=0;S.hex={};S.pend=[];S.veil=0;S.haze=0;S.up=0;S.lastFoe=null;S.landed={};S.woke={};S.walk=0;S.split=0;S.moon=0;S.frenzy=0;}
+function dealCards(){S.draw=shuffled(M.cards.deck.filter(id=>CARD[id]));S.disc=[];S.hand=[];openHand();S.mull=true;S.res=2;S.resUp=0;S.plays=[];S.lastCard="";S.phx=0;S.brand=0;S.hex={};S.pend=[];S.veil=0;S.haze=0;S.up=0;S.lastFoe=null;S.landed={};S.woke={};S.walk=0;S.split=0;S.moon=0;S.frenzy=0;S.less=0;S.blink=0;S.rez=0;S.sure=0;S.lastD=0;}
 function redraw(){if(!S.mull) return false;S.draw=shuffled(S.draw.concat(S.hand));S.hand=[];S.mull=false;openHand();return true;}
 /* An opening hand always holds something to lay and something that answers it, if the deck has such a pair. */
 function openHand(){drawCards(4);for(let i=0;i<40&&!S.hand.some(id=>planOf(id));i++){S.draw=shuffled(S.draw.concat(S.hand));S.hand=[];drawCards(4);}}
@@ -2744,14 +2799,15 @@ function cardPk(id){
   const c=CARD[id],p=c.pk,rk=rankMul(id),m=INSP_MULT[S.res||2]*rk,m2=softM(S.res)*rk,sc=v=>Math.round((v||0)*m),so=v=>Math.round((v||0)*m2),sch=SCHOOLS[c.school];
   return {card:id,name:cardName(id),el:sch.el,shape:"bolt",form:p.form||"attack",power:c.power,damage:sc(p.damage),absorb:so(p.absorb),heal:so(p.heal),drain:so(p.drain),breaks:!!p.breaks,summon:p.summon?{k:p.summon.k,name:"",m:+(m2).toFixed(2),n:p.summon.n||1}:null,
     creates:(p.creates||[]).map(tag=>({tag,name:TAGS[tag].name})),exploits:(p.exploits||[]).slice(),impact:"",text:"",written:false,palette:sch.c.slice(),count:0,insp:2,lethal:!!p.lethal,
-    lasting:(p.lasting||[]).map(l=>({kind:l.kind,rounds:l.rounds,n:l.kind==="regen"?so(l.n):sc(l.n)})),motion:p.motion,mana:c.rarity===3?cardMana(id):p.mana,rank:rankOf(id),life:lifeOf(p),hits:p.hits||1,first:!!p.first,fx:p.fx||"",fin:p.end||"",m,m2,res:S.res};
+    lasting:(p.lasting||[]).map(l=>({kind:l.kind,rounds:l.rounds,n:l.kind==="regen"?so(l.n):sc(l.n)})),motion:p.motion,mana:S.less?Math.max(0,cardMana(id)-S.less):c.rarity===3?cardMana(id):p.mana,rank:rankOf(id),life:lifeOf(p),hits:p.hits||1,first:!!p.first,fx:p.fx||"",fin:p.end||"",m,m2,res:S.res};
 }
 /* Cast the card at hand position i. Resonance moves after the cast, so the numbers shown on the card are the ones it lands with. */
 function castCard(i){
   const id=S.hand[i];if(!id||cardBlock(id)) return null;
   const pk=cardPk(id);if(S.brand){pk.creates.push({tag:"fire",name:"Fire"});}
   const c=beginCast("you",pk,true);if(!c) return null;
-  if(S.brand) S.brand=0;
+  if(S.brand) S.brand=0;S.less=0;
+  if(id==="hour"&&S.round>=8) c.end=Math.min(c.end,S.t+ROUND+1100);
   if(c.life){S.you.hp-=c.life;S.paid=(S.paid||0)+c.life;}
   if(S.veil&&c.power>3){c.veiled=true;S.veil=0;}
   S.hand.splice(i,1);S.disc.push(id);S.mull=false;S.uses[id]=(S.uses[id]||0)+1;
@@ -2759,7 +2815,7 @@ function castCard(i){
   return c;
 }
 function resonate(d,why){const b=S.res;S.res=clamp(S.res+d,1,5);if(S.res!==b){S.resUp=S.res-b;S.resWhy=why;S.resAt=S.round;}}
-function rise(w){if(w==="you"&&S.phx===1&&S.you.hp<=0){S.you.hp=15;S.phx=2;return true;}return false;}
+function rise(w){if(w==="you"&&S.rez>0&&S.rez>=S.round&&S.you.hp<=0){S.you.hp=Math.ceil(S.you.maxHp/2);S.rez=-1;return true;}if(w==="you"&&S.phx===1&&S.you.hp<=0){S.you.hp=15;S.phx=2;return true;}return false;}
 function transmute(from,to,who,ev){
   const f=S.field.filter(x=>from.includes(x.tag)).sort((a,b)=>(a.by===who?1:0)-(b.by===who?1:0))[0];if(!f) return false;
   S.field=S.field.filter(x=>x===f||x.tag!==to);f.tag=to;f.name=TAGS[to].name;f.by=who;f.born=S.t;f.until=Math.max(f.until,S.t+3*ROUND);if(who==="you") S.made=to;
@@ -2769,9 +2825,9 @@ function transmute(from,to,who,ev){
 function cardPre(c,who){
   if(who==="foe"){
     S.lastFoe={name:c.name,el:c.el,form:c.form,damage:c.damage,absorb:c.absorb,heal:c.heal,drain:c.drain,breaks:c.breaks,creates:c.creates.slice(),exploits:c.exploits.slice(),lasting:(c.lasting||[]).slice(),motion:c.motion,palette:c.palette};
-    let miss=S.up===S.round&&["wave","spikes","pillar","chains"].includes(c.motion);
+    let miss=(S.blink===S.round&&S.phase==="duel")||S.up===S.round&&["wave","spikes","pillar","chains"].includes(c.motion);
     if(S.haze&&c.damage>0){S.haze=0;if(Math.random()<.5) miss=true;}
-    if(miss){c.damage=0;c.drain=0;c.breaks=false;c.lethal=false;c.lasting=(c.lasting||[]).filter(l=>STATUS[l.kind].on==="self");c.missed=true;}
+    if(miss&&c.damage>0){c.damage=0;c.drain=0;c.breaks=false;c.lethal=false;c.lasting=(c.lasting||[]).filter(l=>STATUS[l.kind].on==="self");c.missed=true;}
     return;
   }
   if(S.frenzy>=S.round&&S.you.hp*2<S.you.maxHp) c.damage=Math.round(c.damage*1.5);
@@ -2798,6 +2854,20 @@ function cardUse(c,who,used,ev){
     case "scatter":{const n=S.field.filter(f=>f.by==="foe"&&!f.keep);if(n.length){S.field=S.field.filter(f=>!n.includes(f));ev.push({t:"note",who,k:"cleared"});}break;}
     case "steal":{const f=S.field.filter(x=>x.by==="foe").sort((a,b)=>b.born-a.born)[0];if(f){f.by="you";f.until=S.t+7000;S.made=f.tag;ev.push({t:"note",who,k:"stole"});}break;}
     case "devour":{const f=S.field.slice().sort((a,b)=>(b.by==="foe"?1:0)-(a.by==="foe"?1:0))[0];if(f&&!f.keep){S.field=S.field.filter(x=>x!==f);c.heal+=h(f.by==="foe"?20:12);}break;}
+    case "prayer":c.heal+=h(3)*pageOf().you.length;break;
+    case "smite":c.damage+=s(3)*pageOf().you.length;break;
+    case "purify":{S.st.you=S.st.you.filter(x=>STATUS[x.kind].on==="self");S.field=S.field.filter(f=>f.keep||(f.tag!=="shadow"&&f.tag!=="blood"));break;}
+    case "judge":c.damage+=s(8)*S.st.foe.filter(x=>STATUS[x.kind].on!=="self").length;break;
+    case "hfire":if(u("hallowed")) c.lasting.push(st("regen",3,h(5)));break;
+    case "dshield":if(u("hallowed")) S.pend.push({r:S.round+1,k:"ward",n:c.absorb,name:c.name});break;
+    case "hbolt":if(S.foe.cast) c.damage+=s(5);c.lasting.push(st("slow",1));break;
+    case "banish":{const w=ward("foe"),x=crs("foe").slice().sort((a,b)=>b.hp-a.hp)[0];if(w){S.effects=S.effects.filter(e=>e!==w);ev.push({t:"wardbreak",who:"foe"});}else if(x){S.cr.foe=S.cr.foe.filter(y=>y!==x);ev.push({t:"crhit",who:"foe",u:x.u,n:0,dead:1,gone:1});}break;}
+    case "rust":{const w=ward("foe");if(w){S.effects=S.effects.filter(e=>e!==w);ev.push({t:"wardbreak",who:"foe"});}S.st.foe=S.st.foe.filter(x=>STATUS[x.kind].on!=="self");for(const x of S.st.foe) if(["burn","poison","bleed","weaken"].includes(x.kind)) x.rounds+=2;break;}
+    case "rewind":{const n=(S.wounds||[]).filter(x=>x.r>=S.round-1).reduce((a,x)=>a+x.n,0);c.heal+=Math.min(40,n);break;}
+    case "swapf":{const l=S.st.you.filter(x=>STATUS[x.kind].on!=="self");S.st.you=S.st.you.filter(x=>!l.includes(x));for(const x of l) addStatus("foe",{kind:x.kind,n:x.n,rounds:Math.max(2,x.rounds)},"you",ev);if(!l.length) c.lasting.push(st("weaken",2));break;}
+    case "echo":{const v=Math.min(40,Math.round((S.lastD||0)*.5));if(v) S.pend.push({r:S.round+1,k:"hit",who:"foe",n:v,el:"void",name:c.name});break;}
+    case "unwind":{const f=S.foe.cast;if(f){S.foe.cast=null;S.you.mana=clamp(S.you.mana+Math.round((f.cost||0)/2),0,S.you.maxMana);ev.push({t:"broken",who:"foe",name:f.name});broke("foe",ev);S.foe.nextAt=S.t+700;}break;}
+    case "delay":if(S.foe.cast){S.foe.cast.end+=ROUND;ev.push({t:"delayed",who:"foe"});}else c.lasting.push(st("slow",1));break;
     case "rite":S.you.mana=clamp(S.you.mana+30,0,S.you.maxMana);ev.push({t:"note",who,k:"mana30"});break;
     case "clot":S.st.you=S.st.you.filter(x=>!["bleed","burn","poison"].includes(x.kind));break;
     case "clance":if(u("blood")) c.pierceAll=true;break;
@@ -2823,6 +2893,16 @@ function cardPost(c,who,ev){
     case "night":S.veil=1;break;
     case "hex":S.hex.foe=1;break;
     case "walk":S.walk=1;break;
+    case "vow":{const p=pageOf().you;for(let i=0;i<2&&p.length<3;i++) p.push({s:10,v:0});addStatus("you",st("silence",1),"you",ev);break;}
+    case "borrow":S.you.mana=clamp(S.you.mana+24,0,S.you.maxMana);drawCards(2);addStatus("you",st("silence",1),"you",ev);break;
+    case "rez":if(!S.rez) S.rez=S.round+3;break;
+    case "blink":S.blink=S.round;break;
+    case "refl":{const w=ward("you");if(w) w.refl=1;break;}
+    case "pocket":drawCards(2);S.less=15;break;
+    case "second":S.less=6;break;
+    case "foresee":S.sure=S.round+3;drawCards(1);break;
+    case "gwell":for(const f of S.field){f.by="you";f.born=S.t;f.until=Math.max(f.until,S.t+7000);S.made=f.tag;}break;
+    case "pshift":{const l=["storm","water","shadow"].filter(t=>!S.field.some(f=>f.tag===t)),t=l[Math.floor(Math.random()*l.length)];if(t){addField(t,TAGS[t].name,"you");ev.push({t:"field",tag:t,name:TAGS[t].name});}break;}
     case "moon":S.moon=S.round+3;break;
     case "frenzy":S.frenzy=S.round+3;break;
     case "hunt":S.hunt=S.round+3;break;
@@ -3002,7 +3082,7 @@ Object.assign(TX.en,{
   verseLog:(y,v,n,d)=>(y?"You speak “"+v+"”":n+" speaks “"+v+"”")+(d?": "+d+" damage.":": the ward drinks all of it."),speakB:"Speak",speakOn:"Speaking…",pageT:"Your page",foePage:"Their page",foeReady:"Will speak!",smudged:"Smudged!",
   pageHint0:"Every spell writes a line. Three make a verse.",verseNew:"never spoken before · +2 motes",verseCho:"a Chorus",versePer:"written in silver",versesL:(n,m)=>"Verses spoken · "+n+" of "+m,versesNone:"Write three runes in a duel and speak them. Order matters, and the last rune counts twice.",
   foeWarn:n=>n+"’s page is full. Win this exchange to smudge it.",
-  vfx:v=>[v.d+" damage"+(v.pierce?" through half a ward":""),v.ab&&"ward "+v.ab,v.heal&&"heal "+v.heal,v.burn&&"burn "+v.burn,v.bleed&&"bleed "+v.bleed,v.call&&"calls a "+CREAT[CALLS[v.call]].en.toLowerCase(),v.drain&&"drain "+v.drain,v.draw&&(isCards()?"draw "+v.draw:"+"+8*v.draw+" mana"),v.slow&&"slow",v.weaken&&"weaken",v.perfect&&"your rival reels"].filter(Boolean).join(", "),
+  vfx:v=>[v.d+" damage"+(v.pierce?" through half a ward":""),v.ab&&"ward "+v.ab,v.heal&&"heal "+v.heal,v.burn&&"burn "+v.burn,v.bleed&&"bleed "+v.bleed,v.empower&&"power",v.haste&&"haste",v.echo&&"echoes for "+v.echo,v.call&&"calls a "+CREAT[CALLS[v.call]].en.toLowerCase(),v.drain&&"drain "+v.drain,v.draw&&(isCards()?"draw "+v.draw:"+"+8*v.draw+" mana"),v.slow&&"slow",v.weaken&&"weaken",v.perfect&&"your rival reels"].filter(Boolean).join(", "),
   reelT:n=>n+" reels",reelS:"One free round. Make it count.",readF:"Read!",readBluff:"Bluffed!",
   stChip:(k,n,r)=>({burn:"Burning",poison:"Poison",silence:"Silenced",slow:"Slowed",weaken:"Weakened",regen:"Mending",haste:"Haste",empower:"Empowered",bleed:"Bleeding",doom:"Doom",stasis:"Stasis"})[k]+((k==="burn"||k==="bleed"||k==="poison"||k==="regen")?" "+n:"")+" ("+r+")",
   silencedNote:"You are silenced: no new spells this round. Gather focus while it passes.",
@@ -3127,7 +3207,7 @@ Object.assign(TX.ru,{
   verseLog:(y,v,n,d)=>(y?"Вы произносите: «"+v+"»":n+" произносит: «"+v+"»")+(d?". Урон: "+d+".":". Щит поглотил всё."),speakB:"Сказать",speakOn:"Звучит…",pageT:"Ваша страница",foePage:"Их страница",foeReady:"Заговорит!",smudged:"Стёрто!",
   pageHint0:"Каждое заклинание пишет строку. Три строки — стих.",verseNew:"прежде не звучал · +2 искры",verseCho:"Хор",versePer:"написан серебром",versesL:(n,m)=>"Прозвучало стихов · "+n+" из "+m,versesNone:"Напишите в дуэли три руны и произнесите их. Порядок важен, а последняя руна считается дважды.",
   foeWarn:n=>"Страница соперника ("+n+") заполнена. Выиграйте обмен, чтобы стереть руну.",
-  vfx:v=>["урон "+v.d+(v.pierce?" сквозь половину щита":""),v.ab&&"щит "+v.ab,v.heal&&"лечение "+v.heal,v.burn&&"огонь "+v.burn,v.bleed&&"кровотечение "+v.bleed,v.call&&"приходит "+CREAT[CALLS[v.call]].ru.toLowerCase(),v.drain&&"кража маны "+v.drain,v.draw&&(isCards()?"карт: "+v.draw:"+"+8*v.draw+" маны"),v.slow&&"замедление",v.weaken&&"слабость",v.perfect&&"соперник оглушён"].filter(Boolean).join(", "),
+  vfx:v=>["урон "+v.d+(v.pierce?" сквозь половину щита":""),v.ab&&"щит "+v.ab,v.heal&&"лечение "+v.heal,v.burn&&"огонь "+v.burn,v.bleed&&"кровотечение "+v.bleed,v.empower&&"усиление",v.haste&&"ускорение",v.echo&&"эхо "+v.echo,v.call&&"приходит "+CREAT[CALLS[v.call]].ru.toLowerCase(),v.drain&&"кража маны "+v.drain,v.draw&&(isCards()?"карт: "+v.draw:"+"+8*v.draw+" маны"),v.slow&&"замедление",v.weaken&&"слабость",v.perfect&&"соперник оглушён"].filter(Boolean).join(", "),
   reelT:n=>n+": оглушение",reelS:"Свободный раунд. Используйте его.",readF:"Прочитано!",readBluff:"Блеф!",
   stChip:(k,n,r)=>({burn:"Горит",poison:"Яд",silence:"Немота",slow:"Замедл.",weaken:"Слабость",regen:"Лечение",haste:"Ускор.",empower:"Мощь",bleed:"Кровь",doom:"Рок",stasis:"Стазис"})[k]+((k==="burn"||k==="bleed"||k==="poison"||k==="regen")?" "+n:"")+" ("+r+")",
   silencedNote:"Вы онемели: в этом раунде новых заклинаний нет. Соберите фокус, пока это пройдёт.",
