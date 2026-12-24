@@ -682,7 +682,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
       <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
       <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
-      <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all six and the book can be finished.</p>
+      <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all nine and the book can be finished.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
       <p><b>Wild magic.</b> Claude rates how inspired each spell is, from ✦ to ✦✦✦✦✦. A flat "fireball" is weak. A vivid, surprising spell that plays off the battlefield or your rival can be two and a half times as strong. Inspired spells sometimes surge: they overcharge, echo across the battlefield or give mana back. Bland ones can lash back at you. Recasting the same idea fades its inspiration.</p>
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
@@ -921,7 +921,9 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
          [x] C2 (22 Dec): a rival's signature card, folios, ink, ranks, full card detail, cards from milestones and the daily climb, 24 milestones, the verse book.
          [x] C3 (23 Dec): creatures, Blood, Rift, Hallow and their nine reactions, bleed, doom, stasis, twelve motions, in both modes; all 13 schools and
              132 cards, 13 runes, all 13 Words of Ending (so C4 needs only the rivals).
-         [ ] C4: rival decks, the three new rivals, milestone cards.
+         [x] C4 (24 Dec): Grenna, Kell and Crane with halls (kennel, clock, chapel), books, truths, scenes, verses; nine truths open the true ending. Rivals teach
+             their two schools through their books (book spells follow the same conditions and reactions as cards), so no separate rival deck is needed. The clock and
+             chapel pictures are graded from court and drowned until their own are painted (paint.md, seeds 45 and 46).
          [~] C5: the navy-and-gold look covers the whole game since 22 Dec; remaining: the written duel's panels in the design's layout.
          [ ] C6: balance and polish (see CARD BALANCE below).
      [x] G1. The first five minutes. 19 Dec: scribe, gentle first rival, coaching lines, Ideas row, simpler first home. 20 Dec: title card
@@ -990,6 +992,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"24 Dec 2026",t:"Three new mages have moved into the tower: Grenna, who calls beasts that are not her dogs; Tobias Kell, who stopped the clock at four minutes to nine; and Abbot Crane, who pays for every sunrise in blood. Each has a hall, a book of spells, a verse, a scene on the stairs and a truth to learn, so there are now nine truths.",ru:"В башне три новых мага: Гренна зовёт зверей, и это не её собаки; Тобиас Келл остановил часы без четырёх девять; аббат Крейн платит кровью за каждый рассвет. У каждого свой зал, книга заклинаний, стих, сцена на лестнице и правда. Теперь правд девять."},
   {d:"24 Dec 2026",t:"The arena is painted: every hall and every mage is now an oil painting that breathes, with robes that move, light that flickers, water, fire, ice and roots that lie on the floor in depth, and spells that shine.",ru:"Арена теперь написана красками: каждый зал и каждый маг — живая картина. Мантии движутся, свет мерцает, вода, огонь, лёд и корни лежат на полу, а заклинания светятся."},
   {d:"23 Dec 2026",t:"Three more schools complete the library: 13 schools, 132 cards, 13 Words of Ending. Divinity's prayers grow with every rune on your page, Dimension steps out of the way of spells and sends them back, and Time delays, repeats and unmakes them.",ru:"Библиотека полна: 13 школ, 132 карты, 13 Слов Конца. Молитвы Святости крепнут с каждой руной на вашей странице, Измерения уходят из-под чар и возвращают их назад, а Время их откладывает, повторяет и распускает."},
   {d:"23 Dec 2026",t:"Two new schools of cards. Blood asks for your life as well as your mana, and hits like it. Summoning calls hounds, skeletons, a kraken, an egg that hatches into a drake, and sends them in together.",ru:"Две новые школы карт. Кровь берёт не только ману, но и вашу жизнь, и бьёт соответственно. Призыв зовёт псов, скелетов, кракена, яйцо, из которого вылупится дракон, и бросает их в бой разом."},
@@ -1140,6 +1143,18 @@ const RU={
   "Sister Moth":"Сестра Мотылёк","of the Hollow Lantern":"из Пустого Фонаря","Turns whatever you leave on the floor against you.":"Обращает против вас всё, что вы оставили на поле.",
   "Old Hemlock":"Старый Болиголов","the Rootwarden":"страж корней","Roots you in place, mends, and waits for the kill.":"Пускает корни, лечится и ждёт, когда можно добить.",
   "Pyra Kesh":"Пира Кеш","the Ash Oracle":"пепельный оракул","Channels enormous fire. Break it or burn.":"Копит чудовищное пламя. Сорвите заклинание — или сгорите.",
+  "Grenna Hollowhorn":"Гренна Пусторог","the Beast-Caller":"призывательница зверей","She has been blowing that horn for years. Something always answers. Strike the pack down before it fills the hall.":"Она трубит в этот рог много лет, и кто-нибудь всегда приходит. Бейте стаю, пока она не заполнила зал.",
+  "The Hound That Came Back":"Пёс, который вернулся","Hound That Came Back":"Вернувшийся пёс","Something out of the Snow":"Кто-то из снега","Thing from the Snow":"Пришлый из снега","Thorn Fence":"Терновая изгородь","Thorn fence":"Терновая изгородь","Set Them On":"Взять!","Wolf-Fur Mantle":"Волчья накидка","One Long Note":"Одна долгая нота","A Hand on the Muzzle":"Ладонь на морде","The Whole Hunt":"Вся охота",
+  "Stay behind the gate. They haven't been fed.":"За ворота не заходи. Они не кормлены.","Good. You bite. They respect that.":"Хорошо. Ты кусаешься. Они это уважают.","Hush now. Down. All of you, down. She can go up.":"Тихо. Лежать. Всем лежать. Пусть идёт наверх.","You left the fence open. They don't need telling twice.":"Калитку за собой не закрыли. Им два раза повторять не надо.",
+  "They have your scent already. They are lying down. They never lie down.":"Они уже взяли твой след. И легли. Они никогда не ложатся.",
+  "Tobias Kell":"Тобиас Келл","the Clockwright":"часовщик","He stopped the clock at four minutes to nine. He has had a long time to study your next move, and to lie about his.":"Он остановил часы без четырёх девять. У него было время изучить ваш следующий ход и придумать, как солгать о своём.",
+  "Four Minutes to Nine":"Без четырёх девять","Stopped hour":"Остановленный час","Wound Spring":"Взведённая пружина","The Same Second, Twice":"Та же секунда, дважды","Borrowed Minute":"Минута взаймы","Glass Case":"Стеклянный футляр","Stop the Pendulum":"Остановить маятник","All the Years at Once":"Все годы сразу","Nine O'Clock":"Девять часов",
+  "Four minutes to nine. You are exactly on time.":"Без четырёх девять. Вы как раз вовремя.","Yes. That was the one. I had it marked.":"Да. Вот этот удар. Он у меня отмечен.","Is it… Did you hear a tick?":"Это… Вы слышали? Тикнуло?","You will put that there. You have. Thank you.":"Вы это сюда положите. Уже положили. Спасибо.",
+  "I have seen how this goes eleven times. I keep stopping before the end.":"Я одиннадцать раз видел, как это будет. И каждый раз останавливаю перед концом.",
+  "Abbot Crane":"Аббат Крейн","the Red Vigil":"красное бдение","He pays for every sunrise himself, a cup at a time. He would like you to pay for tomorrow's.":"За каждый рассвет он платит сам, по чаше за утро. За завтрашний он хотел бы взять с вас.",
+  "The Open Hand":"Раскрытая ладонь","Spilled blood":"Пролитая кровь","A Candle for Each of You":"По свече на каждого","Candlelit stone":"Камень в свечах","What Is Owed":"Что причитается","Red Thread":"Красная нить","Vigil":"Бдение","Hush, My Child":"Тише, дитя моё","The Cup":"Чаша","Until Morning":"До утра",
+  "Come in, come in. Roll up your sleeve.":"Входите, входите. Закатайте рукав.","It's nothing. It's only blood. It comes back.":"Пустяки. Это только кровь. Она прибывает.","But who will do tomorrow? Somebody must do tomorrow.":"А кто же сделает завтра? Кто-то должен сделать завтра.","How generous. I'll see that it is spent well.":"Как щедро. Я прослежу, чтобы не пропало.",
+  "So many of them, and not a scratch. Who is paying for you, child?":"Столько боёв, и ни царапины. Кто же за вас платит, дитя?",
   "Aurel Vane":"Аурель Вейн","the Gale Saint":"святой ветров","Blinds you with dawn, then rides the wind through the glare.":"Ослепляет рассветом, а потом проносится ветром сквозь сияние.",
   "Dawn Shutters":"Ставни рассвета","Crosswind":"Боковой ветер","Searing Ray":"Палящий луч","Sunwind Lance":"Копьё солнечного ветра","Halo Ward":"Щит нимба","Glare":"Ослепление","Zenith Fall":"Падение с зенита",
   "Blinding dawn":"Слепящий рассвет","Sky current":"Небесное течение","Solar Gale":"Солнечный вихрь",
@@ -1346,7 +1361,7 @@ function reactionOf(tags){
 const FORMS=["attack","ward","break","heal","field"],SHAPES=["bolt","beam","rain","wave","burst","curse"];
 /* How a spell moves on screen. The referee picks one for every written spell; see drawMotion. */
 const MOTIONS=["bolt","volley","beam","lightning","meteor","rain","wave","pillar","spikes","vortex","chains","orb","burst","curse","swarm","wall","dome","aura","summon","rift","portal","drain","spray","smite","halo","clock","rewind","blink","banish","singularity"];
-const RIVAL_MOTION={"Rising Tide":"wave","Frost Lock":"spikes","Glacier Spear":"beam","Tide Ward":"wall","Drowning Moon":"wave","Undertow":"chains","Cinder Rain":"meteor","Forge Breath":"beam","Bellows":"wave","Firestorm":"vortex","Hammerfall":"meteor","Spark Snap":"lightning","Lantern Gloom":"curse","Turnabout":"curse","Moth Veil":"dome","Steal Wick":"swarm","Pale Lance":"beam","Hush":"chains","Deep Roots":"spikes","Strangleroot":"chains","Bark Skin":"wall","Old Sap":"aura","Briar Volley":"volley","Wildwood Maw":"spikes","Heat Haze":"wave","Ash Fall":"rain","Ember Sight":"dome","Cinder Dart":"bolt","Oracle Pyre":"pillar","Gathering Storm":"lightning","Black Rain":"rain","Drowned Lightning":"lightning","Rewrite":"vortex","Null Ward":"dome","Severance":"chains","Unmaking":"orb","Ink Tide":"wave","Blank Page":"dome","Last Eclipse":"beam","Erasure":"chains","Margin Ward":"wall","The Final Word":"meteor","Dawn Shutters":"pillar","Crosswind":"wave","Searing Ray":"beam","Sunwind Lance":"vortex","Halo Ward":"dome","Glare":"burst","Zenith Fall":"meteor"};
+const RIVAL_MOTION={"Rising Tide":"wave","Frost Lock":"spikes","Glacier Spear":"beam","Tide Ward":"wall","Drowning Moon":"wave","Undertow":"chains","Cinder Rain":"meteor","Forge Breath":"beam","Bellows":"wave","Firestorm":"vortex","Hammerfall":"meteor","Spark Snap":"lightning","Lantern Gloom":"curse","Turnabout":"curse","Moth Veil":"dome","Steal Wick":"swarm","Pale Lance":"beam","Hush":"chains","Deep Roots":"spikes","Strangleroot":"chains","Bark Skin":"wall","Old Sap":"aura","Briar Volley":"volley","Wildwood Maw":"spikes","Heat Haze":"wave","Ash Fall":"rain","Ember Sight":"dome","Cinder Dart":"bolt","Oracle Pyre":"pillar","Gathering Storm":"lightning","Black Rain":"rain","Drowned Lightning":"lightning","Rewrite":"vortex","Null Ward":"dome","Severance":"chains","Unmaking":"orb","Ink Tide":"wave","Blank Page":"dome","Last Eclipse":"beam","Erasure":"chains","Margin Ward":"wall","The Final Word":"meteor","Dawn Shutters":"pillar","Crosswind":"wave","Searing Ray":"beam","Sunwind Lance":"vortex","Halo Ward":"dome","Glare":"burst","Zenith Fall":"meteor","Set Them On":"swarm","Thorn Fence":"spikes","Wolf-Fur Mantle":"wall","One Long Note":"halo","The Whole Hunt":"swarm","Four Minutes to Nine":"rift","Wound Spring":"volley","The Same Second, Twice":"rewind","Borrowed Minute":"clock","Glass Case":"dome","Stop the Pendulum":"clock","All the Years at Once":"curse","Nine O'Clock":"clock","The Open Hand":"drain","A Candle for Each of You":"pillar","What Is Owed":"smite","Red Thread":"chains","Vigil":"dome","Hush, My Child":"halo","The Cup":"aura","Until Morning":"smite"};
 const TIERNAME=["Cantrip","Spell","Grand working","Cataclysm"];/* English names; the page uses tx("tiers") */
 const tier=p=>p<=2?0:p<=5?1:p<=8?2:3;
 const VERB={ember:["stings","scorches","blasts","engulfs"],tide:["splashes","lashes","crashes over","drowns"],thorn:["pricks","tears at","impales","devours"],void:["nips","cuts","pierces","unmakes"]};
@@ -1429,7 +1444,37 @@ const RIVALS=[
     {name:"Sunwind Lance",el:"void",shape:"beam",form:"attack",power:6,damage:26,exploits:["light","wind"],palette:["#ffffff","#ffe9a8","#7fd0ff"]},
     {name:"Halo Ward",el:"void",form:"ward",power:4,absorb:24,palette:["#ffffff","#ffe9a8","#c08a2a"]},
     {name:"Glare",el:"void",form:"break",power:2,damage:4,breaks:true,lasting:[{kind:"weaken",rounds:1}],palette:["#ffffff","#fff8d8","#e0b24a"]},
-    {name:"Zenith Fall",el:"void",shape:"burst",form:"attack",power:8,damage:44,palette:["#ffffff","#ffd27a","#7fd0ff"]}]}
+    {name:"Zenith Fall",el:"void",shape:"burst",form:"attack",power:8,damage:44,palette:["#ffffff","#ffd27a","#7fd0ff"]}]},
+  {id:"grenna",name:"Grenna Hollowhorn",epithet:"the Beast-Caller",blurb:"She has been blowing that horn for years. Something always answers. Strike the pack down before it fills the hall.",theme:"kennel",pal:{h:"#5a3a22",H:"#2a1c12",r:"#6e5a44",R:"#3a2c20",t:"#f2e3c2",s:"#c9a184"},react:850,brk:.25,wrd:.3,mnd:.2,big:.2,
+   book:[
+    {name:"The Hound That Came Back",el:"thorn",form:"field",power:4,summon:{kind:"ember_hound",name:"Hound That Came Back"}},
+    {name:"Something out of the Snow",el:"void",form:"field",power:5,summon:{kind:"skeleton",name:"Thing from the Snow",n:2}},
+    {name:"Thorn Fence",el:"thorn",shape:"thorns",form:"field",power:3,damage:7,creates:[{tag:"roots",name:"Thorn fence"}]},
+    {name:"Set Them On",el:"thorn",form:"attack",power:5,damage:24,exploits:["roots"],palette:["#f2e3c2","#c9944a","#5a3a22"]},
+    {name:"Wolf-Fur Mantle",el:"thorn",form:"ward",power:4,absorb:24},
+    {name:"One Long Note",el:"void",form:"break",power:2,damage:6,breaks:true,palette:["#ffffff","#f2e3c2","#7fcf4a"]},
+    {name:"A Hand on the Muzzle",el:"thorn",form:"heal",power:3,heal:9},
+    {name:"The Whole Hunt",el:"thorn",form:"attack",power:7,damage:36,palette:["#f2e3c2","#9fe8a8","#3f5a34"]}]},
+  {id:"kell",name:"Tobias Kell",epithet:"the Clockwright",blurb:"He stopped the clock at four minutes to nine. He has had a long time to study your next move, and to lie about his.",theme:"clock",pal:{h:"#3a3226",H:"#17130c",r:"#6b4f1d",R:"#33260f",t:"#d9b25c",s:"#e0cdb0"},react:900,brk:.35,wrd:.3,mnd:.05,big:.3,
+   book:[
+    {name:"Four Minutes to Nine",el:"void",form:"field",power:3,damage:6,creates:[{tag:"rift",name:"Stopped hour"}],palette:["#fff4d6","#d9b25c","#6b4f1d"]},
+    {name:"Wound Spring",el:"ember",form:"attack",power:4,damage:19,palette:["#ffffff","#ffd98a","#8a6424"]},
+    {name:"The Same Second, Twice",el:"void",form:"attack",power:5,damage:26,exploits:["rift"],palette:["#fff4d6","#a46bff","#2a1460"]},
+    {name:"Borrowed Minute",el:"void",form:"field",power:2,damage:4,lasting:[{kind:"haste",rounds:1}],palette:["#ffffff","#fff4d6","#d9b25c"]},
+    {name:"Glass Case",el:"void",form:"ward",power:4,absorb:25,palette:["#ffffff","#cfe8e4","#d9b25c"]},
+    {name:"Stop the Pendulum",el:"void",form:"break",power:3,damage:6,breaks:true,lasting:[{kind:"slow",rounds:1}],palette:["#ffffff","#d9b25c","#6b4f1d"]},
+    {name:"All the Years at Once",el:"void",form:"attack",power:4,damage:10,lasting:[{kind:"weaken",rounds:1}],palette:["#e8d8b0","#a8894a","#3a2c14"]},
+    {name:"Nine O'Clock",el:"void",form:"attack",power:8,damage:46,palette:["#ffffff","#ffe08a","#a46bff"]}]},
+  {id:"crane",name:"Abbot Crane",epithet:"the Red Vigil",blurb:"He pays for every sunrise himself, a cup at a time. He would like you to pay for tomorrow's.",theme:"chapel",pal:{h:"#c2182b",H:"#3d0610",r:"#8a1420",R:"#3d0610",t:"#ffd36a",s:"#e9dccf"},react:900,brk:.3,wrd:.35,mnd:.35,big:.25,
+   book:[
+    {name:"The Open Hand",el:"void",form:"field",power:3,damage:8,creates:[{tag:"blood",name:"Spilled blood"}],palette:["#ffc2b8","#d8323c","#5a0c18"]},
+    {name:"A Candle for Each of You",el:"ember",form:"field",power:3,damage:5,creates:[{tag:"hallowed",name:"Candlelit stone"}],palette:["#fffdf0","#ffe08a","#c2182b"]},
+    {name:"What Is Owed",el:"void",form:"attack",power:6,damage:28,exploits:["blood","hallowed"],palette:["#ffffff","#ffd36a","#c2182b"]},
+    {name:"Red Thread",el:"void",form:"attack",power:4,damage:10,lasting:[{kind:"bleed",n:4,rounds:3}],palette:["#ffc2b8","#d8323c","#3d0610"]},
+    {name:"Vigil",el:"void",form:"ward",power:4,absorb:25,palette:["#fffdf0","#ffd36a","#8a1420"]},
+    {name:"Hush, My Child",el:"void",form:"break",power:2,damage:4,breaks:true,lasting:[{kind:"weaken",rounds:1}],palette:["#ffffff","#e9dccf","#c2182b"]},
+    {name:"The Cup",el:"void",form:"heal",power:4,heal:12,palette:["#ffffff","#d8323c","#ffd36a"]},
+    {name:"Until Morning",el:"ember",form:"attack",power:8,damage:44,palette:["#fffdf0","#ff5a4a","#5a0c18"]}]}
 ];
 const BOSS={id:"unwritten",name:"The Unwritten",epithet:"who signs no spell",blurb:"It wrote every mage in this tower. It knows all their spells.",theme:"void",boss:true,pal:{h:"#e9e4d6",H:"#a9a290",r:"#f6f2e6",R:"#bdb6a2",t:"#c9a2ff",s:"#8f86a8"},react:750,brk:.4,wrd:.4,mnd:.2,big:.4,
   book:[
@@ -1511,7 +1556,7 @@ const LESSON_FOE=["weave","strike","guard","weave","weave","strike","weave"];
 /* ---------- The stairs: story scenes between duels ----------
    Between most duels the climb pauses for a scene (S.phase "quest", S.q). The tower is a book; every mage in it is a sentence somebody stopped
    writing. A scene about the next rival can reveal their truth (M.truths[id], page LORE[id]): a rival whose truth is known cannot bluff the player,
-   and each one weakens the Unwritten; all six open the true ending. Once a truth is known, a wandering scene (id w*) comes instead.
+   and each one weakens the Unwritten; all nine (TRUTHS) open the true ending. Once a truth is known, a wandering scene (id w*) comes instead.
    Every action is settled by a real d20: roll + edge against dc. In the written duel the player types anything and the referee acts as game master
    (questPrompt, one call per action, up to 3 beats); in card mode, or without a referee, the three written roads are the options.
    Option: k stance, dc, en/ru [label, success, failure], w/l effects. Effects (FX): heal, hurt, motes, mana, rune, foe (rival starts wounded, %),
@@ -1531,10 +1576,16 @@ const LORE={
     ru:["Пира Кеш","Она увидела, чем всё кончится, и сама завязала себе глаза, чтобы концу пришлось её подождать. Она сжигает всех, кто поднимается по лестнице, потому что в видении кто-то поднимается по лестнице. Были ли это вы, она не скажет. Из жалости."]},
   vane:{en:["Aurel Vane","A frightened child on a roof asked if saints could fly. He said yes, and jumped with her, and the wind, which owed him nothing, held them both. It has held him ever since. He is terrified of the day it notices."],
     ru:["Аурел Вейн","Испуганная девочка на крыше спросила, умеют ли святые летать. Он сказал «да» и прыгнул вместе с ней, и ветер, ничем ему не обязанный, удержал обоих. Держит до сих пор. Он до смерти боится дня, когда ветер это заметит."]},
+  grenna:{en:["Grenna Hollowhorn","The night the snow came down she was the one who was lost. Her dogs went out to find her, one after another, and nobody told them she had got home. So she stands at the gate and calls them in. What answers the horn now is not her dogs. She feeds it anyway, and looks at its ears."],
+    ru:["Гренна Пусторог","В ночь, когда повалил снег, потерялась она сама. Собаки уходили её искать, одна за другой, и ни одной не сказали, что она уже вернулась. С тех пор она стоит у ворот и зовёт их домой. На рог теперь приходят не её собаки. Она всё равно их кормит и осматривает им уши."]},
+  kell:{en:["Tobias Kell","They sent a boy up the clock tower to say: come now, there isn't much time. He considered that, being a clockmaker, and put his hand on the pendulum. It has been four minutes to nine ever since. She is one staircase away, and still alive, and he has not dared to go down."],
+    ru:["Тобиас Келл","К нему на башню послали мальчика: идите скорее, времени мало. Он часовщик, он подумал и придержал маятник рукой. С тех пор без четырёх минут девять. До её двери один лестничный пролёт, она ещё жива, и он так и не решился спуститься."]},
+  crane:{en:["Abbot Crane","A child had a fever, and praying did not help, so he opened his hand over a cup and offered that instead. In the morning the child was well. Nobody told him that fevers break by themselves. He has paid for every morning since, in case it was him."],
+    ru:["Аббат Крейн","У ребёнка был жар, молитвы не помогали, и тогда он раскрыл ладонь над чашей и отдал кровь. К утру ребёнок поправился. Никто не сказал ему, что жар проходит сам. С тех пор он платит за каждое утро — вдруг дело было в нём."]},
   unwritten:{en:["The Unwritten","It is the one who wrote the book. It gave every mage a name, and when it ran out of names it gave away its own. It stops every story in the middle for a simple reason: the finished ones leave."],
     ru:["Ненаписанный","Это тот, кто написал книгу. Он каждому магу дал имя, а когда имена кончились, отдал своё. Каждую историю он обрывает на середине по простой причине: дописанные уходят."]}
 };
-const LORE_ORDER=["tower","varn","brakk","moth","hemlock","kesh","vane","unwritten"],TRUTHS=["varn","brakk","moth","hemlock","kesh","vane"];
+const LORE_ORDER=["tower","varn","brakk","moth","hemlock","kesh","vane","grenna","kell","crane","unwritten"],TRUTHS=["varn","brakk","moth","hemlock","kesh","vane","grenna","kell","crane"];
 const TALES={
   varn:{en:["The door above the water","The stairs go under. You wade the last turn to the waist. Set in the wall, just clear of the black water, is a small green door with a lit lamp beside it. Behind it, someone has laid a table for two. Both cups are full."],
     ru:["Дверь над водой","Лестница уходит под воду. Последний виток вы идёте по пояс. В стене, чуть выше чёрной воды, — маленькая зелёная дверь, рядом горит лампа. За дверью накрыт стол на двоих. Обе чашки полны."],
@@ -1566,6 +1617,21 @@ const TALES={
     o:[{k:"guard",dc:11,w:["truth","lan:weave"],l:["weak"],en:["Tell her the truth: you don't know. Offer her your hand","She thinks about it. \u201cHe didn't know either,\u201d she says. You cross together, and she tells you what he is afraid of.","She lets go halfway, to see what happens. You get there, but not all of your nerve does."],ru:["Сказать правду: вы не знаете. Протянуть ей руку","Она думает. «Он тоже не знал», — говорит она. Вы переходите вместе, и она рассказывает, чего он боится.","На полпути она отпускает руку — посмотреть, что будет. Вы доходите, а смелость — не вся."]},
       {k:"strike",dc:12,w:["foe:14","motes:15"],l:["hurt:14"],en:["Run at the gap and jump","You do not fly. You do land. Somewhere above, a saint loses his place in the wind.","You do not fly."],ru:["Разбежаться и прыгнуть","Лететь вы не умеете. Зато приземляетесь. Где-то наверху святой сбивается с ветра.","Лететь вы не умеете."]},
       {k:"weave",dc:10,w:["rune:5","mana:15"],l:["ink"],en:["Ask the wind for a step, politely, and then another","It has been a long time since anybody asked. The steps come up to meet your feet.","The wind enjoys the conversation and mentions it to everyone upstairs."],ru:["Вежливо попросить у ветра ступеньку, потом ещё одну","Его давно никто не просил. Ступени сами поднимаются вам под ноги.","Ветру беседа понравилась, и он пересказал её всем наверху."]}]},
+  grenna:{en:["The gate in the snow","It is snowing on the stairs. A kennel gate stands open across the landing, and beyond it eleven bowls are set out in a row, each with a name burnt into the rim. Ten are frozen. In the eleventh the water is still moving, as if something had only just finished drinking."],
+    ru:["Ворота в снегу","На лестнице идёт снег. Поперёк площадки — распахнутые ворота псарни, за ними в ряд одиннадцать мисок, на каждой выжжена кличка. Десять замёрзли. В одиннадцатой вода ещё качается, будто кто-то только что допил."],
+    o:[{k:"weave",dc:11,w:["truth","rune:4"],l:["ink"],en:["Whistle, softly, the way you would for your own dog","Something old and grey comes out of the snow, smells your hand, and lies down. It has been looking for her all this time. You tell it which floor.","Several things come out of the snow. None of them is anybody's dog."],ru:["Тихо свистнуть, как свистят своей собаке","Из снега выходит кто-то старый и седой, обнюхивает вам руку и ложится. Всё это время он искал её. Вы говорите ему, на каком она этаже.","Из снега выходят сразу несколько. Ничьих собак среди них нет."]},
+      {k:"guard",dc:9,w:["heal:25"],l:["hurt:8"],en:["Break the ice and fill every bowl","It takes an hour. Warm breath goes past you in the dark, one after another. Nothing on this stair will bite you now.","Your fingers stop feeling the ice, and then they stop feeling the teeth."],ru:["Разбить лёд и наполнить каждую миску","Уходит час. В темноте мимо вас, одно за другим, проходит тёплое дыхание. На этой лестнице вас больше никто не укусит.","Пальцы перестают чувствовать лёд, а потом и зубы."]},
+      {k:"strike",dc:13,w:["foe:18"],l:["hurt:12"],en:["Shut the gate and bar it","Far above, a horn breaks off in the middle of its note.","You have shut it with yourself on the wrong side."],ru:["Захлопнуть ворота и задвинуть засов","Далеко наверху рог обрывается на полуноте.","Вы захлопнули их, но остались не с той стороны."]}]},
+  kell:{en:["Four minutes to nine","Nothing moves. A moth hangs in the lamplight like a pinned one. A boy stands on the stairs with his mouth open, halfway through a word, one foot in the air. Below him is a door with light under it. His hand is pointing at the door."],
+    ru:["Без четырёх девять","Всё стоит. Мотылёк висит в свете лампы, как на булавке. На лестнице замер мальчик: рот открыт на полуслове, нога в воздухе. Ниже него дверь, под дверью полоска света. Рукой он показывает на эту дверь."],
+    o:[{k:"guard",dc:11,w:["truth","mana:25"],l:["weak"],en:["Go down and sit with whoever is behind the door","She has been awake the whole time. She is not cross with him. She asks you to say it is all right, he can start it again.","The handle will not turn. It has not been turned yet. You stand there for what is not even a second."],ru:["Спуститься и посидеть с той, кто за дверью","Всё это время она не спит. Она на него не сердится. Просит передать, что ничего, можно пускать.","Ручка не поворачивается: её ещё не повернули. Вы стоите там меньше секунды и очень долго."]},
+      {k:"strike",dc:12,w:["foe:16","motes:15"],l:["hurt:12"],en:["Push the pendulum","It swings once. Up in the tower a man cries out and catches it, and you hear what it did to his hand.","It swings once, through you."],ru:["Толкнуть маятник","Он качается один раз. Наверху вскрикивает человек и ловит его, и вам слышно, что стало с его рукой.","Он качается один раз — сквозь вас."]},
+      {k:"weave",dc:10,w:["lan:weave","mana:15"],l:["ink"],en:["Set the boy's foot down for him, so he doesn't fall when it starts","It is a small thing to do with all the time in the world. The stair remembers it.","You move him a little. Upstairs, somebody who counts everything looks up."],ru:["Поставить мальчику ногу на ступеньку, чтобы не упал, когда всё пойдёт","Маленькое дело, на которое есть всё время мира. Лестница это запомнит.","Вы его чуть сдвинули. Наверху поднимает голову тот, кто всё считает."]}]},
+  crane:{en:["The queue for morning","People stand along the wall with their sleeves rolled up. They have been standing a long time. At the front is a table, a white cloth, a cup. \u201cIt's only a little,\u201d says the woman beside you kindly, and makes room. \u201cYou do like mornings, don't you?\u201d"],
+    ru:["Очередь за утром","Вдоль стены стоят люди с закатанными рукавами. Стоят давно. Впереди стол, белая скатерть, чаша. «Совсем немного, — ласково говорит женщина рядом и подвигается. — Вы ведь любите, когда утро?»"],
+    o:[{k:"weave",dc:12,w:["truth","heal:15"],l:["hurt:10"],en:["Tell them that it comes up by itself","Nobody believes you. So you all sit down on the stairs and wait, and it does. One old man cries. He tells you about the child.","Nobody believes you, and it is your turn."],ru:["Сказать им, что солнце встаёт само","Вам не верят. Тогда все садятся на ступени и ждут, и оно встаёт. Один старик плачет. Он рассказывает вам о ребёнке.","Вам не верят, а очередь ваша."]},
+      {k:"guard",dc:10,w:["rune:6","mana:20"],l:["weak"],en:["Roll up your sleeve and give what they ask","It is only a little. The woman was right about that. The light on the stairs turns gold and stays with you.","It is only a little. They ask again. It is only a little."],ru:["Закатать рукав и дать, сколько просят","И правда немного. Свет на лестнице становится золотым и идёт дальше с вами.","И правда немного. Просят ещё. И правда немного."]},
+      {k:"strike",dc:13,w:["foe:18"],l:["ink"],en:["Knock over the cup","Everybody screams. Then everybody looks at the window. Above you, someone starts to pray, much too fast.","It does not spill. It has been full for a very long time and knows how."],ru:["Опрокинуть чашу","Все кричат. Потом все смотрят в окно. Наверху кто-то начинает молиться, слишком быстро.","Она не проливается. Она полна очень давно и умеет это."]}]},
   unwritten:{en:["The last landing","There is a desk, a chair pushed back, a pen still wet. On the desk is a page with your climb on it, every floor, every wound, in a small tired hand. It stops here. Beneath it, a space has been left for a name."],
     ru:["Последняя площадка","Стол, отодвинутый стул, перо ещё влажное. На столе — страница, и на ней весь ваш путь, каждый этаж, каждая рана, мелким усталым почерком. Здесь она обрывается. Внизу оставлено место для имени."],
     o:[{k:"weave",dc:12,w:["truth","rune:6"],l:["ink"],en:["Turn the page over and read the back","There are names, hundreds of them, given away one after another. The last is scratched out so hard the paper tore. It was the writer's own.","The back is blank. It becomes blanker as you look, and some of you goes with it."],ru:["Перевернуть страницу и прочесть оборот","Там имена, сотни имён, розданные одно за другим. Последнее зачёркнуто так, что порвалась бумага. Это имя самого писавшего.","Оборот пуст. Чем дольше вы смотрите, тем он пустее, и часть вас уходит следом."]},
@@ -1677,6 +1743,9 @@ const TALK={
   hemlock:["I put my shoulder to the wall beside him","Я упираюсь плечом в стену рядом с ним","The wall is heavier than anything you have ever held. He breathes out for the first time in a century.","Стена тяжелее всего, что вы когда-либо держали. Он выдыхает впервые за сто лет.","The wall notices a second fool and leans a little harder.","Стена замечает второго дурака и наваливается чуть сильнее."],
   vane:["I hold out my hand and don't look down","Я протягиваю ему руку и не смотрю вниз","He takes it. For one breath, something other than the wind is holding him.","Он берёт её. На один вдох его держит что-то, кроме ветра.","The wind notices you both, and lets go of one.","Ветер замечает вас обоих и одного отпускает."],
   kesh:["I ask if it was me in the vision","Я спрашиваю, меня ли она видела","She says nothing for so long that the fire burns low to listen.","Она молчит так долго, что огонь пригибается послушать.","“Now you have asked,” she says, “and now it is.”","«Теперь ты спросил, — говорит она, — и теперь это ты»."],
+  grenna:["I ask her what the first dog was called","Я спрашиваю, как звали первую собаку","“Button,” she says, before she can stop herself. The horn hangs in her hand, and the pack sits down.","«Пуговка», — вырывается у неё. Рог повисает в руке, и стая садится.","“You're frightening them,” she says. They do not look frightened.","«Ты их пугаешь», — говорит она. Испуганными они не выглядят."],
+  kell:["I ask who is waiting downstairs","Я спрашиваю, кто ждёт внизу","He looks at the clock. He looks at the stairs. For four minutes, which are no time at all, he does nothing to you.","Он смотрит на часы. Он смотрит на лестницу. Четыре минуты, то есть нисколько, он вас не трогает.","“You asked me that already,” he says. “You will ask again.”","«Ты уже спрашивал, — говорит он. — И ещё спросишь»."],
+  crane:["I show him that it is already light outside","Я показываю ему, что за окном уже светло","He goes to the window with his hand still open. He stands there a while. He has not paid today.","Он подходит к окну, так и не сжав ладонь. Стоит. Сегодня он ещё не платил.","“Yes,” he says gently. “You're welcome.”","«Да, — мягко говорит он. — Не за что»."],
   unwritten:["I ask what its own name was","Я спрашиваю, как звали его самого","It turns a page that is not there. “Short,” it says at last. The pen shakes.","Он переворачивает страницу, которой нет. «Коротко», — говорит он наконец. Перо дрожит.","“You may have that one,” it says, and crosses out yours.","«Можешь взять его себе», — отвечает он и вычёркивает твоё."],
   guard:["I lower my staff and speak plainly","Я опускаю посох и говорю начистоту","They listen. It costs them the moment.","Вас слушают. Это стоит им мгновения.","They let you finish the sentence, and then they answer it.","Вам дают договорить, а потом отвечают."],
   strike:["","","You do it before the thought is finished. It lands, because nobody expects it of a wizard.","Вы делаете это раньше, чем успеваете подумать. Выходит: от мага такого не ждут.","They saw your shoulder move. They have seen a great many shoulders.","Ваше плечо дрогнуло, и это заметили. Здесь видели много плеч."],
@@ -1735,7 +1804,7 @@ function lanStep(ys,fs,win,ev){
     if(["strike","guard","weave"].every(k=>held(w,k))){ev.bow=w;S.lan={strike:0,guard:0,weave:0};if(w==="you") S.reel=1;else pageOf().you=[];}}
 }
 /* The hall breathes: every third round it lays its own magic on the floor, nobody's, for whoever uses it first. */
-const HALL_TAG={drowned:"water",forge:"fire",court:"shadow",thornwood:"roots",sky:"wind",void:"storm",page:"light"};
+const HALL_TAG={drowned:"water",forge:"fire",court:"shadow",thornwood:"roots",sky:"wind",void:"storm",page:"light",kennel:"roots",clock:"rift",chapel:"blood"};
 function hallBreath(){const t=HALL_TAG[rivalTheme(rival())];if(t&&!S.lesson&&(S.floor>2||vet())&&S.round%3===0&&!S.field.some(f=>f.tag===t)){addField(t,TAGS[t].name,"");pushLog(tx("breathT"),tx("breathLog",L(TAGS[t].name)));}}
 const UPGRADES=[
   {id:"vit",name:"Vitality",text:"+10 maximum life",costs:[30,50,80,120,170]},
@@ -2145,7 +2214,7 @@ function startRound(){
    a won Strike hits a quarter harder, a won Guard is 40% stronger and rises before the blow, a won Weave gives 15 mana (and a card in card mode).
    The rival gets smaller versions. Exchanges also decide what is written on the page (below). On a player's first climbs rivals bluff only from floor 3; from floor 4 a rival punishes a habit: the same stance twice running is often answered with the one that beats it (foeThink). */
 const BEATS={strike:"weave",guard:"strike",weave:"guard"},ANSWER={weave:"strike",strike:"guard",guard:"weave"};
-const BLUFF={varn:.12,brakk:.06,moth:.38,hemlock:.15,kesh:.1,vane:.32,unwritten:.28};
+const BLUFF={varn:.12,brakk:.06,moth:.38,hemlock:.15,kesh:.1,vane:.32,unwritten:.28,grenna:.08,kell:.36,crane:.2};
 const stanceOf=c=>!c?"weave":c.form==="ward"?"guard":c.form==="field"||c.form==="heal"?"weave":"strike";
 const bluffRate=()=>S.shade?rival().bluff:S.lesson||S.gentle||(S.floor<3&&!vet())||S.sure>=S.round||has("eye")||truthOf(rival().id)?0:BLUFF[rival().id]||0;
 function setTell(){
@@ -2191,6 +2260,7 @@ const FOE_VERSE={
   echo:{en:"The Echo Answers",ru:"Эхо отвечает",s:7,d:18},
   varn:{en:"The Long Drowning",ru:"Долгое утопление",s:1,d:15,drain:20},brakk:{en:"Anvil Song",ru:"Песнь наковальни",s:0,d:13,burn:4},moth:{en:"The Lantern Takes Its Due",ru:"Фонарь берёт своё",s:7,d:12,erase:1,heal:10},
   hemlock:{en:"Old Growth",ru:"Древняя поросль",s:4,d:10,heal:22,poison:3},kesh:{en:"Prophecy of Ash",ru:"Пророчество пепла",s:0,d:26},vane:{en:"Glare of Heaven",ru:"Сияние небес",s:6,d:14,weaken:2,slow:1},
+  grenna:{en:"All of Them, Home",ru:"Все до одной, домой",s:9,d:16,bleed:3},kell:{en:"It Was Always Now",ru:"Всегда было сейчас",s:12,d:15,slow:1,drain:12},crane:{en:"The Price of Morning",ru:"Цена утра",s:8,d:13,bleed:3,heal:12},
   unwritten:{en:"The Sentence Is Struck Out",ru:"Приговор вычеркнут",s:7,d:18,erase:1,weaken:1}};
 function pageOf(){if(!S.page||!S.page.you||!S.page.foe) S.page={you:[],foe:[]};return S.page;}
 function runeOf(c){
@@ -2736,7 +2806,7 @@ function newCards(){return {own:{},deck:[],rx:{},picks:0,got:{},ink:0,seen:{},gi
    Rank II (every number +15%, a Word costs 10 mana less), four Rank III (its school's mark, RANK3). A copy past what a deck allows still counts
    towards the rank and also leaves SPARE ink; ink scribes a copy of any card already met (seen) for INKCOST. GIFT: what each rival leaves the first time it falls. */
 const SPARE=[5,15,40,120],INKCOST=[30,90,240,700];
-const GIFT={varn:"undertow",brakk:"fireball",moth:"devour",hemlock:"briar",kesh:"star",vane:"flash",unwritten:"unmaking"},GIFTED=Object.values(GIFT);
+const GIFT={varn:"undertow",brakk:"fireball",moth:"devour",hemlock:"briar",kesh:"star",vane:"flash",unwritten:"unmaking",grenna:"huntp",kell:"unwind",crane:"clance"},GIFTED=Object.values(GIFT);
 const RANK3=[["Also burns 3 a round for 2 rounds.","Ещё и поджигает: 3 за раунд, 2 раунда."],["Also gives you 8 mana.","Ещё и даёт вам 8 маны."],["Also slows your rival 1 round.","Ещё и замедляет соперника на 1 раунд."],["Also hastens your next spell.","Ещё и ускоряет ваше следующее заклинание."],["Also mends 4 a round for 2 rounds.","Ещё и лечит: 4 за раунд, 2 раунда."],["You also draw a card.","Вы ещё и берёте карту."],["Also raises a ward of 8.","Ещё и ставит щит 8."],["Also steals 8 mana.","Ещё и крадёт 8 маны."],["Also bleeds 3 a round for 2 rounds.","Ещё и кровотечение: 3 за раунд, 2 раунда."],["Also mends your creatures by 5.","Ещё и лечит ваших существ на 5."],["Also mends you 5.","Ещё и лечит вас на 5."],["Also slips 5 damage past any ward.","Ещё и наносит 5 урона сквозь любой щит."],["Also gives back 6 mana.","Ещё и возвращает 6 маны."]];
 const copiesMax=id=>RARITY[CARD[id].rarity].max;
 function rankOf(id){const n=(M.cards.got||{})[id]||0;return n>=4?3:n>=2?2:n?1:0;}
@@ -3030,7 +3100,7 @@ Object.assign(TX.en,{
       <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
       <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
-      <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all six and the book can be finished.</p>
+      <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all nine and the book can be finished.</p>
       <p><b>Write and cast.</b> Describe your spell and press Cast. Claude reads it and judges its power. Power 1 to 3 lands this round, 4 to 6 the next, 7 to 9 the round after, and 10 takes four rounds. While you channel you can't cast anything else, and a hard hit can stagger or break the spell. Within a round, weaker spells land first.</p>
       <p><b>Wild magic.</b> Claude rates how inspired each spell is, from ✦ to ✦✦✦✦✦. A flat "fireball" is weak. A vivid, surprising spell that plays off the battlefield or your rival can be two and a half times as strong. Inspired spells sometimes surge: they overcharge, echo across the battlefield or give mana back. Bland ones can lash back at you. Recasting the same idea fades its inspiration.</p>
       <p><b>Cataclysms.</b> Describe magic that would plainly end a mage and it becomes a cataclysm: slow, costly and fatal if it lands. Any breaking spell shatters it while it gathers, so ward yourself first or strike while your rival is busy. Your rival will feel it coming.</p>
@@ -3068,8 +3138,8 @@ Object.assign(TX.en,{
   qFirst:"Between duels the tower tells its story. Say what you do, and a twenty-sided die decides how it goes.",
   fxL:(k,v)=>({heal:"+"+v+" life",hurt:"−"+v+" life",motes:"+"+v+" motes",mana:"+"+v+" starting mana",rune:"a silver rune",foe:"rival starts "+v+"% wounded",lan:"a lantern starts yours",relic:"relic: "+v,truth:"a truth learnt",ink:"their page has two runes",weak:"you start weakened"})[k],
   truthOf:n=>"The truth of "+n,truthNote:"They can never bluff you again, and the Unwritten is weaker for it.",
-  loreL:(n)=>"Pages of the tower · "+n+" of 6 truths",loreLock:"Not learnt yet. Look for it on the stairs.",
-  trueEnd:n=>"You know them all now: the sister, the sword, the shadows, the garden, the blindfold, the wind. You take the pen and finish each sentence, one after another, and one after another they put down what they were holding and go home. On the last page there is a space for a name. "+(n?"You sign it: "+n+".":"You sign it."),nearEnd:n=>"You have learnt "+n+" of the 6 truths. Learn them all and the book can be finished.",
+  loreL:(n)=>"Pages of the tower · "+n+" of 9 truths",loreLock:"Not learnt yet. Look for it on the stairs.",
+  trueEnd:n=>"You know them all now: the sister, the sword, the shadows, the garden, the blindfold, the wind, the dogs, the clock, the cup. You take the pen and finish each sentence, one after another, and one after another they put down what they were holding and go home. On the last page there is a space for a name. "+(n?"You sign it: "+n+".":"You sign it."),nearEnd:n=>"You have learnt "+n+" of the 9 truths. Learn them all and the book can be finished.",
   bowT:y=>y?"The hall bows to you":"The hall turns away",bowS:y=>y?"All three lanterns are yours":"Your page is wiped",lanA:["Strike lantern","Guard lantern","Weave lantern"],
   lessonNm:"The first lesson",lessonSkip:"Skip the lesson",lessonBtn:"Practise with your reflection",lessonNew:"Learn the duel in two minutes",
   lessonT:["Strike","Guard","Weave","The floor","Your verse","Their verse","Finish it"],
@@ -3155,7 +3225,7 @@ Object.assign(TX.ru,{
       <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Некоторые соперники блефуют, а позже они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать.</p>
       <p><b>Ваша страница.</b> Каждая карта или написанное заклинание оставляет руну, и каждая руна — это строка. Три складываются в стих, который можно произнести бесплатно вместе со следующим заклинанием. Руны, чьи стихии реагируют с соседними, связаны, и каждая связь делает стих сильнее на 40%: хорошая цепь ответов пишет хороший стих. Последняя руна считается дважды. Три одинаковые — это Хор. Соперник тоже пишет. Выиграйте обмен — и сотрёте его последнюю руну; проиграете — ваша новая не ляжет. Руна, написанная при победе, становится серебряной, а стих из одного серебра оглушает соперника на раунд. Незаконченный стих переходит с вами в следующую дуэль.</p>
       <p><b>Три фонаря.</b> Над каждой дуэлью висят три фонаря, по одному на стойку. Стойка, которую вы выбрали, притягивает свой фонарь к вам, а при выигранном обмене — быстрее; соперник тянет свой. Фонарь Удара — ваши удары сильнее, Защиты — чужие слабее, Плетения — к вам течёт мана. Удержите все три — и зал склонится: соперник оглушён. Иногда фонарь важнее обмена.</p>
-      <p><b>Лестница.</b> Между дуэлями башня рассказывает свою историю. В дуэли слов вы своими словами говорите, что делаете, а судья становится мастером игры; в дуэли книги вы выбираете путь, и колода помогает на тех, что ей подходят. Решает двадцатигранная кость. На некоторых путях открывается правда о сопернике. Узнайте все шесть — и книгу можно будет дописать.</p>
+      <p><b>Лестница.</b> Между дуэлями башня рассказывает свою историю. В дуэли слов вы своими словами говорите, что делаете, а судья становится мастером игры; в дуэли книги вы выбираете путь, и колода помогает на тех, что ей подходят. Решает двадцатигранная кость. На некоторых путях открывается правда о сопернике. Узнайте все девять — и книгу можно будет дописать.</p>
       <p><b>Пишите и колдуйте.</b> Опишите заклинание и нажмите «Колдовать». Claude прочтёт его и оценит силу. Сила 1–3 срабатывает в этом раунде, 4–6 — в следующем, 7–9 — ещё через раунд, а 10 готовится четыре раунда. Пока вы готовите заклинание, другое сотворить нельзя, а сильный удар может сбить или сорвать его. Внутри раунда слабые заклинания срабатывают первыми.</p>
       <p><b>Дикая магия.</b> Claude оценивает, насколько вдохновенно заклинание, от ✦ до ✦✦✦✦✦. Плоский «огненный шар» слаб. Яркое, неожиданное заклинание, которое играет с полем боя или с соперником, может быть в два с половиной раза сильнее. Вдохновенные заклинания иногда вскипают: перегружаются, отзываются эхом по полю или возвращают ману. Скучные могут ударить по вам самим. Повтор той же идеи гасит вдохновение.</p>
       <p><b>Катаклизмы.</b> Опишите магию, которая явно уничтожила бы мага, и она станет катаклизмом: медленным, дорогим и смертельным, если дойдёт. Пока он собирается, любое срывающее заклинание его разобьёт, поэтому сначала прикройтесь щитом или бейте, пока соперник занят. Соперник почувствует, что он надвигается.</p>
@@ -3193,8 +3263,8 @@ Object.assign(TX.ru,{
   qFirst:"Между дуэлями башня рассказывает свою историю. Скажите, что вы делаете, а двадцатигранная кость решит, как выйдет.",
   fxL:(k,v)=>({heal:"+"+v+" жизни",hurt:"−"+v+" жизни",motes:"искры: +"+v,mana:"+"+v+" маны в начале",rune:"серебряная руна",foe:"соперник ранен на "+v+"%",lan:"один фонарь сразу ваш",relic:"реликвия: "+v,truth:"вы узнали правду",ink:"на его странице две руны",weak:"вы начнёте ослабленным"})[k],
   truthOf:n=>"Правда. "+n,truthNote:"Этот соперник больше не сможет блефовать, а Ненаписанный стал слабее.",
-  loreL:(n)=>"Страницы башни · правд: "+n+" из 6",loreLock:"Ещё не открыто. Ищите на лестнице.",
-  trueEnd:n=>"Теперь вы знаете всё: про сестру, меч, тени, сад, повязку и ветер. Вы берёте перо и дописываете фразу за фразой, и один за другим они кладут то, что держали, и уходят домой. На последней странице оставлено место для имени. "+(n?"Вы подписываетесь: "+n+".":"Вы подписываетесь."),nearEnd:n=>"Вы знаете правд: "+n+" из 6. Узнайте все — и книгу можно будет дописать.",
+  loreL:(n)=>"Страницы башни · правд: "+n+" из 9",loreLock:"Ещё не открыто. Ищите на лестнице.",
+  trueEnd:n=>"Теперь вы знаете всё: про сестру, меч, тени, сад, повязку, ветер, собак, часы и чашу. Вы берёте перо и дописываете фразу за фразой, и один за другим они кладут то, что держали, и уходят домой. На последней странице оставлено место для имени. "+(n?"Вы подписываетесь: "+n+".":"Вы подписываетесь."),nearEnd:n=>"Вы знаете правд: "+n+" из 9. Узнайте все — и книгу можно будет дописать.",
   bowT:y=>y?"Зал склоняется перед вами":"Зал отворачивается",bowS:y=>y?"Все три фонаря ваши":"Ваша страница стёрта",lanA:["Фонарь Удара","Фонарь Защиты","Фонарь Плетения"],
   lessonNm:"Первый урок",lessonSkip:"Пропустить урок",lessonBtn:"Упражняться с отражением",lessonNew:"Научиться дуэли за две минуты",
   lessonT:["Удар","Защита","Плетение","Поле","Ваш стих","Их стих","Завершите"],
@@ -3713,9 +3783,9 @@ function humUpdate(){
    intensity rises: the filter opens, a pulsing low string, taiko drums, quicker arpeggios. Combinations call MUS.swell
    for a rising brass chord. Everything goes through SND.out, so the Sound chip silences it. Scheduled ahead on the
    audio clock in musicTick(), which frame() calls; nothing here touches game rules. */
-const MODES={sky:[0,2,4,6,7,9,11],court:[0,2,3,5,7,9,10],forge:[0,1,3,5,7,8,10],drowned:[0,2,3,5,7,8,10],thornwood:[0,2,4,5,7,9,10],void:[0,1,3,5,6,8,10],page:[0,1,4,5,7,8,10]};
-const KEYS={sky:174.61,court:146.83,forge:164.81,drowned:110,thornwood:98,void:138.59,page:123.47};
-const PROG={sky:[0,4,1,4],court:[0,5,3,4],forge:[0,1,0,6],drowned:[0,5,6,4],thornwood:[0,6,3,0],void:[0,1,4,1],page:[0,1,5,4]};
+const MODES={kennel:[0,2,3,5,7,9,10],clock:[0,2,3,6,7,8,11],chapel:[0,1,4,5,7,8,10],sky:[0,2,4,6,7,9,11],court:[0,2,3,5,7,9,10],forge:[0,1,3,5,7,8,10],drowned:[0,2,3,5,7,8,10],thornwood:[0,2,4,5,7,9,10],void:[0,1,3,5,6,8,10],page:[0,1,4,5,7,8,10]};
+const KEYS={kennel:103.83,clock:155.56,chapel:92.5,sky:174.61,court:146.83,forge:164.81,drowned:110,thornwood:98,void:138.59,page:123.47};
+const PROG={kennel:[0,3,6,4],clock:[0,4,0,5],chapel:[0,1,6,1],sky:[0,4,1,4],court:[0,5,3,4],forge:[0,1,0,6],drowned:[0,5,6,4],thornwood:[0,6,3,0],void:[0,1,4,1],page:[0,1,5,4]};
 const MUS={bus:null,step:0,next:0,i:0,sw:0,stepS:60/76/2};
 function musInit(){
   const x=SND.ctx;if(!x||MUS.bus) return;
@@ -3823,6 +3893,9 @@ const PS=2,RS=(navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)
 let g=$("cv").getContext("2d");const cv=$("cv"),mainG=g,bg=document.createElement("canvas");cv.width=W*RS;cv.height=H*RS;bg.width=W;bg.height=H;
 const layer=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingEnabled=true;return [c,x];},[fxc,fxg]=layer(W*RS,H*RS),[b1,b1g]=layer(216,150),[b2,b2g]=layer(54,38);
 const THEMES={
+  kennel:{sky:["#0b0f12","#141b1e","#1e282b","#33403f"],far:"#0d1214",pil:"#3a4140",hi:"#66706a",floor:"#20282a",line:"#12181a",moon:"#eef4d8"},
+  clock:{sky:["#0c0b08","#1a170f","#2c2616","#4a3f22"],far:"#120f09",pil:"#4a3f28",hi:"#8a743f",floor:"#262114",line:"#15120b",moon:"#ffeeb8"},
+  chapel:{sky:["#0f0407","#1f080d","#360d16","#5a1420"],far:"#150609",pil:"#4a2a30",hi:"#7a4a50",floor:"#241317",line:"#14080b",moon:"#ffe4e0"},
   court:{sky:["#0d1326","#141d3a","#1d2a4d","#2a3a5c"],far:"#101a2e",pil:"#3a4660",hi:"#56647f",floor:"#232b38",line:"#171d27",moon:"#e9e4d6"},
   forge:{sky:["#1a0d12","#2e1216","#4a1a17","#6b2a17"],far:"#1c0e10",pil:"#4a3030",hi:"#6d4a40",floor:"#2b2020",line:"#1b1414",moon:"#ffb36b"},
   drowned:{sky:["#06181c","#0a262c","#0f3a40","#16525a"],far:"#082026",pil:"#2c5058",hi:"#4a7a80",floor:"#16292e",line:"#0e1c20",moon:"#c9fff2"},
@@ -3835,6 +3908,9 @@ const THEMES={
 };
 /* Light ambient weather per theme; it fades in as each rival arrives. r = chance per frame, f = one particle. */
 const WEATHER={
+  kennel:{r:.4,f:()=>({x:Math.random()*(W+20)-10,y:-2,vx:(Math.random()-.3)*.012,vy:.014+Math.random()*.014,life:7000,max:7000,c:"#e6eef0",s:.55+Math.random()*.6})},
+  clock:{r:.09,f:()=>({x:Math.random()*W,y:Math.random()*FLOOR,vx:(Math.random()-.5)*.002,vy:.0015,life:4200,max:4200,c:Math.random()<.7?"#ffe9b0":"#d9b25c",s:.6})},
+  chapel:{r:.13,f:()=>({x:Math.random()*W,y:FLOOR-Math.random()*20,vx:(Math.random()-.5)*.006,vy:-.012,life:2800,max:2800,c:Math.random()<.6?"#ff6a5a":"#ffd36a",s:.7})},
   drowned:{r:.55,f:()=>({x:Math.random()*W+10,y:-2,vx:-.02,vy:.13,life:760,max:760,c:Math.random()<.5?"#9fdcec":"#4a7a80"})},
   forge:{r:.25,f:()=>({x:Math.random()*W,y:FLOOR,vx:(Math.random()-.5)*.01,vy:-.018-Math.random()*.02,life:2600,max:2600,c:Math.random()<.6?"#ff8a3d":"#ffd27a"})},
   thornwood:{r:.06,f:()=>({x:Math.random()*W,y:30+Math.random()*48,vx:(Math.random()-.5)*.012,vy:(Math.random()-.5)*.008,life:2400,max:2400,c:"#eaffb0"})},
@@ -3861,7 +3937,7 @@ const HATS={
   /* a floating halo over a gold circlet with swept-back feather wings */
   halo:["..........tttt....",".........t....t...","..........tttt....","..................","....rr........rr..","...rrRr.hhh.rRrr..","....rRRhhhhhRRr...",".....RrhhHhhrR....",".......tttttttt...","......hhhhhhhhh..."]
 };
-const HAT_OF={varn:"hood",brakk:"horns",moth:"wide",hemlock:"antler",kesh:"cowl",vane:"halo",unwritten:"crown",echo:"wide"};
+const HAT_OF={varn:"hood",brakk:"horns",moth:"wide",hemlock:"antler",kesh:"cowl",vane:"halo",unwritten:"crown",echo:"wide",grenna:"antler",kell:"point",crane:"cowl"};
 const SPR={};
 function sprite(hat,casting){const k=(HATS[hat]?hat:"point")+(casting?1:0);return SPR[k]||(SPR[k]=HATS[HATS[hat]?hat:"point"].map((r,i)=>r+STAFF[casting?1:0][i]).concat(casting?BODY_CAST:BODY));}
 /* Drop-in art. Publish a PNG sheet as art/<id>.png (id: you, varn, brakk, moth, hemlock, kesh, vane, unwritten; optional unwritten2 for its ink phase) and it replaces the drawn sprite.
@@ -3913,6 +3989,7 @@ function hash2(x,y,s){let h=Math.imul((x|0)*374761393+(y|0)*668265263+(s|0)*2246
 function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
   const a=hash2(xi,yi,s),b=hash2(xi+1,yi,s),c=hash2(xi,yi+1,s),d=hash2(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
 const HALL_EXTRA={
+  kennel:{acc:"#9fe8a8",moss:"#3f5a34"},clock:{acc:"#d9b25c",moss:null},chapel:{acc:"#ff5a5a",moss:null},
   court:{acc:"#f2c76a",moss:null},forge:{acc:"#ff8a3d",moss:null},drowned:{acc:"#9fdcec",moss:"#2f6a5a"},thornwood:{acc:"#eaffb0",moss:"#3f6a2a"},
   void:{acc:"#c9a2ff",moss:null},page:{acc:"#7a4fd6",moss:null},sky:{acc:"#ffe9a8",moss:null}
 };
@@ -3920,6 +3997,9 @@ const HALL_EXTRA={
    of torn cloud lit by the moon, a far cathedral skyline in the haze, a broken arcade, the hall's own scenery, clustered pillars with witchfire, wet flagstones and
    a rune circle. The haze behind the mages stays the brightest band so their dark silhouettes read. A.ridge[x] keeps stars off the ruins. */
 const HALLS={
+  kennel:{top:"#04070a",mid:"#141d22",haze:"#6c7f7c",dark:"#080d0f",acc:"#9fe8a8",moon:"#eef4d8"},
+  clock:{top:"#060503",mid:"#241d10",haze:"#8a7440",dark:"#0f0c06",acc:"#ffd98a",moon:"#ffeeb8"},
+  chapel:{top:"#070204",mid:"#2a0a12",haze:"#8a3a42",dark:"#120508",acc:"#ff5a5a",moon:"#ffe4e0"},
   court:{top:"#04050d",mid:"#12163a",haze:"#5b62a6",dark:"#090b19",acc:"#b69cff",moon:"#e6ecff"},
   forge:{top:"#070305",mid:"#260d17",haze:"#96403a",dark:"#11060a",acc:"#ff7a3a",moon:"#ffb08a"},
   drowned:{top:"#02090d",mid:"#08262f",haze:"#46989a",dark:"#041217",acc:"#7de3d6",moon:"#d8fff6"},
@@ -4009,13 +4089,24 @@ const HALLIMG={},HALL_LIVE={
   sky:[[49,15,24,"#dfe8ff",.34,0]],
   void:[[73,17,22,"#9a5cff",.4,0],[73,50,30,"#6a35c8",.12,0]],
   page:[[96,22,16,"#7a4fd6",.22,0]],
-  kennel:[[58,13,20,"#eef4d8",.3,0],[72,58,14,"#9fce9f",.1,0]]};
+  kennel:[[58,13,20,"#eef4d8",.3,0],[72,58,14,"#9fce9f",.1,0]],
+  clock:[[72,14,24,"#ffeeb8",.34,0],[10,49,7,"#ffd98a",.34,1],[25,56,6,"#ffd98a",.3,1],[133,49,7,"#ffd98a",.34,1],[118,56,6,"#ffd98a",.3,1],[52,60,4,"#ffd98a",.24,1],[92,60,4,"#ffd98a",.24,1]],
+  chapel:[[58,12,18,"#ffe4e0",.24,0],[72,38,18,"#ff2a3a",.42,0],[72,84,30,"#d81828",.2,0]]};
 function loadHall(t){if(t in HALLIMG) return HALLIMG[t];HALLIMG[t]=null;const im=new Image();im.onload=()=>{HALLIMG[t]=im;};im.onerror=()=>{HALLIMG[t]=false;};im.src="art/dark/h/"+t+".webp";return null;}
 function drawHall(now){
   const im=loadHall(A.theme);g.drawImage(im||bg,0,0,W,H);if(!im) return false;
   for(const [x,y,r,c,a,fire] of HALL_LIVE[A.theme]||[]){const k=fire?.72+.16*Math.sin(now/90+x)+.12*Math.sin(now/37+x*3):.7+.3*Math.sin(now/1700+x);soft(x,y,r*(.94+k*.08),r*(.94+k*.08),c,a*k,true);
     if(fire&&!calm&&Math.random()<.035) A.parts.push({x:x+(Math.random()-.5)*r,y:y+r*.2,vx:(Math.random()-.5)*.008,vy:-.012-Math.random()*.014,life:1900,max:1900,c,s:.7});}
+  if(A.theme==="clock") stoppedClock(now);
   return true;
+}
+/* Kell's moon is a clock that says four minutes to nine; the thin hand trembles and never gets there. When he falls, it runs. */
+function stoppedClock(now){
+  const x=72.2,y=14.2,run=S.phase!=="home"&&S.foe&&S.foe.hp<=0?(now-(A.clk0||(A.clk0=now)))/1000:(A.clk0=0),hand=(an,l,w)=>{g.lineWidth=w;g.beginPath();g.moveTo(x-Math.sin(an)*l*.2,y+Math.cos(an)*l*.2);g.lineTo(x+Math.sin(an)*l,y-Math.cos(an)*l);g.stroke();};
+  g.save();g.globalAlpha=.85;g.strokeStyle="#1a1206";g.lineCap="round";ellipse(x,y,9,9,"#1a1206",.7);ellipse(x,y,7.9,7.9,"#1a1206",.2);
+  for(let i=0;i<12;i++){const an=i/12*6.2832,r0=i%3?7.1:6.5;g.lineWidth=i%3?.3:.6;g.beginPath();g.moveTo(x+Math.sin(an)*r0,y-Math.cos(an)*r0);g.lineTo(x+Math.sin(an)*7.8,y-Math.cos(an)*7.8);g.stroke();}
+  hand(6.2832*(8.933/12)+run*.05,4.4,.75);hand(6.2832*(56/60)+run*.6,6.4,.5);hand(3.1+(run?run*3:Math.max(0,Math.sin(now/1000*3.1416))*.05+Math.sin(now/23)*.008),6.9,.2);
+  g.fillStyle="#1a1206";g.beginPath();g.arc(x,y,.6,0,6.3);g.fill();g.restore();
 }
 function spark(x,y,c,n,sp,life,cross){
   for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random()*.7)*sp;A.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life,max:life,c:c[Math.floor(Math.random()*c.length)],cross});}
@@ -4413,7 +4504,7 @@ const ACH=[
   {id:"chorus",c:"aegis",m:15,en:["Chorus","Speak a verse of three runes alike."],ru:["Хор","Произнесите стих из трёх одинаковых рун."]},
   {id:"anth",c:"tidal",m:25,en:["Anthologist","Speak 24 different verses."],ru:["Составитель антологии","Произнесите 24 разных стиха."]},
   {id:"mind",c:"mirror",m:20,en:["Mind Reader","Win 20 exchanges in one climb."],ru:["Читающий мысли","Выиграйте 20 обменов за одно восхождение."]},
-  {id:"six",c:"shatter",m:30,en:["Six Names","Defeat each of the six mages at least once."],ru:["Шесть имён","Победите каждого из шести магов хотя бы раз."]},
+  {id:"six",c:"shatter",m:30,en:["Nine Names","Defeat each of the nine mages at least once."],ru:["Девять имён","Победите каждого из девяти магов хотя бы раз."]},
   {id:"clean",c:"updraft",m:25,en:["Untouched","Win a duel with at least 90% of your life."],ru:["Ни царапины","Выиграйте дуэль, сохранив хотя бы 90% жизни."]},
   {id:"alch",c:"blizzard",m:20,en:["Alchemist","Discover 6 reactions."],ru:["Алхимик","Откройте 6 реакций."]},
   {id:"rxall",c:"boiling",m:40,en:["Every Reaction","Discover every reaction."],ru:["Все реакции","Откройте все реакции до одной."]},
@@ -4928,7 +5019,7 @@ function drawMage(who,now){
     if(Math.random()<.18+elapsed*.09) A.parts.push({x:cx-rx+Math.random()*rx*2,y:FLOOR+2+Math.random()*8,vx:0,vy:-.02-Math.random()*.03-elapsed*.005,life:800,max:800,c:Math.random()<.6?cs[1]:"#8f9bb5"});
   }
   /* moonlit haze behind each mage, so the dark robes stand out */
-  if(!dead&&S.phase!=="rest") glow(mid(who),FLOOR-28,34,{forge:"#d8705a",thornwood:"#9fce9f",drowned:"#7fdcd8",sky:"#c4d6f0",page:"#ffffff"}[A.theme]||"#9d9cf0",.0052);
+  if(!dead&&S.phase!=="rest") glow(mid(who),FLOOR-28,34,{forge:"#d8705a",thornwood:"#9fce9f",drowned:"#7fdcd8",sky:"#c4d6f0",page:"#ffffff",kennel:"#b8ccc4",clock:"#d9b25c",chapel:"#d85a5a"}[A.theme]||"#9d9cf0",.0052);
   const w=ward(who);
   if(w&&!dead){
     const wc=EL[w.el||"void"].c,cx=mid(who),cy=FLOOR-27-lift,strong=w.absorb>=18,rx=25,ry=32,pu=1+.015*Math.sin(now/300);
@@ -5273,7 +5364,7 @@ function drawBoom(f,p){
   g.globalAlpha=1;
 }
 /* Low mist in the hall's own colour, drifting in two layers in front of the floor. */
-const MIST={drowned:"#5fc4c8",forge:"#a8483c",thornwood:"#7fae84",court:"#7a82d0",void:"#8a5ce0",sky:"#c4d6f0",page:"#9a94c8"};
+const MIST={drowned:"#5fc4c8",forge:"#a8483c",thornwood:"#7fae84",court:"#7a82d0",void:"#8a5ce0",sky:"#c4d6f0",page:"#9a94c8",kennel:"#8fa8a4",clock:"#a89050",chapel:"#b04850"};
 function drawMist(now){
   const col=MIST[A.theme]||MIST.court;
   for(let i=0;i<11;i++){const x=((i*31.7+(calm?0:now/(70+i*11))*(i%2?1:-1))%(W+80)+W+80)%(W+80)-40,front=i%3===0;soft(x,front?H-2:FBACK+3+(i%4)*2.5,30+(i*7)%19,front?8:5.5,col,front?.13:.1+.03*Math.sin(now/1300+i),true);}
@@ -5454,7 +5545,7 @@ function frameBody(now){
   now=A.vt;
   const vis=1;
   const theme=S.phase==="home"||S.phase==="rest"?"court":A.tearUntil>A.vt?rival().theme:rivalTheme(rival());
-  if(theme!==A.theme){A.theme=theme;portraitOf("you");if(S.phase!=="home") portraitOf(rival().id);paintBg(theme);document.body.style.setProperty("--tint",{drowned:"#1c7c84",forge:"#8a2f28",thornwood:"#3a7048",court:"#4b4aa8",void:"#6a35b8",sky:"#4a74b0",page:"#6b5aa0"}[theme]||"#4b4aa8");cv.parentNode.classList.toggle("page",theme==="page");}
+  if(theme!==A.theme){A.theme=theme;portraitOf("you");if(S.phase!=="home") portraitOf(rival().id);paintBg(theme);document.body.style.setProperty("--tint",{drowned:"#1c7c84",forge:"#8a2f28",thornwood:"#3a7048",court:"#4b4aa8",void:"#6a35b8",sky:"#4a74b0",page:"#6b5aa0",kennel:"#45605c",clock:"#7a6430",chapel:"#8a2230"}[theme]||"#4b4aa8");cv.parentNode.classList.toggle("page",theme==="page");}
   if(A.n%8===0) humUpdate();
   musicTick();
   g=mainG;g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=true;g.globalAlpha=1;g.globalCompositeOperation="source-over";
@@ -5521,6 +5612,9 @@ const SAY={
   hemlock:["Be quick. I can't hold the wall and you as well.","Careful. That went through you and into the wall.","Did it move? Tell me it didn't move.","Thank you. I was short of something to lean on."],
   vane:["Don't look down. I never do.","That was the wind. I only asked it.","Ah. It has noticed.","You let go of it. The wind doesn't ask twice."],
   kesh:["I have watched you climb these stairs for years.","In the vision you cry out sooner.","So it was you. I am glad I didn't say.","You built it so carefully. I remember."],
+  grenna:["Stay behind the gate. They haven't been fed.","Good. You bite. They respect that.","Hush now. Down. All of you, down. She can go up.","You left the fence open. They don't need telling twice."],
+  kell:["Four minutes to nine. You are exactly on time.","Yes. That was the one. I had it marked.","Is it… Did you hear a tick?","You will put that there. You have. Thank you."],
+  crane:["Come in, come in. Roll up your sleeve.","It's nothing. It's only blood. It comes back.","But who will do tomorrow? Somebody must do tomorrow.","How generous. I'll see that it is spent well."],
   unwritten:["You came in by the margin. You can leave by it.","I can take that word back. I can take them all back.","Finish it, then. No one ever has.","You wrote it. I decide what it means.","I gave away my own name to write this. What did you give?"]
 };
 /* Rival dread: once five gold stars have hung over the player in a duel they won, the next rival opens with DREAD instead. */
@@ -5531,6 +5625,9 @@ const DREAD={
   hemlock:"The roots said you were coming. The wall did not like it.",
   vane:"The wind talks about you now. I would be careful of that.",
   kesh:"You are famous in the embers. I'm sorry.",
+  grenna:"They have your scent already. They are lying down. They never lie down.",
+  kell:"I have seen how this goes eleven times. I keep stopping before the end.",
+  crane:"So many of them, and not a scratch. Who is paying for you, child?",
   unwritten:"I never wrote a word about you. Where are they coming from?"
 };
 function arrive(){
@@ -6078,7 +6175,7 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${isCards()?`<div class="row"><button class="btn ghost wide" data-act="opendeck">${esc(tx("deckEdit"))}</button></div>`:finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=6&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${isCards()&&(M.cards.free||M.cards.mail.length||M.motes>=FOLIO)?`<button class="btn ghost folcta" data-act="folios"><i class="book"></i><span>${esc(M.cards.free?tx("folFree"):M.cards.mail.length?tx("folMail",Math.min(12,M.cards.mail.length)):tx("folB",FOLIO))}</span></button>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=TRUTHS.length&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${isCards()&&(M.cards.free||M.cards.mail.length||M.motes>=FOLIO)?`<button class="btn ghost folcta" data-act="folios"><i class="book"></i><span>${esc(M.cards.free?tx("folFree"):M.cards.mail.length?tx("folMail",Math.min(12,M.cards.mail.length)):tx("folB",FOLIO))}</span></button>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${runSummary()}
       <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(isCards()?tx("earnedC",S.earned):tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ghost wide" data-act="home">${esc(tx("toSanctum"))}</button><button class="btn ghost" data-act="share">${esc(tx("shareBtn"))}</button></div>`;
   }
 }
