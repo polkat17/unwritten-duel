@@ -5,7 +5,7 @@ The owner chose painted dark fantasy (21 Dec 2026, "Yes") over pixel art, after 
 Results are saved to a file named in the tool result; copy it here. Seeds are fixed so a picture can be repeated.
 
 ## Rules
-- Not wired into the game yet. Wire a stage only when its whole set is complete, so painted and pixel art never stand side by side.
+- Stage 1 is wired since 24 Dec (game copies: art/dark/h, m, f). Wire a later stage only when its whole set is complete, so painted and pixel art never stand side by side.
 - Files: halls 1248x832 `art/dark/paint/halls/<theme>.webp`; mages 864x1152 on flat grey `mages/<id>.webp` (cut the background out when
   wiring; mages lose none of their glow); cards 1152x864 `cards/<card id>.webp`, shown cropped to the card. Convert for the game to webp near
   the size shown (halls about 860 px wide, mages 600 px high, cards 360 px wide), keeping these masters.
@@ -35,9 +35,18 @@ border, no frame."
 - [x] brakk (24): huge scarred forge-duellist, blackened iron and crimson leather, glowing cracked gauntlet, ember light
 - [x] moth (25): gaunt nun in violet and black, tattered moth-wing cloak, wide veil, a hollow iron lantern with pale flame
 - [x] kesh (26): ash oracle in charcoal rags, blindfolded, hair of smoke, ember eyes behind the cloth, burning orange hands
-- [ ] vane (27): tarnished silver saint, feathered wings of torn white cloth, broken halo, wind-blown pale robes, slender lance
-- [ ] unwritten (28): faceless tall figure in bone-white robes of blank torn pages, empty hood; unwritten2 (29): the same figure soaked in
+- [x] vane (27): tarnished silver saint, feathered wings of torn white cloth, broken halo, wind-blown pale robes, slender lance
+- [x] unwritten (28): faceless tall figure in bone-white robes of blank torn pages, empty hood; unwritten2 (29): the same figure soaked in
       dripping black ink, white void for a face
+- [x] new rivals for C4: grenna (41), kell (42), crane (43): cut out, with faces and MAGE anchors, not yet in RIVALS
+- [x] altar (51): props/altar, the Moonlit Altar
+- [x] kennel (44): Grenna's hall, moonlit ruined kennel yard with cages, chains and antlers
+- [ ] clock (45): Kell's hall. The inside of a colossal dead clock tower, gigantic stopped brass gears and hanging pendulums between gothic arches, an enormous
+      moonlit clock face window in the centre, dust in the light; black, tarnished brass, deep teal and pale gold light
+- [ ] blood (46): Crane's hall. A ruined blood chapel, a tall red altar under a broken rose window glowing deep crimson, rows of black candles, dark red banners, a
+      thin channel of blood in the stone; black, deep crimson, bone white and cold silver
+Game copies: mages are cut with rembg (isnet-general-use; pip install rembg onnxruntime), grey un-mixed from soft edges, cropped at the feet line, x0.44; faces 380 px
+around the face to 300x300; halls cropped to 1.44:1 at 1008x700, webp q80. All of it is tools/cut.py: `python3 tools/cut.py <mage id>` (add the face centre there).
 ## Stage 2: the 64 cards and frames (names, schools and effects are in CARDS in index.html)
 - [x] tidal (31), fireball (32), lance (33); the rest use seed 100 + position in CARDS
 ## Stage 3: effects, icons, rune emblems, close-up faces, creatures
