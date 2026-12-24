@@ -16,7 +16,7 @@ for i in ids:
   m=(nd.binary_dilation(a>.05,iterations=25)==0)&(yy<h*.8);bg=np.stack([X@np.linalg.lstsq(X[m.ravel()],rgb[...,c][m],rcond=None)[0] for c in range(3)],-1).reshape(h,w,3)
   a=np.clip((a-.08)/.84,0,1)
   lum=bg.mean(-1)-rgb.mean(-1);d=np.clip((np.abs(lum)-.13)/.16,0,1)*(yy<h*.86);d=nd.gaussian_filter(d,.8)
-  near=nd.binary_dilation(a>.5,iterations=70);a=np.maximum(a,np.where(near,d,0))
+  near=nd.binary_dilation(a>.5,iterations=260 if i=='you' else 70);a=np.maximum(a,np.where(near,d,0))
   # un-mix the grey studio from soft edges
   A=np.maximum(a,.08)[...,None];col=np.clip((rgb-bg*(1-A))/A,0,1);e=(a<.98)[...,None];col=np.where(e,col,rgb)
   # keep saturated glow outside the figure (light, not grey)
