@@ -41,15 +41,16 @@ border, no frame."
 - [x] new rivals for C4: grenna (41), kell (42), crane (43): cut out, with faces and MAGE anchors, not yet in RIVALS
 - [x] altar (51): props/altar, the Moonlit Altar
 - [x] kennel (44): Grenna's hall, moonlit ruined kennel yard with cages, chains and antlers
-- [ ] clock (45): Kell's hall. The inside of a colossal dead clock tower, gigantic stopped brass gears and hanging pendulums between gothic arches, an enormous
-      moonlit clock face window in the centre, dust in the light; black, tarnished brass, deep teal and pale gold light
-- [ ] blood (46): Crane's hall. A ruined blood chapel, a tall red altar under a broken rose window glowing deep crimson, rows of black candles, dark red banners, a
-      thin channel of blood in the stone; black, deep crimson, bone white and cold silver
+- [x] clock (45): Kell's hall; the painted hands were taken off the dial in the game copy, the game draws its own at 8:56
+- [x] chapel (46): Crane's hall
+Stage 1 is complete (25 Dec).
 Game copies: mages are cut with rembg (isnet-general-use; pip install rembg onnxruntime), grey un-mixed from soft edges, cropped at the feet line, x0.44; faces 380 px
 around the face to 300x300; halls cropped to 1.44:1 at 1008x700, webp q80. All of it is tools/cut.py: `python3 tools/cut.py <mage id>` (add the face centre there).
 ## Stage 2: the cards
 Since 25 Dec every card has a repainted scene (tools/cards.py: the owner's pixel scene, enlarged by an open upscaler and set in our halls), so nothing on a card is pixel art and
 masters may go in ONE AT A TIME. Paint with the CARD frame, save the master as cards/<card id>.webp, run `python3 tools/cards.py masters <school>`, look at the card, commit both files.
 Names, schools and effects are in CARDS in index.html; seed 100 + position in CARDS. Paint the rare cards and Words first, then the starters' cards, then the rest.
-- [x] tidal (31), fireball (32), lance (33), all three in the game
+- [x] tidal (31), fireball (32), lance (33); 25 Dec: sunfall (105), boiling (114), zero (123), wrath (132), forest (141), skysplit (150): 9 in the game, 123 to go
+- Next, the other Words: judgedawn (159, a colossal pillar of pale gold light through the broken dome of a black cathedral), unmaking (170), exsang (183), colossus (195),
+  heavens (207), collapse (219), hour (231); then the rare cards. If a picture comes with a white margin, crop it off.
 ## Stage 3: effects, close-up faces, creatures (icons, emblems and frames are done: vectors, tools/ui.py). `tools/cards.py creatures` and `fx` repaint the owner's sheets without quota.
