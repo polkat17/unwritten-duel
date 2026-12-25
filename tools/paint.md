@@ -47,6 +47,9 @@ border, no frame."
       thin channel of blood in the stone; black, deep crimson, bone white and cold silver
 Game copies: mages are cut with rembg (isnet-general-use; pip install rembg onnxruntime), grey un-mixed from soft edges, cropped at the feet line, x0.44; faces 380 px
 around the face to 300x300; halls cropped to 1.44:1 at 1008x700, webp q80. All of it is tools/cut.py: `python3 tools/cut.py <mage id>` (add the face centre there).
-## Stage 2: the 64 cards and frames (names, schools and effects are in CARDS in index.html)
-- [x] tidal (31), fireball (32), lance (33); the rest use seed 100 + position in CARDS
-## Stage 3: effects, icons, rune emblems, close-up faces, creatures
+## Stage 2: the cards
+Since 25 Dec every card has a repainted scene (tools/cards.py: the owner's pixel scene, enlarged by an open upscaler and set in our halls), so nothing on a card is pixel art and
+masters may go in ONE AT A TIME. Paint with the CARD frame, save the master as cards/<card id>.webp, run `python3 tools/cards.py masters <school>`, look at the card, commit both files.
+Names, schools and effects are in CARDS in index.html; seed 100 + position in CARDS. Paint the rare cards and Words first, then the starters' cards, then the rest.
+- [x] tidal (31), fireball (32), lance (33), all three in the game
+## Stage 3: effects, close-up faces, creatures (icons, emblems and frames are done: vectors, tools/ui.py). `tools/cards.py creatures` and `fx` repaint the owner's sheets without quota.

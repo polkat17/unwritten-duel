@@ -305,13 +305,13 @@ body{font-size:16px}
 .dscene.fan .cd{position:absolute;bottom:4px;left:50%;margin-left:-36px;transform-origin:50% 130%}.dscene.fan .cd:nth-child(1){transform:rotate(-15deg)}.dscene.fan .cd:nth-child(2){transform:rotate(15deg)}.dscene.fan .cd:nth-child(3){transform:none}
 .port{display:block;flex:none;width:calc(104px*var(--s,1));height:calc(104px*var(--s,1));background:url(art/dark/f/you.webp) center/contain no-repeat}.port.l{scale:-1 1}
 /* sprites */
-.ic{display:inline-block;flex:none;width:calc(16px*var(--s));height:calc(16px*var(--s));background:url(art/ui/icons.png) calc(-16px*var(--x)*var(--s)) calc(-16px*var(--y)*var(--s))/calc(128px*var(--s)) calc(80px*var(--s)) no-repeat;image-rendering:pixelated;vertical-align:-3px}
-.em{display:inline-block;flex:none;width:calc(16px*var(--s));height:calc(16px*var(--s));background:url(art/cards/emblems.png) calc(-16px*var(--x)*var(--s)) 0/calc(208px*var(--s)) calc(16px*var(--s)) no-repeat;image-rendering:pixelated;vertical-align:-3px}
+.ic{display:inline-block;flex:none;width:calc(16px*var(--s));height:calc(16px*var(--s));background:url(art/dark/ui/icons.webp) calc(-16px*var(--x)*var(--s)) calc(-16px*var(--y)*var(--s))/calc(128px*var(--s)) calc(64px*var(--s)) no-repeat;vertical-align:-3px}
+.em{display:inline-block;flex:none;width:calc(16px*var(--s));height:calc(16px*var(--s));background:url(art/dark/ui/emblems.webp) calc(-16px*var(--x)*var(--s)) 0/calc(208px*var(--s)) calc(16px*var(--s)) no-repeat;vertical-align:-3px}
 /* cards */
-.cd{position:relative;display:block;flex:none;width:calc(72px*var(--k));height:calc(104px*var(--k));image-rendering:pixelated;text-align:center;font-family:var(--body);color:var(--chalk)}
-.cd .scene{position:absolute;left:calc(4px*var(--k));top:calc(4px*var(--k));width:calc(64px*var(--k));height:calc(48px*var(--k));z-index:-1;image-rendering:pixelated}.cd{isolation:isolate}
-.cd .gem{position:absolute;right:calc(2px*var(--k));top:calc(2px*var(--k));width:calc(8px*var(--k));height:calc(8px*var(--k));background-image:url(art/cards/gems.png);background-size:calc(32px*var(--k)) calc(8px*var(--k));background-repeat:no-repeat}
-.cd .cost{position:absolute;left:0;top:0;width:max(18px,calc(12px*var(--k)));height:max(18px,calc(12px*var(--k)));background:url(art/cards/badges.png) 0 0/300% 100% no-repeat;font:700 max(10px,calc(5.4px*var(--k)))/max(18px,calc(12px*var(--k))) var(--body);color:#fff;text-shadow:0 1px 0 #1b1440}
+.cd{position:relative;display:block;flex:none;width:calc(72px*var(--k));height:calc(104px*var(--k));text-align:center;font-family:var(--body);color:var(--chalk)}
+.cd .scene{position:absolute;left:calc(2.6px*var(--k));top:calc(2.6px*var(--k));width:calc(66.8px*var(--k));height:calc(57.6px*var(--k));z-index:-1;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%)}.cd .orn{position:absolute;inset:0;pointer-events:none}.cd{isolation:isolate}
+.cd .gem{position:absolute;right:calc(2px*var(--k));top:calc(2px*var(--k));width:calc(8px*var(--k));height:calc(8px*var(--k));background-image:url(art/dark/ui/gems.webp);background-size:calc(32px*var(--k)) calc(8px*var(--k));background-repeat:no-repeat}
+.cd .cost{position:absolute;left:0;top:0;width:max(18px,calc(12px*var(--k)));height:max(18px,calc(12px*var(--k)));background:url(art/dark/ui/badges.webp) 0 0/300% 100% no-repeat;font:700 max(10px,calc(5.4px*var(--k)))/max(18px,calc(12px*var(--k))) var(--body);color:#fff;text-shadow:0 1px 0 #1b1440}
 .cd .nm{position:absolute;left:calc(4px*var(--k));right:calc(4px*var(--k));top:calc(55px*var(--k));height:calc(10px*var(--k));font-weight:700;font-size:9px;line-height:calc(10px*var(--k));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}.cd .nm.long{font-size:7.6px;letter-spacing:-.03em}
 .cd .rl{position:absolute;left:calc(5px*var(--k));right:calc(5px*var(--k));top:calc(69px*var(--k));height:calc(23px*var(--k));font-size:8.2px;line-height:1.26;letter-spacing:-.02em;color:#d5dbee;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cd.big .nm{font-size:17px}.cd.big .nm.long{font-size:15px;letter-spacing:0}.cd.big .rl{font-size:12px;line-height:1.3}html[lang=ru] .cd.big .rl{font-size:11px;line-height:1.25}html[lang=ru] .cd:not(.big) .rl{font-size:7.6px;letter-spacing:-.035em}.cd.big .rl{letter-spacing:0}.fan .rl{visibility:hidden}html[lang=ru] .cd.big .nm.long{font-size:13.5px}
@@ -328,7 +328,7 @@ body{font-size:16px}
 #cbar .rnd{width:52px;text-align:center}#cbar .rnd small{display:block;font-size:11px;color:var(--dust);line-height:1.1}#cbar .rnd b{font-size:20px;line-height:1.05;color:var(--brass)}
 #cres{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cp{background:var(--slate-2);border:1px solid var(--slate-3);border-top-color:var(--line);padding:6px 9px}.cp p{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dust);margin-bottom:4px}.cp b{color:var(--brass)}.cp.mana b{color:#bfe4ff}.cp.mana .lb u{background:linear-gradient(#62a8ff 2px,#2f6fd0 2px)}
 .cp.up{border-color:var(--brass);animation:popUp .5s}@keyframes popUp{40%{transform:scale(1.03);box-shadow:0 0 12px rgba(255,211,106,.5)}}
-.stars{display:flex;gap:6px;height:16px}.stars>i{width:16px;height:16px;background:url(art/cards/gems.png) -48px 0/64px 16px no-repeat;image-rendering:pixelated;filter:grayscale(1) brightness(.3)}.stars>i.on{filter:none}
+.stars{display:flex;gap:6px;height:16px}.stars>i{width:16px;height:16px;background:url(art/dark/ui/gems.webp) -48px 0/64px 16px no-repeat;filter:grayscale(1) brightness(.34)}.stars>i.on{filter:none}
 #cfloor{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;height:28px}.fl{font-size:11.5px;color:var(--dust);white-space:nowrap}.cn{display:flex;align-items:center;gap:5px;padding:2px 8px 2px 4px;background:var(--slate-2);border:1px solid var(--line);font-size:12px;white-space:nowrap}.cn.me{border-color:#2f6fd0}.cn.th{border-color:#c2452a}
 #cmsg{height:88px;overflow-y:auto;font-size:12.5px;line-height:1.42;color:#c7cee3;scrollbar-width:thin;display:flex;flex-direction:column;gap:3px;justify-content:safe center}#cmsg .btn{width:100%}#cmsg .gold{color:var(--brass)}#cmsg .warn{color:var(--foe)}#cmsg ol{counter-reset:n}#cmsg li{counter-increment:n;padding-left:16px;position:relative}#cmsg li::before{content:counter(n);position:absolute;left:0;color:var(--dust);font-weight:700}#cmsg li b{color:var(--chalk)}
 .mull{display:flex;gap:10px;align-items:center}.mull p{flex:1}#cmsg .mull .btn{width:auto;flex:none;font-size:14px;padding:8px 12px;display:flex;gap:6px;align-items:center}
@@ -474,7 +474,7 @@ html[lang=ru] .btn{font-size:22px}html[lang=ru] .btn.ghost{font-size:19px}html[l
 .cp.up{border:0;box-shadow:inset 0 0 0 1px #a9efe4,0 0 30px rgba(95,240,220,.5)}
 .cn{clip-path:none;background:linear-gradient(0deg,rgba(80,220,205,.26),transparent)!important;border-bottom:1px solid #7de3d6;color:#d6fff9;font-size:13px}.cn.th{background:linear-gradient(0deg,rgba(150,90,255,.32),transparent)!important;border-color:#b28cff;color:#e8dbff}
 #cmsg{font-size:14.5px;color:#c3d0e0}#cmsg .gold,.killcap,.killcap.sig{color:#a9efe4}.ruling{border-color:#7de3d6}.ruling h3{color:#a9efe4}
-.cd{font-family:var(--body)}.cd .scene{filter:saturate(.72) contrast(1.16) brightness(.92)}.cd:not(.big){box-shadow:0 0 0 1px #04060a}.hc{filter:drop-shadow(0 6px 9px #000)}
+.cd{font-family:var(--body)}.cd:not(.big){box-shadow:0 0 0 1px #04060a}.hc{filter:drop-shadow(0 6px 9px #000)}
 @keyframes rdy{0%,100%{filter:drop-shadow(0 0 2px #dffffa) drop-shadow(0 0 8px rgba(95,240,220,.7))}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 19px rgba(95,240,220,1))}}
 .cd.big .nm{color:#f2f8ff;font-weight:400}.cd.big .rl{font-size:13.5px;line-height:1.24}html[lang=ru] .cd.big .rl{font-size:12.3px}
 #lift{background:radial-gradient(60% 46% at 50% 42%,rgba(18,34,48,.86),rgba(2,3,7,.96))}.ltag{background:linear-gradient(90deg,transparent,rgba(48,140,140,.5) 18% 82%,transparent)}
@@ -561,8 +561,8 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .r3{font-size:14px;line-height:1.35;text-align:center;color:#8b9bb0}.r3 b{font:400 15px/1 var(--display);color:#b28cff}.r3.on{color:#e8ddff}.scr{display:flex;align-items:center;justify-content:center;gap:9px}
 .cd.locked>.scene{filter:grayscale(1) brightness(.35)}.lockb{position:absolute;left:0;right:0;top:calc(20px*var(--k));font:400 21px/1.1 var(--display);color:#d9c6ff;text-shadow:0 0 12px #7a3bd0,0 2px 2px #000}.det .lb{width:100%}
 .rw.gift{--glass:linear-gradient(160deg,rgba(52,30,88,.92),rgba(9,8,20,.96));animation:giftIn .7s cubic-bezier(.2,1.2,.4,1)}.rw.gift small{color:#cfa8ff;font:italic 500 14px/1.2 var(--body)}.rt .dim{color:#93a2b8}.rt em.up{background:#2a1748;color:#e8d8ff;box-shadow:inset 0 0 0 1px #b28cff}.rt em.ink{background:#0d1a2a;color:#b9d3ee;box-shadow:inset 0 0 0 1px #5f7d9f}@keyframes giftIn{0%{opacity:0;transform:translateY(-14px) scale(.96);filter:brightness(2.4)}}
-.collh{display:flex;justify-content:space-between;align-items:center}.inkb{display:flex;gap:6px;align-items:center;font-weight:600;color:#cfe0f0}.filt.rar{align-items:center}.filt.rar button{min-width:44px;min-height:40px;line-height:1;padding:0 12px;color:#cfe0f0;font:500 14px/1 var(--body);display:grid;place-items:center}.filt.rar>i{flex:1}.gemb{width:16px;height:16px;background:url(art/cards/gems.png) calc(-16px*var(--g)) 0/64px 16px;image-rendering:pixelated}
-.gc small .ic{margin-right:3px}.gc.miss .cd{filter:brightness(.42) saturate(.35)}.gc.unk{cursor:default}.cback{display:block;width:72px;height:104px;background:url(art/cards/back.png) 0 0/72px 104px;image-rendering:pixelated;filter:saturate(.4) brightness(.55)}
+.collh{display:flex;justify-content:space-between;align-items:center}.inkb{display:flex;gap:6px;align-items:center;font-weight:600;color:#cfe0f0}.filt.rar{align-items:center}.filt.rar button{min-width:44px;min-height:40px;line-height:1;padding:0 12px;color:#cfe0f0;font:500 14px/1 var(--body);display:grid;place-items:center}.filt.rar>i{flex:1}.gemb{width:16px;height:16px;background:url(art/dark/ui/gems.webp) calc(-16px*var(--g)) 0/64px 16px}
+.gc small .ic{margin-right:3px}.gc.miss .cd{filter:brightness(.42) saturate(.35)}.gc.unk{cursor:default}.cback{display:block;width:72px;height:104px;background:url(art/dark/ui/back.webp) 0 0/72px 104px;filter:brightness(.8)}
 @media (prefers-reduced-motion:reduce){.rw.gift,.ranks .new b{animation:none}}
 /* folios */
 #deckBtn,#folBtn,#vbBtn,#dailyBtn{flex:1 1 calc(50% - 6px);min-width:0;padding-inline:6px;font-size:18px}
@@ -602,6 +602,9 @@ i.book{display:block;width:192px;height:256px;background:url(art/ui/folio.png) 0
 .wcards{display:flex;flex-direction:column;gap:12px}.wcard{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:20px 22px 18px;border:0;cursor:pointer;color:#dbe7f0;background:radial-gradient(60% 90% at 50% 0,rgba(122,79,214,.34),transparent),#080c14;box-shadow:inset 0 0 0 1px rgba(159,180,201,.38),inset 0 0 0 5px rgba(4,6,10,.6);animation:deal .4s ease-out both}.wcard b{font:400 42px/1 var(--display);color:#f3ecff;text-shadow:0 0 22px rgba(178,140,255,.75)}.wcard i{font-size:15.500px;line-height:1.35;color:#b9c7d6}.wcard.sel{box-shadow:inset 0 0 0 1px #cfa8ff,inset 0 0 0 5px rgba(4,6,10,.6),0 0 30px rgba(178,140,255,.5)}
 .gpages{display:flex;flex-direction:column;gap:22px}.gpage{border-left:2px solid var(--pc);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:8px}.gpage header{display:flex;gap:10px;align-items:center}.gpage h3{font:400 24px/1.1 var(--display);margin:0;flex:1;color:#f1f8ff}.gpage em,.gr{font:400 17px/1 var(--display);color:#cfa8ff;font-style:normal}.gpage blockquote{margin:0;font:italic 400 18px/1.42 var(--body);color:#cfe0ea}.gmeta{color:#93a2b8;font-size:14px}.grx{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.grx span{padding:3px 9px;font-size:13.500px;color:#a9efe4;box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.grx small{color:#93a2b8;font-size:13.500px}
 #chipExit{color:#ffd9df}#grimBtn{flex:1 1 calc(50% - 6px);min-width:0;padding-inline:6px;font-size:18px}
+/* painted cards, drawn sigils (25 Dec): art/dark/ui is drawn by tools/ui.py, art/dark/cards by tools/cards.py */
+.cd .nm{top:calc(54.5px*var(--k));height:calc(11px*var(--k));line-height:calc(11px*var(--k));font-weight:600;color:#f4faff;text-shadow:0 0 3px #000,0 1px 4px #000,0 0 9px #000}.cd .gem{right:calc(3px*var(--k));top:calc(3.4px*var(--k));width:calc(8.500px*var(--k));height:calc(8.500px*var(--k));background-size:400% 100%!important;filter:drop-shadow(0 0 2px #000)}.cd .rl{color:#dbe6f0}
+.cd{border-radius:calc(2.2px*var(--k))}.gl{display:inline-block;vertical-align:-5px;margin-right:7px;line-height:0;filter:drop-shadow(0 0 5px var(--pc))}.gl.riv{filter:drop-shadow(0 0 4px #b28cff) saturate(.6)}.clash .gl{margin:0}.cxp{display:flex;justify-content:center;gap:5px;height:30px;align-items:center}.cx.unk .cxp{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px #6f86a0)}.cd .rl{top:calc(68.5px*var(--k));height:calc(22.500px*var(--k))}.hc .rib{top:calc(39px*var(--k))}#csig .ic{width:28px;height:28px;background-size:224px 112px;background-position:calc(-28px*var(--x)) calc(-28px*var(--y))}#csig button.win .ic{filter:drop-shadow(0 0 7px #7de3d6)}.rn .em{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rc) 60%,transparent))}
 /* THE WRITTEN DUEL'S HAND and THE WIDE DUEL (25 Dec): written spells are pages in a row, like cards; from 1080 px the duel has three columns (dock moves the nodes) */
 .written-on #duel{margin-top:0}.strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;align-items:center;min-height:42px;margin:0 -16px;padding:0 16px}.written-on .strip>#words,.written-on .strip>#ideas{overflow:visible;flex:none;min-height:0}.written-on .strip #ideas button{max-width:290px;min-height:38px}.strip .lbl{display:none}
 .written-on #tale{height:90px}.written-on #actbar{gap:5px}.written-on #writebox{gap:5px}.written-on #writebox textarea{min-height:78px;padding:12px 16px}.written-on #wfloor{min-height:28px}.written-on .cpage{margin-bottom:0}.written-on #desk,.written-on #duel{padding:0;background:none;box-shadow:none;border:0;border-image:none}#chronicle.wait{visibility:hidden}.written-on #bookWrap,.written-on #sigWrap{background:none;box-shadow:none;border:0;padding:0;border-image:none}.written-on #pCast{background:none;box-shadow:none;border:0;padding:0;gap:14px}.written-on #pCast::before,.written-on #pCast::after{display:none}
@@ -797,6 +800,10 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      soft() and dotSprite() (smooth light), ellipse(), px() (small ones become sparks); never blocks of pixels. Spells and sparks go on their own layer (fxg) with a
      bloom. Older pixel sheets pass through up2 and are drawn smoothly. A new rival needs its three pictures and a MAGE entry. The pixel mage and code hall
      remain only as fallbacks when a picture fails to load.
+   - PAINTED CARDS AND DRAWN SIGILS (25 Dec): card scenes are art/dark/cards/<school>.webp (4 x 3 cells of 384 x 288), built by tools/cards.py: a cell is a painted
+     master (art/dark/paint/cards/<card id>.webp) when there is one, otherwise the owner's pixel scene repainted by an open upscaler and set in our halls. A new master
+     goes in with "tools/cards.py masters". Icons, school emblems, gems, cost badges, card frames, rarity corners and the card back are vectors: tools/ui.py ->
+     art/dark/ui. cardHtml, icon, emblem, glyphOf (now the spell's school sigil). No pixel sheet is left on the page; do not bring one back.
    - THE WIDE DUEL (25 Dec): dock() moves nodes (DOCK) into #colL and #colR when a duel is on and the window is at least 1080 px wide, and back to their markers
      otherwise; body.wide. New duel panels belong in a column there, in the single file of the page on phones. #cans: what the deck can build.
    - Everything between ENGINE-START and ENGINE-END must stay free of DOM
@@ -983,7 +990,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      fantasy: black glass, silver filigree and thorns, moon phases, teal (#7de3d6, the player) against violet (#b28cff, the rival). Forum for titles and
      buttons, Spectral for text (both have Cyrillic). Ornaments are generated curling vines (--c1..--c4 corners, --arena frame). HALLS and paintBg paint every hall;
      art/dark/ holds repainted mages, portraits and card frames (darkArt falls back to the owner's originals, which must never be changed).
-     Not yet repainted: card scenes and creatures (CSS/graded only). No gold gradients, no flat panels, no bright cheerful colours.
+     No gold gradients, no flat panels, no bright cheerful colours.
    - Drawn effects (drawSheet, RXART): art/fx_react_<id>.png replaces the code-drawn reaction when loaded; art/fx_end_<id>.png plays for a Word.
    - The collection (22 Dec): own, got, seen, ink, gifts in M.cards; addCopy, rankOf, scribeCard, mark3, GIFT, RANK3 in the engine; renderDetail (the full
      card), giftRow and the deck screen's All view on the page. got decides the rank, own what a deck may hold. cardText/cardPk already include the rank.
@@ -1018,6 +1025,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"25 Dec 2026",t:"All 132 cards have been repainted. Every scene now stands in one of the tower's halls, framed in black glass and silver, and every sigil, school mark and gem has been drawn anew.",ru:"Все 132 карты нарисованы заново. Каждая сцена происходит в одном из залов башни, в раме из чёрного стекла и серебра, а все знаки, гербы школ и самоцветы прорисованы с нуля."},
   {d:"25 Dec 2026",t:"On a computer the duel now fills the whole window: the hall in the middle, your mana, floor and spells on the left, the rival's words and the chronicle on the right.",ru:"На компьютере дуэль занимает всё окно: зал посередине, слева ваша мана, поле и заклинания, справа слова соперника и летопись."},
   {d:"25 Dec 2026",t:"In the written duel your own spells lie before you as pages. A page glows when the floor has something for it to answer, and says what the two would become.",ru:"В письменной дуэли ваши заклинания лежат перед вами страницами. Страница светится, когда ей есть на что ответить, и говорит, что из этого выйдет."},
   {d:"24 Dec 2026",t:"Every spell has been repainted. Meteors burn a road through the sky, waves curl and break, lightning crawls across the stones, chains fly in from the walls, and a heavy blow lands with a cut of white light.",ru:"Все заклинания нарисованы заново. Метеоры прожигают небо, волны закручиваются и рушатся, молнии ползут по камням, цепи вылетают из стен, а тяжёлый удар рассекает зал белым светом."},
@@ -3415,7 +3423,7 @@ function readJSON(k){let r=null;try{r=localStorage.getItem(k);}catch(e){return n
 function saneObj(m){return !!m&&typeof m==="object"&&!Array.isArray(m);}
 function fixMeta(m){
   const d=newMeta(),o=Object.assign(d,saneObj(m)?m:{});
-  o.book=Array.isArray(o.book)?o.book.filter(b=>saneObj(b)&&typeof b.name==="string"&&b.name):[];
+  o.book=Array.isArray(o.book)?o.book.filter(b=>saneObj(b)&&typeof b.name==="string"&&b.name):[];for(const b of o.book) if(!EL[b.el]) b.el="void";
   if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
   const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
   if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!Array.isArray(o.achc)) o.achc=[];if(!Array.isArray(o.vgift)) o.vgift=[];if(!saneObj(o.beat)) o.beat={};if(!saneObj(o.verses)) o.verses={};
@@ -3659,12 +3667,7 @@ function glyphPal(b){
 }
 function glyphOf(b,force,rival){
   if(!b||(!force&&(b.sig||0)<3)) return "";
-  const rows=GLYPHS[b.motion]||GLYPHS.orb,pal=glyphPal(b);
-  let r="";rows.forEach((row,y)=>{for(let x=0;x<8;x++){const k=row.charCodeAt(x)-49;if(k>=0&&k<3) r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[k]}"/>`;}});
-  /* a rival's illumination is cracked through and blotted with ink */
-  if(rival){[[5,0],[4,1],[4,2],[3,3],[4,4],[3,5],[2,6],[2,7]].forEach(([x,y])=>{r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0b0710"/>`;});
-    r+=`<rect x="6" y="5" width="2" height="2" fill="#0b0710"/><rect x="5" y="6" width="1" height="2" fill="#0b0710"/><rect x="7" y="7" width="1" height="1" fill="${pal[0]}"/>`;}
-  return `<svg class="glyph" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  return `<i class="gl${rival?" riv":""}" style="--pc:${glyphPal(b)[1]}">${emblem(runeOf(Object.assign({},b,{written:true})),1.25)}</i>`;
 }
 /* Illuminated chronicle line: a grand combination or fatal blow is headed by its glyph and written in its palette. */
 function illVars(x){const pal=glyphPal({palette:x.ill.p,el:x.ill.el});return `color:${pal[2]};--ink:${pal[1]};--deep:${pal[0]}`;}
@@ -6195,12 +6198,7 @@ function renderCodex(){
   const n=list.filter(r=>known.includes(r.name)).length,key=known.join("|")+LANG;
   $("codexLabel").textContent=tx("codexLabel",n,list.length);
   if($("codex").dataset.k===key) return;$("codex").dataset.k=key;
-  $("codex").innerHTML=list.map((r,i)=>{const k=known.includes(r.name);return `<div class="cx${k?"":" unk"}"><canvas width="20" height="10" data-i="${i}"></canvas><b>${esc(k?L(r.name):tx("unknownRx"))}</b>${k&&r.tags.length?`<span>${esc(r.tags.map(t=>L(TAGS[t].name)).join(" + "))}</span>`:""}</div>`;}).join("");
-  for(const c of $("codex").querySelectorAll("canvas")){
-    const r=list[+c.dataset.i],k=known.includes(r.name),x=c.getContext("2d"),cols=r.tags.length?r.tags.map(t=>TAGS[t].c):[["#ffffff","#c9a2ff","#7a4fd6"],["#fff1b8","#ff8a3d","#c7372f"]];
-    [[6,cols[0]],[13,cols[1]]].forEach(([cx,cc],j)=>{for(let y=-4;y<=4;y++) for(let xx=-4;xx<=4;xx++){const d=xx*xx+y*y;if(d>18) continue;if(j===1&&(cx+xx-6)*(cx+xx-6)+y*y<=18&&(xx+y)%2) continue;
-      x.fillStyle=k?(d>12?cc[2]:d>4?cc[1]:cc[0]):(d>12?"#1a2428":"#2a3a40");x.fillRect(cx+xx,5+y,1,1);}});
-  }
+  $("codex").innerHTML=list.map((r,i)=>{const k=known.includes(r.name);return `<div class="cx${k?"":" unk"}"><i class="cxp">${r.tags.length?r.tags.map(t=>icon(t,1.75)).join(""):icon("res",1.75)}</i><b>${esc(k?L(r.name):tx("unknownRx"))}</b>${k&&r.tags.length?`<span>${esc(r.tags.map(t=>L(TAGS[t].name)).join(" + "))}</span>`:""}</div>`;}).join("");
 }
 /* THE WIDE DUEL (25 Dec): from 1080 px a duel has three columns. The nodes themselves move into #colL and #colR and back to a marker left in their place,
    so every render function keeps writing to the same ids and nothing exists twice. */
@@ -6341,8 +6339,9 @@ const icon=(k,s)=>`<i class="ic" style="--s:${s||1};--x:${ICON[k]%8};--y:${Math.
 const emblem=(i,s)=>`<i class="em" style="--s:${s||1};--x:${frOf(i)}"></i>`;
 /* One card, drawn from the owner's sheets: scene, frame, rarity overlay, gem and mana badge; k = 1 in the hand, 2 or 3 when lifted. */
 function cardHtml(id,k,res,cls,extra){
-  const c=CARD[id],ov=c.rarity===3?"url(art/cards/legend.png) 0 0/calc(72px*var(--k)) calc(104px*var(--k)) no-repeat,":c.rarity?`url(art/cards/rarity.png) calc(${-72*(c.rarity-1)}px*var(--k)) 0/calc(144px*var(--k)) calc(104px*var(--k)) no-repeat,`:"";
-  return `<span class="cd ${cls||""}" style="--k:${k};background:${ov}url(art/dark/frames.png) calc(${-72*frOf(c.school)}px*var(--k)) 0/calc(936px*var(--k)) calc(104px*var(--k)) no-repeat"><span class="scene" style="background:url(art/cards/${SCHOOLS[c.school].id}.png) calc(${-64*(c.art%4)}px*var(--k)) calc(${-48*Math.floor(c.art/4)}px*var(--k))/calc(256px*var(--k)) calc(144px*var(--k)) no-repeat"></span><span class="gem" style="background-position:calc(${-8*c.rarity}px*var(--k)) 0"></span><span class="cost">${cardMana(id)}</span><span class="nm" style="--n:${clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)};font-size:${k<2?clamp(62*k/(cardName(id).length*(LANG==="ru"?.63:.57)),6,8.6*k).toFixed(1):clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)}px">${esc(cardName(id))}</span><span class="rl">${esc(k>=2?cardText(id,res):cardShort(id,res))}</span>${rankOf(id)>1?`<span class="rkm r${rankOf(id)}">${rankOf(id)>2?"III":"II"}</span>`:""}${extra||""}</span>`;
+  const c=CARD[id],ov=c.rarity===3?"url(art/dark/ui/legend.webp) 0 0/100% 100%":c.rarity?`url(art/dark/ui/rarity.webp) ${c.rarity>1?100:0}% 0/200% 100%`:"";
+  /* a cell of the painted sheet is 76.8 by 57.6 card units, five units of it cut on either side */
+  return `<span class="cd ${cls||""}" style="--k:${k};background:url(art/dark/ui/frames.webp) calc(${-72*frOf(c.school)}px*var(--k)) 0/calc(936px*var(--k)) calc(104px*var(--k)) no-repeat"><span class="scene" style="background:url(art/dark/cards/${SCHOOLS[c.school].id}.webp) calc(${(-76.8*(c.art%4)-5).toFixed(1)}px*var(--k)) calc(${(-57.6*Math.floor(c.art/4)).toFixed(1)}px*var(--k))/calc(307.2px*var(--k)) calc(172.8px*var(--k)) no-repeat"></span>${ov?`<i class="orn" style="background:${ov}"></i>`:""}<span class="gem" style="background-position:${(c.rarity*100/3).toFixed(2)}% 0"></span><span class="cost">${cardMana(id)}</span><span class="nm" style="--n:${clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)};font-size:${k<2?clamp(62*k/(cardName(id).length*(LANG==="ru"?.63:.57)),6,8.6*k).toFixed(1):clamp(190/(cardName(id).length*(LANG==="ru"?.63:.57)),12,17).toFixed(1)}px">${esc(cardName(id))}</span><span class="rl">${esc(k>=2?cardText(id,res):cardShort(id,res))}</span>${rankOf(id)>1?`<span class="rkm r${rankOf(id)}">${rankOf(id)>2?"III":"II"}</span>`:""}${extra||""}</span>`;
 }
 const tagName=t=>L(TAGS[t].name);
 /* The full card (T.lift {id, deck}): rank tiles, scribing with ink, and the deck buttons. A Word not yet earned shows how to earn it. */
