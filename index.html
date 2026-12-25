@@ -570,7 +570,7 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .folst{position:relative;height:330px;overflow:hidden;display:grid;place-items:center;margin:0 -16px;background:radial-gradient(46% 44% at 50% 52%,color-mix(in srgb,var(--rg,#7de3d6) 34%,transparent),transparent),radial-gradient(70% 34% at 50% 100%,rgba(125,227,214,.16),transparent);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 .folst .rays{position:absolute;width:620px;height:620px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent) 0 4deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 82%);mask:radial-gradient(closest-side,#000 10%,transparent 82%);animation:spin 60s linear infinite;opacity:.5}@keyframes spin{to{rotate:360deg}}
 .folst .ring{position:absolute;width:292px;height:292px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(159,180,201,.45),inset 0 0 0 9px rgba(4,6,10,.35),inset 0 0 0 10px rgba(159,180,201,.22),0 0 50px color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent);background:repeating-conic-gradient(rgba(200,216,232,.5) 0 .5deg,transparent .5deg 11.25deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);animation:spin 90s linear infinite reverse}
-.book{display:block;width:192px;height:256px;background:url(art/ui/folio.png) 0 0/1344px 256px;image-rendering:pixelated;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) contrast(1.12) brightness(.86) drop-shadow(0 18px 18px #000);position:relative;z-index:1}.shop .book{animation:bobb 4.200s ease-in-out infinite}.opening .book{animation:folOpen 1.300s steps(6) forwards}@keyframes folOpen{to{background-position-x:-1152px}}
+i.book{display:block;width:192px;height:256px;background:url(art/ui/folio.png) 0 0/1344px 256px;image-rendering:pixelated;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) contrast(1.12) brightness(.86) drop-shadow(0 18px 18px #000);position:relative;z-index:1}.shop .book{animation:bobb 4.200s ease-in-out infinite}.opening .book{animation:folOpen 1.300s steps(6) forwards}@keyframes folOpen{to{background-position-x:-1152px}}
 .open .book{background-position-x:-1152px;opacity:.5;translate:0 44px}.open .rays{opacity:.8}.r2 .rays,.r3 .rays{opacity:1;animation-duration:22s}.opening .rays{animation:rayIn 1.400s ease-in both}@keyframes rayIn{0%{opacity:0;scale:.3}60%{opacity:.2;scale:.6}}
 .mt,.fsp{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#eafffb;box-shadow:0 0 8px 2px var(--rg,#7de3d6);z-index:4}.mt{animation:mote 6s linear infinite;animation-delay:var(--d)}@keyframes mote{0%{transform:rotate(var(--a)) translateX(var(--r)) scale(.4);opacity:0}30%{opacity:.9}100%{transform:rotate(calc(var(--a) + 70deg)) translateX(calc(var(--r) + 40px)) scale(.9);opacity:0}}
 .folv{cursor:pointer;position:relative;--rg:#7de3d6}.folv .folst{height:400px}.flip{position:absolute;left:50%;top:66px;width:180px;height:260px;margin-left:-90px;transform-style:preserve-3d;animation:flipIn .8s cubic-bezier(.3,.7,.2,1) both;z-index:3}.flip>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .cback{width:180px;height:260px;background-size:180px 260px;filter:saturate(.5);transform:rotateY(180deg)}.flip .cd{box-shadow:0 0 0 1px #04060a,0 0 44px color-mix(in srgb,var(--rg) 75%,transparent)}.flip .cd.big .rl{font-size:12px;line-height:1.2}html[lang=ru] .flip .cd.big .rl{font-size:10.8px}.flip .cd.big .nm{font-size:calc(var(--n,17)*1.06px)!important}
@@ -602,6 +602,29 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .wcards{display:flex;flex-direction:column;gap:12px}.wcard{position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:20px 22px 18px;border:0;cursor:pointer;color:#dbe7f0;background:radial-gradient(60% 90% at 50% 0,rgba(122,79,214,.34),transparent),#080c14;box-shadow:inset 0 0 0 1px rgba(159,180,201,.38),inset 0 0 0 5px rgba(4,6,10,.6);animation:deal .4s ease-out both}.wcard b{font:400 42px/1 var(--display);color:#f3ecff;text-shadow:0 0 22px rgba(178,140,255,.75)}.wcard i{font-size:15.500px;line-height:1.35;color:#b9c7d6}.wcard.sel{box-shadow:inset 0 0 0 1px #cfa8ff,inset 0 0 0 5px rgba(4,6,10,.6),0 0 30px rgba(178,140,255,.5)}
 .gpages{display:flex;flex-direction:column;gap:22px}.gpage{border-left:2px solid var(--pc);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:8px}.gpage header{display:flex;gap:10px;align-items:center}.gpage h3{font:400 24px/1.1 var(--display);margin:0;flex:1;color:#f1f8ff}.gpage em,.gr{font:400 17px/1 var(--display);color:#cfa8ff;font-style:normal}.gpage blockquote{margin:0;font:italic 400 18px/1.42 var(--body);color:#cfe0ea}.gmeta{color:#93a2b8;font-size:14px}.grx{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.grx span{padding:3px 9px;font-size:13.500px;color:#a9efe4;box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.grx small{color:#93a2b8;font-size:13.500px}
 #chipExit{color:#ffd9df}#grimBtn{flex:1 1 calc(50% - 6px);min-width:0;padding-inline:6px;font-size:18px}
+/* THE WRITTEN DUEL'S HAND and THE WIDE DUEL (25 Dec): written spells are pages in a row, like cards; from 1080 px the duel has three columns (dock moves the nodes) */
+.written-on #duel{margin-top:0}.strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;align-items:center;min-height:42px;margin:0 -16px;padding:0 16px}.written-on .strip>#words,.written-on .strip>#ideas{overflow:visible;flex:none;min-height:0}.written-on .strip #ideas button{max-width:290px;min-height:38px}.strip .lbl{display:none}
+.written-on #tale{height:90px}.written-on #actbar{gap:5px}.written-on #writebox{gap:5px}.written-on #writebox textarea{min-height:78px;padding:12px 16px}.written-on #wfloor{min-height:28px}.written-on .cpage{margin-bottom:0}.written-on #desk,.written-on #duel{padding:0;background:none;box-shadow:none;border:0;border-image:none}#chronicle.wait{visibility:hidden}.written-on #bookWrap,.written-on #sigWrap{background:none;box-shadow:none;border:0;padding:0;border-image:none}.written-on #pCast{background:none;box-shadow:none;border:0;padding:0;gap:14px}.written-on #pCast::before,.written-on #pCast::after{display:none}
+.written-on #book{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:9px;margin:0 -16px;padding:3px 16px 8px;-webkit-overflow-scrolling:touch}
+.written-on .spellchip{flex:none;width:136px;min-height:158px;padding:56px 10px 11px;gap:4px;align-items:center;text-align:center;justify-content:flex-start;border:0;border-radius:2px;background:radial-gradient(80px 64px at 50% 24px,color-mix(in srgb,var(--elc) 46%,transparent),transparent 76%),linear-gradient(#0c131f,#05070c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--elc) 50%,#32405a),inset 0 0 0 4px #05070c,inset 0 0 0 5px rgba(159,180,201,.2);transition:transform .16s,box-shadow .2s}
+.written-on .spellchip .pem{position:absolute;left:0;right:0;top:15px;display:grid;place-items:center;height:36px;filter:drop-shadow(0 0 9px var(--elc))}.written-on .spellchip .pmana{position:absolute;left:9px;top:8px;font:600 12.5px/1.3 var(--body);color:#cfe0ff}.written-on .spellchip .prank{position:absolute;right:10px;top:7px;font:400 14px/1.3 var(--display);color:#a9efe4}
+.written-on .spellchip b{font:400 16.5px/1.12 var(--display);color:#f1f8ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}.written-on .spellchip span:not([class]){font-size:12.5px;line-height:1.28;color:#aebfce}.written-on .spellchip:not(:disabled):hover,.written-on .spellchip:not(:disabled):focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--elc),inset 0 0 0 4px #05070c,inset 0 0 0 5px rgba(159,180,201,.2),0 8px 26px -4px color-mix(in srgb,var(--elc) 60%,transparent)}
+.written-on .spellchip.answers{box-shadow:inset 0 0 0 1px #7de3d6,inset 0 0 0 4px #05070c,inset 0 0 0 5px rgba(125,227,214,.4),0 0 16px rgba(125,227,214,.34)}.spellchip .prx{display:block;font:600 11.5px/1.25 var(--body);color:#04110f;background:#a9efe4;padding:1px 6px;margin-top:auto}
+.written-on .sigils button{border-radius:30px;min-height:58px;padding:7px 10px;background:radial-gradient(circle at 50% 118%,rgba(95,240,220,.34),transparent 58%),linear-gradient(#141c2a,#06090f);box-shadow:inset 0 0 0 1px rgba(185,203,222,.6),inset 0 0 0 4px #05070c}.written-on .sigils span{font-size:12px;color:#aebfce}
+.col,#cans{display:none}
+.wide .col>#cans{display:flex;flex-direction:column;gap:1px;padding:12px 14px 13px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(159,180,201,.3)}#cans h3{margin:0 0 6px;font:400 14px/1.3 var(--body);color:#93a2b8}#cans p{margin:0;display:flex;gap:6px;align-items:center;min-height:29px;font-size:14px;color:#8fa0b4;transition:color .3s,text-shadow .3s}#cans p b{margin-left:auto;font:400 16px/1.15 var(--display);text-align:right}#cans p.lit{color:#eafffb;text-shadow:0 0 12px #7de3d6}#cans p.half{color:#cfdcea}
+@media(min-width:1080px){.wide.duel-on{--cw:min(620px,(100vh - 384px)*1.44);--hw:calc(max(400px,var(--cw))/2)}.wide.written-on{--cw:min(620px,(100vh - 400px)*1.44)}.wide.duel-on main{max-width:none;width:calc(var(--hw)*2);padding-left:0;padding-right:0}.wide.duel-on .stage{margin-left:0;margin-right:0}
+.wide.duel-on #cbar{position:relative;z-index:4;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(32px,50vw - 640px);padding-right:max(32px,50vw - 640px);gap:32px}.wide #cbar .side{flex:0 1 400px}.wide #cbar .rnd{flex:1;text-align:center}
+.wide.duel-on .mast{position:fixed;right:22px;top:auto;bottom:14px;margin:0;z-index:8}.wide.duel-on .mast .chip{font-size:13px;min-height:34px;padding:4px 12px}
+.wide .col{display:flex;flex-direction:column;gap:14px;position:fixed;top:82px;bottom:16px;width:clamp(210px,calc(50vw - var(--hw) - 58px),330px);overflow:auto;scrollbar-width:none;z-index:3}.wide #colL{right:calc(50vw + var(--hw) + 28px)}.wide #colR{left:calc(50vw + var(--hw) + 28px);bottom:62px}
+.wide .col>*{flex:none;margin:0!important}.wide .col>#cres{grid-template-columns:1fr}.wide .col>#cfloor,.wide .col #wfloor{height:auto!important;min-height:92px;flex-direction:column;align-items:stretch;overflow:visible;justify-content:flex-start;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(159,180,201,.3);background:var(--glass);gap:7px;font-size:14px}
+.wide #colL #cfloor .cn,.wide #colL #wfloor .cn{white-space:normal;width:100%}.wide #colL #wfloor .wf{flex-direction:column;align-items:stretch;min-height:64px;white-space:normal}.wide #colL #wfloor .wm{order:-1;text-align:left;font-size:15px}.wide #colL #wfloor .wm i{width:100%;height:9px}
+.wide .col>#cmsg,.wide .col>#tale,.wide .col>#castNote{height:auto!important;min-height:132px;max-height:none;padding:14px 16px;font-size:15px;line-height:1.45;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(159,180,201,.3);border:0;justify-content:center}.wide #colR #castNote{min-height:92px;color:#c9d6e2}.wide #colR #tale{min-height:170px;box-shadow:inset 2px 0 0 #7de3d6,inset 0 0 0 1px rgba(159,180,201,.3)}
+.wide #colL #book{flex-wrap:wrap;overflow:visible;margin:0;padding:3px 0}.wide #colL .spellchip{width:calc(50% - 5px)}.wide #colL #sigWrap,.wide #colL #bookWrap{gap:8px!important}.wide .col #relicLine{font-size:13.5px;color:#a9bccb}.wide #colR #log{max-height:none;padding-right:4px}.wide #colR #chronicle summary{padding:4px 0}
+.wide .strip,.wide #chand{margin-left:0;margin-right:0;padding-left:2px;padding-right:2px}.wide.cards-on #cduel{gap:12px}.wide.written-on #duel{display:none}.wide #chand .hc:not(:disabled):hover{transform:translateY(-8px)}
+.wide #cmsg .mull{flex-direction:column;align-items:stretch;gap:12px}.wide #cmsg .mull .btn{justify-content:center}.wide #cfloor .fl{font-size:14px}
+.wide.written-on #colL>#cans,.wide.written-on #colL>#cres,.wide.written-on #colL>#cfloor,.wide.written-on #colR>#cmsg,.wide.cards-on #colL>#bookWrap,.wide.cards-on #colL>#sigWrap,.wide.cards-on #colL>#wfloor,.wide.cards-on #colR>#tale,.wide.cards-on #colR>#castNote{display:none!important}}
+@media(min-width:1080px) and (min-height:880px){.wide.cards-on{--cw:min(760px,(100vh - 424px)*1.44)}.wide.written-on{--cw:min(760px,(100vh - 400px)*1.44)}.wide #chand{min-height:186px}}
 </style>
 </head>
 <body>
@@ -624,6 +647,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
   </header>
 
   <div id="cbar"></div>
+  <aside id="colL" class="col" hidden></aside><aside id="colR" class="col" hidden></aside>
   <div class="stage"><canvas id="cv" width="288" height="200" aria-label="The duelling ground"></canvas>
     <div class="titlecard" id="titleCard" hidden><b data-t="title">The Unwritten Duel</b><i data-t="tagline">Write any spell. Watch it land.</i></div>
     <div class="hud" id="hud" hidden>
@@ -641,12 +665,12 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     <div id="cpage" class="cpage"></div>
     <div id="wfloor"></div>
     <div id="tale" hidden></div>
-    <div id="writebox"><textarea id="spell" maxlength="320" enterkeyhint="send" aria-label="Your spell"></textarea><div id="living" role="status"></div><div id="words" hidden></div><div class="ideas" id="ideas" hidden></div></div>
+    <div id="writebox"><textarea id="spell" maxlength="320" enterkeyhint="send" aria-label="Your spell"></textarea><div id="living" role="status"></div><div class="strip"><div id="words" hidden></div><div class="ideas" id="ideas" hidden></div></div></div>
     <div class="row"><button class="btn wide" id="castBtn" data-act="cast">Cast</button><button class="btn ghost" data-act="focus" id="focusBtn">Gather focus</button></div>
     <p class="note" id="castNote"></p>
     <div class="statusrow"><p class="status" id="st-you"></p><p class="status" id="st-foe"></p></div>
   </div>
-  <div id="cduel"><div id="cres"></div><div id="cfloor"></div><div id="cmsg" role="status"></div><div id="chandT"></div><div id="chand"></div><div id="csig"></div><p id="csigT"><span data-t="deckN">Deck</span><span data-t="sigReady">Quick sigils · always ready</span><span data-t="discN">Discard</span></p></div>
+  <div id="cduel"><div id="cres"></div><div id="cfloor"></div><div id="cans"></div><div id="cmsg" role="status"></div><div id="chandT"></div><div id="chand"></div><div id="csig"></div><p id="csigT"><span data-t="deckN">Deck</span><span data-t="sigReady">Quick sigils · always ready</span><span data-t="discN">Discard</span></p></div>
   <div id="lift" data-act="unlift" hidden></div>
   <div class="panel" id="pEnd" hidden></div>
   <section class="panel" id="cview" hidden></section>
@@ -704,7 +728,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
       <div class="panel" id="pCast">
         <div class="coderow" id="codeDesk" hidden><label class="px label" for="codeIn2" data-t="codeLabel">Your free AI key or the family passcode</label><div class="row"><input id="codeIn2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="btn ghost" data-act="code" data-v="codeIn2" data-t="codeSave">Save</button></div><details class="keyhelp"><summary class="px" data-t="keyHow">How to get a free key</summary><div class="body keyHelpBody"></div></details></div>
         <div class="panel" style="gap:6px" id="bookWrap"><p class="px label" data-t="grimoire">Your grimoire · tap to recast</p><div class="book" id="book"></div></div>
-        <div class="panel" style="gap:6px"><p class="px label" data-t="sigilsLabel">Quick sigils · free and weak, for when you're stuck</p><div class="sigils" id="sigils"></div></div>
+        <div class="panel" style="gap:6px" id="sigWrap"><p class="px label" data-t="sigilsLabel">Quick sigils · free and weak, for when you're stuck</p><div class="sigils" id="sigils"></div></div>
         <div class="fieldrow px" id="field" aria-label="Battlefield conditions"></div>
         <div class="ruling" id="ruling"></div>
       </div>
@@ -773,6 +797,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      soft() and dotSprite() (smooth light), ellipse(), px() (small ones become sparks); never blocks of pixels. Spells and sparks go on their own layer (fxg) with a
      bloom. Older pixel sheets pass through up2 and are drawn smoothly. A new rival needs its three pictures and a MAGE entry. The pixel mage and code hall
      remain only as fallbacks when a picture fails to load.
+   - THE WIDE DUEL (25 Dec): dock() moves nodes (DOCK) into #colL and #colR when a duel is on and the window is at least 1080 px wide, and back to their markers
+     otherwise; body.wide. New duel panels belong in a column there, in the single file of the page on phones. #cans: what the deck can build.
    - Everything between ENGINE-START and ENGINE-END must stay free of DOM
      access: it is simulated in Node for balance checks.
    - Every release adds one line at the TOP of CHANGELOG.
@@ -917,14 +943,14 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      [~] G0. Spellbook duel (card mode), TOP PRIORITY. Design: the owner's Claude Doc "Spellbook mode: a preset magic set".
          [x] C1 (22 Dec): 64 cards of the 8 elemental schools, Resonance, deck and draw, reactions with real effects, two-door home, starter
              choice, the duel screen, lifted cards, a first deck screen and the pick of 1 card in 3 after a win; the drawn reaction sheets (both
-             modes), Words of Ending sheets and the two portraits in close-ups are in. Remaining: the three-column desktop duel.
+             modes), Words of Ending sheets and the two portraits in close-ups are in. 
          [x] C2 (22 Dec): a rival's signature card, folios, ink, ranks, full card detail, cards from milestones and the daily climb, 24 milestones, the verse book.
          [x] C3 (23 Dec): creatures, Blood, Rift, Hallow and their nine reactions, bleed, doom, stasis, twelve motions, in both modes; all 13 schools and
              132 cards, 13 runes, all 13 Words of Ending (so C4 needs only the rivals).
          [x] C4 (24 Dec): Grenna, Kell and Crane with halls (kennel, clock, chapel), books, truths, scenes, verses; nine truths open the true ending. Rivals teach
              their two schools through their books (book spells follow the same conditions and reactions as cards), so no separate rival deck is needed. The clock and
              chapel pictures are graded from court and drowned until their own are painted (paint.md, seeds 45 and 46).
-         [~] C5: the navy-and-gold look covers the whole game since 22 Dec; remaining: the written duel's panels in the design's layout.
+         [x] C5 (25 Dec): the three-column duel from 1080 px in both modes, and the written duel in the design's layout with its spells as pages in a hand.
          [ ] C6: balance and polish (see CARD BALANCE below).
      [x] G1. The first five minutes. 19 Dec: scribe, gentle first rival, coaching lines, Ideas row, simpler first home. 20 Dec: title card
          over the arena, first-spell moment, whole first duel checked at 360 and 390 px in English and Russian.
@@ -992,6 +1018,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"25 Dec 2026",t:"On a computer the duel now fills the whole window: the hall in the middle, your mana, floor and spells on the left, the rival's words and the chronicle on the right.",ru:"На компьютере дуэль занимает всё окно: зал посередине, слева ваша мана, поле и заклинания, справа слова соперника и летопись."},
+  {d:"25 Dec 2026",t:"In the written duel your own spells lie before you as pages. A page glows when the floor has something for it to answer, and says what the two would become.",ru:"В письменной дуэли ваши заклинания лежат перед вами страницами. Страница светится, когда ей есть на что ответить, и говорит, что из этого выйдет."},
   {d:"24 Dec 2026",t:"Every spell has been repainted. Meteors burn a road through the sky, waves curl and break, lightning crawls across the stones, chains fly in from the walls, and a heavy blow lands with a cut of white light.",ru:"Все заклинания нарисованы заново. Метеоры прожигают небо, волны закручиваются и рушатся, молнии ползут по камням, цепи вылетают из стен, а тяжёлый удар рассекает зал белым светом."},
   {d:"24 Dec 2026",t:"Three new mages have moved into the tower: Grenna, who calls beasts that are not her dogs; Tobias Kell, who stopped the clock at four minutes to nine; and Abbot Crane, who pays for every sunrise in blood. Each has a hall, a book of spells, a verse, a scene on the stairs and a truth to learn, so there are now nine truths.",ru:"В башне три новых мага: Гренна зовёт зверей, и это не её собаки; Тобиас Келл остановил часы без четырёх девять; аббат Крейн платит кровью за каждый рассвет. У каждого свой зал, книга заклинаний, стих, сцена на лестнице и правда. Теперь правд девять."},
   {d:"24 Dec 2026",t:"The arena is painted: every hall and every mage is now an oil painting that breathes, with robes that move, light that flickers, water, fire, ice and roots that lie on the floor in depth, and spells that shine.",ru:"Арена теперь написана красками: каждый зал и каждый маг — живая картина. Мантии движутся, свет мерцает, вода, огонь, лёд и корни лежат на полу, а заклинания светятся."},
@@ -3178,7 +3206,7 @@ Object.assign(TX.en,{
   behind:(n,a)=>"Behind "+n+" ("+a+")",clear:"The battlefield is clear.",
   roundUnfolds:r=>"Round "+r+" unfolds…",weighing:"Weighing your spell…",keepChan:left=>"Keep channelling · "+(left===1?"lands this round":left+" rounds to go"),cast:"Cast",
   focusBtn:n=>"Focus +"+n,watchRound:"Watch the round play out.",holdOn:n=>"You are channelling "+n+". Hold on, or a hard hit may break it.",chosen:"Your rival has already chosen. Both spells begin together.",
-  chipPower:(p,m)=>"Power "+p+" · "+m+" mana",chipSig:n=>" · ended "+n+(n===1?" duel":" duels"),sigT:"Signature spell",sigSub:n=>"Its "+n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" finishing blow",chipUses:s=>" · uses "+s,cracked:"Your page cracks!",crackT:"Broken three times: rewrite this spell to mend it",mendT:"Mended with gold",legendChip:"Stitched legend: this spell has mended three torn pages",legendT:"A stitched legend",legendK:n=>`${n} has mended three torn pages`,chipMakes:s=>" · makes "+s,
+  powerN:p=>"Power "+p,chipPower:(p,m)=>"Power "+p+" · "+m+" mana",chipSig:n=>" · ended "+n+(n===1?" duel":" duels"),sigT:"Signature spell",sigSub:n=>"Its "+n+(n===1?"st":n===2?"nd":n===3?"rd":"th")+" finishing blow",chipUses:s=>" · uses "+s,cracked:"Your page cracks!",crackT:"Broken three times: rewrite this spell to mend it",mendT:"Mended with gold",legendChip:"Stitched legend: this spell has mended three torn pages",legendT:"A stitched legend",legendK:n=>`${n} has mended three torn pages`,chipMakes:s=>" · makes "+s,
   sigDmg:n=>n+" damage",sigWard:n=>"ward "+n,sigBreak:"breaks casting",sigMana:n=>" · "+n+" mana",
   restTitle:"Halfway up, an altar, and moonlight with no window to come from. Nobody is hurrying you.",shrineName:"The Moonlit Altar",shrineSub:"Rest a moment",
   restHeal:"Rest by the flame",restHealText:(h,m)=>"Recover all your life: "+h+" → "+m+".",restRelic:"Take the offering",restMotes:"Meditate",
@@ -3301,9 +3329,9 @@ Object.assign(TX.ru,{
   chanYou:(n,left)=>"Готовите «"+n+"», "+(left===1?"сработает в этом раунде":"ещё "+left+(left<5?" раунда":" раундов")),shaping:"Заклинание обретает форму…",yourTurn:"Ваш ход.",
   beginsCast:"Начинает колдовать…",gatheringEl:(e,r)=>"Собирает магию: "+e+", раунд "+r,somethingBig:". Что-то большое.",arriving:"Появляется.",foeFocus:"Сосредотачивается.",foeChosen:"Уже выбрал(а). Смотрит на вас.",
   behind:(n,a)=>"Под щитом «"+n+"» ("+a+")",clear:"Поле боя чисто.",
-  roundUnfolds:r=>"Раунд "+r+" разыгрывается…",weighing:"Судья оценивает…",keepChan:left=>"Продолжать подготовку · "+(left===1?"сработает сейчас":"ещё "+left+(left<5?" раунда":" раундов")),cast:"Колдовать",
+  roundUnfolds:r=>"Раунд "+r+" разыгрывается…",weighing:"Судья оценивает…",keepChan:left=>"Держать · "+(left===1?"сработает сейчас":"ещё "+left+(left<5?" раунда":" раундов")),cast:"Колдовать",
   focusBtn:n=>"Фокус +"+n,watchRound:"Смотрите, как разыгрывается раунд.",holdOn:n=>"Вы готовите «"+n+"». Держитесь — сильный удар может сорвать его.",chosen:"Соперник уже сделал выбор. Оба заклинания начнутся вместе.",
-  chipPower:(p,m)=>"Сила "+p+" · "+m+" маны",chipSig:n=>" · добиваний: "+n,sigT:"Коронное заклинание",sigSub:n=>"Добивающий удар № "+n,chipUses:s=>" · использует "+s,cracked:"Страница треснула!",crackT:"Сорвано трижды: перепишите заклинание, чтобы залатать его",mendT:"Залатано золотом",legendChip:"Сшитая легенда: это заклинание зашило три порванные страницы",legendT:"Сшитая легенда",legendK:n=>`«${n}» зашило уже три порванные страницы`,chipMakes:s=>" · создаёт "+s,
+  powerN:p=>"Сила "+p,chipPower:(p,m)=>"Сила "+p+" · "+m+" маны",chipSig:n=>" · добиваний: "+n,sigT:"Коронное заклинание",sigSub:n=>"Добивающий удар № "+n,chipUses:s=>" · использует "+s,cracked:"Страница треснула!",crackT:"Сорвано трижды: перепишите заклинание, чтобы залатать его",mendT:"Залатано золотом",legendChip:"Сшитая легенда: это заклинание зашило три порванные страницы",legendT:"Сшитая легенда",legendK:n=>`«${n}» зашило уже три порванные страницы`,chipMakes:s=>" · создаёт "+s,
   sigDmg:n=>n+" урона",sigWard:n=>"щит "+n,sigBreak:"срывает колдовство",sigMana:n=>" · "+n+" маны",
   restTitle:"На полпути — алтарь и лунный свет, хотя окон здесь нет. Вас никто не торопит.",shrineName:"Лунный алтарь",shrineSub:"Передохните",
   restHeal:"Отдохнуть у огня",restHealText:(h,m)=>"Восстановить всю жизнь: "+h+" → "+m+".",restRelic:"Принять дар",restMotes:"Медитировать",
@@ -6110,9 +6138,9 @@ function renderLive(force){
   {const h=(ls?`<span class="lossl">${esc(ls)}</span> `:"")+esc(msg);if(nt.dataset.h!==h){nt.dataset.h=h;nt.innerHTML=h;}}
   nt.className="note"+(T.note&&T.note.warn&&!T.resolving&&!chan?" warn":coach?" coach":"");
   renderIdeas();
-  const book=M.book||[],bk=book.map(b=>b.name+spellRank(b)+(b.sig||0)+((b.brk||0)>=3?"x":b.mend?"m":"")+((b.stc||0)>=3?"s":"")+manaFor(Object.assign({},b,{written:true}),"you")).join("|");
+  const book=M.book||[],bk=book.map(b=>b.name+spellRank(b)+(b.sig||0)+((b.brk||0)>=3?"x":b.mend?"m":"")+((b.stc||0)>=3?"s":"")+manaFor(Object.assign({},b,{written:true}),"you")).join("|")+S.field.map(f=>f.tag).join()+LANG;
   if(bk!==T.bookKey){T.bookKey=bk;
-    $("book").innerHTML=book.map((b,i)=>`<button class="spellchip${b.sig?" sig":""}${(b.sig||0)>=3?" glyph":""}${(b.brk||0)>=3?" cracked":b.mend?" mended":""}${(b.stc||0)>=3?" stitched":""}"${(b.brk||0)>=3?` title="${esc(tx("crackT"))}"`:(b.stc||0)>=3?` title="${esc(tx("legendChip"))}"`:b.mend?` title="${esc(tx("mendT"))}"`:""} data-act="book" data-v="${i}" style="--elc:${b.palette?b.palette[1]:EL[b.el]?EL[b.el].c[1]:"#c9a2ff"}"><b>${glyphOf(b)}${esc(b.name)}${spellRank(b)>1?` <em class="gr">${["","","II","III"][spellRank(b)]}</em>`:""}</b><span>${tx("chipPower",b.power,manaFor(Object.assign({},b,{written:true}),"you"))}${b.sig?tx("chipSig",b.sig):""}${b.exploits&&b.exploits.length?tx("chipUses",esc(b.exploits.map(t=>TAGS[t]?L(TAGS[t].name):t).join("+"))):""}${b.creates&&b.creates.length?tx("chipMakes",esc(b.creates.map(x=>TAGS[x.tag]?L(TAGS[x.tag].name):x.tag).join("+"))):""}</span></button>`).join("");}
+    $("book").innerHTML=book.map((b,i)=>{const mt=meet(Object.assign({},b,{written:true}),"you");return `<button class="spellchip${mt.rx?" answers":""}${b.sig?" sig":""}${(b.sig||0)>=3?" glyph":""}${(b.brk||0)>=3?" cracked":b.mend?" mended":""}${(b.stc||0)>=3?" stitched":""}"${(b.brk||0)>=3?` title="${esc(tx("crackT"))}"`:(b.stc||0)>=3?` title="${esc(tx("legendChip"))}"`:b.mend?` title="${esc(tx("mendT"))}"`:""} data-act="book" data-v="${i}" style="--elc:${b.palette?b.palette[1]:EL[b.el]?EL[b.el].c[1]:"#c9a2ff"}"><i class="pmana">${manaFor(Object.assign({},b,{written:true}),"you")}</i>${spellRank(b)>1?`<i class="prank">${["","","II","III"][spellRank(b)]}</i>`:""}<i class="pem">${emblem(runeOf(Object.assign({},b,{written:true})),2)}</i><b>${esc(b.name)}</b><span>${esc(tx("powerN",b.power))}${b.sig?tx("chipSig",b.sig):""}${b.exploits&&b.exploits.length?tx("chipUses",esc(b.exploits.map(t=>TAGS[t]?L(TAGS[t].name):t).join("+"))):""}${b.creates&&b.creates.length?tx("chipMakes",esc(b.creates.map(x=>TAGS[x.tag]?L(TAGS[x.tag].name):x.tag).join("+"))):""}</span>${mt.rx?`<em class="prx">${esc(L(mt.rx.name))}</em>`:""}</button>`;}).join("");}
   $("bookWrap").hidden=!book.length;
   const live=canAct()&&!S.you.cast;
   for(const btn of $("book").children){const pk=book[+btn.dataset.v];btn.disabled=!live||!pk||manaFor(Object.assign({},pk,{written:true}),"you")*.35>S.you.mana;}
@@ -6174,7 +6202,20 @@ function renderCodex(){
       x.fillStyle=k?(d>12?cc[2]:d>4?cc[1]:cc[0]):(d>12?"#1a2428":"#2a3a40");x.fillRect(cx+xx,5+y,1,1);}});
   }
 }
+/* THE WIDE DUEL (25 Dec): from 1080 px a duel has three columns. The nodes themselves move into #colL and #colR and back to a marker left in their place,
+   so every render function keeps writing to the same ids and nothing exists twice. */
+const WIDEQ=window.matchMedia?window.matchMedia("(min-width:1080px)"):{matches:false};
+const DOCK={colL:["cres","cfloor","cans","wfloor","bookWrap","sigWrap","relicLine"],colR:["tale","cmsg","castNote","chronicle"]};
+function dock(){
+  const on=WIDEQ.matches&&S.phase==="duel"&&!A.fin&&!T.view;document.body.classList.toggle("wide",on);
+  for(const c in DOCK){const col=$(c);col.hidden=!on;for(const id of DOCK[c]){const el=$(id);
+    if(on&&!el._home){el._home=document.createComment(id);el.replaceWith(el._home);col.appendChild(el);}
+    else if(!on&&el._home){el._home.replaceWith(el);el._home=null;}}}
+  if(on&&!T.docked) $("chronicle").open=true;T.docked=on;
+}
+if(WIDEQ.addEventListener) WIDEQ.addEventListener("change",()=>{try{dock();}catch(e){}});
 function renderStatic(){
+  dock();
   const home=S.phase==="home"&&!T.view,duel=S.phase==="duel";
   if(!duel){renderLesson();renderLan();}renderWound();document.body.classList.toggle("quest-on",S.phase==="quest"&&!A.fin);
   document.body.classList.toggle("written-on",duel&&!isCards()&&!A.fin);document.body.classList.toggle("duel-on",duel&&!A.fin);
@@ -6224,7 +6265,7 @@ function altarLine(){
 function renderLog(){
   const lg=S.phase==="duel"?S.log.slice(1):S.log.slice();
   $("log").innerHTML=altarLine()+lg.map((x,i)=>(tradedOf(x,lg[i-1])&&!tradedOf(lg[i-1],lg[i-2])?marginDuel(lg[i-1],x):"")+`<li${x.st?` class="stitched"`:""}${x.ill?` class="illum${x.ill.r?" rival":""}${inkOf(x)}" style="${illVars(x).replace(/^color:[^;]*;/,"")}"`:""}>${chronLine(x,"h4",i+1)}<p>${esc(x.text)}</p></li>`).join("");
-  $("chronicle").hidden=S.log.length<2;
+  $("chronicle").hidden=S.phase!=="duel"&&S.log.length<2;$("chronicle").classList.toggle("wait",S.log.length<2);
   const lo=inkLoser(),ce=$("chronEnd"),wx=lo==="foe"?wxWin():null;
   ce.textContent=!lo?"":lo==="foe"?tx("endByYou")+(wx?" · "+tx("wxFade",L(rival().name),L(TAGS[wx.tag].name)):""):tx("endByFoe",L(rival().name));
   ce.className=wx?"wxfade":"";ce.style.setProperty("--wx",wx?(wx.tag==="shadow"?wx.c[0]:wx.c[1]):"");
@@ -6365,6 +6406,11 @@ function renderCards(){
   const why={react:"whyReact",plain:"whyPlain"}[S.resWhy],pop=S.resAt===S.round&&S.resUp&&why;
   setHtml("cres",`<div class="cp${pop&&S.resUp>0?" up":""}" title="${esc(tx("resHow"))}"><p><span>${esc(tx("resT"))}</span><b>x${INSP_MULT[S.res]}</b></p><div class="stars">${[1,2,3,4,5].map(i=>`<i class="${i<=S.res?"on":""}"></i>`).join("")}</div></div><div class="cp mana"><p><span>${esc(tx("manaT"))}</span><b>${Math.floor(Y.mana)} / ${Y.maxMana}</b></p><i class="lb"><u style="width:${clamp(Y.mana/Y.maxMana*100,0,100).toFixed(0)}%"></u></i></div>`);
   setHtml("cfloor",`<span class="fl">${esc(tx("floorT"))}</span>`+(S.field.length?S.field.map(f=>`<span class="cn ${f.by==="you"?"me":f.by?"th":""}">${icon(f.tag)}${esc(tagName(f.tag))} · ${esc(f.by==="you"?tx("yours"):f.by?L(R.name).split(" ").pop():tx("omenOwn"))} · ${f.keep?"∞":Math.max(1,Math.ceil((f.until-S.t)/ROUND))}</span>`).join(""):`<span class="fl">${esc(tx("nothingYet"))}</span>`));
+  if(T.docked){/* the wide duel has room to say what this deck can build: lit when an answer is in hand and its element lies on the floor */
+    const tags=[...new Set((M.cards.deck||[]).filter(id=>CARD[id]).map(cardTag))],on=S.field.map(f=>f.tag),has2=t=>S.hand.some(h=>!laysCard(h)&&cardTag(h)===t),L_=[];
+    tags.forEach((a,i)=>{for(const b of tags.slice(i+1)){const q=pairOf(a,b);if(q) L_.push([a,b,q.name,on.includes(a)&&has2(b)||on.includes(b)&&has2(a)?"lit":on.includes(a)||on.includes(b)?"half":""]);}});
+    const rk={lit:0,half:1,"":2};setHtml("cans",L_.length?`<h3>${esc(tx("cansT"))}</h3>`+L_.sort((x,y)=>rk[x[3]]-rk[y[3]]).slice(0,8).map(x=>`<p class="${x[3]}">${icon(x[0])}${esc(tagName(x[0]))} + ${icon(x[1])}${esc(tagName(x[1]))}<b>${esc(L(x[2]))}</b></p>`).join(""):"");
+  }
   /* message area: one fixed height, whatever it says */
   let m="";const chan=Y.cast,rnd=T.resolving?S.round:S.round-1,rl=S.log.filter(e=>e.r===rnd),said=rl.filter(e=>e.title!==tx("clashT",true)&&e.title!==tx("clashT",false)),lines=(said.length?said:rl).slice(0,2).reverse();
   if(chan&&!T.resolving) m=`<button class="btn" data-act="cont" ${canAct()?"":"disabled"}>${esc(tx("chanBtn",L(chan.name),Math.max(1,Math.ceil((chan.end-S.t)/ROUND))))}</button>`;
@@ -6377,7 +6423,7 @@ function renderCards(){
   setHtml("cmsg",m);
   const grew=S.hand.length>(T.handN||0);const newFrom=grew?(T.handN||0):99;if(grew){T.newFrom=newFrom;clearTimeout(T.newT);T.newT=setTimeout(()=>{T.newFrom=99;},900);}T.handN=S.hand.length;
   setHtml("chand",S.hand.map((id,i)=>{const b=cardBlock(id),combo=!b&&comboLine(id),word3=CARD[id].rarity===3;
-    return `<button style="animation-delay:${i>=T.newFrom?(i-T.newFrom)*70:0}ms" class="hc${i>=T.newFrom?" new":""}${T.lift&&T.lift.i===i?" gone":""}${b&&b.why!=="silence"?" dim":""}${combo||(word3&&!b)?" ready":""}" data-act="lift" data-v="${i}" ${live?"":"disabled"} aria-label="${esc(cardName(id)+". "+cardText(id,S.res))}">${cardHtml(id,1.25,S.res,"",b&&b.why==="mana"?`<span class="stamp">${esc(tx("needStamp",manaFor(cardPk(id),"you")))}</span>`:stanceChip(stanceOf(CARD[id].pk))+ribbon(id))}</button>`;}).join(""));
+    return `<button style="animation-delay:${i>=T.newFrom?(i-T.newFrom)*70:0}ms" class="hc${i>=T.newFrom?" new":""}${T.lift&&T.lift.i===i?" gone":""}${b&&b.why!=="silence"?" dim":""}${combo||(word3&&!b)?" ready":""}" data-act="lift" data-v="${i}" ${live?"":"disabled"} aria-label="${esc(cardName(id)+". "+cardText(id,S.res))}">${cardHtml(id,T.docked&&innerHeight>=880?1.625:1.25,S.res,"",b&&b.why==="mana"?`<span class="stamp">${esc(tx("needStamp",manaFor(cardPk(id),"you")))}</span>`:stanceChip(stanceOf(CARD[id].pk))+ribbon(id))}</button>`;}).join(""));
   setHtml("chandT",`<span>${esc(tx("hand",S.hand.length))}</span><span>${esc(S.hand.length>4?tx("sideways"):"")}</span>`);
   const sg=[["spark","spark",tx("sgSpark")],["shield","shield",tx("sgShield")],["snap","snap",tx("sgSnap")]];
   setHtml("csig",`<div class="pile">${icon("deck",2)}${S.draw.length}</div>`+sg.map(([id,ic,n])=>{const q=SIGILS.find(x=>x.id===id);return `<button class="${beatsTell(id==="shield"?"guard":"strike")?"win":""}" data-act="sigil" data-v="${id}" ${live&&q.power*6*.35<=Y.mana&&!hasSt("you","silence")?"":"disabled"}>${icon(ic,2)}<span>${esc(n)}</span></button>`;}).join("")+`<button class="${beatsTell("weave")?"win":""}" data-act="focus" ${live?"":"disabled"}>${icon("focus",2)}<span>${esc(tx("sgFocus",has("quill")?25:12))}</span></button><div class="pile">${icon("disc",2)}${S.disc.length}</div>`);
@@ -6385,8 +6431,8 @@ function renderCards(){
   if(live) for(const id of S.hand) if(CARD[id].rarity===3&&!CARD[id].pk.needs.some(t=>!S.field.some(f=>f.tag===t))&&S.woke[id]!==S.round&&!Object.values(S.woke).includes(S.round-1)){S.woke[id]=S.round;titleCard(L(wordRx(id)),"combo",tx("wakeS"));tone(196,784,1.1,"triangle",.06);tone(294,1175,1.2,"sine",.04,.15);break;}
   renderLift();
 }
-Object.assign(TX.en,{sgSpark:"Spark 7",sgShield:"Shield 14",sgSnap:"Snap",sgFocus:n=>"Focus +"+n});
-Object.assign(TX.ru,{sgSpark:"Искра 7",sgShield:"Щит 14",sgSnap:"Срыв",sgFocus:n=>"Фокус +"+n});
+Object.assign(TX.en,{cansT:"What your deck can build",sgSpark:"Spark 7",sgShield:"Shield 14",sgSnap:"Snap",sgFocus:n=>"Focus +"+n});
+Object.assign(TX.ru,{cansT:"Что собирает ваша колода",sgSpark:"Искра 7",sgShield:"Щит 14",sgSnap:"Срыв",sgFocus:n=>"Фокус +"+n});
 /* The card a rival leaves the first time it falls (S.gift). */
 function giftRow(){
   const g=S.gift;if(!g||!CARD[g.id]) return "";const c=CARD[g.id];
