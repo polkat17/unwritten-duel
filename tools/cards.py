@@ -10,13 +10,13 @@ into a folder and set SR=<that folder>/models (default /tmp/sr/z/models)."""
 import cv2,numpy as np,sys,os,re,glob
 SR=os.environ.get('SR','/tmp/sr/z/models')
 HALL={"flame":"forge","tide":"drowned","frost":"sky","storm":"sky","wildwood":"thornwood","gale":"sky","dawn":"court","umbra":"void","blood":"chapel","summoning":"kennel","divinity":"court","dimension":"void","time":"clock"}
-_n=None
+_n=None;MODEL="/realesrgan-x4plus"
 def up(img):
     """four times larger, BGR uint8"""
     global _n;import ncnn
-    if _n is None:_n=ncnn.Net();_n.opt.num_threads=os.cpu_count();_n.load_param(SR+"/realesrgan-x4plus.param");_n.load_model(SR+"/realesrgan-x4plus.bin")
+    if _n is None:_n=ncnn.Net();_n.opt.num_threads=os.cpu_count();_n.load_param(SR+MODEL+".param");_n.load_model(SR+MODEL+".bin")
     p=8;i=cv2.copyMakeBorder(img,p,p,p,p,cv2.BORDER_REFLECT);m=ncnn.Mat.from_pixels(cv2.cvtColor(i,cv2.COLOR_BGR2RGB),ncnn.Mat.PixelType.PIXEL_RGB,i.shape[1],i.shape[0]);m.substract_mean_normalize([],[1/255.]*3)
-    ex=_n.create_extractor();ex.input("data",m);_,o=ex.extract("output");return cv2.cvtColor(np.clip(np.array(o).transpose(1,2,0)*255,0,255).astype(np.uint8),cv2.COLOR_RGB2BGR)[p*4:-p*4,p*4:-p*4]
+    ex=_n.create_extractor();ex.input(_n.input_names()[0],m);_,o=ex.extract(_n.output_names()[0]);return cv2.cvtColor(np.clip(np.array(o).transpose(1,2,0)*255,0,255).astype(np.uint8),cv2.COLOR_RGB2BGR)[p*4:-p*4,p*4:-p*4]
 def tiled(img,t=160):
     H,W=img.shape[:2];o=np.zeros((H*4,W*4,3),np.uint8);q=10
     for y in range(0,H,t):
@@ -46,15 +46,17 @@ def masters(sheets):
         s,i=school_of(os.path.basename(f)[:-5])
         if s in sheets:
             m=cv2.imread(f);h,w=m.shape[:2];c=min(w,h*4//3);x=(w-c)//2;m=m[:, x:x+c];sheets[s][(i//4)*288:(i//4)*288+288,(i%4)*384:(i%4)*384+384]=cv2.resize(m,(384,288),interpolation=cv2.INTER_AREA);print(s,i,f)
-def soft(a,k):
-    """an alpha sheet enlarged: smooth, but with a firm edge"""
+def soft(a,k,firm=True):
+    """an alpha sheet enlarged: smooth, with a firm edge for beasts and a loose one for light"""
+    if not firm:return np.clip(cv2.resize(cv2.GaussianBlur(a,(0,0),1),None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC).astype(np.float32)/255,0,1)
     a=cv2.resize(cv2.GaussianBlur(a,(0,0),.7),None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC).astype(np.float32)/255;return np.clip((a-.5)*2.2+.5,0,1)
-def sheet(f,o,k,pre=1):
+def sheet(f,o,k,pre=1,firm=True):
     a=cv2.imread(f,-1)
     if pre>1:a=cv2.resize(a,None,fx=1/pre,fy=1/pre,interpolation=cv2.INTER_AREA)
     al=a[...,3];rgb=a[...,:3].copy();m=(al>0).astype(np.uint8);d=rgb*m[...,None]
     for _ in range(3):g=cv2.dilate(d,np.ones((3,3)));d=np.where(m[...,None]>0,d,g);m=cv2.dilate(m,np.ones((3,3)))
-    c=tiled(cv2.GaussianBlur(d,(0,0),.6));c=cv2.resize(c,None,fx=k*pre/4,fy=k*pre/4,interpolation=cv2.INTER_AREA);A=soft(al,k*pre)
+    c=tiled(cv2.GaussianBlur(d,(0,0),.6));c=cv2.resize(c,None,fx=k*pre/4,fy=k*pre/4,interpolation=cv2.INTER_AREA);A=soft(al,k*pre,firm)
+    if re.search('forest|overgrowth|colossus|bloodroot',f) and not firm:c=c.astype(np.float32);g=c.mean(2,keepdims=True);c=np.clip((g+(c-g)*.62)*.6,0,255).astype(np.uint8)# leaves and stone: down to the halls' tone
     os.makedirs(os.path.dirname(o),exist_ok=True);cv2.imwrite(o,np.dstack([c,(A*255).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,82]);print(o,os.path.getsize(o),flush=True)
 if __name__=="__main__":
     w,a=sys.argv[1],sys.argv[2:]
@@ -74,4 +76,5 @@ if __name__=="__main__":
     elif w=="creatures":
         for f in sorted(glob.glob("art/creatures/*.png")):sheet(f,"art/dark/cr/"+os.path.basename(f)[:-3]+"webp",3)
     elif w=="fx":
-        for n in a:sheet(f"art/fx_{n}.png",f"art/dark/fx/{n}.webp",2,2 if n.startswith("end_") else 1)
+        MODEL="/realesr-animevideov3-x4"# light: these sheets are large
+        for n in a:sheet(f"art/fx_{n}.png",f"art/dark/fx/{n}.webp",2,1,False)

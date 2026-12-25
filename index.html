@@ -483,7 +483,7 @@ html[lang=ru] .btn{font-size:22px}html[lang=ru] .btn.ghost{font-size:19px}html[l
 /* words in the arena */
 .title{font-weight:400;font-size:clamp(28px,9vw,48px);text-shadow:0 2px 2px #000,0 0 5px #000,0 0 26px currentColor}.title.combo{font-size:clamp(36px,12vw,64px);color:#e9fffb}.title small{color:#d5e2ef;font-weight:500}.title small{border-color:rgba(125,227,214,.5)}
 .float{font-family:var(--body);font-weight:700}.float.dmg{font-family:var(--display);font-weight:400;font-size:clamp(28px,8.6vw,42px);color:#f3f9ff;text-shadow:0 2px 2px #000,0 0 16px #9a5cff}.float.big{font-size:clamp(44px,15vw,74px);color:#fff;text-shadow:0 3px 2px #000,0 0 26px #7df0e0,0 0 50px #7a3bd0}
-.say{font:italic 500 15px/1.3 var(--body);background:linear-gradient(90deg,transparent,rgba(4,6,11,.92) 12% 88%,transparent);border:0;padding:8px 22px}.arrive b{font-size:clamp(34px,11vw,56px)}.arrive i{color:#cfe0f0;font-style:italic}
+.stage:has(.say) #telltx{visibility:hidden}.say{top:31%;font:italic 500 15px/1.3 var(--body);background:linear-gradient(90deg,transparent,rgba(4,6,11,.92) 12% 88%,transparent);border:0;padding:8px 22px}.arrive b{font-size:clamp(34px,11vw,56px)}.arrive i{color:#cfe0f0;font-style:italic}
 .cut b{font-weight:400;font-size:clamp(32px,10vw,54px)}.achbar{background:linear-gradient(90deg,transparent,#0b1a20 14% 86%,transparent);border-color:#7de3d6}.achbar b{color:#e6fffb;font:400 21px/1.1 var(--display)}.achbar small{color:#7de3d6}.toast{background:#0a111a;border:0;box-shadow:inset 0 0 0 1px #7de3d6,0 10px 30px #000}
 #boot{background:radial-gradient(60% 40% at 50% 38%,#16384a,#070b13 60%,#030508)}#boot p{color:#b9d3dc}#boot .ink u{background:linear-gradient(90deg,#2b8a90,#c9fff6)}
 .vic h2{font-size:54px}.fl2{color:#b28cff;font-size:14px}.vh h2{font-size:33px;line-height:1.02;background-size:100% 1.02em}.curve i{background:linear-gradient(#dffcf7,#3f9f9a 60%,#14403f)}.filt button{background:#0a0f18;border-color:#3a4a62}.filt button[aria-pressed=true]{border-color:#7de3d6}
@@ -570,7 +570,7 @@ body[data-wound="2"] #cbar .me .lb u{background:linear-gradient(#ffb3bf,#d3142f)
 .folst{position:relative;height:330px;overflow:hidden;display:grid;place-items:center;margin:0 -16px;background:radial-gradient(46% 44% at 50% 52%,color-mix(in srgb,var(--rg,#7de3d6) 34%,transparent),transparent),radial-gradient(70% 34% at 50% 100%,rgba(125,227,214,.16),transparent);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 .folst .rays{position:absolute;width:620px;height:620px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent) 0 4deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 82%);mask:radial-gradient(closest-side,#000 10%,transparent 82%);animation:spin 60s linear infinite;opacity:.5}@keyframes spin{to{rotate:360deg}}
 .folst .ring{position:absolute;width:292px;height:292px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(159,180,201,.45),inset 0 0 0 9px rgba(4,6,10,.35),inset 0 0 0 10px rgba(159,180,201,.22),0 0 50px color-mix(in srgb,var(--rg,#7de3d6) 30%,transparent);background:repeating-conic-gradient(rgba(200,216,232,.5) 0 .5deg,transparent .5deg 11.25deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);mask:radial-gradient(closest-side,transparent 88%,#000 88.500%);animation:spin 90s linear infinite reverse}
-i.book{display:block;width:192px;height:256px;background:url(art/ui/folio.png) 0 0/1344px 256px;image-rendering:pixelated;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) contrast(1.12) brightness(.86) drop-shadow(0 18px 18px #000);position:relative;z-index:1}.shop .book{animation:bobb 4.200s ease-in-out infinite}.opening .book{animation:folOpen 1.300s steps(6) forwards}@keyframes folOpen{to{background-position-x:-1152px}}
+i.book{display:block;width:192px;height:256px;background:url(art/dark/ui/folio.webp) 0 0/1344px 256px;filter:grayscale(.86) sepia(.18) hue-rotate(185deg) saturate(1.5) contrast(1.12) brightness(.86) drop-shadow(0 18px 18px #000);position:relative;z-index:1}.shop .book{animation:bobb 4.200s ease-in-out infinite}.opening .book{animation:folOpen 1.300s steps(6) forwards}@keyframes folOpen{to{background-position-x:-1152px}}
 .open .book{background-position-x:-1152px;opacity:.5;translate:0 44px}.open .rays{opacity:.8}.r2 .rays,.r3 .rays{opacity:1;animation-duration:22s}.opening .rays{animation:rayIn 1.400s ease-in both}@keyframes rayIn{0%{opacity:0;scale:.3}60%{opacity:.2;scale:.6}}
 .mt,.fsp{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#eafffb;box-shadow:0 0 8px 2px var(--rg,#7de3d6);z-index:4}.mt{animation:mote 6s linear infinite;animation-delay:var(--d)}@keyframes mote{0%{transform:rotate(var(--a)) translateX(var(--r)) scale(.4);opacity:0}30%{opacity:.9}100%{transform:rotate(calc(var(--a) + 70deg)) translateX(calc(var(--r) + 40px)) scale(.9);opacity:0}}
 .folv{cursor:pointer;position:relative;--rg:#7de3d6}.folv .folst{height:400px}.flip{position:absolute;left:50%;top:66px;width:180px;height:260px;margin-left:-90px;transform-style:preserve-3d;animation:flipIn .8s cubic-bezier(.3,.7,.2,1) both;z-index:3}.flip>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .cback{width:180px;height:260px;background-size:180px 260px;filter:saturate(.5);transform:rotateY(180deg)}.flip .cd{box-shadow:0 0 0 1px #04060a,0 0 44px color-mix(in srgb,var(--rg) 75%,transparent)}.flip .cd.big .rl{font-size:12px;line-height:1.2}html[lang=ru] .flip .cd.big .rl{font-size:10.8px}.flip .cd.big .nm{font-size:calc(var(--n,17)*1.06px)!important}
@@ -806,7 +806,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      remain only as fallbacks when a picture fails to load.
    - PAINTED CARDS AND DRAWN SIGILS (25 Dec): card scenes are art/dark/cards/<school>.webp (4 x 3 cells of 384 x 288), built by tools/cards.py: a cell is a painted
      master (art/dark/paint/cards/<card id>.webp) when there is one, otherwise the owner's pixel scene repainted by an open upscaler and set in our halls. A new master
-     goes in with "tools/cards.py masters". Icons, school emblems, gems, cost badges, card frames, rarity corners and the card back are vectors: tools/ui.py ->
+     goes in with "tools/cards.py masters". The same tool made art/dark/cr (creatures), art/dark/fx (reactions and Words, FXP) and art/dark/ui/folio.webp from the
+     owner's sheets; the game falls back to his own files when one does not load. Icons, school emblems, gems, cost badges, card frames, rarity corners and the card back are vectors: tools/ui.py ->
      art/dark/ui. cardHtml, icon, emblem, glyphOf (now the spell's school sigil). No pixel sheet is left on the page; do not bring one back.
    - Dread (25 Dec): dreadNow (a fatal spell gathering, or the player near death) drives musDread (heartbeat, tritone bell, low choir), renderDread (#dread: the glass
      darkens and the moon is eclipsed in the caster's colour). Body class "split": outside duels a wide window has the hall on the left and the page on the right.
@@ -908,8 +909,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      one-canvas-pixel core; spells snap to canvas pixels while drawFx runs (PXQ). drawField, drawShrine and glyph cells (gcell) are
      painted at full detail too. New drawing should use canvas pixels (1/RS world units), not whole world pixels.
    - Spell motions (24 Dec): drawMotion paints all 31 in code with smooth light (brushes flare, trail, shard, ringAt, shock, puff, landAt, bolt2, above it); the
-     owner's art/fx_<motion>.png sheets are no longer loaded but must stay in the repository. The reaction, Ending, status and condition sheets (fx_react_, fx_end_, fx_st_,
-     fx_cond_) are still used, through up2.
+     owner's art/fx_<motion>.png sheets are no longer loaded but must stay in the repository. The reaction, Ending and doom/stasis sheets play from
+     art/dark/fx since 25 Dec.
    - Render scale (RS=2, 18 Dec 2026): the canvas is 288x200 pixels over the same 144x100 world; frame() sets g's transform each frame.
      Draw in world units as before. Drop-in sheets use 64x80 frames to fill the extra detail. Keep the arena's 144/100 aspect.
    - Anime close-ups (drawPortrait, FACE, portraitArt): finale cut-ins crop each mage's face from its art sheet; add a FACE entry for any new rival sheet.
@@ -973,7 +974,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
          Remaining: audit rest/reward/finale screens at 360 px and animation cost on a mid-range phone.
      [~] G4. Rewards worth playing for. Done 20 Dec: 12 milestones paying motes, run summary celebrating the best spell, tomorrow's omen
          on the end screen. Remaining: a visible unlock track (rivals, halls, mage looks, titles) and more reward for creativity than repetition.
-     [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger; missing: the reaction sheets and the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
+     [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger, smooth sheets for all reactions and Words; missing: painted creatures, the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
      [x] G6. A shareable site (20 Dec): description, OG/Twitter preview image, icons, manifest, About panel, Share button. Both languages.
      [ ] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
      [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
@@ -1032,6 +1033,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"25 Dec 2026",t:"Creatures, reactions, folios and the thirteen Words of Ending are smooth and dark now, like everything around them. Nothing in the tower is made of squares any more.",ru:"Существа, реакции, фолианты и тринадцать Слов конца теперь прорисованы плавно и темно, под стать всему вокруг. Квадратиков в башне больше не осталось."},
   {d:"25 Dec 2026",t:"Fatal spells are felt before they land: the moon goes dark, the glass closes in, and a heartbeat and a bell come into the music. If words plainly kill, the spell is now fatal even when no referee is there to read it.",ru:"Смертельное заклинание чувствуется заранее: луна гаснет, стекло темнеет по краям, в музыке появляются удары сердца и колокол. Если слова прямо несут смерть, заклинание смертельно, даже когда его некому рассудить."},
   {d:"25 Dec 2026",t:"Tobias Kell and Abbot Crane now duel in halls painted for them: a dead clock tower, stopped at four minutes to nine, and a red chapel.",ru:"У Тобиаса Келла и аббата Крейна теперь свои нарисованные залы: мёртвая часовая башня, где время остановилось без четырёх девять, и красная часовня."},
   {d:"25 Dec 2026",t:"The thirteen schools stand closer together: the strongest pairs were eased, and Summoning, Dimension, Divinity, Blood and Storm hit harder.",ru:"Тринадцать школ стали ближе по силе: самые сильные пары смягчены, а Призыв, Измерения, Святость, Кровь и Гроза бьют сильнее."},
@@ -4177,6 +4179,8 @@ function floatAt(x,y,text,cls){
   const el=document.createElement("span");
   el.className="float "+(cls||"");el.textContent=text;
   el.style.left=(x/W*100)+"%";el.style.top=(y/H*100)+"%";
+  /* words that rise from the same mage within half a second stand one under another */
+  const l=A.flt||(A.flt=[]),t=performance.now(),near=l.filter(f=>t-f.t<520&&Math.abs(f.x-x)<34);if(near.length) el.style.top=((y+near.length*9.5)/H*100)+"%";l.push({x,t});if(l.length>12) l.shift();
   $("floats").appendChild(el);setTimeout(()=>el.remove(),2000);
 }
 function floatText(who,text,cls){const c=chest(who);floatAt(c.x,c.y-25-Math.random()*6,text,cls);}
@@ -4953,8 +4957,10 @@ function up2(im){
     if(b!==n&&d!==f){o[q]=d===b?d:e;o[q+1]=b===f?f:e;o[q+w*2]=d===n?d:e;o[q+w*2+1]=n===f?f:e;}else o[q]=o[q+1]=o[q+w*2]=o[q+w*2+1]=e;}
   c.width=w*2;c.height=h*2;x.putImageData(out,0,0);return c;
 }
-function fxUp(k){if(k in FXU) return FXU[k];const im=FXI[k];if(!im) return null;try{return FXU[k]=up2(im);}catch(e){return FXU[k]=null;}}
-function loadFx(k){if(k in FXI) return;FXI[k]=null;try{const im=new Image();im.onload=()=>{FXI[k]=im;};im.onerror=()=>{FXI[k]=false;};im.src="art/fx_"+k+".png";}catch(e){FXI[k]=false;}}
+function fxUp(k){if(k in FXU) return FXU[k];const im=FXI[k];if(!im) return null;if(FXP[k]) return FXU[k]=im;try{return FXU[k]=up2(im);}catch(e){return FXU[k]=null;}}
+/* reactions and Words have painted sheets (art/dark/fx, twice the owner's size, so fxUp leaves them alone); everything else, and any that fail, come from his own */
+const FXP={};
+function loadFx(k,cb){if(k in FXI&&!cb) return;FXI[k]=null;try{const im=new Image();let own=!/^(react|end|st)_/.test(k);im.onload=()=>{if(!own) FXP[k]=1;FXI[k]=im;if(cb) cb();};im.onerror=()=>{if(own){FXI[k]=false;if(cb) cb();return;}own=true;im.src="art/fx_"+k+".png";};im.src=own?"art/fx_"+k+".png":"art/dark/fx/"+k+".webp";}catch(e){FXI[k]=false;}}
 function drawSprite(rows,pal,x,y,flip,tint,fade,now){
   const rip=calm?0:Math.floor(now/170);
   for(let r=0;r<rows.length;r++){const row=rows[r];for(let c=0;c<SW;c++){
@@ -5192,10 +5198,12 @@ function drawSplitSky(now){
   if(on&&k0===0&&!calm){tone(330,262,.7,"triangle",.018,0);tone(392,494,.7,"triangle",.016,.12);}
   if(k<=0||!fy&&!ff) return;
   const cy=TAGS[(fy||ff).tag].c,cf=TAGS[(ff||fy).tag].c,top=FLOOR-34;
-  const seam=y=>Math.round(W/2+Math.sin(y*.45+now/240)*2+Math.sin(y*1.7+now/90)*.8);
-  for(let y=0;y<top;y+=2){const sx=seam(y),fade=1-y/top;g.globalAlpha=.18*k*(.35+.65*fade);px(0,y,sx,2,cy[1]);px(sx,y,W-sx,2,cf[1]);}
-  for(let y=0;y<top;y++){const sx=seam(y);g.globalAlpha=k*(.5+.5*Math.sin(now/120+y*.6))*(1-y/top*.7);px(sx-1,y,1,1,cy[0]);px(sx,y,1,1,cf[0]);}
-  g.globalAlpha=1;
+  const seam=y=>W/2+Math.sin(y*.45+now/240)*2+Math.sin(y*1.7+now/90)*.8,path=()=>{g.beginPath();for(let y=0;y<=top;y+=1.5) g[y?"lineTo":"moveTo"](seam(y),y);};
+  g.save();g.lineJoin="round";
+  for(const [c,x] of [[cy[1],0],[cf[1],W]]){const q=hexRGB(c).join(),gr=g.createLinearGradient(0,0,0,top);gr.addColorStop(0,`rgba(${q},${.2*k})`);gr.addColorStop(1,`rgba(${q},0)`);path();g.lineTo(x,top);g.lineTo(x,0);g.closePath();g.fillStyle=gr;g.fill();}
+  g.globalCompositeOperation="lighter";
+  for(const [w,al,d] of [[4.5,.07,0],[1.7,.16,0],[.5,.5,0]]){const gr=g.createLinearGradient(0,0,0,top);gr.addColorStop(0,cy[0]);gr.addColorStop(1,"rgba(0,0,0,0)");g.strokeStyle=gr;g.globalAlpha=k*al*(.8+.2*Math.sin(now/160));g.lineWidth=w;path();g.stroke();}
+  g.restore();g.globalAlpha=1;
   if(!calm&&k>.6&&Math.random()<.12){const y=Math.random()*top;A.parts.push({x:seam(y),y,vx:(Math.random()-.5)*.02,vy:.01,life:500,max:500,c:Math.random()<.5?cy[0]:cf[0]});}
 }
 /* How each battlefield condition looks, painted at full detail (h = half a world unit, one canvas pixel). a = fade, c = the tag's three colours. */
@@ -5457,7 +5465,7 @@ function crArt(k,w){
   const q=k+w;if(q in CRIM) return CRIM[q];CRIM[q]=null;
   /* the painted sheet (art/dark/cr, three times the owner's size); his own sheet, smoothed, if it does not load */
   try{const im=new Image();let own=false;im.onload=()=>{let src=im;if(own) try{src=up2(im);}catch(e){}const mk=()=>{const c=document.createElement("canvas");c.width=src.width;c.height=src.height;return c;},a=mk(),r=mk(),x=a.getContext("2d"),y=r.getContext("2d");
-    x.filter=own?"saturate(.42) brightness(.52) contrast(1.3)":"saturate(.52) brightness(.54) contrast(1.32)";x.drawImage(src,0,0);x.filter="none";y.drawImage(src,0,0);y.globalCompositeOperation="source-in";y.fillStyle=w==="you"?"#7de3d6":"#b28cff";y.fillRect(0,0,r.width,r.height);CRIM[q]={a,r,f:src.width/5,z:own?src.width/im.width:3};};
+    x.filter=own?"saturate(.42) brightness(.52) contrast(1.3)":"saturate(.55) brightness(.66) contrast(1.24)";x.drawImage(src,0,0);x.filter="none";y.drawImage(src,0,0);y.globalCompositeOperation="source-in";y.fillStyle=w==="you"?"#7de3d6":"#b28cff";y.fillRect(0,0,r.width,r.height);CRIM[q]={a,r,f:src.width/5,z:own?src.width/im.width:3};};
     im.onerror=()=>{if(own){CRIM[q]=false;return;}own=true;im.src="art/creatures/"+k+".png";};im.src="art/dark/cr/"+k+".webp";}catch(e){CRIM[q]=false;}
   return null;
 }
@@ -5504,8 +5512,8 @@ function drawStatus(now,dt){
     else if(x.kind==="haste"&&r()<.25*k) A.parts.push({x:q.x+(w==="you"?-8:8),y:q.y-10+r()*18,vx:w==="you"?-.05:.05,vy:0,life:260,max:260,c:d.c[0]});
     else if(x.kind==="empower") glow(q.x,q.y,8+Math.round(Math.sin(now/200)*2),d.c[1],.08);
     else if(x.kind==="bleed"&&r()<.3*k) A.parts.push({x:q.x-4+r()*8,y:q.y+r()*8,vx:0,vy:.035,life:520,max:520,c:d.c[1]});
-    if(x.kind==="doom"){loadFx("st_doom");const im=FXI.st_doom,y=q.y-31+Math.sin(now/420)*1.5;glow(q.x,y+4,9,d.c[1],.05);if(im) g.drawImage(im,(Math.floor(now/160)%6)*48,0,48,48,q.x-12,y-8,24,24);for(let i=0;i<x.rounds;i++) px(q.x-3+i*3,y+13,1.5,1.5,d.c[0]);}
-    if(x.kind==="stasis"){loadFx("st_stasis");const im=FXI.st_stasis;if(im) g.drawImage(im,(Math.floor(now/170)%6)*64,0,64,96,mid(w)-16,FLOOR-46,32,48);}
+    if(x.kind==="doom"){loadFx("st_doom");const im=FXI.st_doom,z=FXP.st_doom?2:1,y=q.y-31+Math.sin(now/420)*1.5;glow(q.x,y+4,9,d.c[1],.05);if(im) g.drawImage(im,(Math.floor(now/160)%6)*48*z,0,48*z,48*z,q.x-12,y-8,24,24);for(let i=0;i<x.rounds;i++) px(q.x-3+i*3,y+13,1.5,1.5,d.c[0]);}
+    if(x.kind==="stasis"){loadFx("st_stasis");const im=FXI.st_stasis,z=FXP.st_stasis?2:1;if(im) g.drawImage(im,(Math.floor(now/170)%6)*64*z,0,64*z,96*z,mid(w)-16,FLOOR-46,32,48);}
     if(x.kind==="silence"){const y=q.y-22+Math.round(Math.sin(now/300));for(let i=-2;i<=2;i++){px(q.x+i,y+i,1,1,d.c[1]);px(q.x+i,y-i,1,1,d.c[1]);}glow(q.x,y,4,d.c[2],.1);}
   }
 }
@@ -6828,7 +6836,7 @@ function preloadArt(){
     setTimeout(()=>{boot.classList.add("gone");setTimeout(()=>{boot.hidden=true;},700);},calm?0:260);};
   const tick=()=>{done++;if(!over) $("bootInk").style.width=(4+96*done/total).toFixed(1)+"%";if(done>=total) finish();};
   for(const u of ids.map(i=>"m/"+i).concat("h/"+th)){const im=new Image();im.onload=im.onerror=()=>{u[0]==="m"?loadMage(u.slice(2)):loadHall(u.slice(2));tick();};im.src="art/dark/"+u+".webp";}
-  for(const k of fx){if(FXI[k]){tick();continue;}const im=new Image();FXI[k]=null;im.onload=()=>{FXI[k]=im;tick();};im.onerror=()=>{FXI[k]=false;tick();};im.src="art/fx_"+k+".png";}
+  for(const k of fx){if(FXI[k]) tick();else loadFx(k,tick);}
   setTimeout(finish,BOOT_MAX);
 }
 function start(data){

@@ -53,4 +53,6 @@ Names, schools and effects are in CARDS in index.html; seed 100 + position in CA
 - [x] tidal (31), fireball (32), lance (33); 25 Dec: sunfall (105), boiling (114), zero (123), wrath (132), forest (141), skysplit (150): 9 in the game, 123 to go
 - Next, the other Words: judgedawn (159, a colossal pillar of pale gold light through the broken dome of a black cathedral), unmaking (170), exsang (183), colossus (195),
   heavens (207), collapse (219), hour (231); then the rare cards. If a picture comes with a white margin, crop it off.
+PAINT THE CREATURES BEFORE MORE CARDS (25 Dec): beside the painted mages the 21 beasts are what looks weakest now. One side view on flat grey each, facing right, like the
+mages; cut out with tools/cut.py, then breathing, lunge, recoil and fall in code (drawCreatures, as drawPaint does for mages). Start with ember_hound, wisp, drake, root_golem, skeleton.
 ## Stage 3: effects, close-up faces, creatures (icons, emblems and frames are done: vectors, tools/ui.py). `tools/cards.py creatures` and `fx` repaint the owner's sheets without quota.
