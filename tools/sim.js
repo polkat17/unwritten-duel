@@ -1,7 +1,7 @@
 const fs=require('fs');
 /* Balance check for The Unwritten Duel. Usage: node tools/sim.js [index.html] [climbs per school pair, default 40]
    Plays card-mode climbs with every starter pair, fuzzes random decks, then 200 written-style climbs. Throws on any exception, NaN or endless loop.
-   Expected (25 Dec 2026, after TUNE: AVG ~5.45, no pair above 60%; 23 Dec: AVG ~5.6, written ~7.9. 22 Dec, lay and answer; only school pairs that react are played): cards AVG floor ~5.8 (READ=0 PLAN=0: ~4.4), ~7 rounds and ~3 reactions
+   Expected (26 Dec 2026, creatures answer: AVG ~5.5, no pair above 60%, Summoning pairs 3.9-5.3, written ~7.8; 23 Dec: AVG ~5.6, written ~7.9. 22 Dec, lay and answer; only school pairs that react are played): cards AVG floor ~5.8 (READ=0 PLAN=0: ~4.4), ~7 rounds and ~3 reactions
    a duel (column 4: if it falls well below 3, combinations have stopped mattering), written avg ~7.7, ~20 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));
@@ -10,7 +10,7 @@ const V={you:0,r:0};const E=f();let READ=process.env.READ!=='0';const PLAN=proce
 function step(){let n=0;const r=E.S.round;const end=E.S.t+E.ROUND;while(E.S.phase==="duel"&&E.S.t<end&&n++<120){E.S.ev.length=0;E.update(50);}if(E.S.phase==="duel")E.endRound();}
 function score(id){const S=E.S,c=E.CARD[id],pk=E.cardPk(id),on=S.field.map(x=>x.tag);let v=pk.damage+pk.absorb*(E.ward("you")?.1:S.foe.cast?.8:.5)+pk.heal*(S.you.hp<S.you.maxHp-20?1:.2)+pk.drain*.7+(pk.breaks&&S.foe.cast&&S.foe.cast.power>4?16:0);
  if(pk.summon){const d=E.CREAT[pk.summon.k];v+=E.crs("you").length>2?2:pk.summon.m*pk.summon.n*(d.hp*(d.guard?.8:.35)+(d.atk+(d.heal||0)*1.5+(d.drain||0))*3.2)+(d.hatch?14:0);}for(const l of pk.lasting)v+=l.kind==="doom"?26:l.n?l.n*l.rounds*.8:7;const mt=E.meet(pk,"you");let k=mt.used.length;if(c.pk.fx==="cyclone")k*=2;v*=1+.5*Math.min(3,k);if(pk.lethal)v=E.ward("you")?150:80;
- if(PLAN){if(mt.rx)v=v*1.25+16;if(mt.lays){const p=E.planOf(id);v+=p&&!on.includes(pk.creates[0].tag)?16:2;}}
+ if(PLAN){if(mt.rx)v=pk.summon&&E.crs("you").length>2?v+8:v*1.25+16;if(mt.lays){const p=E.planOf(id);v+=p&&!on.includes(pk.creates[0].tag)?16:2;}}
  if(READ&&S.foe.tell&&E.BEATS[E.stanceOf(pk)]===S.foe.tell)v=v*1.3+6;if(READ&&S.foe.tell&&E.BEATS[S.foe.tell]===E.stanceOf(pk))v*=.85;
  if(E.S.lastCard===id)v*=.8;return v/(c.power<=3?1:c.power<=6?1.6:2.2)+R()*3;}
 function play(deck,gentle){E.M.guide=gentle?0:3;E.M.cards={own:{},deck:deck.slice(),rx:{},picks:0,got:{},ink:0,seen:{},gifts:[],fol:0,free:0,pity:0,mail:[]};for(const d of deck)E.M.cards.got[d]=E.M.cards.own[d]=(E.M.cards.own[d]||0)+1;E.M.up={};
