@@ -1,4 +1,4 @@
-"""Browser check for The Unwritten Duel. Usage: python3 tools/play.py [outdir] (run from the repo root; needs google-chrome and playwright).
+"""Browser check for The Unwritten Duel. Usage: python3 tools/play.py [outdir] (run from the repo root; W=360 H=640 plays the card duel in a small window, which must not scroll; needs google-chrome and playwright).
 Serves the repo, plays a card duel as a newcomer (EN, 390x844) and a written duel (RU, 360x740), saves screenshots to outdir, and prints page errors,
 the page heights seen during the card duel (there must be exactly one) and card texts that overflow. Google Fonts are blocked in most sandboxes: if
 /tmp/udf/node_modules/@fontsource exists (npm i --prefix /tmp/udf @fontsource/forum @fontsource/spectral) the real fonts are used."""
@@ -21,7 +21,7 @@ def page(pw,w,h,meta=None):
     if meta:p.add_init_script('if(!localStorage.getItem("ud.meta"))localStorage.setItem("ud.meta",%s)'%json.dumps(json.dumps(meta)))
     p.goto('http://127.0.0.1:%d/'%srv.server_port);p.wait_for_timeout(2600);return p
 with sync_playwright() as pw:
-    p=page(pw,390,844);S=lambda n,f=False:p.screenshot(path=f'{OUT}/{n}.png',full_page=f)
+    p=page(pw,int(os.environ.get('W',390)),int(os.environ.get('H',844)));S=lambda n,f=False:p.screenshot(path=f'{OUT}/{n}.png',full_page=f)
     S('home',True);p.click('[data-act=door][data-v=cards]');p.click('[data-act=school][data-v="1"]');p.click('[data-act=school][data-v="3"]');S('starter',True)
     p.click('[data-act=startdeck]');p.wait_for_timeout(3600);S('lesson');p.click('[data-act=skiplesson]');p.click('#runBtn');p.wait_for_timeout(2600);S('duel');hs=set();n=0;t=time.time()
     while time.time()-t<240 and not p.is_visible('#pEnd') and p.query_selector('#rec[hidden]'):
