@@ -710,7 +710,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
     </div></details>
     <details><summary class="px" data-t="howTo">How a duel works</summary><div class="body" id="helpBody">
       <p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
-      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. A creature you call takes its own stance: fighters strike, guards guard. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. A creature you call takes its own stance: fighters strike, guards guard. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third. Every rival also has one habit they cannot help. See it twice in a duel, or fall to it once, and the page will remember it for you.</p>
       <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
       <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all nine and the book can be finished.</p>
@@ -789,6 +789,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
    - Reading the rival (22 Dec): stances, tells, bluffs; engine: setTell, clash, BLUFF; page: renderTell, clashFx, stanceChip.
      tools/sim.js plays bots that follow the tell (READ=0: bots that ignore it). Expected AVG floor ~4.6 and ~4.1; if the gap closes, reading has
      stopped mattering. The tell is shown over the rival, in the status line, and as a lit sigil on every card that beats it.
+   - Habits (26 Dec): HABITS, REFLEX, habitNow, learnHabit in the engine (M.habits, S.habN, S.habGot, S.foe.hab / sore / was); habitTip replaces the plain tell on the page;
+     clashFx shows the moment of learning, fellBox what a defeat taught, the lore pages keep it. Kept ~70-95% of the times it applies. A new rival needs one of each.
    - Creatures (23 Dec): CREAT, crs, summon, beasts, hitCr, guardOf, WIDE in the engine (rules in the comment above CREAT); A.cr, syncCr, drawCreatures, beastsFx,
      CSLOT on the page. Fields: S.cr, S.beastR, S.pend (now both modes), S.still, S.paid. Since 26 Dec a summoning ANSWERS the floor with its creature's element (meet: calls):
      the reaction happens, the creature arrives KIN stronger and strikes at once. Only Bind the Elements and creatures that lay a condition do not.
@@ -977,7 +979,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
          on the end screen. Remaining: a visible unlock track (rivals, halls, mage looks, titles) and more reward for creativity than repetition.
      [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger, smooth sheets for all reactions and Words; missing: painted creatures, the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
      [x] G6. A shareable site (20 Dec): description, OG/Twitter preview image, icons, manifest, About panel, Share button. Both languages.
-     [ ] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
+     [~] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
+         26 Dec: habits make the ten rivals play differently and readably. Remaining: time a real first climb with a person.
      [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
@@ -1034,6 +1037,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"26 Dec 2026",t:"Every rival now has a habit they cannot help. Kell strikes on every third round; beat Brakk and he hits straight back; Vane repeats what you just did. See a habit twice in one duel, or fall to it, and the page remembers it: from then on it warns you, and helps you catch a bluff.",ru:"У каждого соперника теперь есть привычка, с которой он ничего не может поделать. Келл бьёт каждый третий раунд; Бракк, проиграв обмен, тут же бьёт в ответ; Вейн повторяет то, что сделали вы. Увидьте привычку дважды за дуэль или падите от неё — и страница её запомнит: предупредит вас и поможет поймать на блефе."},
   {d:"26 Dec 2026",t:"Summoning found its footing. Call a creature where a reacting element lies and it is born of the reaction: stronger, and striking at once. A calling now also has the stance of the creature: fighters strike, guards guard.",ru:"Призыв встал на ноги. Существо, призванное туда, где лежит подходящая стихия, рождается из реакции: сильнее и с немедленным ударом. И стойка у призыва теперь та же, что у существа: бойцы атакуют, стражи защищают."},
   {d:"25 Dec 2026",t:"Creatures, reactions, folios and the thirteen Words of Ending are smooth and dark now, like everything around them. Nothing in the tower is made of squares any more.",ru:"Существа, реакции, фолианты и тринадцать Слов конца теперь прорисованы плавно и темно, под стать всему вокруг. Квадратиков в башне больше не осталось."},
   {d:"25 Dec 2026",t:"Fatal spells are felt before they land: the moon goes dark, the glass closes in, and a heartbeat and a bell come into the music. If words plainly kill, the spell is now fatal even when no referee is there to read it.",ru:"Смертельное заклинание чувствуется заранее: луна гаснет, стекло темнеет по краям, в музыке появляются удары сердца и колокол. Если слова прямо несут смерть, заклинание смертельно, даже когда его некому рассудить."},
@@ -1215,7 +1219,7 @@ const RU={
   "Black Communion":"Чёрное причастие","Boiling Blood":"Кипящая кровь","Bloodroot":"Кровавый корень","Martyr's Grace":"Милость мученика","Void Gate":"Врата пустоты","Lightning from Elsewhere":"Молния извне","Drowned Gate":"Затонувшие врата","Consecration":"Освящение","Profanation":"Осквернение",
   "The Drowned Choir":"Хор утонувших","Drowned Singer":"Утонувшая певчая","Something from the Forge":"Нечто из горна","Forge Newt":"Горновой тритон","Who Went Out Last":"Кто вышел последним","A Sleeper's Shadow":"Тень спящего","The Wall Gets Up":"Стена встаёт","Piece of the Wall":"Кусок стены","Foreseen Hound":"Предвиденный пёс","Crossed-out Mages":"Вычеркнутые маги","Crossed-out Mage":"Вычеркнутый маг","The Blot Stands Up":"Клякса встаёт","The Blot":"Клякса",
   "Rising Tide":"Прилив","Frost Lock":"Ледяные оковы","Glacier Spear":"Ледниковое копьё","Tide Ward":"Щит прилива","Drowning Moon":"Тонущая луна","Undertow":"Подводное течение",
-  "Cinder Rain":"Дождь из углей","Forge Breath":"Дыхание горна","Bellows":"Мехи","Firestorm":"Огненная буря","Hammerfall":"Удар молота","Spark Snap":"Искра",
+  "Cold Spray":"Холодные брызги","Backhand":"Наотмашь","Quick Fingers":"Ловкие пальцы","Bark Flinch":"Дрогнувшая кора","Already Thrown":"Уже брошено","Already Braced":"Уже заслонилась","Passing Gust":"Мимолётный порыв","Eddy":"Завихрение","Gate Shut":"Калитка на засове","Tick":"Тик","Behind the Margin":"За полями","Cinder Rain":"Дождь из углей","Forge Breath":"Дыхание горна","Bellows":"Мехи","Firestorm":"Огненная буря","Hammerfall":"Удар молота","Spark Snap":"Искра",
   "Lantern Gloom":"Мрак фонаря","Turnabout":"Перевёртыш","Moth Veil":"Покров мотылька","Steal Wick":"Украденный фитиль","Pale Lance":"Бледное копьё","Hush":"Тишина",
   "Deep Roots":"Глубокие корни","Strangleroot":"Удушающий корень","Bark Skin":"Кора","Old Sap":"Старый сок","Briar Volley":"Залп шипов","Wildwood Maw":"Пасть дикого леса",
   "Heat Haze":"Знойное марево","Ash Fall":"Пеплопад","Ember Sight":"Огненный взор","Cinder Dart":"Угольный дротик","Oracle Pyre":"Костёр оракула",
@@ -1865,12 +1869,12 @@ const UPGRADES=[
   {id:"focus",name:"Deep Focus",text:"Once per duel, a spell of yours that would be broken only staggers",costs:[120]},
   {id:"study",name:"Quick Study",text:"Begin each climb with a random relic",costs:[150]}
 ];
-function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0,sv:1,firstLand:0,ach:[],wrote:0,cards:newCards(),mode:"",beat:{},achc:[],vgift:[]};}
+function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0,sv:1,firstLand:0,ach:[],wrote:0,cards:newCards(),mode:"",beat:{},achc:[],vgift:[],habits:{}};}
 function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
     foe:{hp:60,maxHp:60,mana:60,maxMana:100,regen:4.5,cast:null,nextAt:1500},
-    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:"",gentle:false,lesson:0,shade:null,swon:0,q:null,told:[],saga:[],boon:null,lan:null,lok:0,ltry:0,wounds:[],mode:"",hand:[],draw:[],disc:[],res:2,cardPick:[]};
+    effects:[],field:[],log:[],ev:[],uses:{},queued:null,foeMul:1,draftText:"",bossPhase:0,rested:false,restRelic:"",endless:false,daily:"",omenBy:"",weather:[],made:"",gentle:false,lesson:0,shade:null,swon:0,q:null,told:[],saga:[],boon:null,lan:null,lok:0,ltry:0,wounds:[],habN:0,habGot:"",mode:"",hand:[],draw:[],disc:[],res:2,cardPick:[]};
 }
 let S=fresh(),M=newMeta();
 const has=id=>S.relics.includes(id);
@@ -2150,6 +2154,34 @@ function beasts(){
   }
   if(ev.length<2) return false;S.ev.push(ev);if(S.ev.length>12) S.ev.shift();return true;
 }
+/* ---------- Habits (26 Dec): what each rival cannot help doing ----------
+   One plain rule a rival: when on() is true it takes stance k with chance p (k may depend on the player's last stance, x). foeThink obeys it after its answers
+   to a long channel. The stance it SHOWS may still be a bluff, so a reader who knows the habit sees through the lie. A habit is learnt (M.habits) by watching it twice in
+   one duel, or by falling to it; from then on the page says so whenever it is about to matter (habitTip). Never add a habit a player could not notice alone. */
+const mineOn=()=>S.field.some(f=>f.by==="you"),lastSt=()=>{const h=S.hist||[];return S.round>1&&h.length?h[h.length-1]:"";};
+const HABITS={
+  varn:{p:.85,on:()=>S.field.some(f=>f.tag==="water"),k:()=>"strike",en:"When water lies on the floor, she strikes.",ru:"Когда на полу лежит вода, она бьёт."},
+  brakk:{p:.9,on:()=>S.round>1&&S.lc&&S.lc.r===S.round-1&&S.lc.win==="you",k:()=>"strike",en:"Beat him in an exchange and he hits straight back.",ru:"Проиграв обмен, он тут же бьёт в ответ."},
+  moth:{p:.85,on:mineOn,k:()=>"strike",en:"She comes for whatever you leave on the floor: a Strike.",ru:"Она приходит за всем, что вы оставили на полу: это Удар."},
+  hemlock:{p:.9,on:()=>S.foe.sore,k:()=>"guard",en:"Wound him deeply and he pulls the bark around himself.",ru:"Получив глубокую рану, он закрывается корой."},
+  kesh:{p:.85,on:()=>!!lastSt(),k:()=>ANSWER[lastSt()],en:"She has seen your last stance already, and plays what beats it.",ru:"Вашу прошлую стойку она уже видела и отвечает тем, что её бьёт."},
+  vane:{p:.85,on:()=>!!lastSt(),k:()=>lastSt(),en:"He goes where you went: he repeats your last stance.",ru:"Он летит вам вслед: повторяет вашу прошлую стойку."},
+  grenna:{p:.8,on:()=>crs("foe").length>0,k:()=>"guard",en:"While her beasts stand, she stays behind the fence.",ru:"Пока её звери стоят, она держится за оградой."},
+  kell:{p:.95,on:()=>S.round%3===0,k:()=>"strike",en:"He strikes on every third round, like a clock.",ru:"Он бьёт каждый третий раунд, как часы."},
+  crane:{p:.85,on:()=>(S.wounds||[]).some(w=>w.r===S.round-1),k:()=>"weave",en:"When he has drawn your blood, he stops to pray.",ru:"Пролив вашу кровь, он останавливается помолиться."},
+  unwritten:{p:.8,on:()=>pageOf().you.length>2,k:()=>"guard",en:"When your page is full, it hides behind its margin.",ru:"Когда ваша страница полна, оно прячется за полями."}
+};
+/* What a rival does out of habit when it has the mana for nothing better: small, quick, its own. */
+const REFLEX={varn:{strike:["Cold Spray","tide","spray"]},brakk:{strike:["Backhand","ember","burst"]},moth:{strike:["Quick Fingers","void","curse"]},hemlock:{guard:["Bark Flinch","thorn","wall"]},
+  kesh:{strike:["Already Thrown","ember","bolt"],guard:["Already Braced","ember","dome"]},vane:{strike:["Passing Gust","void","volley"],guard:["Eddy","void","vortex"]},grenna:{guard:["Gate Shut","thorn","wall"]},kell:{strike:["Tick","void","bolt"]},unwritten:{guard:["Behind the Margin","void","wall"]}};
+function reflex(k){const R=rival(),x=(REFLEX[R.id]||{})[k];return x?Object.assign(normalize({name:x[0],el:x[1],motion:x[2],form:k==="guard"?"ward":"attack",power:2,damage:k==="strike"?9:0,absorb:k==="guard"?13:0,palette:[R.pal.t,R.pal.r,R.pal.H]},false),{mana:4}):null;}
+const HABIT_PAY=10;
+const habitOf=()=>S.shade||S.lesson?null:HABITS[rival().id]||null;
+const knowsHabit=id=>!!(M.habits&&M.habits[id]);
+/* The stance the habit asks for this round, or "". */
+function habitNow(){const h=habitOf();if(!h||hasSt("foe","silence")||!h.on()) return "";const k=h.k();return k==="guard"&&ward("foe")?"":k;}
+function learnHabit(id){if(!HABITS[id]||knowsHabit(id)) return false;(M.habits=M.habits||{})[id]=1;return true;}
+const habitText=id=>HABITS[id][LANG==="ru"?"ru":"en"];
 /* strict: never cast weakened. Otherwise a spell you can't fully pay for is cast at reduced power, down to a third. */
 function beginCast(who,pk,strict){
   const m=S[who];if(m.cast||S.phase!=="duel"||!pk||hasSt(who,"silence")) return null;
@@ -2217,7 +2249,7 @@ function startDuel(){
   if(R.boss) S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(1-.04*truthsN()));
   {const b=S.boon;S.boon=null;if(b){if(b.foe) S.foe.hp=Math.round(S.foe.maxHp*(1-b.foe/100));if(b.mana) S.you.mana=Math.min(S.you.maxMana,S.you.mana+b.mana);if(b.lan&&lanOn()) lanOf()[b.lan]=2;if(b.ink) S.page.foe=[{s:7,v:0},{s:7,v:0}];if(b.weak) S.st.you.push({kind:"weaken",n:0,rounds:2,by:"foe"});}}
   if(has("gambit")) S.effects.push({owner:"you",name:"Opening Gambit",absorb:15,el:"void",until:6000});
-  S.wounds=[];
+  S.wounds=[];S.habN=0;S.habGot="";
   S.log=[{t:0,title:S.lesson?tx("lessonNm"):S.shade?tx("shadeNm"):floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
   if(om){S.field.push({tag:om,name:TAGS[om].name,by:"",born:-350,until:7000});S.log[0].text+=" "+tx("omenLog",L(TAGS[om].name));}
@@ -2253,7 +2285,7 @@ function lessonEnd(){
 function startRound(){
   if(S.phase!=="duel") return;
   if(S.lesson) return lessonRound();
-  S.foe.gather=false;S.foe.reel=false;
+  S.foe.gather=false;S.foe.reel=false;S.foe.hab="";S.foe.sore=S.round>1&&(S.foe.was||0)-S.foe.hp>=S.foe.maxHp*.1;S.foe.was=S.foe.hp;
   if(S.reel){S.reel=0;S.foe.reel=true;S.foe.tell="weave";S.foe.stance="weave";S.foe.bluff=0;return;}
   if(!S.foe.cast){const pk=foeThink();if(!pk||!beginCast("foe",pk,true)){S.foe.gather=true;focus("foe");}}
   setTell();hallBreath();
@@ -2296,6 +2328,7 @@ function clash(){
   }
   if(yn&&win!=="foe"&&(yc.card||yc.written)&&pg.you.length<3){pg.you.push({s:runeOf(yc),v:win==="you"?1:0});ev.wrote=1;}
   if(fn&&win!=="you"&&pg.foe.length<3) pg.foe.push({s:runeOf(fc),v:0});
+  if(f.hab&&f.hab===fs){S.habN=(S.habN||0)+1;if(S.habN>1&&learnHabit(rival().id)){gain(HABIT_PAY);ev.learn=rival().id;}}
   if(win) pushLog(tx("clashT",win==="you"),tx("clashLog",win==="you",ys,fs,L(rival().name),!!f.bluff,isCards()));
   S.ev.push([ev]);if(S.ev.length>12) S.ev.shift();
 }
@@ -2561,7 +2594,7 @@ function rollSurge(c){
 function foeThink(){
   const R=rival(),f=S.foe,book=bookOf(R),rnd=Math.random,pick=a=>a[Math.floor(rnd()*a.length)];
   const ok=book.filter(b=>manaFor(b,"foe")<=f.mana&&!(b.summon&&(S.floor<2||S.gentle||S.lesson||crs("foe").length>1)));
-  if(!ok.length) return null;
+  if(!ok.length){const h=habitOf(),k=habitNow();if(k&&rnd()<h.p){f.hab=k;return k==="weave"?null:reflex(k);}return null;}
   const on=t=>t==="*"?S.field.length>0:S.field.some(x=>x.tag===t);
   const yc=S.you.cast&&!S.you.cast.veiled?S.you.cast:null,seen=yc?S.t-yc.start:0;
   /* the rival can feel a cataclysm gathering and fights to stop it */
@@ -2575,6 +2608,11 @@ function foeThink(){
     if(big&&!ward("foe")&&rnd()<R.wrd){const w=ok.filter(x=>x.form==="ward");if(w.length) return pick(w);}
   }
   {const h=S.hist||[],n=h.length;if(n>1&&h[n-1]===h[n-2]&&(S.floor>3||vet())&&!S.gentle&&rnd()<.3){const w=ANSWER[h[n-1]],a=ok.filter(x=>stanceOf(x)===w&&(w!=="strike"||!x.breaks)&&roundsFor(x.power,"foe")===1&&!(w==="guard"&&ward("foe")));if(a.length) return pick(a);}}
+  /* the habit: see HABITS. With nothing to weave, a weave is gathering focus. */
+  {const h=habitOf(),k=habitNow();if(k&&rnd()<h.p){
+    let a=ok.filter(x=>stanceOf(x)===k&&!(k==="guard"&&ward("foe"))&&(x.exploits.length?x.exploits.every(on):true)&&x.power<8);
+    if(k==="strike"){const cb=a.filter(x=>x.exploits.length),nb=a.filter(x=>!x.breaks);if(cb.length&&rnd()<.7) a=cb;else if(nb.length) a=nb;}
+    f.hab=k;return a.length?pick(a):k==="weave"?null:reflex(k);}}
   /* a lantern one step from being theirs is worth reaching for */
   if(lanOn()&&!yc&&rnd()<.22){const k=["strike","guard","weave"].find(x=>lanOf()[x]===-1);if(k){const a=ok.filter(x=>stanceOf(x)===k&&!x.breaks&&!x.exploits.length&&roundsFor(x.power,"foe")===1&&!(k==="guard"&&ward("foe")));if(a.length) return pick(a);}}
   if(!crs("foe").length&&rnd()<.3){const a=ok.filter(x=>x.summon);if(a.length) return pick(a);}
@@ -2612,7 +2650,7 @@ function checkEnd(){
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);if(isCards()) S.cardPick=cardOffers();else S.wordPick=wordOffer(3);S.phase="reward";}
   }else if(S.you.hp<=0){
-    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;M.guide=(M.guide||0)+1;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";
+    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;M.guide=(M.guide||0)+1;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";if(learnHabit(rival().id)) S.habGot=rival().id;
   }
 }
 function update(dt){
@@ -2868,7 +2906,7 @@ const copiesMax=id=>RARITY[CARD[id].rarity].max;
 function rankOf(id){const n=(M.cards.got||{})[id]||0;return n>=4?3:n>=2?2:n?1:0;}
 const rankMul=(id,k)=>(k==null?rankOf(id):k)>=2?1.15:1;
 /* The scales between the schools (25 Dec): one number each, in every figure of the school's cards, so that no pair of schools stands far above the rest. Set by tools/sim.js. */
-const TUNE={flame:1.17,summoning:1.5,dimension:1.42,blood:1.22,divinity:1.24,storm:1.15,gale:1.05,umbra:.84,dawn:.86,frost:.9,time:.9,wildwood:.92};
+const TUNE={flame:1.17,summoning:1.5,dimension:1.42,blood:1.22,divinity:1.24,storm:1.15,gale:1.05,umbra:.83,dawn:.83,frost:.9,time:.9,wildwood:.9};
 const mulOf=(id,k)=>rankMul(id,k)*(TUNE[SCHOOLS[CARD[id].school].id]||1);
 function addCopy(id,noInk){
   const C=M.cards,was=rankOf(id),neu=!C.got[id];let ink=0;C.got[id]=(C.got[id]||0)+1;C.seen[id]=1;
@@ -3156,7 +3194,7 @@ Object.assign(TX.en,{
   lede:"You have no spellbook. Write any spell you can imagine and it is cast at once. Floods, fire, storms and roots stay on the battlefield, and the next spell that uses them can end the duel.",
   begin:"Begin the climb",sanctum:"Sanctum · spend motes on lasting power",howTo:"How a duel works",whatsNew:"What's new",language:"Language",
   help:`<p><b>Rounds.</b> Each round you and your rival act at the same moment. Your rival has already chosen by the time you do, and shows you a stance. Take as long as you like to think.</p>
-      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. A creature you call takes its own stance: fighters strike, guards guard. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third.</p>
+      <p><b>Stances.</b> Attacks and breaks are a Strike, wards are a Guard, and fields, healing, focus and channelling are a Weave. A creature you call takes its own stance: fighters strike, guards guard. Strike beats Weave, Guard beats Strike, Weave beats Guard. Win and your strike hits a quarter harder, your ward is stronger and rises first, or your weave gives mana. Some rivals bluff, and later on they punish a habit: use the same stance twice and they may be waiting for the third. Every rival also has one habit they cannot help. See it twice in a duel, or fall to it once, and the page will remember it for you.</p>
       <p><b>Your page.</b> Every card or written spell writes a rune on your page, and every rune is a line. Three make a verse, which you speak for free alongside your next spell. Runes whose elements react with their neighbour are linked, and each link makes the verse 40% stronger, so a good chain of answers writes a good verse. The last rune counts twice. Three alike make a Chorus. Your rival is writing too. Win an exchange to smudge their last rune; lose one and your new rune does not take. A rune written while you win turns silver, and a verse all in silver leaves your rival reeling for a round. An unfinished verse follows you into the next duel.</p>
       <p><b>The three lanterns.</b> Above every duel hang three lanterns, one for each stance. The stance you use draws its lantern to you, faster if you win the exchange, while your rival draws theirs. Hold the Strike lantern and your blows land harder; Guard, and theirs land lighter; Weave, and mana flows to you. Hold all three and the hall bows: your rival reels. Sometimes the lantern matters more than the exchange.</p>
       <p><b>The stairs.</b> Between duels the tower tells its story. In the written duel you say what you do in your own words and the referee is your game master; in the Spellbook duel you choose a road, and your deck gives you an edge on the roads it suits. A twenty-sided die decides. Some roads teach you the truth about a rival. Learn all nine and the book can be finished.</p>
@@ -3213,7 +3251,7 @@ Object.assign(TX.en,{
   senses:"The page senses",writesR:n=>"writes "+n,usesF:n=>"uses "+n,craft:["an image","a motion","something it touches"],craftH:"An image, a motion, something it touches.",
   craftTip:c=>!c.image?"Give it an image: what does it look, sound or feel like?":!c.motion?"Let it move: how does it cross the hall?":!c.touch?"Make it touch something: the floor, or your rival.":"An image, a motion, a target: strong words.",
   museL:"Begin with",muse:{strike:["From the rafters I call down","I tear a splinter of moonlight and hurl it","My shadow stands up and"],guard:["Around me rises","I fold the air into","The bones of the old tower stand up to shield me,"],weave:["Across the floor I pour","I breathe out, and the hall fills with","I stitch my wounds shut with"]},
-  stance:k=>({strike:"Strike",guard:"Guard",weave:"Weave"})[k],bluffs:b=>b<=0?"":b<.09?"never seems to bluff":b<.2?"rarely bluffs":"often bluffs",reelSt:"Reeling. Loses this round.",
+  stance:k=>({strike:"Strike",guard:"Guard",weave:"Weave"})[k],bluffs:b=>b<=0?"":b<.09?"never seems to bluff":b<.2?"rarely bluffs":"often bluffs",reelSt:"Reeling. Loses this round.",habT:n=>"You have read "+n,habGot:"You fell, but you noticed something",habL:"Habit.",habYes:(k,a)=>a+" beats it.",habNo:(k,a,t)=>"Yet you are shown "+t+". One of the two is a lie.",
   tellTip:(n,k,a)=>n+" shows "+k+". "+a+" beats it.",tellReel:n=>n+" is reeling and will do nothing this round. Use it.",
   clashT:y=>y?"You read them":"They read you",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Strike",guard:"Guard",weave:"Weave"};return y?(bl?"You saw through the bluff: your ":"Your ")+N[a]+" beats "+N[b]+", "+({strike:"a quarter harder",guard:"a stronger ward",weave:cm?"15 mana and a card":"15 mana"})[a]+".":n+"'s "+N[b]+" beats your "+N[a]+(bl?". It was a bluff.":".");},
   verseLog:(y,v,n,d)=>(y?"You speak “"+v+"”":n+" speaks “"+v+"”")+(d?": "+d+" damage.":": the ward drinks all of it."),speakB:"Speak",speakOn:"Speaking…",pageT:"Your page",foePage:"Their page",foeReady:"Will speak!",smudged:"Smudged!",
@@ -3281,7 +3319,7 @@ Object.assign(TX.ru,{
   lede:"У вас нет книги заклинаний. Напишите любое заклинание, какое придумаете, — и оно тут же сотворится. Потопы, огонь, грозы и корни остаются на поле боя, и следующее заклинание, которое их использует, может закончить дуэль.",
   begin:"Начать восхождение",sanctum:"Святилище · тратьте искры на постоянную силу",howTo:"Как идёт дуэль",whatsNew:"Что нового",language:"Язык",
   help:`<p><b>Раунды.</b> Каждый раунд вы и соперник действуете одновременно. Соперник выбирает раньше вас и показывает стойку. Думайте сколько угодно.</p>
-      <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. У призванного существа стойка своя: бойцы — Удар, стражи — Защита. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Некоторые соперники блефуют, а позже они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать.</p>
+      <p><b>Стойки.</b> Атаки и срывы — это Удар, щиты — Защита, а поля, лечение, фокус и долгие чары — Плетение. У призванного существа стойка своя: бойцы — Удар, стражи — Защита. Удар побеждает Плетение, Защита — Удар, Плетение — Защиту. При победе удар сильнее на четверть, щит крепче и встаёт первым, а плетение даёт ману. Некоторые соперники блефуют, а позже они наказывают за привычку: повторите стойку дважды, и третьего раза могут уже ждать. А ещё у каждого соперника есть привычка, с которой он ничего не может поделать. Увидьте её дважды за дуэль или падите от неё один раз — и страница её запомнит.</p>
       <p><b>Ваша страница.</b> Каждая карта или написанное заклинание оставляет руну, и каждая руна — это строка. Три складываются в стих, который можно произнести бесплатно вместе со следующим заклинанием. Руны, чьи стихии реагируют с соседними, связаны, и каждая связь делает стих сильнее на 40%: хорошая цепь ответов пишет хороший стих. Последняя руна считается дважды. Три одинаковые — это Хор. Соперник тоже пишет. Выиграйте обмен — и сотрёте его последнюю руну; проиграете — ваша новая не ляжет. Руна, написанная при победе, становится серебряной, а стих из одного серебра оглушает соперника на раунд. Незаконченный стих переходит с вами в следующую дуэль.</p>
       <p><b>Три фонаря.</b> Над каждой дуэлью висят три фонаря, по одному на стойку. Стойка, которую вы выбрали, притягивает свой фонарь к вам, а при выигранном обмене — быстрее; соперник тянет свой. Фонарь Удара — ваши удары сильнее, Защиты — чужие слабее, Плетения — к вам течёт мана. Удержите все три — и зал склонится: соперник оглушён. Иногда фонарь важнее обмена.</p>
       <p><b>Лестница.</b> Между дуэлями башня рассказывает свою историю. В дуэли слов вы своими словами говорите, что делаете, а судья становится мастером игры; в дуэли книги вы выбираете путь, и колода помогает на тех, что ей подходят. Решает двадцатигранная кость. На некоторых путях открывается правда о сопернике. Узнайте все девять — и книгу можно будет дописать.</p>
@@ -3338,7 +3376,7 @@ Object.assign(TX.ru,{
   senses:"Страница чувствует",writesR:n=>"пишет: "+n,usesF:n=>"использует: "+n,craft:["образ","движение","чего касается"],craftH:"Образ, движение и то, чего они касаются.",
   craftTip:c=>!c.image?"Дайте образ: как это выглядит, звучит, ощущается?":!c.motion?"Дайте движение: как это пересекает зал?":!c.touch?"Пусть коснётся чего-то: поля или соперника.":"Образ, движение, цель: сильные слова.",
   museL:"Начните так",muse:{strike:["Из-под сводов я призываю","Я отламываю осколок лунного света и швыряю","Моя тень встаёт и"],guard:["Вокруг меня поднимается","Я складываю воздух в","Кости старой башни встают, чтобы укрыть меня,"],weave:["По полу я разливаю","Я выдыхаю, и зал наполняет","Я зашиваю свои раны"]},
-  stance:k=>({strike:"Удар",guard:"Защита",weave:"Плетение"})[k],bluffs:b=>b<=0?"":b<.09?"почти не блефует":b<.2?"редко блефует":"часто блефует",reelSt:"Оглушение. Пропуск раунда.",
+  habT:n=>"Вы разгадали привычку",habGot:"Вы пали, но кое-что заметили",habL:"Привычка.",habYes:(k,a)=>"Лучший ответ: "+a+".",habNo:(k,a,t)=>"Но показана стойка «"+t+"». Что-то из этого ложь.",stance:k=>({strike:"Удар",guard:"Защита",weave:"Плетение"})[k],bluffs:b=>b<=0?"":b<.09?"почти не блефует":b<.2?"редко блефует":"часто блефует",reelSt:"Оглушение. Пропуск раунда.",
   tellTip:(n,k,a)=>"Стойка соперника ("+n+"): "+k+". Лучший ответ: "+a+".",tellReel:n=>"Соперник ("+n+") оглушён и пропустит этот раунд. Не упустите момент.",
   clashT:y=>y?"Вы прочли соперника":"Соперник прочёл вас",clashLog:(y,a,b,n,bl,cm)=>{const N={strike:"Удар",guard:"Защита",weave:"Плетение"},K={strike:"Удар",guard:"Защиту",weave:"Плетение"};return y?(bl?"Вы разгадали блеф. ":"")+N[a]+" побеждает "+K[b]+": "+({strike:"урон на четверть больше",guard:"щит крепче",weave:cm?"15 маны и карта":"15 маны"})[a]+".":n+": "+N[b]+" побеждает "+K[a]+(bl?". Это был блеф.":".");},
   verseLog:(y,v,n,d)=>(y?"Вы произносите: «"+v+"»":n+" произносит: «"+v+"»")+(d?". Урон: "+d+".":". Щит поглотил всё."),speakB:"Сказать",speakOn:"Звучит…",pageT:"Ваша страница",foePage:"Их страница",foeReady:"Заговорит!",smudged:"Стёрто!",
@@ -3448,7 +3486,7 @@ function fixMeta(m){
   o.book=Array.isArray(o.book)?o.book.filter(b=>saneObj(b)&&typeof b.name==="string"&&b.name):[];for(const b of o.book) if(!EL[b.el]) b.el="void";
   if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
   const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
-  if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!Array.isArray(o.achc)) o.achc=[];if(!Array.isArray(o.vgift)) o.vgift=[];if(!saneObj(o.beat)) o.beat={};if(!saneObj(o.verses)) o.verses={};
+  if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!Array.isArray(o.achc)) o.achc=[];if(!Array.isArray(o.vgift)) o.vgift=[];if(!saneObj(o.beat)) o.beat={};if(!saneObj(o.habits)) o.habits={};if(!saneObj(o.verses)) o.verses={};
   {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);const C=o.cards;if(!(C.ink>=0)) C.ink=0;for(const id in C.own){if(!CARD[id]||!(C.own[id]>0)){delete C.own[id];continue;}C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}for(const k of ["fol","free","pity"]) if(!(C[k]>=0)) C[k]=0;C.mail=C.mail.filter(id=>CARD[id]);firstFolio(C);}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
   return o;
 }
@@ -4581,6 +4619,7 @@ const ACH=[
   {id:"alch",c:"blizzard",m:20,en:["Alchemist","Discover 6 reactions."],ru:["Алхимик","Откройте 6 реакций."]},
   {id:"rxall",c:"boiling",m:40,en:["Every Reaction","Discover every reaction."],ru:["Все реакции","Откройте все реакции до одной."]},
   {id:"wake",c:"lance",m:20,en:["A Word Stirs","Cause the same reaction three times in Spellbook duels."],ru:["Слово шевельнулось","Трижды вызовите одну и ту же реакцию в дуэлях книги."]},
+  {id:"habit",c:"foresee",m:30,en:["Student of People","Learn the habits of five rivals."],ru:["Знаток людей","Узнайте привычки пяти соперников."]},
   {id:"coll",c:"glacier",m:20,en:["Collector","Own 32 different cards."],ru:["Собиратель","Соберите 32 разные карты."]},
   {id:"rank3",c:"scatter",m:25,en:["Mark of the School","Raise a card to Rank III."],ru:["Знак школы","Поднимите карту до ранга III."]},
   {id:"lib",c:"zero",m:60,en:["The Whole Library","Own every card."],ru:["Вся библиотека","Соберите все карты до одной."]}
@@ -4597,7 +4636,7 @@ function achieve(id){if(S.lesson) return;
 function achCard(a){M.achc=M.achc||[];if(M.achc.includes(a.id)) return;M.achc.push(a.id);M.cards.mail.push(a.c);}
 /* Milestones that can be read straight from what is saved. */
 function metaAch(){const V=Object.keys(M.verses||{}),C=M.cards;return [["verse",V.length>0],["chorus",V.some(k=>k[0]===k[1]&&k[1]===k[2])],["anth",V.length>=24],["six",RIVALS.every(r=>(M.beat||{})[r.id])],["alch",(M.codex||[]).length>=6],["rxall",(M.codex||[]).length>=Object.keys(REACTIONS).length+1],
-  ["wake",Object.values(C.rx||{}).some(n=>n>=3)],["coll",Object.keys(C.own).length>=32],["lib",Object.keys(C.own).length>=CARDS.length],["rank3",Object.keys(C.got).some(id=>C.got[id]>=4)]];}
+  ["wake",Object.values(C.rx||{}).some(n=>n>=3)],["habit",Object.keys(M.habits||{}).length>=5],["coll",Object.keys(C.own).length>=32],["lib",Object.keys(C.own).length>=CARDS.length],["rank3",Object.keys(C.got).some(id=>C.got[id]>=4)]];}
 function achNext(){
   const a=(T.achQ||[]).shift();if(!a){T.achShowing=false;return;}
   T.achShowing=true;
@@ -4662,7 +4701,9 @@ function killOff(){A.kill=null;A.freeze=null;cv.parentNode.classList.remove("kil
 const STANCE={strike:["#ff9fb0",'<path d="M20 3 12 12M20 3l-1.200 5.200L9.500 17.500 6.500 14.500 15.800 5.200ZM4.500 12.500l7 7M7.500 16.500 3.500 20.500"/>'],guard:["#9fdcff",'<path d="M12 2.500 20 5.500V11.500C20 16.500 16.500 20 12 21.800 7.500 20 4 16.500 4 11.500V5.500ZM12 6.500V17.500M8 10.500H16"/>'],weave:["#cfa8ff",'<path d="M12 12c0-2 3-2 3 .4 0 3-5 3.200-6-.2C7.800 7.500 13 5 16.500 8c4 3.600 1.800 10-4 10.600C5.500 19.200 2.600 12 5.500 7 7 4.400 9.500 3 12.500 2.800"/>']};
 const stanceSvg=k=>`<svg viewBox="0 0 24 24" style="color:${STANCE[k][0]}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${STANCE[k][1]}</svg>`;
 const beatsTell=k=>!!S.foe.tell&&BEATS[k]===S.foe.tell;
-const tellLine=()=>S.foe.reel?tx("tellReel",L(rival().name)):S.foe.tell?tx("tellTip",L(rival().name),tx("stance",S.foe.tell),tx("stance",ANSWER[S.foe.tell])):tx("chosen");
+/* A known habit, when it is about to matter this round: said in place of the plain tell. If the stance shown contradicts it, one of the two is lying. */
+const habitTip=()=>{const id=rival().id,k=knowsHabit(id)&&habitOf()?habitNow():"";return k&&S.phase==="duel"&&!(S.foe.cast&&S.foe.cast.start<S.t)?habitText(id)+" "+tx(k===S.foe.tell?"habYes":"habNo",tx("stance",k),tx("stance",ANSWER[k]),tx("stance",S.foe.tell)):"";};
+const tellLine=()=>S.foe.reel?tx("tellReel",L(rival().name)):S.foe.tell?habitTip()||tx("tellTip",L(rival().name),tx("stance",S.foe.tell),tx("stance",ANSWER[S.foe.tell])):tx("chosen");
 function renderTell(){
   const el=$("tell"),on=S.phase==="duel"&&canAct()&&!!S.foe.tell&&!A.fin;el.hidden=!on;if(!on) return;
   const k=S.foe.reel?"reel":S.foe.tell,key=k+S.round;if(el.dataset.k===key) return;el.dataset.k=key;el.className="tell "+k+(S.round===1?" late":"");el.innerHTML=S.foe.reel?"<b>✶ ✶ ✶</b>":stanceSvg(k);
@@ -4689,6 +4730,7 @@ function verseIn(e){
 function clashFx(e){
   if(A.fin) return 0;
   setTimeout(()=>{if(A.fin) return;renderLan();if(e.bow){titleCard(tx("bowT",e.bow==="you"),"combo",tx("bowS",e.bow==="you"));[392,523,659,784].forEach((f,i)=>tone(e.bow==="you"?f:f/2,e.bow==="you"?f:f/2.2,.8,"triangle",.05,i*.09));}},calm?0:430);
+  if(e.learn) setTimeout(()=>{if(A.fin) return;titleCard(tx("habT",L(rival().name)),"combo",habitText(e.learn));[523,659,988].forEach((f,i)=>tone(f,f,.6,"triangle",.045,i*.1));},calm?300:1150);
   if(e.smudge&&e.who) setTimeout(()=>{if(!A.fin) floatText(e.who==="you"?"foe":"you",tx("smudged"),"info");},620);
   if(!e.who||calm){if(e.bow){return 1200;}if(e.who) floatText(e.who,tx(e.who==="you"?"readF":"readBluff"),e.who==="you"?"heal":"info");return 0;}
   const d=document.createElement("div");d.className="clash "+(e.who==="you"?"w":"l");d.innerHTML=`<i class="a">${stanceSvg(e.me)}</i><i class="b">${stanceSvg(e.foe)}</i><u></u>`;
@@ -6113,7 +6155,8 @@ function fellBox(bare){
   const by={};let all=0;for(const w of S.wounds||[]){by[w.k]=(by[w.k]||0)+w.n;all+=w.n;}const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]),near=S.foe.hp<=S.foe.maxHp*.3;
   const best=Math.min(M.best||0,FLOORS);
   return (bare?"":`<div class="climb" aria-hidden="true">${Array.from({length:FLOORS},(_,i)=>`<i class="${i+1<S.floor?"d":i+1===S.floor?"x":""}${i+1===best+1&&best+1!==S.floor?" b":""}">${i+1}</i>`).join("")}</div>`)+
-    (ks.length?`<div class="cbox fell"><p class="px label">${esc(tx("fellBy"))}</p>${ks.slice(0,3).map(k=>`<div class="fb"><span>${esc(tx("fellK")[k])}</span><b>−${by[k]}</b><i><u style="width:${Math.round(by[k]/all*100)}%"></u></i></div>`).join("")}<p class="tip"><b>${esc(tx("fellN"))}.</b> ${esc(tx("fellTip")[ks[0]])}${near?" "+esc(tx("fellNear",Math.ceil(S.foe.hp))):""}</p></div>`:"");
+    (ks.length?`<div class="cbox fell"><p class="px label">${esc(tx("fellBy"))}</p>${ks.slice(0,3).map(k=>`<div class="fb"><span>${esc(tx("fellK")[k])}</span><b>−${by[k]}</b><i><u style="width:${Math.round(by[k]/all*100)}%"></u></i></div>`).join("")}<p class="tip"><b>${esc(tx("fellN"))}.</b> ${esc(tx("fellTip")[ks[0]])}${near?" "+esc(tx("fellNear",Math.ceil(S.foe.hp))):""}</p></div>`:"")+
+    (S.habGot?`<div class="cbox"><p class="px label">${esc(tx("habGot"))}</p><p><b>${esc(L(rival().name))}.</b> ${esc(habitText(S.habGot))}</p></div>`:"");
 }
 function coachLine(){
   if(!guided()||S.phase!=="duel") return "";
@@ -6237,7 +6280,7 @@ function renderHome(){
 /* The reaction codex in the sanctum: every pair in REACTIONS plus Convergence. Known ones show their name, the two conditions and a pixel
    emblem in their colours; the rest are grey silhouettes. */
 function renderCodex(){
-  $("loreT").textContent=tx("loreL",truthsN());$("lore").innerHTML=LORE_ORDER.map(k=>{const o=k==="tower"||truthOf(k),t=LORE[k][LANG==="ru"?"ru":"en"];return `<details class="pg${o?"":" lock"}"${k==="tower"?" open":""}><summary>${esc(t[0])}</summary><p>${esc(o?t[1]:tx("loreLock"))}</p></details>`;}).join("");
+  $("loreT").textContent=tx("loreL",truthsN());$("lore").innerHTML=LORE_ORDER.map(k=>{const o=k==="tower"||truthOf(k),t=LORE[k][LANG==="ru"?"ru":"en"];return `<details class="pg${o?"":" lock"}"${k==="tower"?" open":""}><summary>${esc(t[0])}</summary><p>${esc(o?t[1]:tx("loreLock"))}</p>${knowsHabit(k)?`<p class="note"><b>${esc(tx("habL"))}</b> ${esc(habitText(k))}</p>`:""}</details>`;}).join("");
   {const n=Object.keys(M.verses||{}).length;$("versesT").textContent=tx("versesL",n,SCHOOLS.length**3);setHtml("verses",`<button class="roseb" data-act="versebook" aria-label="${esc(tx("vbT"))}">${roseSvg(null,true)}<span>${esc(n?tx("vbS"):tx("versesNone"))}</span></button>`);$("verses").dataset.h="";}
   const list=Object.keys(REACTIONS).map(k=>({name:REACTIONS[k].name,tags:k.split("+")})).concat([{name:"Convergence",tags:[]}]),known=Array.isArray(M.codex)?M.codex:[];
   const n=list.filter(r=>known.includes(r.name)).length,key=known.join("|")+LANG;
