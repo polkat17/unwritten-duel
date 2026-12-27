@@ -361,8 +361,8 @@ body{font-size:16px}
   --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%236f5a2c' d='M3.5 3.5h23v23h-23z'/%3E%3Cpath fill='none' stroke='%23333f6e' d='M6.5 6.5h17v17h-17z'/%3E%3Cpath fill='%23ffd978' d='M1 1h8v2H3v6H1zM21 1h8v8h-2V3h-6zM1 21h2v6h6v2H1zM27 21h2v8h-8v-2h6zM5 5h2v2H5zM23 5h2v2h-2zM5 23h2v2H5zM23 23h2v2h-2z'/%3E%3C/svg%3E")}
 body{font-variant-numeric:lining-nums;background:#060912;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--tint) 55%,transparent),transparent 70%),radial-gradient(90% 40% at 50% 104%,rgba(201,138,43,.16),transparent 70%),linear-gradient(#0c1330,#070a16 60%,#05070e);transition:background 1.2s}
-body::after{content:"";position:fixed;inset:-40px;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 131px 92px,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 201px 171px,#b9c4ff,transparent),radial-gradient(1px 1px at 72px 214px,#fff,transparent),radial-gradient(1px 1px at 251px 21px,#8f9bd5,transparent);background-size:290px 260px;animation:drift 60s linear infinite}
-@keyframes drift{to{background-position:290px 260px}}
+body::after{content:"";position:fixed;inset:-300px -40px -40px -330px;z-index:-1;pointer-events:none;opacity:.55;will-change:transform;background-image:radial-gradient(1px 1px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 131px 92px,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 201px 171px,#b9c4ff,transparent),radial-gradient(1px 1px at 72px 214px,#fff,transparent),radial-gradient(1px 1px at 251px 21px,#8f9bd5,transparent);background-size:290px 260px;animation:drift 60s linear infinite}
+@keyframes drift{to{transform:translate3d(290px,260px,0)}}
 main{position:relative}
 .pt,.mast h1,.titlecard b,.arrive b,.result,.vh h2,.vic h2,.door>b,.cbox b.pt{font-family:var(--display);font-weight:700;letter-spacing:.01em}
 .pt,.titlecard b,.vic h2,.vh h2,.result,.arrive b{background:var(--gild);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none;filter:drop-shadow(0 2px 0 #150d02) drop-shadow(0 0 14px rgba(255,190,80,.35))}
@@ -592,6 +592,8 @@ i.book{display:block;width:192px;height:256px;background:url(art/dark/ui/folio.w
 .rib{position:absolute;left:-3px;right:-3px;top:calc(43px*var(--k));padding:2px 1px;font:600 10.500px/1.15 var(--body);letter-spacing:-.01em;color:#a9bccb;background:rgba(5,8,14,.93);box-shadow:inset 0 0 0 1px rgba(159,180,201,.4);z-index:2;text-align:center}.rib.on{color:#04110f;background:linear-gradient(90deg,#7de3d6,#dffcf7,#7de3d6);background-size:200% 100%;box-shadow:0 0 12px #7de3d6;animation:ribS 2.400s linear infinite}@keyframes ribS{to{background-position:-200% 0}}html[lang=ru] .rib{font-size:9.800px}
 .rn{position:relative}.rn.lk::before{content:"";position:absolute;right:calc(100% - 3px);top:50%;width:11px;height:3px;margin-top:-1.500px;background:#eafffb;box-shadow:0 0 9px 2px #7de3d6;z-index:2}.vsub q,.vdet q{quotes:none;font-style:italic;color:#d6e6ee}.vdet q{display:block;margin:2px 0}
 .lv1 .rxl{color:#04110f!important;text-shadow:none;background:#a9efe4;padding:1px 8px;box-shadow:0 0 12px rgba(125,227,214,.6)}.tomes{display:grid;gap:12px}.tome{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;text-align:left;cursor:pointer;color:var(--chalk);border:0;padding:12px 14px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(159,180,201,.3),inset 0 0 0 4px rgba(4,6,10,.6)}.tome.sel{box-shadow:inset 0 0 0 1px #a9efe4,inset 0 0 0 4px rgba(4,6,10,.6),0 0 26px rgba(95,240,220,.4)}.tfan{display:block;position:relative;height:100px;pointer-events:none}.tfan .cd{position:absolute;left:4px;top:4px;transform:rotate(-7deg)}.tfan .cd+.cd{left:42px;top:7px;transform:rotate(6deg)}.tome .tt{display:grid;gap:3px;min-width:0}.tome .tt em{font-style:normal;font-size:12.5px;color:var(--sc)}.tome .tt b{font:400 21px/1.05 var(--display)}.tome .tt small{font-size:13.5px;line-height:1.36}.tome .ts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12.5px;opacity:.85}@media (min-width:900px){.tomes{grid-template-columns:repeat(3,1fr)}.tome{grid-template-columns:1fr}.tfan{width:112px;margin:auto}}
+/* the last step of Q: the same glows, held still */
+.lite .hc.ready:not(:disabled),.lite .stars>i,.lite .rib,.lite .btn::after,.lite .btn{animation:none!important}.lite .btn::after{opacity:0}
 .sch.far{opacity:.36;filter:saturate(.3)}.vgrid .two:not(.on){background:radial-gradient(circle,#7de3d6 0 2px,#0c1a20 3px);box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.vgrid .two.on{filter:saturate(.8) brightness(1)}
 .vdet{min-height:156px}.versefx p{max-width:92%;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.rib.on{animation:none}}
@@ -808,6 +810,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      clashFx shows the moment of learning, fellBox what a defeat taught, the lore pages keep it. Kept ~70-95% of the times it applies. A new rival needs one of each.
    - First books (27 Dec): TOMES (engine, next to starterDeck), T.tome, T.sall (0 books, 1 all schools from the books, 2 from "start again"), tx tome*. The weak pairs were weak because
      their REACTION was, not their cards: when a pair falls behind, look at RX and reactFx first and TUNE second.
+   - Smoothness (27 Dec): Q, qTick, qSet next to frame() (RS is a let: never cache it), body.lite, "ud.q". The biggest cost was a CSS animation of background-position over the whole
+     page (the drifting stars): animate only transform and opacity on anything large. With the CPU slowed 4 times and no GPU a duel went from 16 to 52 frames a second at rest, 11 to 31 in a round.
    - They remember (27 Dec): M.mem, S.mem, S.blow, memOpen, memReady, memClose, MEMSAY in the engine; memTip, memRow on the page. One line on the first round, one box after the duel. The card bots
      never change their element, so AVG fell by ~0.3 (5.6 to 5.3) with it; that is the price of repetition, not a regression. A new rival needs its two lines in MEMSAY.
    - Invention (26 Dec): invent, payInvention, TITLES in the engine (S.inv, S.invN, S.invPay, S.titleUp, M.inv, M.title); inventRow, trackHtml on the page. New workings pay once a climb.
@@ -995,7 +999,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      [x] G2. Never broken (20 Dec): recovery screen, frame loop that cannot die, versioned and backed-up saves, referee timeout with scribe
          fallback, castWritten always clears T.busy.
      [~] G3. Phone first. Done 20 Dec: loading screen with preloaded art, one-row mast on phones, bigger chips and summaries.
-         26 Dec: card duel fits 360x640 in one screen, 44 px targets, no sideways overflow at 360 px. Remaining: animation cost on a mid-range phone; the written duel still scrolls to its grimoire below 740 px.
+         26 Dec: card duel fits 360x640 in one screen, 44 px targets, no sideways overflow at 360 px. 27 Dec: self-adjusting quality (Q), a cheap sky, a shorter first load. Remaining: a try on a real mid-range phone; the written duel still scrolls to its grimoire below 740 px.
      [~] G4. Rewards worth playing for. Done 20 Dec: 12 milestones paying motes, run summary celebrating the best spell, tomorrow's omen
          on the end screen. 26 Dec: invention pay (new workings only) and eight titles. Remaining, after the new look: mage looks as rewards.
      [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger, smooth sheets for all reactions and Words; missing: painted creatures, the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
@@ -1058,6 +1062,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"27 Dec 2026",t:"Much smoother on phones and quicker to open. The game now watches how fast your device draws and adjusts by itself, so spells stay fluid on modest phones too.",ru:"На телефонах игра идёт заметно плавнее и быстрее открывается. Она сама следит, как быстро рисует ваше устройство, и подстраивается: чары движутся плавно и на скромном телефоне."},
   {d:"27 Dec 2026",t:"Rivals remember you, from climb to climb. Beat one and next time it is ready for the element that beat it; lose to one and it opens with the spell that felled you. Win in a new way, or pay the debt, for 15 motes. Each has something to say about last time.",ru:"Соперники помнят вас от восхождения к восхождению. Побеждённый в следующий раз ждёт стихию, которая его сразила, а победивший начнёт с того же заклинания. Победите по-новому или верните долг и получите 15 искр. И каждому есть что сказать о прошлой встрече."},
   {d:"27 Dec 2026",t:"A new Spellbook player now chooses between three ready books, one fierce, one patient, one cunning, each with its own way to win. All thirteen schools are still one tap away.",ru:"Новый игрок теперь выбирает из трёх готовых книг: яростной, терпеливой и хитрой, и каждая побеждает по-своему. Все тринадцать школ по-прежнему в одном касании."},
   {d:"27 Dec 2026",t:"Nine reactions hit much harder: Scalding Steam, Boiling Blood, Firestorm, Tempest, Void Gate, Lightning from Elsewhere, Profanation, Black Communion and Martyr's Grace. Through a Drowned Gate the whole blow now comes back. Summoning, Storm, Gale and Dimension are stronger too.",ru:"Девять реакций бьют намного сильнее: Обжигающий пар, Кипящая кровь, Огненная буря, Ураган, Врата пустоты, Молния извне, Осквернение, Чёрное причастие и Милость мученика. Через Затонувшие врата удар теперь возвращается целиком. Призыв, Гроза, Вихрь и Измерения тоже стали сильнее."},
@@ -4074,7 +4079,7 @@ const W=144,H=100,FLOOR=88;
 /* Render scale (RS): the arena keeps its 144x100 world, but the canvas holds RS pixels per world pixel, so drop-in art
    (64x80 frames) shows its full detail and motion moves in half-pixel steps. frame() sets the transform every frame. */
 /* 6 canvas pixels to a world unit (864x600), 4 on a weak device. The owner's older sheets were drawn at PS = 2 pixels to a unit. */
-const PS=2,RS=(navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=4?4:6;
+const PS=2;let RS=(navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=4?4:6;
 let g=$("cv").getContext("2d");const cv=$("cv"),mainG=g,bg=document.createElement("canvas");cv.width=W*RS;cv.height=H*RS;bg.width=W;bg.height=H;
 const layer=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingEnabled=true;return [c,x];},[fxc,fxg]=layer(W*RS,H*RS),[b1,b1g]=layer(216,150),[b2,b2g]=layer(54,38);
 const THEMES={
@@ -5760,9 +5765,27 @@ function frameBody(now){
   if(A.fin) composeRec();
   if(rnow-T.lastLive>90){T.lastLive=rnow;renderLive();}
 }
+/* Smooth on any phone (27 Dec): Q watches the time between frames and, when it stays long, draws the arena with fewer pixels (RS 6, 4, 3) and at the last step stills the glows that
+   repaint cards and icons (body.lite). A step that does not help is taken back and never tried again (a phone in power saving draws 30 frames whatever we do). The level is kept for
+   the next visit (ud.q), which starts there and tries one level finer once, if there is time to spare. The look never depends on it: every level draws the same picture. */
+const Q={n:0,top:RS,sum:0,c:0,bad:0,good:0,was:0,lock:false,up:false,last:0};
+const Q_RS=[6,4,3];
+function qSet(n){Q.n=n;RS=Math.min(Q.top,Q_RS[n]);for(const c of [cv,fxc]){c.width=W*RS;c.height=H*RS;}fxg.imageSmoothingEnabled=true;document.body.classList.toggle("lite",n>1);}
+function qSave(){try{localStorage.setItem("ud.q",String(Q.n));}catch(e){}}
+try{const n=Number(localStorage.getItem("ud.q"));if(n===1||n===2) qSet(n);}catch(e){}
+function qTick(now){
+  const d=now-Q.last;Q.last=now;if(d<=0||d>400||!window.__udBooted||Q.lock) return;/* a hidden tab or a long task says nothing about drawing */
+  Q.sum+=d;if(++Q.c<80) return;const a=Q.sum/Q.c;Q.sum=0;Q.c=0;
+  if(Q.was){/* the first window after a step down: did it help? */
+    if(a>Q.was*.9){qSet(Q.n-1);Q.lock=true;qSave();}Q.was=0;return;}
+  Q.bad=a>23?Q.bad+1:0;Q.good=a<17.6?Q.good+1:0;
+  if(Q.bad>2&&Q.n<2){Q.was=a;Q.bad=0;qSet(Q.n+1);qSave();}
+  else if(Q.good>14&&Q.n&&!Q.up){Q.up=true;Q.good=0;qSet(Q.n-1);qSave();}
+}
 /* Never broken: the animation loop schedules itself first, so one bad frame can never freeze the page. */
 function frame(now){
   requestAnimationFrame(frame);
+  qTick(now);
   try{frameBody(now);}catch(e){try{g=mainG;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over";PXQ=1;}catch(x){}reportErr(e);}
 }
 const SAY={
@@ -6977,15 +7000,16 @@ function preloadArt(){
   const boot=$("boot");if(!boot) return;
   try{boot.querySelector("h1").textContent=tx("title");$("bootLine").textContent=tx("tagline");$("bootNote").textContent=tx("bootNote");}catch(e){}
   let done=0,over=false;
-  /* first the player, the hall and the rival they are about to meet, and the common reactions; every other picture follows once the page is up */
+  /* first the player, the hall and the rival they are about to meet; every other picture follows once the page is up */
   const ids=["you"];let th="court";try{const R=rival();if(R&&S.phase!=="home"){ids.push(R.art||R.id);th=rivalTheme(R);}}catch(e){}
-  const fx=["react_chain","react_wildfire","react_steamburst","react_freezewave"],total=ids.length+1+fx.length;
+  const fx=["react_chain","react_wildfire","react_steamburst","react_freezewave"],total=ids.length+1;
   const finish=()=>{if(over) return;over=true;window.__udBooted=true;$("bootInk").style.width="100%";$("bootNote").textContent=tx("bootReady");
         portraitOf("you");artAhead(S.floor||1);
     setTimeout(()=>{boot.classList.add("gone");setTimeout(()=>{boot.hidden=true;},700);},calm?0:260);};
   const tick=()=>{done++;if(!over) $("bootInk").style.width=(4+96*done/total).toFixed(1)+"%";if(done>=total) finish();};
   for(const u of ids.map(i=>"m/"+i).concat("h/"+th)){const im=new Image();im.onload=im.onerror=()=>{u[0]==="m"?loadMage(u.slice(2)):loadHall(u.slice(2));tick();};im.src="art/dark/"+u+".webp";}
-  for(const k of fx){if(FXI[k]) tick();else loadFx(k,tick);}
+  /* the common reactions come behind the door: nobody can cause one in the first seconds */
+  setTimeout(()=>{for(const k of fx) loadFx(k);},1500);
   setTimeout(finish,BOOT_MAX);
 }
 function start(data){
