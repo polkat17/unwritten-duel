@@ -591,7 +591,8 @@ i.book{display:block;width:192px;height:256px;background:url(art/dark/ui/folio.w
 /* lay and answer: ribbons, linked runes, lines of a verse */
 .rib{position:absolute;left:-3px;right:-3px;top:calc(43px*var(--k));padding:2px 1px;font:600 10.500px/1.15 var(--body);letter-spacing:-.01em;color:#a9bccb;background:rgba(5,8,14,.93);box-shadow:inset 0 0 0 1px rgba(159,180,201,.4);z-index:2;text-align:center}.rib.on{color:#04110f;background:linear-gradient(90deg,#7de3d6,#dffcf7,#7de3d6);background-size:200% 100%;box-shadow:0 0 12px #7de3d6;animation:ribS 2.400s linear infinite}@keyframes ribS{to{background-position:-200% 0}}html[lang=ru] .rib{font-size:9.800px}
 .rn{position:relative}.rn.lk::before{content:"";position:absolute;right:calc(100% - 3px);top:50%;width:11px;height:3px;margin-top:-1.500px;background:#eafffb;box-shadow:0 0 9px 2px #7de3d6;z-index:2}.vsub q,.vdet q{quotes:none;font-style:italic;color:#d6e6ee}.vdet q{display:block;margin:2px 0}
-.lv1 .rxl{color:#04110f!important;text-shadow:none;background:#a9efe4;padding:1px 8px;box-shadow:0 0 12px rgba(125,227,214,.6)}.sch.far{opacity:.36;filter:saturate(.3)}.vgrid .two:not(.on){background:radial-gradient(circle,#7de3d6 0 2px,#0c1a20 3px);box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.vgrid .two.on{filter:saturate(.8) brightness(1)}
+.lv1 .rxl{color:#04110f!important;text-shadow:none;background:#a9efe4;padding:1px 8px;box-shadow:0 0 12px rgba(125,227,214,.6)}.tomes{display:grid;gap:12px}.tome{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;text-align:left;cursor:pointer;color:var(--chalk);border:0;padding:12px 14px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(159,180,201,.3),inset 0 0 0 4px rgba(4,6,10,.6)}.tome.sel{box-shadow:inset 0 0 0 1px #a9efe4,inset 0 0 0 4px rgba(4,6,10,.6),0 0 26px rgba(95,240,220,.4)}.tfan{display:block;position:relative;height:100px;pointer-events:none}.tfan .cd{position:absolute;left:4px;top:4px;transform:rotate(-7deg)}.tfan .cd+.cd{left:42px;top:7px;transform:rotate(6deg)}.tome .tt{display:grid;gap:3px;min-width:0}.tome .tt em{font-style:normal;font-size:12.5px;color:var(--sc)}.tome .tt b{font:400 21px/1.05 var(--display)}.tome .tt small{font-size:13.5px;line-height:1.36}.tome .ts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12.5px;opacity:.85}@media (min-width:900px){.tomes{grid-template-columns:repeat(3,1fr)}.tome{grid-template-columns:1fr}.tfan{width:112px;margin:auto}}
+.sch.far{opacity:.36;filter:saturate(.3)}.vgrid .two:not(.on){background:radial-gradient(circle,#7de3d6 0 2px,#0c1a20 3px);box-shadow:inset 0 0 0 1px rgba(125,227,214,.5)}.vgrid .two.on{filter:saturate(.8) brightness(1)}
 .vdet{min-height:156px}.versefx p{max-width:92%;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.rib.on{animation:none}}
 /* the written duel as a scene; exits */
@@ -805,6 +806,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      stopped mattering. The tell is shown over the rival, in the status line, and as a lit sigil on every card that beats it.
    - Habits (26 Dec): HABITS, REFLEX, habitNow, learnHabit in the engine (M.habits, S.habN, S.habGot, S.foe.hab / sore / was); habitTip replaces the plain tell on the page;
      clashFx shows the moment of learning, fellBox what a defeat taught, the lore pages keep it. Kept ~70-95% of the times it applies. A new rival needs one of each.
+   - First books (27 Dec): TOMES (engine, next to starterDeck), T.tome, T.sall (0 books, 1 all schools from the books, 2 from "start again"), tx tome*. The weak pairs were weak because
+     their REACTION was, not their cards: when a pair falls behind, look at RX and reactFx first and TUNE second.
    - Invention (26 Dec): invent, payInvention, TITLES in the engine (S.inv, S.invN, S.invPay, S.titleUp, M.inv, M.title); inventRow, trackHtml on the page. New workings pay once a climb.
    - Short phone windows (26 Dec): the last CSS block. --aw is the hall's width when the window is lower than 790 px; the card duel must fit 360 x 640 without scrolling (measured heights there).
    - Creatures (23 Dec): CREAT, crs, summon, beasts, hitCr, guardOf, WIDE in the engine (rules in the comment above CREAT); A.cr, syncCr, drawCreatures, beastsFx,
@@ -984,7 +987,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
              their two schools through their books (book spells follow the same conditions and reactions as cards), so no separate rival deck is needed. The clock and
              chapel halls have their own paintings since 25 Dec.
          [x] C5 (25 Dec): the three-column duel from 1080 px in both modes, and the written duel in the design's layout with its spells as pages in a hand.
-         [~] C6: balance: no pair above 60% (TUNE, again 26 Dec). 26 Dec: creatures answer the floor and take the stance of what they are (callStance), which lifted Summoning from ~3 to ~4.5 floors. Remaining: polish; Flame+Summoning is the weakest pair (~3.9).
+         [~] C6: balance: no pair above 60% (TUNE, again 26 Dec). 26 Dec: creatures answer the floor and take the stance of what they are (callStance), which lifted Summoning from ~3 to ~4.5 floors. 27 Dec: reactions of the weak pairs raised; every pair now stands between 4.4 and 7.4 floors. Remaining: polish; Flame+Summoning and Flame+Tide are the weakest (~4.4).
      [x] G1. The first five minutes. 19 Dec: scribe, gentle first rival, coaching lines, Ideas row, simpler first home. 20 Dec: title card
          over the arena, first-spell moment, whole first duel checked at 360 and 390 px in English and Russian.
      [x] G2. Never broken (20 Dec): recovery screen, frame loop that cannot die, versioned and backed-up saves, referee timeout with scribe
@@ -996,7 +999,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger, smooth sheets for all reactions and Words; missing: painted creatures, the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
      [x] G6. A shareable site (20 Dec): description, OG/Twitter preview image, icons, manifest, About panel, Share button. Both languages.
      [~] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
-         26 Dec: habits make the ten rivals play differently and readably. Remaining: time a real first climb with a person.
+         26 Dec: habits make the ten rivals play differently and readably. 27 Dec: a new card player picks one of three ready books. Remaining: time a real first climb with a person.
      [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
@@ -1053,6 +1056,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"27 Dec 2026",t:"A new Spellbook player now chooses between three ready books, one fierce, one patient, one cunning, each with its own way to win. All thirteen schools are still one tap away.",ru:"Новый игрок теперь выбирает из трёх готовых книг: яростной, терпеливой и хитрой, и каждая побеждает по-своему. Все тринадцать школ по-прежнему в одном касании."},
+  {d:"27 Dec 2026",t:"Nine reactions hit much harder: Scalding Steam, Boiling Blood, Firestorm, Tempest, Void Gate, Lightning from Elsewhere, Profanation, Black Communion and Martyr's Grace. Through a Drowned Gate the whole blow now comes back. Summoning, Storm, Gale and Dimension are stronger too.",ru:"Девять реакций бьют намного сильнее: Обжигающий пар, Кипящая кровь, Огненная буря, Ураган, Врата пустоты, Молния извне, Осквернение, Чёрное причастие и Милость мученика. Через Затонувшие врата удар теперь возвращается целиком. Призыв, Гроза, Вихрь и Измерения тоже стали сильнее."},
   {d:"26 Dec 2026",t:"Invention pays. Every reaction, verse, creature born of a reaction and inspired spell that is new to your climb brings motes after the duel, won or lost; repeating one brings nothing. New workings also earn you titles, from Nameless to The One Who Writes.",ru:"Выдумка вознаграждается. Каждая новая для восхождения реакция, стих, рождённое реакцией существо и вдохновенное заклинание приносят искры после дуэли, даже проигранной; повторы не приносят ничего. А ещё за новое башня даёт титулы: от «Безымянного гостя» до «Того, кто пишет»."},
   {d:"26 Dec 2026",t:"On phones the whole Spellbook duel fits on one screen, buttons included, even on small ones, and small buttons are easier to hit. The first lesson no longer spills over the edge.",ru:"На телефоне вся дуэль книги помещается на одном экране вместе с кнопками, даже на маленьком, а по мелким кнопкам легче попасть. Первый урок больше не вылезает за край."},
   {d:"26 Dec 2026",t:"Every rival now has a habit they cannot help. Kell strikes on every third round; beat Brakk and he hits straight back; Vane repeats what you just did. See a habit twice in one duel, or fall to it, and the page remembers it: from then on it warns you, and helps you catch a bluff.",ru:"У каждого соперника теперь есть привычка, с которой он ничего не может поделать. Келл бьёт каждый третий раунд; Бракк, проиграв обмен, тут же бьёт в ответ; Вейн повторяет то, что сделали вы. Увидьте привычку дважды за дуэль или падите от неё — и страница её запомнит: предупредит вас и поможет поймать на блефе."},
@@ -2934,7 +2939,7 @@ const copiesMax=id=>RARITY[CARD[id].rarity].max;
 function rankOf(id){const n=(M.cards.got||{})[id]||0;return n>=4?3:n>=2?2:n?1:0;}
 const rankMul=(id,k)=>(k==null?rankOf(id):k)>=2?1.15:1;
 /* The scales between the schools (25 Dec): one number each, in every figure of the school's cards, so that no pair of schools stands far above the rest. Set by tools/sim.js. */
-const TUNE={flame:1.17,summoning:1.5,dimension:1.42,blood:1.22,divinity:1.24,storm:1.15,gale:1.05,umbra:.83,dawn:.83,frost:.9,time:.9,wildwood:.9};
+const TUNE={flame:1.17,summoning:1.85,dimension:1.5,blood:1.29,divinity:1.3,storm:1.21,gale:1.12,umbra:.83,dawn:.79,frost:.87,time:.87,wildwood:.86};
 const mulOf=(id,k)=>rankMul(id,k)*(TUNE[SCHOOLS[CARD[id].school].id]||1);
 function addCopy(id,noInk){
   const C=M.cards,was=rankOf(id),neu=!C.got[id];let ink=0;C.got[id]=(C.got[id]||0)+1;C.seen[id]=1;
@@ -2981,6 +2986,13 @@ function mark3(c,who,ev){
   else if(sc===9) for(const x of crs(who)) x.hp=Math.min(x.max,x.hp+5);
   else if(sc===7){const d=Math.min(8,Math.floor(S[o].mana));if(d){S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);ev.push({t:"drain",who:o,n:d});}}
 }
+/* The first choice of a new player (27 Dec): three books already bound, each a pair of schools that answer each other and win about as often as any (tools/sim.js).
+   Thirteen schools at once were too much for someone who had never played a card; the full list is one tap below, and is what "start again" opens. */
+const TOMES=[
+  {p:[0,2],en:["The Cracked Glass","Fierce","Freeze them, then set fire to the ice. It hits the hardest of the three and forgives the least."],ru:["Лопнувшее стекло","Ярость","Заморозьте соперника, а потом подожгите лёд. Бьёт сильнее остальных и меньше всего прощает."]},
+  {p:[1,4],en:["The Drowned Garden","Patience","Flood the stones and let the roots drink. You mend while your rival sinks."],ru:["Затопленный сад","Терпение","Залейте камни водой и дайте корням напиться. Вы лечитесь, соперник тонет."]},
+  {p:[6,7],en:["The Black Sun","Cunning","Call light and dark to the same place. Your rival falls silent, and your ward holds."],ru:["Чёрное солнце","Хитрость","Сведите свет и тьму в одном месте. Соперник умолкнет, а ваш щит выстоит."]}
+];
 function starterDeck(a,b){const out=[],n=[[3,2,2,1],[2,2,2,1]];[a,b].forEach((s,k)=>SCHOOLS[s].start.forEach((id,i)=>{for(let j=0;j<n[k][i];j++) out.push(id);}));return out;}
 function deckOk(){const d=(M.cards&&M.cards.deck)||[];return d.length>=DECK_MIN&&d.length<=DECK_MAX;}
 function drawCards(n){for(let i=0;i<n;i++){if(S.hand.length>=HAND_MAX) return;if(!S.draw.length){if(!S.disc.length) return;S.draw=shuffled(S.disc);S.disc=[];}S.hand.push(S.draw.pop());}}
@@ -3117,26 +3129,26 @@ const RX={
   "Chain Lightning":["Strikes twice; the second blow ignores wards. Slows 1 round.","Бьёт дважды, второй удар — сквозь щиты. Замедляет на 1 раунд."],
   "Freezing Wave":["Slows 2 rounds and silences 1.","Замедляет на 2 раунда, немота на 1."],
   "Hailstorm":["The blow splits into four, and any of them breaks casting.","Удар делится на четыре, и любой срывает колдовство."],
-  "Tempest":["12 more damage, breaks casting and sweeps their magic off the floor.","Ещё 12 урона, срывает колдовство и сметает с пола чужую магию."],
+  "Tempest":["16 more damage, breaks casting and sweeps their magic off the floor.","Ещё 16 урона, срывает колдовство и сметает с пола чужую магию."],
   "Solar Gale":["Haste and power for your next 2 rounds.","Ускорение и усиление на 2 раунда."],
   "Eclipse":["Silences 1 round and steals 4 mana.","Немота на 1 раунд, крадёт 4 маны."],
-  "Firestorm":["Burns 6 a round for 3 rounds and leaves fresh Fire.","Поджигает: 6 за раунд, 3 раунда. Оставляет новый Огонь."],
+  "Firestorm":["Burns 8 a round for 3 rounds and leaves fresh Fire.","Поджигает: 8 за раунд, 3 раунда. Оставляет новый Огонь."],
   "Wildfire":["10 more damage, and burns 5 a round for 3 rounds.","Ещё 10 урона, и поджигает: 5 за раунд, 3 раунда."],
   "Overgrowth":["Heals 20 and mends 5 a round for 3 rounds.","Лечит 20 и ещё 5 за раунд, 3 раунда."],
   "Steam Burst":["Half again the damage, and weakens 2 rounds.","Урон в полтора раза больше, слабость на 2 раунда."],
-  "Scalding Steam":["Burns 6 a round for 3 rounds, straight through wards.","Обжигает: 6 за раунд, 3 раунда, сквозь щиты."],
+  "Scalding Steam":["Burns 9 a round for 3 rounds, straight through wards, and weakens 1.","Обжигает: 9 за раунд, 3 раунда, сквозь щиты. Слабость на 1 раунд."],
   "Prism":["8 more damage, and weakens 2 rounds.","Ещё 8 урона и слабость на 2 раунда."],
   "Blight":["Poisons 6 a round for 3 rounds.","Яд: 6 за раунд, 3 раунда."],
   "Black Tide":["Steals 12 mana and heals you 12.","Крадёт 12 маны и лечит вас на 12."],
-  "Black Communion":["Heals you half of what the blow deals.","Лечит вас на половину нанесённого урона."],
-  "Boiling Blood":["Bleeds and burns 4 a round each for 3 rounds. Bleeding doubles while they channel.","Кровотечение и горение, по 4 за раунд, 3 раунда. Кровотечение удваивается, пока соперник копит чары."],
+  "Black Communion":["Heals you all of what the blow deals, up to 40.","Лечит вас на весь нанесённый урон, до 40."],
+  "Boiling Blood":["Bleeds and burns 6 a round each for 3 rounds. Bleeding doubles while they channel.","Кровотечение и горение, по 6 за раунд, 3 раунда. Кровотечение удваивается, пока соперник копит чары."],
   "Bloodroot":["Poisons 5 a round for 3 rounds, and mends you as much.","Яд: 5 за раунд, 3 раунда, и столько же лечит вас."],
-  "Martyr's Grace":["Heals 15, and all the life you paid this duel, up to 35.","Лечит 15 и всю жизнь, отданную вами за дуэль, до 35."],
-  "Void Gate":["6 more damage, and the blow lands inside their ward.","Ещё 6 урона, и удар приходится внутрь щита."],
-  "Lightning from Elsewhere":["12 more damage, and it strikes every creature they have.","Ещё 12 урона, и бьёт всех чужих существ."],
-  "Drowned Gate":["The blow comes back next round for six tenths.","Удар вернётся в следующем раунде: шесть десятых силы."],
+  "Martyr's Grace":["Heals 22, and all the life you paid this duel, up to 45.","Лечит 22 и всю жизнь, отданную вами за дуэль, до 45."],
+  "Void Gate":["14 more damage, and the blow lands inside their ward.","Ещё 14 урона, и удар приходится внутрь щита."],
+  "Lightning from Elsewhere":["18 more damage, and it strikes every creature they have.","Ещё 18 урона, и бьёт всех чужих существ."],
+  "Drowned Gate":["The whole blow comes back next round, and slows them 1.","Весь удар вернётся в следующем раунде и замедлит соперника на 1."],
   "Consecration":["Doubles your ward, or raises one of 22.","Удваивает ваш щит или ставит новый на 22."],
-  "Profanation":["8 more damage, and strips their ward and blessings.","Ещё 8 урона, срывает щит и благословения."],
+  "Profanation":["14 more damage, and strips their ward and blessings.","Ещё 14 урона, срывает щит и благословения."],
   "Convergence":["Three conditions at once: double damage that no ward can stop.","Три условия сразу: двойной урон, который не остановит щит."]
 };
 const rxText=n=>RX[n]?RX[n][LANG==="ru"?1:0]:"";
@@ -3144,10 +3156,10 @@ function reactFx(rx,who,c,ev,phase,dmg){
   if(!rx) return dmg;const o=other(who),n=rx.name,stt=(w,k,r,v)=>{if(S[w].hp>0) addStatus(w,st(k,r,v),who,ev);};
   if(phase==="before"){
     if(n==="Hailstorm") c.hits=Math.max(4,c.hits||1);
-    if(n==="Wildfire") dmg+=10;if(n==="Prism") dmg+=8;if(n==="Tempest") dmg+=12;if(n==="Tempest"||n==="Hailstorm") c.breaks=true;
+    if(n==="Wildfire") dmg+=10;if(n==="Prism") dmg+=8;if(n==="Tempest") dmg+=16;if(n==="Tempest"||n==="Hailstorm") c.breaks=true;
     if(n==="Steam Burst") dmg=Math.round(dmg*1.5);
-    if(n==="Void Gate"){dmg+=6;c.pierceAll=true;}if(n==="Lightning from Elsewhere"){dmg+=12;c.wide=1;}
-    if(n==="Profanation"){dmg+=8;if(ward(o)){S.effects=S.effects.filter(e=>!(e.owner===o&&e.absorb>0));ev.push({t:"wardbreak",who:o});}S.st[o]=(S.st[o]||[]).filter(x=>STATUS[x.kind].on!=="self");}
+    if(n==="Void Gate"){dmg+=14;c.pierceAll=true;}if(n==="Lightning from Elsewhere"){dmg+=18;c.wide=1;}
+    if(n==="Profanation"){dmg+=14;if(ward(o)){S.effects=S.effects.filter(e=>!(e.owner===o&&e.absorb>0));ev.push({t:"wardbreak",who:o});}S.st[o]=(S.st[o]||[]).filter(x=>STATUS[x.kind].on!=="self");}
     if(n==="Convergence"){dmg*=2;c.pierceAll=true;}
     return dmg;
   }
@@ -3156,19 +3168,19 @@ function reactFx(rx,who,c,ev,phase,dmg){
   else if(n==="Tempest") S.field=S.field.filter(f=>f.by!==o||f.keep);
   else if(n==="Solar Gale"){stt(who,"haste",2);stt(who,"empower",2);}
   else if(n==="Eclipse"){stt(o,"silence",1);const d=Math.min(4,Math.floor(S[o].mana));S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);if(d) ev.push({t:"drain",who:o,n:d});}
-  else if(n==="Firestorm"){stt(o,"burn",3,6);addField("fire","Fire",who);ev.push({t:"field",tag:"fire",name:"Fire"});}
+  else if(n==="Firestorm"){stt(o,"burn",3,8);addField("fire","Fire",who);ev.push({t:"field",tag:"fire",name:"Fire"});}
   else if(n==="Wildfire") stt(o,"burn",3,5);
   else if(n==="Prism") stt(o,"weaken",2);
   else if(n==="Blight") stt(o,"poison",3,6);
   else if(n==="Black Tide"){const d=Math.min(12,Math.floor(S[o].mana)),b=S[who].hp;S[o].mana-=d;S[who].mana=clamp(S[who].mana+d,0,S[who].maxMana);S[who].hp=clamp(b+12,0,S[who].maxHp);if(d) ev.push({t:"drain",who:o,n:d});if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
   else if(n==="Overgrowth"){const b=S[who].hp;S[who].hp=clamp(b+20,0,S[who].maxHp);ev.push({t:"heal",who,n:S[who].hp-b});stt(who,"regen",3,5);}
-  else if(n==="Boiling Blood"){stt(o,"bleed",3,4);stt(o,"burn",3,4);}
+  else if(n==="Boiling Blood"){stt(o,"bleed",3,6);stt(o,"burn",3,6);}
   else if(n==="Bloodroot"){stt(o,"poison",3,5);stt(who,"regen",3,5);}
-  else if(n==="Black Communion"||n==="Martyr's Grace"){const b=S[who].hp,v=n==="Black Communion"?Math.max(6,Math.round((c.dealt||0)/2)):Math.min(35,15+(who==="you"?S.paid||0:0));S[who].hp=clamp(b+v,0,S[who].maxHp);if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
-  else if(n==="Drowned Gate"){const v=Math.round((c.dealt||0)*.6);if(v) (S.pend=S.pend||[]).push({r:S.round+1,k:"hit",who:o,n:v,el:"tide",name:n});}
+  else if(n==="Black Communion"||n==="Martyr's Grace"){const b=S[who].hp,v=n==="Black Communion"?clamp(Math.round(c.dealt||0),8,40):Math.min(45,22+(who==="you"?S.paid||0:0));S[who].hp=clamp(b+v,0,S[who].maxHp);if(S[who].hp>b) ev.push({t:"heal",who,n:S[who].hp-b});}
+  else if(n==="Drowned Gate"){const v=Math.round(c.dealt||0);stt(o,"slow",1);if(v) (S.pend=S.pend||[]).push({r:S.round+1,k:"hit",who:o,n:v,el:"tide",name:n});}
   else if(n==="Consecration"){const w=ward(who),v=w?Math.min(60,Math.round(w.absorb*2)):22;if(w) w.absorb=v;else S.effects.push({owner:who,name:n,absorb:v,el:"void",until:S.t+5000});ev.push({t:"ward",who,n:v});}
   else if(n==="Steam Burst") stt(o,"weaken",2);
-  else if(n==="Scalding Steam") stt(o,"burn",3,6);
+  else if(n==="Scalding Steam"){stt(o,"burn",3,9);stt(o,"weaken",1);}
   return dmg;
 }
 /* Card-mode damage: several hits, a half that ignores wards, or a blow no ward can stop. */
@@ -6392,7 +6404,7 @@ Object.assign(TX.en,{
   chooseFight:"Choose how you fight tonight",doorW:"Written duel",doorWs:"Cast, speak, trick, in your own words. The tower answers.",doorC:"Spellbook duel",doorCs:"Lay an element. Answer it. Keep the chain alive.",
   doorNew:"Pick two schools to start",doorDeck:(a,n)=>a+" · "+n+" cards",doorBest:b=>b?"Best climb: floor "+b:"Nothing to learn, just write",goW:"Begin the written climb",goC:"Enter the Spellbook",goC2:"Begin the climb with your deck",orDoor:"Or tap a door to walk through it.",menu:"Sanctum, codex and milestones",
   sMotes:"Motes",sCards:"Cards",sAch:"Milestones",sCodex:"Codex",shared:"Shared by both modes",
-  back:"Back",startT:"Choose your first two schools",startS:"Choose two that answer each other: one lays its element on the floor, the other turns it into something worse. You get 15 of their cards.",pickOne:"Pick two schools",pickMore:"Pick one more school",firstCombo:"Together they make",
+  back:"Back",tomeT:"Choose your first book",tomeS:"Each holds fifteen cards of two schools that answer each other. You will find the rest in the tower.",tomeGo:"Open this book",tomeAll:"Or bind your own from all 13 schools",startT:"Choose your first two schools",startS:"Choose two that answer each other: one lays its element on the floor, the other turns it into something worse. You get 15 of their cards.",pickOne:"Pick two schools",pickMore:"Pick one more school",firstCombo:"Together they make",
   noRx:(a,b)=>a+" and "+b+" do not react with each other, but each strong card still hits half again as hard through its own condition. A third school will complete the pair.",wordAt:n=>"Cause it three times and "+n+", a Word of Ending, can appear among your rewards.",beginDeck:"Begin with these 15 cards",
   hand:n=>"Your hand · "+n,sideways:"scrolls sideways",deckN:"Deck",discN:"Discard",sigReady:"Quick sigils · always ready",resT:"Resonance",manaT:"Mana",floorT:"On the floor",nothingYet:"nothing yet",yours:"yours",omenOwn:"nobody's",
   mullT:"Your opening hand. You may redraw all four cards once.",mullGo:"Redraw",
@@ -6423,7 +6435,7 @@ Object.assign(TX.ru,{
   chooseFight:"Как вы сразитесь сегодня?",doorW:"Дуэль слов",doorWs:"Колдуйте, говорите, хитрите — своими словами. Башня ответит.",doorC:"Дуэль книги",doorCs:"Положите стихию. Ответьте на неё. Не рвите цепь.",
   doorNew:"Выберите две школы",doorDeck:(a,n)=>a+" · карт: "+n,doorBest:b=>b?"Лучшее: этаж "+b:"Учить нечего, просто пишите",goW:"Начать дуэль слов",goC:"Открыть книгу заклинаний",goC2:"Начать восхождение с колодой",orDoor:"Или коснитесь двери, чтобы войти.",menu:"Святилище, кодекс и достижения",
   sMotes:"Искры",sCards:"Карты",sAch:"Достижения",sCodex:"Кодекс",shared:"Общие для обоих режимов",
-  back:"Назад",startT:"Выберите первые две школы",startS:"Выберите две школы, которые отвечают друг другу: одна кладёт стихию на пол, другая превращает её в нечто похуже. Вы получите 15 их карт.",pickOne:"Выберите две школы",pickMore:"Выберите ещё одну школу",firstCombo:"Вместе они дают",
+  back:"Назад",tomeT:"Выберите первую книгу",tomeS:"В каждой пятнадцать карт двух школ, которые отвечают друг другу. Остальные вы найдёте в башне.",tomeGo:"Открыть эту книгу",tomeAll:"Или соберите свою из всех 13 школ",startT:"Выберите первые две школы",startS:"Выберите две школы, которые отвечают друг другу: одна кладёт стихию на пол, другая превращает её в нечто похуже. Вы получите 15 их карт.",pickOne:"Выберите две школы",pickMore:"Выберите ещё одну школу",firstCombo:"Вместе они дают",
   noRx:(a,b)=>"«"+a+"» и «"+b+"» не вступают в реакцию, но сильная карта каждой школы всё равно бьёт в полтора раза сильнее через своё условие. Пару завершит третья школа.",wordAt:n=>"Вызовите её трижды, и среди наград сможет появиться Слово Конца — «"+n+"».",beginDeck:"Начать с этими 15 картами",
   hand:n=>"Ваша рука · "+n,sideways:"листается вбок",deckN:"Колода",discN:"Сброс",sigReady:"Быстрые знаки · всегда готовы",resT:"Резонанс",manaT:"Мана",floorT:"На поле",nothingYet:"пока ничего",yours:"ваше",omenOwn:"ничьё",
   mullT:"Ваша первая рука. Один раз можно заменить все четыре карты.",mullGo:"Заменить",
@@ -6606,6 +6618,10 @@ function renderView(){
   if(v==="grimoire"){el.dataset.fol="";renderGrimoire(el,head);return;}
   if(v==="verses"){el.dataset.fol="";renderVerses(el,head);return;}
   if(v==="folio"){renderFolio(el,head);return;}el.dataset.fol="";
+  if(v==="starter"&&!T.sall){
+    const ru=LANG==="ru",cur=TOMES[T.tome||0],[a,b]=T.pick=cur.p.slice(),rx=reactionPair([SCHOOLS[a].tag,SCHOOLS[b].tag]);
+    el.innerHTML=head(tx("tomeT"))+`<p class="note">${esc(tx("tomeS"))}</p><div class="tomes">${TOMES.map((t,i)=>{const [n,k,d]=ru?t.ru:t.en,[x,y]=t.p,on=t===cur;return `<button class="tome${on?" sel":""}" data-act="tome" data-v="${i}" aria-pressed="${on}" style="--sc:${SCHOOLS[x].c[1]}"><span class="tfan">${[SCHOOLS[x].start[3],SCHOOLS[y].start[3]].map(id=>cardHtml(id,.86,2)).join("")}</span><span class="tt"><em>${esc(k)}</em><b>${esc(n)}</b><small>${esc(d)}</small><span class="ts">${emblem(x)}${esc(schoolName(x))}${emblem(y)}${esc(schoolName(y))}</span></span></button>`;}).join("")}</div><button class="btn" data-act="startdeck">${esc(tx("tomeGo"))}</button><div class="cbox"><p class="px label">${esc(tx("firstCombo"))}</p><b class="pt">${icon(SCHOOLS[a].tag)+icon(SCHOOLS[b].tag)+esc(L(rx.name))}</b><p>${esc(rxText(rx.name))}</p></div><button class="btn ghost" data-act="allsch">${esc(tx("tomeAll"))}</button>`;return;
+  }
   if(v==="starter"){
     const p=T.pick=T.pick||[],two=p.length===2;
     let h=head(tx("startT"))+`<p class="note">${esc(tx("startS"))}</p><div class="schools">${SCHOOLS.map((s,i)=>`<button class="sch${p.includes(i)?" sel":p.length===1&&!pairOf(SCHOOLS[p[0]].tag,s.tag)?" far":""}" data-act="school" data-v="${i}" aria-pressed="${p.includes(i)}" style="--sc:${s.c[1]}">${emblem(i,2)}<b>${esc(schoolName(i))}</b><em>${esc(s.role[LANG==="ru"?1:0])}</em><small>${esc(s.plan[LANG==="ru"?1:0])}</small></button>`).join("")}</div>`;
@@ -6696,8 +6712,11 @@ function cardAct(act,v,live){
   if(act==="skiplesson"&&S.lesson&&canAct()){M.taught=M.taught||1;T.view="";S=Object.assign(fresh(),{draftText:""});saveMeta();localSave();window.scrollTo(0,0);renderStatic();return true;}
   if(act==="again"&&S.phase==="dead"){killOff();const m=S.mode;S=Object.assign(fresh(),{draftText:""});M.mode=m==="cards"?"cards":"written";window.scrollTo(0,0);go();return true;}
   if(act==="opendeck"){T.view="deck";T.filt=null;T.frar=null;T.all=0;window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="vback"&&T.view==="starter"&&T.sall===1){T.sall=0;T.pick=[];window.scrollTo(0,0);renderView();return true;}
+  if(act==="tome"){T.tome=+v;SFX.tick();renderView();return true;}
+  if(act==="allsch"){T.sall=1;T.pick=[];window.scrollTo(0,0);renderView();return true;}
   if(act==="vback"){T.view="";T.pick=[];T.fol=null;renderStatic();return true;}
-  if(act==="newstart"){T.view="starter";T.pick=[];window.scrollTo(0,0);renderStatic();return true;}
+  if(act==="newstart"){T.view="starter";T.sall=2;T.pick=[];window.scrollTo(0,0);renderStatic();return true;}
   if(act==="school"){const p=T.pick=T.pick||[],i=+v,k=p.indexOf(i);if(k>=0) p.splice(k,1);else{if(p.length===2||(p.length===1&&!pairOf(SCHOOLS[p[0]].tag,SCHOOLS[i].tag))) p.length=0;p.push(i);}SFX.tick();renderView();return true;}
   if(act==="startdeck"){if((T.pick||[]).length===2){const d=starterDeck(T.pick[0],T.pick[1]),C=M.cards;C.deck=d;for(const id of new Set(d)){C.own[id]=Math.max(C.own[id]||0,d.filter(x=>x===id).length);C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}firstFolio(C);M.mode="cards";T.view="";T.pick=[];saveMeta();if(!M.taught&&!(M.guide||0)) startLesson();else{startRun("","cards");beginDuelView();}}return true;}
   if(act==="filt"){T.filt=T.filt===+v?null:+v;renderView();return true;}
@@ -6890,7 +6909,7 @@ function go(){
   if(S.phase!=="home") return;
   if(newcomer()&&!M.taught&&(myMode()==="written"||deckOk())){startLesson();return;}
   if(myMode()==="written"){startRun();beginDuelView();return;}
-  if(!M.cards.deck.length){T.view="starter";T.pick=[];window.scrollTo(0,0);renderStatic();}
+  if(!M.cards.deck.length){T.view="starter";T.sall=0;T.tome=0;T.pick=[];window.scrollTo(0,0);renderStatic();}
   else if(!deckOk()){T.view="deck";window.scrollTo(0,0);renderStatic();}
   else{startRun("","cards");beginDuelView();}
 }
