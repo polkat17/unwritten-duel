@@ -1,7 +1,7 @@
 const fs=require('fs');
 /* Balance check for The Unwritten Duel. Usage: node tools/sim.js [index.html] [climbs per school pair, default 40]
    Plays card-mode climbs with every starter pair, fuzzes random decks, then 200 written-style climbs. Throws on any exception, NaN or endless loop.
-   Expected (27 Dec 2026, stronger reactions for the weak pairs: AVG ~5.6, pairs 4.4 to 7.4, none above 60%, written ~7.7; 26 Dec, creatures answer: AVG ~5.5, no pair above 60%, Summoning pairs 3.9-5.3, written ~7.8; 23 Dec: AVG ~5.6, written ~7.9. 22 Dec, lay and answer; only school pairs that react are played): cards AVG floor ~5.8 (READ=0 PLAN=0: ~4.4), ~7 rounds and ~3 reactions
+   Expected (27 Dec 2026, stronger reactions for the weak pairs: rivals remember: AVG ~5.3, pairs 4.1 to 7.4, none above 60%, written ~7.7; 26 Dec, creatures answer: AVG ~5.5, no pair above 60%, Summoning pairs 3.9-5.3, written ~7.8; 23 Dec: AVG ~5.6, written ~7.9. 22 Dec, lay and answer; only school pairs that react are played): cards AVG floor ~5.8 (READ=0 PLAN=0: ~4.4), ~7 rounds and ~3 reactions
    a duel (column 4: if it falls well below 3, combinations have stopped mattering), written avg ~7.7, ~20 player verses per 100 rounds. Last column: exchanges won per duel. */
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let src=html.slice(html.lastIndexOf('/*ENGINE-START*/'),html.lastIndexOf('/*ENGINE-END*/'));

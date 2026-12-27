@@ -644,7 +644,7 @@ i.book{display:block;width:192px;height:256px;background:url(art/dark/ui/folio.w
  .cards-on.duel-on #cpage{margin-bottom:-6px}.cards-on.duel-on #chand{min-height:138px;padding-top:4px;padding-bottom:4px}.cards-on.duel-on #csig button{height:54px}.cards-on.duel-on #cfloor{height:26px}}
 @media (max-width:639px) and (max-height:790px){.duel-on{--aw:clamp(248px,calc((100vh - 487px)*1.44),100vw)}.duel-on .stage{width:var(--aw);margin-left:calc(50% - var(--aw)/2)!important;margin-right:0!important}
  .duel-on .mast{margin-top:calc(57px + var(--aw)/1.44 - 34px);right:calc(50vw - var(--aw)/2 + 8px)}}
-@media (max-width:639px) and (max-height:700px){.duel-on{--aw:clamp(248px,calc((100vh - 468px)*1.44),100vw)}.written-on.duel-on #tale{height:62px}.cards-on.duel-on #cmsg{height:58px!important}.cards-on.duel-on #csig button{height:48px}.cards-on.duel-on #chand{min-height:134px;padding-bottom:2px}
+@media (max-width:639px) and (max-height:700px){.duel-on{--aw:clamp(248px,calc((100vh - 468px)*1.44),100vw)}.say{top:33%;right:2%;max-width:92%;font-size:13px;line-height:1.24;padding:5px 18px}.written-on.duel-on #tale{height:62px}.cards-on.duel-on #cmsg{height:58px!important}.cards-on.duel-on #csig button{height:48px}.cards-on.duel-on #chand{min-height:134px;padding-bottom:2px}
  #lesson{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important}#lesson p{margin-top:2px;font-size:14px;line-height:1.3}.cards-on[class*=" ls"] #cmsg{height:36px!important}.ls5 #cpage,.ls6 #cpage,.ls7 #cpage{min-height:0;margin-bottom:-10px}.cards-on #cmsg .mull .btn{padding:6px 10px;min-height:44px;font-size:13px}}
 </style>
 </head>
@@ -808,6 +808,8 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      clashFx shows the moment of learning, fellBox what a defeat taught, the lore pages keep it. Kept ~70-95% of the times it applies. A new rival needs one of each.
    - First books (27 Dec): TOMES (engine, next to starterDeck), T.tome, T.sall (0 books, 1 all schools from the books, 2 from "start again"), tx tome*. The weak pairs were weak because
      their REACTION was, not their cards: when a pair falls behind, look at RX and reactFx first and TUNE second.
+   - They remember (27 Dec): M.mem, S.mem, S.blow, memOpen, memReady, memClose, MEMSAY in the engine; memTip, memRow on the page. One line on the first round, one box after the duel. The card bots
+     never change their element, so AVG fell by ~0.3 (5.6 to 5.3) with it; that is the price of repetition, not a regression. A new rival needs its two lines in MEMSAY.
    - Invention (26 Dec): invent, payInvention, TITLES in the engine (S.inv, S.invN, S.invPay, S.titleUp, M.inv, M.title); inventRow, trackHtml on the page. New workings pay once a climb.
    - Short phone windows (26 Dec): the last CSS block. --aw is the hall's width when the window is lower than 790 px; the card duel must fit 360 x 640 without scrolling (measured heights there).
    - Creatures (23 Dec): CREAT, crs, summon, beasts, hitCr, guardOf, WIDE in the engine (rules in the comment above CREAT); A.cr, syncCr, drawCreatures, beastsFx,
@@ -999,7 +1001,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
      [~] G5. (24 Dec: all 31 spell motions and the blow itself repainted as light, smoke and splinters; 25 Dec: dread, the score of danger, smooth sheets for all reactions and Words; missing: painted creatures, the cataclysm overlays) Spectacle: fatal spells feel fatal (no screen shake: the player rejected it), bigger cataclysms and combinations, rising music.
      [x] G6. A shareable site (20 Dec): description, OG/Twitter preview image, icons, manifest, About panel, Share button. Both languages.
      [~] G7. Balance and pacing for a new player: a 10-20 minute first run, distinct rivals.
-         26 Dec: habits make the ten rivals play differently and readably. 27 Dec: a new card player picks one of three ready books. Remaining: time a real first climb with a person.
+         26 Dec: habits make the ten rivals play differently and readably. 27 Dec: a new card player picks one of three ready books. Rivals remember the last duel (M.mem). Remaining: time a real first climb with a person.
      [ ] G8. Launch review on 2 Jan: play it all as a newcomer in English and Russian, fix what is found, write LAUNCH NOTES here.
    BALANCE HARNESS (20 Dec): 200 climbs of written-style packages (power 2-6, inspiration 2-3, some create, some exploit) reach floor ~4.4
      on average (old and new engine alike, ~4% tower wins); 100 scribe climbs (EN/RU sentences) reach ~4.1. This harness casts whenever it has
@@ -1056,6 +1058,7 @@ setTimeout(function(){if(window.__udBooted) return;var n=document.getElementById
         key colours, so the grandest combinations get hand-drawn spectacle too.
    ===================================================================== */
 const CHANGELOG=[
+  {d:"27 Dec 2026",t:"Rivals remember you, from climb to climb. Beat one and next time it is ready for the element that beat it; lose to one and it opens with the spell that felled you. Win in a new way, or pay the debt, for 15 motes. Each has something to say about last time.",ru:"Соперники помнят вас от восхождения к восхождению. Побеждённый в следующий раз ждёт стихию, которая его сразила, а победивший начнёт с того же заклинания. Победите по-новому или верните долг и получите 15 искр. И каждому есть что сказать о прошлой встрече."},
   {d:"27 Dec 2026",t:"A new Spellbook player now chooses between three ready books, one fierce, one patient, one cunning, each with its own way to win. All thirteen schools are still one tap away.",ru:"Новый игрок теперь выбирает из трёх готовых книг: яростной, терпеливой и хитрой, и каждая побеждает по-своему. Все тринадцать школ по-прежнему в одном касании."},
   {d:"27 Dec 2026",t:"Nine reactions hit much harder: Scalding Steam, Boiling Blood, Firestorm, Tempest, Void Gate, Lightning from Elsewhere, Profanation, Black Communion and Martyr's Grace. Through a Drowned Gate the whole blow now comes back. Summoning, Storm, Gale and Dimension are stronger too.",ru:"Девять реакций бьют намного сильнее: Обжигающий пар, Кипящая кровь, Огненная буря, Ураган, Врата пустоты, Молния извне, Осквернение, Чёрное причастие и Милость мученика. Через Затонувшие врата удар теперь возвращается целиком. Призыв, Гроза, Вихрь и Измерения тоже стали сильнее."},
   {d:"26 Dec 2026",t:"Invention pays. Every reaction, verse, creature born of a reaction and inspired spell that is new to your climb brings motes after the duel, won or lost; repeating one brings nothing. New workings also earn you titles, from Nameless to The One Who Writes.",ru:"Выдумка вознаграждается. Каждая новая для восхождения реакция, стих, рождённое реакцией существо и вдохновенное заклинание приносят искры после дуэли, даже проигранной; повторы не приносят ничего. А ещё за новое башня даёт титулы: от «Безымянного гостя» до «Того, кто пишет»."},
@@ -1892,7 +1895,7 @@ const UPGRADES=[
   {id:"focus",name:"Deep Focus",text:"Once per duel, a spell of yours that would be broken only staggers",costs:[120]},
   {id:"study",name:"Quick Study",text:"Begin each climb with a random relic",costs:[150]}
 ];
-function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0,sv:1,firstLand:0,ach:[],wrote:0,cards:newCards(),mode:"",beat:{},achc:[],vgift:[],habits:{},inv:0,title:0};}
+function newMeta(){return {motes:0,life:0,up:{},best:0,runs:0,wins:0,rev:0,book:[],lang:"",deep:0,daily:{d:"",best:0},codex:[],tear:"",guide:0,sv:1,firstLand:0,ach:[],wrote:0,cards:newCards(),mode:"",beat:{},achc:[],vgift:[],habits:{},inv:0,title:0,mem:{}};}
 function fresh(){
   return {v:2,phase:"home",floor:1,t:0,round:1,roundEnd:0,ladder:[],relics:[],choices:[],earned:0,
     you:{hp:100,maxHp:100,mana:60,maxMana:100,regen:4,cast:null,focusUsed:false},
@@ -2205,6 +2208,34 @@ const knowsHabit=id=>!!(M.habits&&M.habits[id]);
 function habitNow(){const h=habitOf();if(!h||hasSt("foe","silence")||!h.on()) return "";const k=h.k();return k==="guard"&&ward("foe")?"":k;}
 function learnHabit(id){if(!HABITS[id]||knowsHabit(id)) return false;(M.habits=M.habits||{})[id]=1;return true;}
 const habitText=id=>HABITS[id][LANG==="ru"?"ru":"en"];
+/* ---------- They remember (27 Dec): M.mem ----------
+   A rival keeps the last duel you had with it, across climbs: M.mem[id] = {w: 1 if you won, nm: the spell that ended it (yours, or theirs), t: its element, c: card id}.
+   Meet it again and S.mem says what that changes, in one line on the first round (memTip): beaten, it is READY for that element, and your first blow of it lands at half
+   strength (a small spell can spend this: a trick, not a bug); victorious, it reaches for the same spell first (foeThink). Winning in a new way, or paying the debt, brings MEM_PAY.
+   So the tower itself asks for another idea each climb. MEMSAY holds what each says ({s} = the spell). Never in the lesson, the daily climb or a duel by letter. */
+const MEM_PAY=15,memOn=()=>!S.lesson&&!S.shade&&!S.daily;
+const MEMSAY={
+  varn:[["{s}. The lamp went out that time. I have moved the lamp.","{s}… Тогда погасла лампа. Я её переставила."],["{s}. I looked for you in the water afterwards.","{s}… Я потом искала вас в воде."]],
+  brakk:[["{s}. It left a notch in the anvil. I have hammered it flat.","{s}. На наковальне осталась зарубка. Я её выправил."],["{s} came out well. So I made it again.","{s}. Хорошо вышло. Я сделал ещё раз."]],
+  moth:[["{s}. I kept its shadow. I know the shape of it now.","{s}. Я сберегла от этого тень. Теперь я знаю её очертания."],["You slept so well after {s}. Shall I put the light out again?","{s}… Вы так хорошо спали потом. Погасить свет ещё раз?"]],
+  hemlock:[["{s}. The bark has grown over it. Feel, if you like.","{s}. Кора уже затянула это место. Потрогайте, если хотите."],["{s}. You fell and the wall stood. I am sorry. I would do it again.","{s}. Вы упали, а стена устояла. Простите. Я бы сделал то же самое."]],
+  kesh:[["{s}. Yes. This time I kept my hands out of the way.","{s}. Да. На этот раз я вовремя убрала руки."],["It ends with {s} again. I looked twice.","И снова в конце {s}. Я смотрела дважды."]],
+  vane:[["{s}! The wind let me drop a whole yard. It had never done that.","{s}! Ветер тогда уронил меня на целый метр. Раньше он так не делал."],["{s}. You went down so quickly. Did nothing hold you at all?","{s}… Вы так быстро упали. Вас совсем ничто не держало?"]],
+  grenna:[["{s}. They still flinch at it. I told them what it was. They will stand now.","{s}. Они до сих пор вздрагивают. Я объяснила им, что это было. Теперь устоят."],["They liked {s}. They have been asking for it.","{s}. Им понравилось. Они просят ещё."]],
+  kell:[["{s}. I wrote down the second it landed. I shall be standing elsewhere.","{s}. Я записал, на какой секунде. В этот раз меня там не будет."],["You stopped at {s}. I know the feeling.","{s}. На этом вы остановились. Мне это знакомо."]],
+  crane:[["{s}. It cost me two mornings. I have put some by.","{s}. Мне это стоило двух рассветов. Теперь я отложил про запас."],["You gave so much to {s}. The sun came up beautifully.","{s}. Вы отдали так много. Рассвет был чудесный."]],
+  unwritten:[["{s}. I have crossed that line out. Write another.","{s}. Эта строка вычеркнута. Пишите другую."],["I liked how {s} ended you. I kept the page.","{s}. Хороший вышел конец. Страница цела."]]
+};
+const memName=m=>m.c&&CARD[m.c]?cardName(m.c):m.w?m.nm:L(m.nm);
+const memSay=()=>S.mem&&MEMSAY[S.mem.id]?MEMSAY[S.mem.id][S.mem.w?0:1][LANG==="ru"?1:0].replace("{s}",()=>memName(S.mem)):"";
+function memOpen(){const id=rival().id,m=memOn()&&!S.gentle&&(M.mem||{})[id];S.mem=m?Object.assign({id},m):null;S.blow={};S.memPay=0;S.memNew=null;}
+/* Is this spell the kind the rival is waiting for? */
+const memReady=c=>!!(S.mem&&S.mem.w&&!S.mem.x&&c&&!c.lethal&&tagOf(c)===S.mem.t);
+function memClose(won){
+  if(!memOn()) return;const R=rival(),b=(S.blow||{})[won?"you":"foe"],m=S.mem;
+  if(won&&m&&(!m.w||(b&&b.t!==m.t))){S.memPay=MEM_PAY;gain(MEM_PAY);}
+  if(b&&(won||(R.book||[]).some(x=>x.name===b.nm))){const z={w:won?1:0,nm:str(b.nm,60),t:b.t,c:b.c||""};(M.mem=M.mem||{})[R.id]=z;S.memNew=z;}
+}
 /* strict: never cast weakened. Otherwise a spell you can't fully pay for is cast at reduced power, down to a third. */
 function beginCast(who,pk,strict){
   const m=S[who];if(m.cast||S.phase!=="duel"||!pk||hasSt(who,"silence")) return null;
@@ -2272,7 +2303,7 @@ function startDuel(){
   if(R.boss) S.foe.hp=S.foe.maxHp=Math.round(S.foe.maxHp*(1-.04*truthsN()));
   {const b=S.boon;S.boon=null;if(b){if(b.foe) S.foe.hp=Math.round(S.foe.maxHp*(1-b.foe/100));if(b.mana) S.you.mana=Math.min(S.you.maxMana,S.you.mana+b.mana);if(b.lan&&lanOn()) lanOf()[b.lan]=2;if(b.ink) S.page.foe=[{s:7,v:0},{s:7,v:0}];if(b.weak) S.st.you.push({kind:"weaken",n:0,rounds:2,by:"foe"});}}
   if(has("gambit")) S.effects.push({owner:"you",name:"Opening Gambit",absorb:15,el:"void",until:6000});
-  S.wounds=[];S.invN=[];S.invPay=0;S.titleUp=0;S.habN=0;S.habGot="";
+  S.wounds=[];S.invN=[];S.invPay=0;S.titleUp=0;S.habN=0;S.habGot="";memOpen();
   S.log=[{t:0,title:S.lesson?tx("lessonNm"):S.shade?tx("shadeNm"):floorName(S.floor),text:L(R.name)+", "+L(R.epithet)+". "+L(R.blurb)}];
   const om=omenOf(S.daily);
   if(om){S.field.push({tag:om,name:TAGS[om].name,by:"",born:-350,until:7000});S.log[0].text+=" "+tx("omenLog",L(TAGS[om].name));}
@@ -2517,6 +2548,8 @@ function land(who){
     /* A cataclysm that lands unbroken ends the duel; only a ward (or a boss's sheer size) can stop it. */
     if(c.lethal) dmg=Math.max(dmg,o==="foe"&&R.boss?Math.ceil(S[o].maxHp*.5):S[o].hp);
     if(cm||(mine&&rx&&/^(Void Gate|Lightning from Elsewhere|Profanation)$/.test(rx.name))) dmg=reactFx(rx,who,c,ev,"before",dmg);
+    if(mine&&memReady(c)){S.mem.x=S.round;dmg=Math.ceil(dmg/2);ev.push({t:"note",who:o,k:"ready"});bits.push(tx("memLog",L(R.name)));}
+    S.blow=S.blow||{};S.blow[who]={nm:c.name,t:tagOf(c),c:mine&&cm?c.card||"":""};
     const cl=crs(o);let kept=0;
     if(cl.length){
       const gd=guardOf(o),wide=c.lethal||c.wide||WIDE.includes(c.motion);
@@ -2618,6 +2651,8 @@ function rollSurge(c){
 function foeThink(){
   const R=rival(),f=S.foe,book=bookOf(R),rnd=Math.random,pick=a=>a[Math.floor(rnd()*a.length)];
   const ok=book.filter(b=>manaFor(b,"foe")<=f.mana&&!(b.summon&&(S.floor<2||S.gentle||S.lesson||crs("foe").length>1)));
+  /* a rival that felled you with a spell reaches for it first */
+  if(S.mem&&!S.mem.w&&!S.mem.x&&S.round<5&&!S.gentle&&!S.you.cast){const b=book.find(x=>x.name===S.mem.nm);if(b&&ok.includes(b)){S.mem.x=S.round;return b;}if(b&&manaFor(b,"foe")>f.mana&&manaFor(b,"foe")<=f.maxMana) return null;}
   if(!ok.length){const h=habitOf(),k=habitNow();if(k&&rnd()<h.p){f.hab=k;return k==="weave"?null:reflex(k);}return null;}
   const on=t=>t==="*"?S.field.length>0:S.field.some(x=>x.tag===t);
   const yc=S.you.cast&&!S.you.cast.veiled?S.you.cast:null,seen=yc?S.t-yc.start:0;
@@ -2673,7 +2708,7 @@ function checkEnd(){
   if(S.you.hp<=0&&S.foe.hp<=0){S.you.hp=1;pushLog(tx("doubleFall"),tx("doubleFallText"));}
   if(S.foe.hp<=0){
     S.you.cast=null;S.foe.cast=null;S.queued=null;
-    payInvention();gain(8+4*Math.min(S.floor,FLOORS*2));M.best=Math.max(M.best,Math.min(FLOORS,S.floor));
+    memClose(true);payInvention();gain(8+4*Math.min(S.floor,FLOORS*2));M.best=Math.max(M.best,Math.min(FLOORS,S.floor));
     if(S.endless) M.deep=Math.max(M.deep||0,S.floor);
     markDaily(S.floor);
     if(S.made){S.weather=(S.weather||[]).filter(w=>S.floor-w.f<2);S.weather.push({tag:S.made,f:S.floor});}
@@ -2683,7 +2718,7 @@ function checkEnd(){
     if(S.floor===FLOORS&&!S.endless){gain(60);M.wins++;M.runs++;S.phase="won";}
     else{if(S.floor%FLOORS===0){gain(30);S.rested=false;}S.choices=offer("relic"+S.floor,3);if(isCards()) S.cardPick=cardOffers();else S.wordPick=wordOffer(3);S.phase="reward";}
   }else if(S.you.hp<=0){
-    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;M.guide=(M.guide||0)+1;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";payInvention();if(learnHabit(rival().id)) S.habGot=rival().id;
+    S.you.cast=null;S.foe.cast=null;S.queued=null;M.best=Math.max(M.best,Math.min(FLOORS,S.floor-1));if(!S.endless) M.runs++;M.guide=(M.guide||0)+1;markDaily(S.floor-1);M.tear=rival().name;S.phase="dead";memClose(false);payInvention();if(learnHabit(rival().id)) S.habGot=rival().id;
   }
 }
 function update(dt){
@@ -3526,7 +3561,7 @@ function fixMeta(m){
   o.book=Array.isArray(o.book)?o.book.filter(b=>saneObj(b)&&typeof b.name==="string"&&b.name):[];for(const b of o.book) if(!EL[b.el]) b.el="void";
   if(!saneObj(o.up)) o.up={};if(!saneObj(o.daily)) o.daily={d:"",best:0};if(!Array.isArray(o.codex)) o.codex=[];
   const z=newMeta();for(const k of ["motes","life","best","runs","wins","rev","deep","guide","inv","title"]) if(typeof o[k]!=="number"||!isFinite(o[k])) o[k]=z[k];
-  if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!Array.isArray(o.achc)) o.achc=[];if(!Array.isArray(o.vgift)) o.vgift=[];if(!saneObj(o.beat)) o.beat={};if(!saneObj(o.habits)) o.habits={};if(!saneObj(o.verses)) o.verses={};
+  if(typeof o.tear!=="string") o.tear="";o.sv=SAVE_V;if(!Array.isArray(o.ach)) o.ach=[];if(!Array.isArray(o.achc)) o.achc=[];if(!Array.isArray(o.vgift)) o.vgift=[];if(!saneObj(o.beat)) o.beat={};if(!saneObj(o.habits)) o.habits={};if(!saneObj(o.mem)) o.mem={};for(const k in o.mem){const x=o.mem[k];if(!saneObj(x)||typeof x.nm!=="string"||!TAGS[x.t]) delete o.mem[k];}if(!saneObj(o.verses)) o.verses={};
   {const c=newCards();if(!saneObj(o.cards)) o.cards=c;for(const k in c) if(typeof o.cards[k]!==typeof c[k]||Array.isArray(c[k])!==Array.isArray(o.cards[k])) o.cards[k]=c[k];o.cards.deck=o.cards.deck.filter(id=>CARD[id]);const C=o.cards;if(!(C.ink>=0)) C.ink=0;for(const id in C.own){if(!CARD[id]||!(C.own[id]>0)){delete C.own[id];continue;}C.got[id]=Math.max(C.got[id]||0,C.own[id]);C.seen[id]=1;}for(const k of ["fol","free","pity"]) if(!(C[k]>=0)) C[k]=0;C.mail=C.mail.filter(id=>CARD[id]);firstFolio(C);}if(!saneObj(m)||typeof m.wrote!=="number"||!isFinite(m.wrote)) o.wrote=o.book.length;
   return o;
 }
@@ -4281,7 +4316,8 @@ function say(text){
   if(!text||A.fin) return;
   for(const o of document.querySelectorAll(".say")) o.remove();
   const d=document.createElement("div");d.className="say";d.textContent="“"+text+"”";
-  $("floats").appendChild(d);setTimeout(()=>d.remove(),3700);
+  const ms=Math.max(3600,1500+text.length*52);d.style.animationDuration=ms+"ms";/* a longer line stays long enough to be read */
+  $("floats").appendChild(d);setTimeout(()=>d.remove(),ms+100);
 }
 /* ---------- spell animation ----------
    Every spell plays in three beats: a short charge at the caster's staff, the spell's own motion
@@ -5755,7 +5791,7 @@ const DREAD={
   unwritten:"I never wrote a word about you. Where are they coming from?"
 };
 function arrive(){
-  const R=rival(),dread=A.dread&&DREAD[R.id],line=R.say||L(dread||(SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
+  const R=rival(),dread=A.dread&&DREAD[R.id],line=R.say||(dread?L(dread):memSay())||L((SAY[R.id]||[])[0]),tok=A.entry={t0:A.vt};
   A.decals=[];A.scars=[];A.legend=[];A.glyph=null;A.shards=[];A.dread=false;A.cr=[];A.focusYou=false;A.clash=null;A.clashOf=S.log[0];
   for(const o of document.querySelectorAll(".arrive,.say")) o.remove();
   const d=document.createElement("div");d.className="arrive";
@@ -6160,6 +6196,13 @@ function lossLine(){
   const w=(S.wounds||[]).filter(x=>x.r===S.round-1);if(!w.length) return "";const b=w.slice().sort((a,c)=>c.n-a.n)[0],dn=k=>String(tx("stChip",k,0,0)).replace(/[\s\d()]+$/,"").toLowerCase();
   return tx("lossL",w.reduce((a,x)=>a+x.n,0),b.k,L(b.name),b.k==="dot"?dn(b.name):"");
 }
+/* What the rival remembers of the last duel, said on the first round. */
+function memTip(){const m=S.mem;if(!m||S.round>1||S.phase!=="duel") return "";return m.w?tx("memW",L(rival().name),tagName(m.t),MEM_PAY):tx("memL",L(rival().name),q(memName(m)),MEM_PAY);}
+/* After the duel: what it paid, and what the rival will carry until next time. */
+function memRow(){
+  const z=S.memNew;if(!S.memPay&&!z) return "";const n=L(rival().name);
+  return `<div class="cbox inv mem"><p class="px label">${esc(tx(S.memPay?(S.mem&&S.mem.w?"memNewT":"memDebt"):"memT"))}${S.memPay?`<b>+${S.memPay} ${esc(tx("sMotes").toLowerCase())}</b>`:""}</p>${z?`<p>${esc(tx(z.w?"memWill":"memWillL",n,q(memName(z)),tagName(z.t)))}</p>`:""}</div>`;
+}
 /* What is new on a floor, said once, the first time the player stands on it. */
 function floorNews(){return S.round===1&&!S.shade&&!S.lesson&&!S.endless&&!S.daily&&(M.runs||0)<4?(tx("news")[S.floor]||""):"";}
 /* The written duel's line above the words: what lies on the floor, and the mana. */
@@ -6264,7 +6307,7 @@ function renderLive(force){
   box.disabled=!T.ready||!!chan||T.resolving;
   $("focusBtn").disabled=!canAct();$("focusBtn").textContent=tx("focusBtn",has("quill")?25:12);
   $("focusBtn").disabled=!canAct()||!!chan;$("focusBtn").hidden=!!chan&&!T.resolving;
-  const coach=!T.resolving&&!chan&&!T.note&&!S.lesson?floorNews()||coachLine():"",ls=!T.resolving&&!chan?lossLine():"";
+  const coach=!T.resolving&&!chan&&!T.note&&!S.lesson?memTip()||floorNews()||coachLine():"",ls=!T.resolving&&!chan?lossLine():"";
   const nt=$("castNote"),msg=T.resolving?tx("watchRound"):chan?tx(chan.lethal?"holdLethal":"holdOn",chan.written?chan.name:L(chan.name)):T.note?T.note.msg:(coach||(S.lesson?"":tellLine()));
   {const h=(ls?`<span class="lossl">${esc(ls)}</span> `:"")+esc(msg);if(nt.dataset.h!==h){nt.dataset.h=h;nt.innerHTML=h;}}
   nt.className="note"+(T.note&&T.note.warn&&!T.resolving&&!chan?" warn":coach?" coach":"");
@@ -6300,7 +6343,7 @@ function renderEnd(){
     $("pEnd").innerHTML=`<p class="result">${esc(tx("yields",L(R.name)))}</p>${isCards()?`<div class="row"><button class="btn ghost wide" data-act="opendeck">${esc(tx("deckEdit"))}</button></div>`:finaleRow()}<p class="note">${esc(tx("rewardNote",8+4*Math.min(S.floor,FLOORS*2),S.floor+1,L(next.name)))}${gone?" "+esc(tx("noRelics")):""}${A.ember&&A.ember.f===S.floor&&TAGS[A.ember.tag]?" "+esc(tx("emberNote",A.ember.name,L(TAGS[A.ember.tag].name))):""}</p>${gone?`<div class="row"><button class="btn wide" data-act="relic" data-v="">${esc(tx("climbOn"))}</button></div>`:""}
       <div class="cards">${S.choices.map(id=>{const r=RELICS.find(x=>x.id===id);return r?`<button class="card" data-act="relic" data-v="${id}"><div><strong>${esc(L(r.name))}</strong><span>${esc(L(r.text))}</span></div></button>`:"";}).join("")}</div>`;
   }else if(S.phase==="dead"||S.phase==="won"){
-    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=TRUTHS.length&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${isCards()&&(M.cards.free||M.cards.mail.length||M.motes>=FOLIO)?`<button class="btn ghost folcta" data-act="folios"><i class="book"></i><span>${esc(M.cards.free?tx("folFree"):M.cards.mail.length?tx("folMail",Math.min(12,M.cards.mail.length)):tx("folB",FOLIO))}</span></button>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear&&!isCards()?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${inventRow()}${runSummary()}
+    $("pEnd").innerHTML=`<p class="result">${S.phase==="won"?esc(truthsN()>=TRUTHS.length&&!S.daily?tx("trueEnd",M.nick||""):tx("wonText")+" "+tx("nearEnd",truthsN())):esc(tx("lostText",S.floor,L(R.name)))}</p>${S.phase==="won"&&isCards()?giftRow():""}${S.phase==="dead"&&!S.endless?fellBox():""}${S.phase==="dead"?`<div class="row"><button class="btn wide" data-act="again">${esc(tx("again"))}</button></div>`:""}${isCards()&&(M.cards.free||M.cards.mail.length||M.motes>=FOLIO)?`<button class="btn ghost folcta" data-act="folios"><i class="book"></i><span>${esc(M.cards.free?tx("folFree"):M.cards.mail.length?tx("folMail",Math.min(12,M.cards.mail.length)):tx("folB",FOLIO))}</span></button>`:""}${S.phase==="dead"&&S.log[0]?`<div class="ruling torn">${chronLine(S.log[0],"h3")}<p>${esc(S.log[0].text)}${M.tear&&!isCards()?`<span class="tornNote">${esc(tx("tornNote"))}</span>`:""}</p></div>`:""}${finaleRow()}${memRow()}${inventRow()}${runSummary()}
       <p class="note">${S.phase==="won"?esc(tx("endlessNote"))+" ":""}${S.endless?esc(tx("deepRec",M.deep||0)):""}${S.daily&&M.daily&&M.daily.d===S.daily?esc(tx("dailyRec",M.daily.best)):""}${esc(isCards()?tx("earnedC",S.earned):tx("earned",S.earned))}</p>${S.phase==="won"?`<div class="row"><button class="btn wide" data-act="endless">${esc(tx("endlessGo"))}</button></div>`:""}<div class="row"><button class="btn ghost wide" data-act="home">${esc(tx("toSanctum"))}</button><button class="btn ghost" data-act="share">${esc(tx("shareBtn"))}</button></div>`;
   }
 }
@@ -6416,7 +6459,7 @@ Object.assign(TX.en,{
   lastR:n=>"Round "+n,chanBtn:(n,l)=>"Keep channelling "+n+" · "+(l<=1?"lands this round":l+" rounds"),
   vic:"Victory",takeOne:"Three pages have come loose. Take one. One of them is from a school you have never used, while there is one.",newSchool:"New school",takeB:n=>"Take "+n,chooseB:"Choose a card",took:(n,o)=>n+" joins your deck"+(o?". "+o+" steps out to make room.":"."),relicNext:"Now take one relic",manaL:m=>m+" mana",
   deckT:"Your deck",deckEdit:"Edit your deck",deckOkT:"Ready to climb",deckShort:(n)=>"A deck needs at least "+DECK_MIN+" cards. You have "+n+".",curve:"Mana curve by power",coll:"Your collection · tap a card",addB:"Add to the deck",remB:"Take out of the deck",inDeck:(a,b)=>a+" of "+b+" in the deck",deckFull:"The deck is full (15). Take a card out first.",limitB:n=>"At most "+n+" of this card",legLimit:"At most two Words of Ending in a deck",word:"Word",newStart:"Choose two other schools",newStartS:"This starts a new deck. Your collection is kept.",
-  noteF:k=>({missed:"Missed!",phoenix:"Reborn!",cleared:"Swept away",stole:"Stolen!",mana30:"+30 mana",still:"Out of time",lifted:"The doom lifts"})[k]||"",cardsSum:(n,c,k)=>n+" card"+(n===1?"":"s")+" played · "+c+" combination"+(c===1?"":"s")+(k?" · "+k+" cataclysm"+(k===1?"":"s"):""),keptC:"Your cards are yours to keep.",
+  memW:(n,t,p)=>n+" is ready for "+t+" this time: your first blow of it does half. Win with another element: +"+p+" motes.",memL:(n,s,p)=>n+" beat you with "+s+" and will reach for it first. Win, and the debt is paid: +"+p+" motes.",memLog:n=>n+" was ready for it: half the blow",memLift:(n,t)=>n+" is ready for "+t+": half damage, once",memNewT:"A new way to win",memDebt:"The debt is paid",memT:"The tower remembers",memWill:(n,s,t)=>n+" will remember "+s+", and be ready for "+t+" next time.",memWillL:(n,s)=>n+" will open with "+s+" next time. Now you know.",noteF:k=>({ready:"Ready for it",missed:"Missed!",phoenix:"Reborn!",cleared:"Swept away",stole:"Stolen!",mana30:"+30 mana",still:"Out of time",lifted:"The doom lifts"})[k]||"",cardsSum:(n,c,k)=>n+" card"+(n===1?"":"s")+" played · "+c+" combination"+(c===1?"":"s")+(k?" · "+k+" cataclysm"+(k===1?"":"s"):""),keptC:"Your cards are yours to keep.",
   earnedC:n=>"This climb earned "+n+" motes. They are yours to keep, and so are your cards.",
   inkT:"Ink",rankN:k=>"Rank "+["","I","II","III"][k],rk1:"1 copy",rk2:w=>w?"2 copies · 10 mana less":"2 copies · all numbers +15%",rk3:"4 copies",copies:(n,k)=>k===3?"Nothing left to learn":n+" of "+(k===2?4:2)+" copies to the next rank",
   scrT:"Scribe a copy",scrB:n=>"Scribe a copy · "+n+" ink",scrNo:(n,h)=>"Costs "+n+" ink. You have "+h+".",scrDone:(n,k)=>k?n+" rises to Rank "+["","I","II","III"][k]:n+" is copied into your collection",scrFull:"Mastered. You have every copy it can use.",
@@ -6447,7 +6490,7 @@ Object.assign(TX.ru,{
   lastR:n=>"Раунд "+n,chanBtn:(n,l)=>"Продолжать «"+n+"» · "+(l<=1?"этот раунд":"раундов: "+l),
   vic:"Победа",takeOne:"Из книги выпали три страницы. Возьмите одну. Среди них есть школа, которой у вас ещё нет, пока такие остались.",newSchool:"Новая школа",takeB:n=>"Взять «"+n+"»",chooseB:"Выберите карту",took:(n,o)=>"«"+n+"» теперь в колоде"+(o?". «"+o+"» уступает место.":"."),relicNext:"Теперь возьмите реликвию",manaL:m=>m+" маны",
   deckT:"Ваша колода",deckEdit:"Изменить колоду",deckOkT:"Готова к восхождению",deckShort:n=>"В колоде нужно не меньше "+DECK_MIN+" карт. У вас "+n+".",curve:"Карты по силе",coll:"Ваше собрание · коснитесь карты",addB:"Добавить в колоду",remB:"Убрать из колоды",inDeck:(a,b)=>"В колоде: "+a+" из "+b,deckFull:"Колода полна (15). Сначала уберите карту.",limitB:n=>"Не больше "+n+" таких карт",legLimit:"Не больше двух Слов Конца в колоде",word:"Слово",newStart:"Выбрать другие две школы",newStartS:"Начнёт новую колоду. Собрание сохранится.",
-  noteF:k=>({missed:"Мимо!",phoenix:"Возрождение!",cleared:"Развеяно",stole:"Украдено!",mana30:"+30 маны",still:"Вне времени",lifted:"Рок отступает"})[k]||"",cardsSum:(n,c,k)=>"Сыграно карт: "+n+" · комбинаций: "+c+(k?" · катаклизмов: "+k:""),keptC:"Ваши карты остаются с вами.",
+  memW:(n,t,p)=>n+" ждёт стихию «"+t+"»: первый удар вполсилы. Победите другой: +"+p+" искр.",memL:(n,s,p)=>"Вас сразило "+s+". "+n+" с этого и начнёт. Победите: +"+p+" искр.",memLog:n=>n+" ждёт этого удара: он вполсилы",memLift:(n,t)=>n+" ждёт стихию «"+t+"»: первый удар вполсилы",memNewT:"Победа по-новому",memDebt:"Долг уплачен",memT:"Башня помнит",memWill:(n,s,t)=>n+" запомнит "+s+" и в следующий раз будет ждать стихию «"+t+"».",memWillL:(n,s)=>"В следующий раз "+n+" начнёт с "+s+". Теперь вы это знаете.",noteF:k=>({ready:"Этого ждали",missed:"Мимо!",phoenix:"Возрождение!",cleared:"Развеяно",stole:"Украдено!",mana30:"+30 маны",still:"Вне времени",lifted:"Рок отступает"})[k]||"",cardsSum:(n,c,k)=>"Сыграно карт: "+n+" · комбинаций: "+c+(k?" · катаклизмов: "+k:""),keptC:"Ваши карты остаются с вами.",
   earnedC:n=>"Это восхождение принесло искр: "+n+". Они остаются с вами, как и ваши карты.",
   inkT:"Чернила",rankN:k=>"Ранг "+["","I","II","III"][k],rk1:"1 копия",rk2:w=>w?"2 копии · на 10 маны дешевле":"2 копии · все числа +15%",rk3:"4 копии",copies:(n,k)=>k===3?"Больше учить нечего":"До следующего ранга: "+n+" из "+(k===2?4:2),
   scrT:"Переписать копию",scrB:n=>"Переписать · "+n+" чернил",scrNo:(n,h)=>"Стоит "+n+" чернил. У вас "+h+".",scrDone:(n,k)=>k?"«"+n+"»: теперь ранг "+["","I","II","III"][k]:"«"+n+"»: копия в собрании",scrFull:"Освоена. У вас есть все копии.",
@@ -6508,6 +6551,7 @@ function renderLift(){
     if(b&&b.why==="word"){h=`<p class="ltag lock">${CARD[id].pk.needs.map(t=>`<span class="${b.need.includes(t)?"no":"ok"}">${icon(t)}${esc(tagName(t))}${b.need.includes(t)?"":" ✓"}</span>`).join("")}</p>`;const mk=S.hand.find(x=>(CARD[x].pk.creates||[]).includes(b.need[0]));sub=mk?tx("makes",cardName(mk)):"";}
     else if(CARD[id].pk.creates){const p=planOf(id);h=`<p class="ltag">${esc(p?tx("planL",tagName(CARD[id].pk.creates[0]),cardName(p.id),L(p.rx.name)):tx("planNo",tagName(CARD[id].pk.creates[0]),partnersOf(CARD[id].pk.creates[0])))}</p>`;}
     else if(combo) h=`<p class="ltag">${esc(combo)}</p>`;
+    if(pk.damage>0&&memReady(pk)) h+=`<p class="ltag lock">${esc(tx("memLift",L(rival().name),tagName(S.mem.t)))}</p>`;
     const r=Math.max(1,(pk.first?1:roundsFor(pk.power,"you"))+(hasSt("you","slow")?1:0)-(hasSt("you","haste")?1:0));
     sub=b&&b.why==="mana"?tx("needMana",cost,Math.floor(S.you.mana),Math.round(S.you.regen*ROUND/1000)):sub||tx("powerL",pk.power,tx("lands",r));
     btn=`<button class="btn" data-act="playcard" data-v="${l.i}" ${b?"disabled":""}>${esc(b?(b.why==="word"?tx("lockB",tagName(b.need[0])):b.why==="silence"?tx("silB"):b.why==="life"?tx("lifeB"):tx("needStamp",cost)):CARD[id].rarity===3?tx("speak",cost):tx("castC",cardName(id),cost,pk.life))}</button>`;
@@ -6541,7 +6585,7 @@ function renderCards(){
   /* message area: one fixed height, whatever it says */
   let m="";const chan=Y.cast,rnd=T.resolving?S.round:S.round-1,rl=S.log.filter(e=>e.r===rnd),said=rl.filter(e=>e.title!==tx("clashT",true)&&e.title!==tx("clashT",false)),lines=(said.length?said:rl).slice(0,2).reverse();
   if(chan&&!T.resolving) m=`<button class="btn" data-act="cont" ${canAct()?"":"disabled"}>${esc(tx("chanBtn",L(chan.name),Math.max(1,Math.ceil((chan.end-S.t)/ROUND))))}</button>`;
-  else if(S.mull&&S.round===1&&!T.resolving) m=`<div class="mull"><p>${esc(floorNews()||(guided()?(innerHeight>700||innerWidth>639?tellLine()+" ":"")+tx("coachC1"):tx("mullT")))}</p><button class="btn ghost" data-act="redraw" ${live?"":"disabled"}>${icon("redraw")}${esc(tx("mullGo"))}</button></div>`;
+  else if(S.mull&&S.round===1&&!T.resolving) m=`<div class="mull"><p>${esc(memTip()||floorNews()||(guided()?(innerHeight>700||innerWidth>639?tellLine()+" ":"")+tx("coachC1"):tx("mullT")))}</p><button class="btn ghost" data-act="redraw" ${live?"":"disabled"}>${icon("redraw")}${esc(tx("mullGo"))}</button></div>`;
   else{
     const mine=S.field.filter(f=>f.by==="you").pop(),coach=guided()&&!S.lesson&&!T.resolving?(mine?tx("coachC2",tagName(mine.tag)):Y.mana<20?tx("coachC3"):""):"";
     const ls=T.resolving||(T.note&&T.note.teach)?"":lossLine();if(T.note&&T.note.teach&&!T.resolving) lines.length=0;if(ls) lines.length=Math.min(lines.length,1);
@@ -6576,7 +6620,7 @@ function trackHtml(){const n=M.inv||0,k=titleN(n),nx=TITLES[k+1];return `<p clas
 function cardReward(){
   const R=rival(),sel=T.pickCard,own=i=>CARDS.some(c=>c.school===i&&M.cards.own[c.id]);
   const tag=id=>{const C=M.cards,g=(C.got[id]||0)+1;return (g===2||g===4?`<em class="up">${esc(tx("upTag",g===4?3:2))}</em>`:"")+((C.own[id]||0)>=copiesMax(id)?`<em class="ink">${esc(tx("inkTag",SPARE[CARD[id].rarity]))}</em>`:"");};
-  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}${giftRow()}${inventRow()}<p class="note">${esc(tx("takeOne"))}</p><div class="cards">${S.cardPick.map(id=>{const c=CARD[id],s=SCHOOLS[c.school];
+  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}${giftRow()}${memRow()}${inventRow()}<p class="note">${esc(tx("takeOne"))}</p><div class="cards">${S.cardPick.map(id=>{const c=CARD[id],s=SCHOOLS[c.school];
     return `<button class="rw${sel===id?" sel":""}" data-act="pickcard" data-v="${id}" aria-pressed="${sel===id}">${cardHtml(id,1,2)}<span class="rt"><b>${emblem(c.school)}${esc(cardName(id))}${own(c.school)?"":`<em>${esc(tx("newSchool"))}</em>`}${tag(id)}</b><span style="color:${s.c[1]}">${esc(schoolName(c.school)+" · "+(LANG==="ru"?RARITY[c.rarity].ru:RARITY[c.rarity].en)+" · "+tx("manaL",cardMana(id)))}</span><span>${esc(cardText(id,2))}</span></span></button>`;}).join("")}</div><button class="btn" data-act="takecard" ${sel?"":"disabled"}>${esc(sel?tx("takeB",cardName(sel)):tx("chooseB"))}</button>`;
 }
 /* Home: two doors, the shared numbers and one gold button that follows the last mode played. */
@@ -6794,7 +6838,7 @@ function deedDone(){const z=T.deed;if(!z) return;T.deed=null;T.busy=false;$("dee
 /* After a written duel: three words have come loose from the rival's sentence; keep one for the climb. */
 function wordReward(){
   const R_=rival(),sel=T.pickWord;
-  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R_.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}${inventRow()}<p class="note">${esc(tx("wordPick",L(R_.name)))}</p><div class="wcards">${S.wordPick.map((id,i)=>{const w=wordOf(id);return `<button class="wcard${sel===id?" sel":""}" data-act="pickword" data-v="${id}" aria-pressed="${sel===id}" style="animation-delay:${i*110}ms"><b>${esc(wordNm(id))}</b><i>${esc(w.l[LANG==="ru"?1:0])}</i></button>`;}).join("")}</div><p class="note">${esc(tx("wordHow"))}</p><button class="btn" data-act="takeword" ${sel?"":"disabled"}>${esc(sel?tx("wordTake",wordNm(sel)):tx("wordChoose"))}</button>`;
+  return `<div class="vic"><i class="port" style="--f:3"></i><div><p class="fl2">${esc(floorName(S.floor)+" · "+L(R_.name))}</p><h2 class="pt">${esc(tx("vic"))}</h2></div></div>${finaleRow()}${memRow()}${inventRow()}<p class="note">${esc(tx("wordPick",L(R_.name)))}</p><div class="wcards">${S.wordPick.map((id,i)=>{const w=wordOf(id);return `<button class="wcard${sel===id?" sel":""}" data-act="pickword" data-v="${id}" aria-pressed="${sel===id}" style="animation-delay:${i*110}ms"><b>${esc(wordNm(id))}</b><i>${esc(w.l[LANG==="ru"?1:0])}</i></button>`;}).join("")}</div><p class="note">${esc(tx("wordHow"))}</p><button class="btn" data-act="takeword" ${sel?"":"disabled"}>${esc(sel?tx("wordTake",wordNm(sel)):tx("wordChoose"))}</button>`;
 }
 /* The grimoire as a book: every spell the player wrote, in their words, with the reactions it has caused and the rank they earned. */
 function renderGrimoire(el,head){
